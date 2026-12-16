@@ -1,0 +1,913 @@
+{
+  "id": "py_list_comprehensions",
+  "title": "List Comprehensions",
+  "description": "Learn how to build and filter lists concisely with Python list comprehensions.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 4,
+      "lessonIds": [
+        "introduction",
+        "mapping",
+        "filtering",
+        "mapping_and_filtering"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2: Comprehension Projects",
+      "lessonCount": 5,
+      "lessonIds": [
+        "practice_1",
+        "practice_2",
+        "practice_3",
+        "practice_4",
+        "practice_5"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "introduction": {
+      "id": "introduction",
+      "sectionId": "py_list_comprehensions",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Introduction",
+      "body": "<p>Python<strong>list comprehension</strong> offers a shorter syntax when you want to create a new list based on the values of an existing list.</p><p>This concept used a lot when coding in Python, to create more readable and shorter code pieces.</p><p>Example:</p><pre><code class=\"language-python\">nums = [1, 2, 3, 4]\nevens = [n for n in nums if n % 2 == 0]\nprint(evens)  # [2, 4]</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Introduction task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "What does [x * 2 for x in range(4) if x % 2 == 0] evaluate to?",
+          "options": [
+            "[0, 2, 4, 6]",
+            "[0, 4]",
+            "[2, 6]",
+            "[0, 2, 4]"
+          ],
+          "correctIndex": 1,
+          "explanation": "The filter selects even numbers 0 and 2 from range(4), and x * 2 produces [0, 4]."
+        }
+      ]
+    },
+    "mapping": {
+      "id": "mapping",
+      "sectionId": "py_list_comprehensions",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Mapping",
+      "body": "<p>Suppose you have a list of numbers and want a new list containing the cube of each number. With a standard <code>for</code> loop, you build the list step by step:</p><pre><code class=\"language-python\">nums = [1, 4, 6, 12, 3]\ncubes = []\nfor n in nums:\n    cubes.append(n ** 3)\n\nprint(cubes)  # Output: [1, 64, 216, 1728, 27]</code></pre><p>A <strong>list comprehension</strong> performs the same work in one line:</p><pre><code class=\"language-python\">nums = [1, 4, 6, 12, 3]\ncubes = [n ** 3 for n in nums]\n\nprint(cubes)  # Output: [1, 64, 216, 1728, 27]</code></pre><p>This pattern is called <strong>mapping</strong>. It applies an expression to every item in an iterable and returns a new list with the results.</p><p>Syntax:</p><pre><code class=\"language-python\">lst = [expression for item in iterable]</code></pre><p>The original list stays unchanged, and <code>lst</code> stores the new list.</p>",
+      "task": "<p>Use a list comprehension on <code>nums</code> to build a new list named <code>new_nums</code>. For each element <code>x</code>, compute <code><strong>x<sup>3</sup> + 2 * x<sup>2</sup> + 5</strong></code>.</p>",
+      "hints": [
+        "Read the required input values with <code>input()</code> and convert numeric values with <code>int()</code> or <code>float()</code>.",
+        "Verify your output format matches the expected output (for example: <code>new_nums = [8, 21, 50, 101, 180]</code>)."
+      ],
+      "starterCodes": {
+        "python": "nums = eval(input())  # Don't change this line\n"
+      },
+      "solutionCodes": {
+        "python": "nums = eval(input())  # Don't change this line\nnew_nums = [x ** 3 + 2 * (x ** 2) + 5 for x in nums]"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "new_nums = [8, 21, 50, 101, 180]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[1, 2, 3, 4, 5]\n",
+            "callCode": "print(f'new_nums = {new_nums}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "nums = [1, 2, 3, 4, 5] sets new_nums = [8, 21, 50, 101, 180]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "new_nums = [101, 896, 13230, 83210, 2021]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[4, 9, 23, 43, 12]\n",
+            "callCode": "print(f'new_nums = {new_nums}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "nums = [4, 9, 23, 43, 12] sets new_nums = [101, 896, 13230, 83210, 2021]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "new_nums = [5, 896, 21, 6]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[0, 9, 2, -1]\n",
+            "callCode": "print(f'new_nums = {new_nums}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "nums = [0, 9, 2, -1] sets new_nums = [5, 896, 21, 6]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "new_nums = [33.125, 72.375, 379.616]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[2.5, 3.5, 6.6]\n",
+            "callCode": "print(f'new_nums = {new_nums}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "nums = [2.5, 3.5, 6.6] sets new_nums = [33.125, 72.375, 379.616]"
+        }
+      ],
+      "questions": []
+    },
+    "filtering": {
+      "id": "filtering",
+      "sectionId": "py_list_comprehensions",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Filtering",
+      "body": "<p>Suppose you have a list of words and want to keep only the words that contain the letter <code>'a'</code>. A standard <code>for</code> loop writes this in four lines:</p><pre><code class=\"language-python\">words = ['pony', 'confine', 'utter', 'decrease', 'entertain']\nfiltered_words = []\nfor word in words:\n    if 'a' in word:\n        filtered_words.append(word)\n\nprint(filtered_words)  # Output: ['decrease', 'entertain']</code></pre><p>A <strong>list comprehension</strong> expresses the same filter in one line:</p><pre><code class=\"language-python\">words = ['pony', 'confine', 'utter', 'decrease', 'entertain']\nfiltered_words = [word for word in words if 'a' in word]\n\nprint(filtered_words)  # Output: ['decrease', 'entertain']</code></pre><p>This pattern is called <strong>filtering</strong>. It selects only the items that satisfy a condition and returns a new list.</p><p>Syntax:</p><pre><code class=\"language-python\">lst = [expression for item in iterable if condition]</code></pre><p>When <code>condition</code> evaluates to <code>True</code>, the item is included in <code>lst</code>. The original iterable stays unchanged.</p>",
+      "task": "<p>Use a list comprehension to build a new list named <code>even_nums</code> containing only the even numbers from <code>nums</code>.</p>",
+      "hints": [
+        "Read the required input values with <code>input()</code> and convert numeric values with <code>int()</code> or <code>float()</code>.",
+        "Verify your output format matches the expected output (for example: <code>even_nums = [2, 4]</code>)."
+      ],
+      "starterCodes": {
+        "python": "nums = eval(input())  # Don't change this line\n"
+      },
+      "solutionCodes": {
+        "python": "nums = eval(input())  # Don't change this line\neven_nums = [n for n in nums if n % 2 == 0]"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "even_nums = [2, 4]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[1, 2, 3, 4, 5]\n",
+            "callCode": "print(f'even_nums = {even_nums}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "nums = [1, 2, 3, 4, 5] sets even_nums = [2, 4]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "even_nums = [4, 12]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[3, 4, 7, 12, 15]\n",
+            "callCode": "print(f'even_nums = {even_nums}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "nums = [3, 4, 7, 12, 15] sets even_nums = [4, 12]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "even_nums = [0, 2]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[0, 1, 2, 3]\n",
+            "callCode": "print(f'even_nums = {even_nums}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "nums = [0, 1, 2, 3] sets even_nums = [0, 2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "even_nums = []",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[1, 3, 5, 7]\n",
+            "callCode": "print(f'even_nums = {even_nums}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "nums = [1, 3, 5, 7] sets even_nums = []"
+        }
+      ],
+      "questions": []
+    },
+    "mapping_and_filtering": {
+      "id": "mapping_and_filtering",
+      "sectionId": "py_list_comprehensions",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Mapping & Filtering",
+      "body": "<p>We can also use both filtering and mapping at the same time!</p><p>Reminder of the syntax,</p><pre><code class=\"language-python\">lst&nbsp;=&nbsp;[expression&nbsp;for&nbsp;item&nbsp;in&nbsp;iterable if condition]</code></pre><p>Note that the condition in list comprehension is executed on each item in the iterable before the expression. This means that every item in the iterable is checked against the condition, and if it is True, the expression is executed and the item is added to the new list.</p>",
+      "task": "<p>Given a list of strings <code>words</code>, calculate a new list where only the first letter of each word is stored if the word is palindrome.</p><p>Store the new list in a variable named <code>new_words</code>.</p><p>A palindrome is a string that remains the same even when read backwards, for example <code>\"php\"</code>.</p>",
+      "hints": [
+        "Use mapping and filtering, you can start by filtering and then add the mapping!"
+      ],
+      "starterCodes": {
+        "python": "words = eval(input())  # Don't change this line\n"
+      },
+      "solutionCodes": {
+        "python": "words = eval(input())  # Don't change this line\nnew_words = [word[0] for word in words if word == word[::-1]]"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "new_words = ['p', 'b']",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "['php', 'python', 'bob', 'code']\n",
+            "callCode": "print(f'new_words = {new_words}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Filters palindromes and keeps first letters [\"p\", \"b\"]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "new_words = ['a', 'l', 't', 'c', 'd', 'r', 'r']",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "['anna', 'level', 'tenet', 'civic', 'dad', 'radar', 'rotor']\n",
+            "callCode": "print(f'new_words = {new_words}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Handles multiple palindromes in a list"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "new_words = ['l', 'n', 'a']",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "['level', 'world', 'noon', 'hello', 'aba']\n",
+            "callCode": "print(f'new_words = {new_words}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Filters mixed palindromes and non-palindromes"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "new_words = []",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "['apple', 'banana', 'cherry']\n",
+            "callCode": "print(f'new_words = {new_words}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Returns empty list when no palindromes exist"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "new_words = ['A', 'A', 'A']",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "['ABA', 'ANNA', 'AA', 'Apple']\n",
+            "callCode": "print(f'new_words = {new_words}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Preserves uppercase first letters of palindromes"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "new_words = ['r']",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "['racecar', 'truck']\n",
+            "callCode": "print(f'new_words = {new_words}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Finds single palindrome [\"r\"]"
+        }
+      ],
+      "questions": []
+    },
+    "practice_1": {
+      "id": "practice_1",
+      "sectionId": "py_list_comprehensions",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: Comprehension Projects",
+      "title": "Divisible-by-Three Scaler",
+      "body": "<p><strong>Practice #1</strong> combines comprehensions to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">nums = [1, 2, 3, 4]\nevens = [n for n in nums if n % 2 == 0]\nprint(evens)  # [2, 4]</code></pre>",
+      "task": "<p>Given a list of numbers <code>nums</code>.</p><p>Create a list comprehension that takes in <code>nums</code> and returns a new list named <code>nums2</code> that stores integers after dividing them by 3 <strong>if</strong> they are <strong>multiples</strong> of 3.</p>",
+      "hints": [
+        "Read the required input values with <code>input()</code> and convert numeric values with <code>int()</code> or <code>float()</code>.",
+        "Verify your output format matches the expected output (for example: <code>nums2 = [5, 10, 15]</code>)."
+      ],
+      "starterCodes": {
+        "python": "nums = eval(input())  # Don't change this line\n"
+      },
+      "solutionCodes": {
+        "python": "nums = eval(input())  # Don't change this line\nnums2 = [num // 3 for num in nums if num % 3 == 0]"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "nums2 = [5, 10, 15]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[15, 22, 30, 41, 45]\n",
+            "callCode": "print(f'nums2 = {nums2}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "nums = [15, 22, 30, 41, 45] sets nums2 = [5, 10, 15]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "nums2 = [2, 4, 6]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[6, 7, 12, 13, 18]\n",
+            "callCode": "print(f'nums2 = {nums2}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "nums = [6, 7, 12, 13, 18] sets nums2 = [2, 4, 6]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "nums2 = [7, 14, 21]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[21, 42, 50, 63]\n",
+            "callCode": "print(f'nums2 = {nums2}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "nums = [21, 42, 50, 63] sets nums2 = [7, 14, 21]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "nums2 = [1, 2, 3, 4, 5, 6, 7, 8, 9]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[3, 6, 9, 12, 15, 18, 21, 24, 27]\n",
+            "callCode": "print(f'nums2 = {nums2}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "nums = [3, 6, 9, 12, 15, 18, 21, 24, 27] sets nums2 = [1..9]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "nums2 = []",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[1, 2, 4, 5, 7]\n",
+            "callCode": "print(f'nums2 = {nums2}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "nums = [1, 2, 4, 5, 7] sets nums2 = []"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Divisible-by-Three Scaler"
+    },
+    "practice_2": {
+      "id": "practice_2",
+      "sectionId": "py_list_comprehensions",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: Comprehension Projects",
+      "title": "Tuple Triple Transformer",
+      "body": "<p>Combine filtering and transformation in one list comprehension. Use <code>sum(t)</code> in the <code>if</code> clause to filter tuples, and use <code>tuple(sorted(t, reverse=True))</code> as the output expression.</p><pre><code class=\"language-python\">pairs = [(1, 5), (3, 9), (2, 2)]\nbig = [tuple(sorted(t, reverse=True)) for t in pairs if sum(t) > 5]\nprint(big)  # Output: [(5, 1), (9, 3)]</code></pre>",
+      "task": "<p>Create a list comprehension that filters <code>lst</code> (a list of 3-integer tuples) into a new list named <code>new_lst</code>.</p><p>Keep only tuples whose sum is greater than <code>20</code>. Sort each kept tuple in descending order.</p>",
+      "hints": [
+        "Read the required input values with <code>input()</code> and convert numeric values with <code>int()</code> or <code>float()</code>.",
+        "Verify your output format matches the expected output (for example: <code>new_lst = [(15, 5, 1), (10, 8, 7), (30, 3, 2)]</code>)."
+      ],
+      "starterCodes": {
+        "python": "lst = eval(input())  # Don't change this line\n"
+      },
+      "solutionCodes": {
+        "python": "lst = eval(input())  # Don't change this line\nnew_lst = [tuple(sorted(x, reverse=True)) for x in lst if sum(x) > 20]"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "new_lst = [(15, 5, 1), (10, 8, 7), (30, 3, 2)]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[(1, 15, 5), (2, 3, 4), (7, 10, 8), (3, 2, 30)]\n",
+            "callCode": "print(f'new_lst = {new_lst}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Filters triples with sum > 20 and sorts each tuple descending"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "new_lst = [(30, 20, 10), (60, 50, 40), (90, 80, 70), (120, 110, 100)]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[(10, 20, 30), (40, 50, 60), (70, 80, 90), (100, 110, 120)]\n",
+            "callCode": "print(f'new_lst = {new_lst}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Sorts multiple large triples descending"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "new_lst = []",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[(1, 2, 3), (5, 5, 10), (6, 7, 7)]\n",
+            "callCode": "print(f'new_lst = {new_lst}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Excludes triples whose sum is <= 20"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "new_lst = [(15, 4, 2), (9, 8, 5), (12, 11, 10)]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[(2, 15, 4), (10, 5, 5), (5, 9, 8), (10, 12, 11)]\n",
+            "callCode": "print(f'new_lst = {new_lst}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Filters boundary cases around sum 20"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "new_lst = [(10, 10, 1), (10, 9, 2), (10, 8, 3), (10, 7, 4)]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[(1, 10, 10), (2, 10, 9), (3, 8, 10), (4, 7, 10)]\n",
+            "callCode": "print(f'new_lst = {new_lst}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Handles duplicate values in triples"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Tuple Triple Transformer"
+    },
+    "practice_3": {
+      "id": "practice_3",
+      "sectionId": "py_list_comprehensions",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: Comprehension Projects",
+      "title": "Combined List Aggregator",
+      "body": "<p>List comprehension can even be used on multiple input lists,</p><pre><code class=\"language-python\">result = [expression for x in lst1 for y in lst2]</code></pre><p>The above example is for two lists but it can be as much as you want.</p>",
+      "task": "<p>Given two lists of numbers <code>nums1</code> and <code>nums2</code>.</p><p>Create a list comprehension that takes in two lists of integers, <code>nums1</code> and <code>nums2</code>, and returns a new list named <code>total_nums</code> containing the product of each combination of integers from the two lists.</p>",
+      "hints": [
+        "Read the required input values with <code>input()</code> and convert numeric values with <code>int()</code> or <code>float()</code>.",
+        "Verify your output format matches the expected output (for example: <code>total_nums = [4, 5, 8, 10, 12, 15]</code>)."
+      ],
+      "starterCodes": {
+        "python": "nums1 = eval(input())  # Don't change this line\nnums2 = eval(input())  # Don't change this line\n"
+      },
+      "solutionCodes": {
+        "python": "nums1 = eval(input())  # Don't change this line\nnums2 = eval(input())  # Don't change this line\ntotal_nums = [x * y for x in nums1 for y in nums2]"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "total_nums = [4, 5, 8, 10, 12, 15]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[1, 2, 3]\n[4, 5]\n",
+            "callCode": "print(f'total_nums = {total_nums}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Products of [1, 2, 3] and [4, 5]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "total_nums = [2, 6, 4, 12, 6, 18]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[1, 2, 3]\n[2, 6]\n",
+            "callCode": "print(f'total_nums = {total_nums}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Products of [1, 2, 3] and [2, 6]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "total_nums = [21, 35, 63, 24, 40, 72]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[7, 8]\n[3, 5, 9]\n",
+            "callCode": "print(f'total_nums = {total_nums}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Products of [7, 8] and [3, 5, 9]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "total_nums = [10, 20, 30, 40, 20, 40, 60, 80]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[1, 2]\n[10, 20, 30, 40]\n",
+            "callCode": "print(f'total_nums = {total_nums}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Products of [1, 2] and [10, 20, 30, 40]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "total_nums = [2, 6, 10, 4, 12, 20, 6, 18, 30, 8, 24, 40]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[1, 2, 3, 4]\n[2, 6, 10]\n",
+            "callCode": "print(f'total_nums = {total_nums}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Products of [1, 2, 3, 4] and [2, 6, 10]"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Combined List Aggregator"
+    },
+    "practice_4": {
+      "id": "practice_4",
+      "sectionId": "py_list_comprehensions",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: Comprehension Projects",
+      "title": "Multi-Condition Divisibility Filter",
+      "body": "<p><strong>Practice #4</strong> combines comprehensions to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">nums = [1, 2, 3, 4]\nevens = [n for n in nums if n % 2 == 0]\nprint(evens)  # [2, 4]</code></pre>",
+      "task": "<p>Given a list of numbers <code>nums</code>.</p><p>Create a list comprehension that takes in a list of integers, <code>nums</code>, and returns a new list named <code>divisible</code> containing only the integers that are divisible by the sum of their digits.</p>",
+      "hints": [
+        "Where <code>n</code> is a number, <pre><code class=\"language-python\">[int(digit) for digit in str(n)]</code></pre><p>Will produce list of the digits of <code>n</code>.</p>",
+        "<code>sum</code> function works on lists!"
+      ],
+      "starterCodes": {
+        "python": "nums = eval(input())  # Don't change this line\n"
+      },
+      "solutionCodes": {
+        "python": "nums = eval(input())  # Don't change this line\ndivisible = [num for num in nums if num % sum([int(digit) for digit in str(num)]) == 0]"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "divisible = [45, 1011]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[13, 45, 29, 1011]\n",
+            "callCode": "print(f'divisible = {divisible}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Filters numbers divisible by their digit sum: [45, 1011]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "divisible = []",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[11, 13, 17, 19, 23]\n",
+            "callCode": "print(f'divisible = {divisible}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Returns empty list when none are divisible by digit sum"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "divisible = [7, 10, 30]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[7, 10, 14, 30, 31]\n",
+            "callCode": "print(f'divisible = {divisible}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Filters [7, 10, 14, 30, 31] to [7, 10, 30]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "divisible = [108]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[107, 108, 109]\n",
+            "callCode": "print(f'divisible = {divisible}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Finds single Harshad number 108"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "divisible = [111, 222, 333, 444, 555]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[111, 222, 333, 444, 555]\n",
+            "callCode": "print(f'divisible = {divisible}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Keeps all repdigit multiples of 3: [111..555]"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Multi-Condition Divisibility Filter"
+    },
+    "practice_5": {
+      "id": "practice_5",
+      "sectionId": "py_list_comprehensions",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: Comprehension Projects",
+      "title": "String Pair Builder",
+      "body": "<p><strong>Practice #5</strong> combines comprehensions to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">nums = [1, 2, 3, 4]\nevens = [n for n in nums if n % 2 == 0]\nprint(evens)  # [2, 4]</code></pre>",
+      "task": "<p>Given a list of strings <code>strings</code>.</p><p>Create a list comprehension that takes in a list of strings <code>strings</code> and returns a new list named <code>pairs</code> containing all the <strong>pairs</strong> of strings that share no common letters.</p><p>The result should be ordered by the occurrence of the words in the given list (<strong>by indexes</strong>).</p>",
+      "hints": [
+        "<code><strong>for i, s1 in enumerate(lst)</strong></code> iterates over each string in the list, along with its index. <pre><code class=\"language-python\">[word for i, s1 in enumerate(strings)]</code></pre>"
+      ],
+      "starterCodes": {
+        "python": "strings = eval(input())  # Don't change this line\n"
+      },
+      "solutionCodes": {
+        "python": "strings = eval(input())  # Don't change this line\npairs = [(s1, s2) for i, s1 in enumerate(strings) for j, s2 in enumerate(strings) if all(x not in s2 for x in s1) and i < j]"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "pairs = [('cat', 'dog'), ('dog', 'rat'), ('dog', 'bat')]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "['cat', 'dog', 'rat', 'bat']\n",
+            "callCode": "print(f'pairs = {pairs}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Finds disjoint-letter pairs among [\"cat\", \"dog\", \"rat\", \"bat\"]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pairs = []",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "['apple', 'pear', 'peach']\n",
+            "callCode": "print(f'pairs = {pairs}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Returns empty list when all strings share letters"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pairs = [('car', 'bike')]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "['car', 'bike', 'ace']\n",
+            "callCode": "print(f'pairs = {pairs}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Finds single disjoint pair (\"car\", \"bike\")"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pairs = [('banana', 'cherry')]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "['banana', 'cherry', 'apple']\n",
+            "callCode": "print(f'pairs = {pairs}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Finds disjoint pair (\"banana\", \"cherry\")"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pairs = []",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "['solo']\n",
+            "callCode": "print(f'pairs = {pairs}')",
+            "constraints": {
+              "requireAst": [
+                "ListComp"
+              ]
+            }
+          },
+          "description": "Returns empty list for single-element input"
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "String Pair Builder"
+    }
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "platform": "PyLove",
+  "track": "Self-Paced Python Engineering (Core Path + Optional Branches)",
+  "levelsCount": 11,
+  "coreLevelsCount": 4,
+  "optionalBranchesCount": 7,
+  "tracksCount": 33,
+  "lessonsCount": 665,
+  "testsCount": 2093,
+  "levels": [
+    {
+      "id": "level_1_python_fundamentals",
+      "folder": "level_01_fundamentals",
+      "title": "Level 1: Python Core Fundamentals",
+      "tagline": "Core syntax, types, built-in parameters, loops, functions, and string/list methods",
+      "type": "core",
+      "optional": false,
+      "prerequisites": [],
+      "recommendedFor": "Every Python learner starting from scratch or brushing up on fundamentals",
+      "tracks": [
+        {
+          "id": "py_fundamentals",
+          "title": "Python Core Fundamentals",
+          "source": "level_01_fundamentals/01_fundamentals.json",
+          "lessonCount": 84,
+          "testCount": 277
+        },
+        {
+          "id": "py_string_list_methods",
+          "title": "Built-in String & List Methods",
+          "source": "level_01_fundamentals/02_string_and_list_methods.json",
+          "lessonCount": 20,
+          "testCount": 44
+        }
+      ]
+    },
+    {
+      "id": "level_2_collections_and_logic",
+      "folder": "level_02_collections_and_logic",
+      "title": "Level 2: Collections, Logic & Control Flow",
+      "tagline": "Dictionaries, sets, frozenset, tuples, comprehensions, and structured problem solving",
+      "type": "core",
+      "optional": false,
+      "prerequisites": [
+        "level_1_python_fundamentals"
+      ],
+      "recommendedFor": "Every Python learner building fluency with core data structures",
+      "tracks": [
+        {
+          "id": "py_logic_and_flow",
+          "title": "Logic, Data Structures & Control Flow",
+          "source": "level_02_collections_and_logic/01_logic_and_flow.json",
+          "lessonCount": 80,
+          "testCount": 266
+        },
+        {
+          "id": "py_dictionaries",
+          "title": "Dictionaries Deep Dive",
+          "source": "level_02_collections_and_logic/02_dictionaries.json",
+          "lessonCount": 14,
+          "testCount": 33
+        },
+        {
+          "id": "py_dict_tuple_methods",
+          "title": "Built-in Dict & Tuple Methods",
+          "source": "level_02_collections_and_logic/03_dict_and_tuple_methods.json",
+          "lessonCount": 13,
+          "testCount": 34
+        },
+        {
+          "id": "py_sets",
+          "title": "Sets, Set Operations & frozenset",
+          "source": "level_02_collections_and_logic/04_sets.json",
+          "lessonCount": 14,
+          "testCount": 31
+        },
+        {
+          "id": "py_list_comprehensions",
+          "title": "List Comprehensions",
+          "source": "level_02_collections_and_logic/05_list_comprehensions.json",
+          "lessonCount": 9,
+          "testCount": 39
+        }
+      ]
+    },
+    {
+      "id": "level_3_oop_foundations",
+      "folder": "level_03_oop_foundations",
+      "title": "Level 3: Object-Oriented Programming Foundations",
+      "tagline": "Classes, constructors, inheritance, encapsulation, introspection, and Enum",
+      "type": "core",
+      "optional": false,
+      "prerequisites": [
+        "level_2_collections_and_logic"
+      ],
+      "recommendedFor": "Every Python learner structuring code with classes and objects",
+      "tracks": [
+        {
+          "id": "py_oop_foundations",
+          "title": "OOP Foundations, Introspection & Enum",
+          "source": "level_03_oop_foundations/01_oop_foundations.json",
+          "lessonCount": 26,
+          "testCount": 61
+        }
+      ]
+    },
+    {
+      "id": "level_4_everyday_essentials",
+      "folder": "level_04_everyday_essentials",
+      "title": "Level 4: Everyday Python Essentials (Errors, Files, Stdlib, JSON & Regex)",
+      "tagline": "Practical daily Python: exceptions, files, core stdlib modules, JSON, and regex",
+      "type": "core",
+      "optional": false,
+      "prerequisites": [
+        "level_3_oop_foundations"
+      ],
+      "recommendedFor": "Every Python developer automating tasks, parsing data, and writing reliable scripts",
+      "tracks": [
+        {
+          "id": "py_exceptions",
+          "title": "Exception Handling",
+          "source": "level_04_everyday_essentials/01_exception_handling.json",
+          "lessonCount": 17,
+          "testCount": 69
+        },
+        {
+          "id": "py_file_handling",
+          "title": "File Handling & OS I/O",
+          "source": "level_04_everyday_essentials/02_file_handling.json",
+          "lessonCount": 12,
+          "testCount": 17
+        },
+        {
+          "id": "py_stdlib_essentials",
+          "title": "Python Standard Library Essentials",
+          "source": "level_04_everyday_essentials/03_stdlib_essentials.json",
+          "lessonCount": 15,
+          "testCount": 15
+        },
+        {
+          "id": "py_json",
+          "title": "Working with JSON",
+          "source": "level_04_everyday_essentials/04_json.json",
+          "lessonCount": 10,
+          "testCount": 70
+        },
+        {
+          "id": "py_regex",
+          "title": "Regular Expressions (re)",
+          "source": "level_04_everyday_essentials/05_regex.json",
+          "lessonCount": 30,
+          "testCount": 78
+        }
+      ]
+    },
+    {
+      "id": "branch_a_projects",
+      "folder": "branch_a_projects",
+      "title": "[Optional Branch] Hands-On Console & OOP Projects",
+      "tagline": "Apply fundamentals and OOP by building six complete interactive console applications",
+      "type": "optional_branch",
+      "optional": true,
+      "prerequisites": [
+        "level_3_oop_foundations"
+      ],
+      "recommendedFor": "Learners who prefer learning by building end-to-end console apps",
+      "tracks": [
+        {
+          "id": "proj_calculator",
+          "title": "Project: Console Calculator",
+          "source": "branch_a_projects/01_console_calculator.json",
+          "lessonCount": 29,
+          "testCount": 154
+        },
+        {
+          "id": "proj_email_validator",
+          "title": "Project: Email Validator",
+          "source": "branch_a_projects/02_email_validator.json",
+          "lessonCount": 8,
+          "testCount": 46
+        },
+        {
+          "id": "proj_currency_converter",
+          "title": "Project: Currency Converter",
+          "source": "branch_a_projects/03_currency_converter.json",
+          "lessonCount": 5,
+          "testCount": 29
+        },
+        {
+          "id": "proj_password_generator",
+          "title": "Project: Password Generator",
+          "source": "branch_a_projects/04_password_generator.json",
+          "lessonCount": 6,
+          "testCount": 10
+        },
+        {
+          "id": "proj_register_login",
+          "title": "Project: Register & Login System",
+          "source": "branch_a_projects/05_register_login_system.json",
+          "lessonCount": 8,
+          "testCount": 24
+        },
+        {
+          "id": "proj_oop_quiz",
+          "title": "Project: OOP Quiz Generator",
+          "source": "branch_a_projects/06_oop_quiz_generator.json",
+          "lessonCount": 11,
+          "testCount": 23
+        }
+      ]
+    },
+    {
+      "id": "branch_b_functional_recursion",
+      "folder": "branch_b_functional_recursion",
+      "title": "[Optional Branch] Functional Python, Iterators & Recursion",
+      "tagline": "Lambdas, custom iterators, itertools, decorators, and recursive problem solving",
+      "type": "optional_branch",
+      "optional": true,
+      "prerequisites": [
+        "level_3_oop_foundations"
+      ],
+      "recommendedFor": "Developers deepening algorithmic thinking and expressive Python idioms",
+      "tracks": [
+        {
+          "id": "py_lambdas",
+          "title": "Lambda Functions & Higher-Order Tools",
+          "source": "branch_b_functional_recursion/01_lambda_functions.json",
+          "lessonCount": 9,
+          "testCount": 33
+        },
+        {
+          "id": "py_iterators",
+          "title": "Iterators, Iterator Protocol & itertools",
+          "source": "branch_b_functional_recursion/02_iterators.json",
+          "lessonCount": 13,
+          "testCount": 115
+        },
+        {
+          "id": "py_decorators",
+          "title": "Python Decorators",
+          "source": "branch_b_functional_recursion/03_decorators.json",
+          "lessonCount": 12,
+          "testCount": 41
+        },
+        {
+          "id": "py_recursion",
+          "title": "Recursion & Backtracking",
+          "source": "branch_b_functional_recursion/04_recursion.json",
+          "lessonCount": 25,
+          "testCount": 211
+        }
+      ]
+    },
+    {
+      "id": "branch_c_apis_and_data",
+      "folder": "branch_c_apis_and_data",
+      "title": "[Optional Branch] HTTP APIs, Binary/Time Types & Search",
+      "tagline": "bytes, Decimal, collections, datetime, HTTP requests, and building a JSON search engine",
+      "type": "optional_branch",
+      "optional": true,
+      "prerequisites": [
+        "level_4_everyday_essentials"
+      ],
+      "recommendedFor": "Backend, automation, and integration developers working with APIs and data payloads",
+      "tracks": [
+        {
+          "id": "py_stdlib_types",
+          "title": "Core Stdlib Data Types (bytes, Decimal, collections, datetime)",
+          "source": "branch_c_apis_and_data/01_core_stdlib_data_types.json",
+          "lessonCount": 8,
+          "testCount": 8
+        },
+        {
+          "id": "py_http_apis",
+          "title": "HTTP APIs with requests",
+          "source": "branch_c_apis_and_data/02_http_apis.json",
+          "lessonCount": 11,
+          "testCount": 12
+        },
+        {
+          "id": "proj_json_search",
+          "title": "Project: JSON Social Media Search Engine",
+          "source": "branch_c_apis_and_data/03_json_search_project.json",
+          "lessonCount": 10,
+          "testCount": 27
+        }
+      ]
+    },
+    {
+      "id": "branch_d_oop_patterns",
+      "folder": "branch_d_oop_patterns",
+      "title": "[Optional Branch] Advanced OOP & Design Patterns",
+      "tagline": "Properties, MRO, ABCs, magic methods, mixins, *args/**kwargs, and 10 design patterns",
+      "type": "optional_branch",
+      "optional": true,
+      "prerequisites": [
+        "level_3_oop_foundations"
+      ],
+      "recommendedFor": "Software engineers designing extensible multi-module architectures",
+      "tracks": [
+        {
+          "id": "py_oop_patterns",
+          "title": "Advanced OOP & Design Patterns",
+          "source": "branch_d_oop_patterns/01_oop_and_design_patterns.json",
+          "lessonCount": 68,
+          "testCount": 163
+        }
+      ]
+    },
+    {
+      "id": "branch_e_modern_python",
+      "folder": "branch_e_modern_python",
+      "title": "[Optional Branch] Modern Production Python Engineering",
+      "tagline": "Generators (yield), contextlib, pathlib, type hints, dataclasses, testing, logging, and asyncio",
+      "type": "optional_branch",
+      "optional": true,
+      "prerequisites": [
+        "level_4_everyday_essentials"
+      ],
+      "recommendedFor": "Developers shipping typed, tested, async production Python applications",
+      "tracks": [
+        {
+          "id": "py_generators_context",
+          "title": "Generators, Context Managers & pathlib",
+          "source": "branch_e_modern_python/01_generators_and_context_managers.json",
+          "lessonCount": 6,
+          "testCount": 6
+        },
+        {
+          "id": "py_typing_dataclasses",
+          "title": "Type Hints & Dataclasses",
+          "source": "branch_e_modern_python/02_type_hints_and_dataclasses.json",
+          "lessonCount": 5,
+          "testCount": 5
+        },
+        {
+          "id": "py_testing_logging_async",
+          "title": "Testing, Logging, Async & Packaging",
+          "source": "branch_e_modern_python/03_testing_logging_and_async.json",
+          "lessonCount": 5,
+          "testCount": 5
+        }
+      ]
+    },
+    {
+      "id": "branch_f_clean_code",
+      "folder": "branch_f_clean_code",
+      "title": "[Optional Branch] Clean Code & Engineering Craft",
+      "tagline": "PEP 8 style, naming, modular design, and SOLID principles in Python",
+      "type": "optional_branch",
+      "optional": true,
+      "prerequisites": [
+        "level_4_everyday_essentials"
+      ],
+      "recommendedFor": "Developers leveling up code readability, maintainability, and review quality",
+      "tracks": [
+        {
+          "id": "py_clean_code",
+          "title": "Clean Code & SOLID in Python",
+          "source": "branch_f_clean_code/01_clean_code_and_solid.json",
+          "lessonCount": 29,
+          "testCount": 45
+        }
+      ]
+    },
+    {
+      "id": "branch_g_interview_prep",
+      "folder": "branch_g_interview_prep",
+      "title": "[Optional Capstone] Practical Python Interview Prep",
+      "tagline": "Timed algorithmic drills and real-world Python coding interview exercises",
+      "type": "capstone",
+      "optional": true,
+      "prerequisites": [
+        "level_4_everyday_essentials",
+        "branch_e_modern_python"
+      ],
+      "recommendedFor": "Candidates preparing for Python coding interviews",
+      "tracks": [
+        {
+          "id": "py_interview_series",
+          "title": "Python Interview Series",
+          "source": "branch_g_interview_prep/01_interview_series.json",
+          "lessonCount": 13,
+          "testCount": 38
+        },
+        {
+          "id": "py_interview_drills",
+          "title": "Practical Python Coding Interview Drills",
+          "source": "branch_g_interview_prep/02_practical_interview_drills.json",
+          "lessonCount": 40,
+          "testCount": 64
+        }
+      ]
+    }
+  ]
+}

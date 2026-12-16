@@ -1,0 +1,755 @@
+{
+  "id": "py_interview_series",
+  "title": "Python Interview Series",
+  "description": "Solve 12 easy and medium Python coding interview problems covering core algorithms and data structures.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 12,
+      "lessonIds": [
+        "lesser_of_two_evens",
+        "pangram_",
+        "unique_elements",
+        "animal_crackers",
+        "spy_game",
+        "matching_string",
+        "palindrome_or_not",
+        "blackjack",
+        "find_duplicates",
+        "encode",
+        "hash_33",
+        "first_nonrepeating_character"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2: Capstone Project",
+      "lessonCount": 1,
+      "lessonIds": [
+        "capstone_url_shortener_codec"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "lesser_of_two_evens": {
+      "id": "lesser_of_two_evens",
+      "sectionId": "py_interview_series",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Lesser of two evens",
+      "body": "<p><strong>Lesser of two evens</strong> combines defining <code>lesser_of_two_evens(num1, num2)</code> and conditional branching to solve a focused Python task.</p><p>Keep <code>lesser_of_two_evens(num1, num2)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def lesser_of_two_evens(data):\n    # Process input and return the expected result\n    return data\n\nprint(lesser_of_two_evens(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code> lesser_of_two_evens</code> that gets two integer inputs.</p><p>And return the lesser of two given numbers if both numbers are even, but return the greater if one or both numbers are odd.</p><hr><p><strong>Example:</strong></p><p>Input - <code> 2,4</code></p><p>Expected Output - <code> 2</code></p>",
+      "hints": [
+        "Implement <code>lesser_of_two_evens()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def lesser_of_two_evens(a1, a2):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def lesser_of_two_evens(num1, num2):\n  if (num1%2 == 0) & (num2%2 == 0):\n    return num1 if num1<num2 else num2\n  else:\n    return num1 if num1>num2 else num2\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 2,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(lesser_of_two_evens(2, 4))"
+          },
+          "description": "Both numbers even (2, 4): returns the lesser value 2."
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 5,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(lesser_of_two_evens(2, 5))"
+          },
+          "description": "One number odd (2, 5): returns the greater value 5."
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 7,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(lesser_of_two_evens(7, 3))"
+          },
+          "description": "Both numbers odd (7, 3): returns the greater value 7."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does collections.Counter simplify finding the first non-repeating character in a string?",
+          "options": [
+            "It counts all character frequencies in O(n) time so a second linear pass finds the first character with count 1.",
+            "It automatically removes vowels.",
+            "It sorts characters in reverse order.",
+            "It converts strings to integers."
+          ],
+          "correctIndex": 0,
+          "explanation": "Counting frequencies in one pass and scanning the original string in a second pass achieves O(n) total time."
+        }
+      ]
+    },
+    "pangram_": {
+      "id": "pangram_",
+      "sectionId": "py_interview_series",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Pangram",
+      "body": "<p><strong>Pangram</strong> combines defining <code>get_pangram(str1)</code>, conditional branching and methods such as <code>.lower()</code> to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">def get_pangram(data):\n    # Process input and return the expected result\n    return data\n\nprint(get_pangram(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>get_pangram</code> that gets a string to check whether a string is a pangram or not. (Assume the string passed in does not have any punctuation).</p><ul><li><code>a1</code> - string</li></ul><p><strong>Note:</strong> A pangram is a sentence containing every letter of the alphabet.</p><p><strong>Example: </strong>A quick brown fox jumps over the lazy dog.</p><p>And outputs print ''It is a Pangram'' otherwise \"It is not a Pangram\"</p><hr><p><strong>Example:</strong></p><p>Input - <code> abcdefgxyz</code></p><p>Expected Output - <code> It is not a Pangram</code></p>",
+      "hints": [
+        "Implement <code>get_pangram()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>It is a Pangram</code>)."
+      ],
+      "starterCodes": {
+        "python": "def get_pangram(a1):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def get_pangram(str1):\n    if len(set(str1.lower()))>=26:\n       print('It is a Pangram')\n    else:\n       print('It is not a Pangram')"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "It is a Pangram",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "get_pangram(\"The quick brown fox jumps over the lazy dog\")"
+          },
+          "description": "Identifies a full pangram containing every letter of the alphabet."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "It is not a Pangram",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "get_pangram(\"abcdefgxyz\")"
+          },
+          "description": "Identifies a string missing alphabet letters as not a pangram."
+        }
+      ],
+      "questions": []
+    },
+    "unique_elements": {
+      "id": "unique_elements",
+      "sectionId": "py_interview_series",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Unique Elements",
+      "body": "<p><strong>Unique Elements</strong> combines defining <code>unique_elements(arr)</code> to solve a focused Python task.</p><p>Keep <code>unique_elements(arr)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def unique_elements(data):\n    # Process input and return the expected result\n    return data\n\nprint(unique_elements(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>unique_elements</code> that takes a list and returns a new list with unique elements of the first list.</p><ul><li><code>a1</code> - integer-array</li></ul><p>And outputs an integer array, which contains unique elements of a given list</p><hr><p><strong>Example:</strong></p><p>Input - [1,1,1,1,2,2,3,3,3,3,4,5]</p><p>Expected Output - [1, 2, 3, 4, 5]</p>",
+      "hints": [
+        "Implement <code>unique_elements()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def unique_elements(a1):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def unique_elements(arr):\n    return list(set(arr))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": "[1, 2, 3, 4, 5]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(sorted(unique_elements([1, 1, 1, 1, 2, 2, 3, 3, 3, 3, 4, 5])))"
+          },
+          "description": "Extracts unique elements [1, 2, 3, 4, 5] from a list with many duplicates."
+        },
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": "[1, 2, 3, 5]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(sorted(unique_elements([5, 3, 5, 2, 3, 1])))"
+          },
+          "description": "Extracts unique elements from an unsorted list with repeated values."
+        },
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(sorted(unique_elements([])))"
+          },
+          "description": "Returns an empty list when given an empty list."
+        }
+      ],
+      "questions": []
+    },
+    "animal_crackers": {
+      "id": "animal_crackers",
+      "sectionId": "py_interview_series",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Animal Crackers",
+      "body": "<p><strong>Animal Crackers</strong> combines defining <code>animal_crackers(a1)</code> and methods such as <code>.split()</code>, <code>.lower()</code> to solve a focused Python task.</p><p>Keep <code>animal_crackers(a1)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def animal_crackers(data):\n    # Process input and return the expected result\n    return data\n\nprint(animal_crackers(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>animal_crackers(a1)</code> that takes a two-word string <code>a1</code>.</p><p>Return <code>True</code> if both words start with the same letter. Otherwise return <code>False</code>.</p><hr><p><strong>Example:</strong></p><p>Input: <code>\"Crazy Chocolate\"</code> -> Output: <code>True</code></p>",
+      "hints": [
+        "Implement <code>animal_crackers()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def animal_crackers(a1):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def animal_crackers(a1):\n    wordList = a1.split(' ')\n    return wordList[0][0].lower() == wordList[1][0].lower()"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(animal_crackers('Crazy Chocolate'))"
+          },
+          "description": "Returns True when both words start with 'C'."
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(animal_crackers('Levelheaded llama'))"
+          },
+          "description": "Returns True case-insensitively for 'Levelheaded llama'."
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(animal_crackers('Crazy Kangaroo'))"
+          },
+          "description": "Returns False when words start with different letters."
+        }
+      ],
+      "questions": []
+    },
+    "spy_game": {
+      "id": "spy_game",
+      "sectionId": "py_interview_series",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Spy Game",
+      "body": "<p><strong>Spy Game</strong> combines defining <code>spy_game(a1)</code> and comprehensions to solve a focused Python task.</p><p>Keep <code>spy_game(a1)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def spy_game(data):\n    # Process input and return the expected result\n    return data\n\nprint(spy_game(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>spy_game(a1)</code> that takes a list of integers <code>a1</code>.</p><p>Return <code>True</code> if the numbers <code>0</code>, <code>0</code>, <code>7</code> appear in order (not necessarily next to each other). Otherwise return <code>False</code>.</p><hr><p><strong>Example:</strong></p><p>Input: <code>[1, 2, 4, 0, 0, 7, 5]</code> -> Output: <code>True</code></p>",
+      "hints": [
+        "Implement <code>spy_game()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def spy_game(a1):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def spy_game(a1):\n    return tuple(n for n in a1 if n in (0,7))==(0,0,7)\n    "
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(spy_game([1, 2, 4, 0, 0, 7, 5]))"
+          },
+          "description": "Returns True when 0, 0, 7 appear consecutively in order."
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(spy_game([1, 0, 2, 4, 0, 5, 7]))"
+          },
+          "description": "Returns True when 0, 0, 7 appear in order with other numbers between them."
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(spy_game([1, 7, 2, 0, 4, 5, 0]))"
+          },
+          "description": "Returns False when 7 appears before the two 0s."
+        }
+      ],
+      "questions": []
+    },
+    "matching_string": {
+      "id": "matching_string",
+      "sectionId": "py_interview_series",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Matching String",
+      "body": "<p><strong>Matching String</strong> combines defining <code>myFunc(a1)</code>, conditional branching and methods such as <code>.islower()</code>, <code>.isupper()</code> to solve a focused Python task.</p><p>Keep <code>myFunc(a1)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def myFunc(data):\n    # Process input and return the expected result\n    return data\n\nprint(myFunc(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>myFunc</code> that takes in a string,</p><p>and returns a matching string where every even letter is uppercase, and every odd letter is lowercase.</p><ul><li><code>a1</code> - string</li></ul><p>And outputs boolean, which is True if the above condition matches otherwise False</p><hr><p><strong>Example:</strong></p><p>Input - aNiMaL</p><p>Expected Output - True</p>",
+      "hints": [
+        "Implement <code>myFunc()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def myFunc(a1):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def myFunc(a1):\n  if (a1[0::2].islower() and a1[1::2].isupper()):\n    return True\n  else:\n    return False"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(myFunc('aNiMaL'))"
+          },
+          "description": "Returns True for 'aNiMaL' with alternating lowercase and uppercase letters."
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(myFunc('Animal'))"
+          },
+          "description": "Returns False when first letter is uppercase."
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(myFunc('python'))"
+          },
+          "description": "Returns False when all letters are lowercase."
+        }
+      ],
+      "questions": []
+    },
+    "palindrome_or_not": {
+      "id": "palindrome_or_not",
+      "sectionId": "py_interview_series",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Palindrome or Not",
+      "body": "<p><strong>Palindrome or Not</strong> combines defining <code>is_palindrome(a1)</code> to solve a focused Python task.</p><p>Keep <code>is_palindrome(a1)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def is_palindrome(data):\n    # Process input and return the expected result\n    return data\n\nprint(is_palindrome(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>is_palindrome(a1)</code> that checks whether a string <code>a1</code> reads the same forward and backward.</p><p>Return <code>True</code> if <code>a1</code> equals its reverse (case-sensitive). Otherwise return <code>False</code>.</p><hr><p><strong>Example:</strong></p><p>Input: <code>\"Hannah\"</code> -> Output: <code>False</code> (uppercase <code>H</code> differs from lowercase <code>h</code>).</p>",
+      "hints": [
+        "Implement <code>is_palindrome()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def is_palindrome(a1):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def is_palindrome(a1):\n  return a1 == a1[::-1]"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(is_palindrome('Hannah'))"
+          },
+          "description": "Returns False for 'Hannah' because comparison is case-sensitive."
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(is_palindrome('python'))"
+          },
+          "description": "Returns False for non-palindrome 'python'."
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(is_palindrome('madam'))"
+          },
+          "description": "Returns True for palindrome 'madam'."
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(is_palindrome('racecar'))"
+          },
+          "description": "Returns True for palindrome 'racecar'."
+        }
+      ],
+      "questions": []
+    },
+    "blackjack": {
+      "id": "blackjack",
+      "sectionId": "py_interview_series",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "BlackJack Hand Scorer",
+      "body": "<p><strong>BlackJack</strong> combines the <code>functools</code> module, defining <code>blackjack()</code> and lambda expressions to solve a focused Python task.</p><p>Keep <code>blackjack()</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">import functools\n\ndef blackjack(data):\n    # Process input and return the expected result\n    return data\n\nprint(blackjack(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>blackjack</code> that gets,</p><ul><li><code>a1</code> - integer</li><li><code>a2</code> - integer</li><li><code>a3</code> - integer</li></ul><p>Given three integers between 1 and 11,If their sum is less than or equal to 21, return their sum.</p><p>If their sum exceeds 21 and there's an eleven, reduce the total sum by 10.</p><p>Finally, if the sum (even after adjustment) exceeds 21, return 'BUST'</p><hr><p><strong>Example:</strong></p><p>Input - 5,6,<code>7</code></p><p>Expected Output - 18</p>",
+      "hints": [
+        "Implement <code>blackjack()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>BUST</code>)."
+      ],
+      "starterCodes": {
+        "python": "def blackjack(a1, a2, a3):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "from functools import reduce\ndef blackjack(*args):\n    sum = reduce(lambda x,y:x+y, args)\n    if sum <= 21: return sum\n    elif 11 in args: return sum-10\n    else: return 'BUST'"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "BUST",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(blackjack(9, 9, 9))"
+          },
+          "description": "Returns 'BUST' when sum 27 exceeds 21 with no 11."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "18",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(blackjack(5, 6, 7))"
+          },
+          "description": "Returns 18 when sum is 21 or under."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "19",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(blackjack(9, 9, 11))"
+          },
+          "description": "Subtracts 10 for an 11 when sum exceeds 21, returning 19."
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "BlackJack Hand Scorer"
+    },
+    "find_duplicates": {
+      "id": "find_duplicates",
+      "sectionId": "py_interview_series",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Find Duplicates",
+      "body": "<p><strong>Find Duplicates</strong> combines defining <code>get_duplicates(input_list)</code>, comprehensions and methods such as <code>.count()</code> to solve a focused Python task.</p><p>Keep <code>get_duplicates(input_list)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def get_duplicates(data):\n    # Process input and return the expected result\n    return data\n\nprint(get_duplicates(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>get_duplicates</code> that gets,</p><ul><li><code>a1</code> - integer-array</li></ul><p>Need to find out all the duplicate integers present in the list.</p><p>Note: If an integer or any items in a list are repeated more than one time, they are duplicates.</p><hr><p><strong>Example:</strong></p><p>Input - [1,2,3,4,5,5]</p><p>Expected Output - [5]</p>",
+      "hints": [
+        "Implement <code>get_duplicates()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def get_duplicates(a1):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def get_duplicates(input_list):\n    return list(set([x for x in input_list if input_list.count(x) > 1]))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": "[5]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(sorted(get_duplicates([1, 2, 3, 4, 5, 5])))"
+          },
+          "description": "Finds single duplicate [5] in [1, 2, 3, 4, 5, 5]."
+        },
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": "[2, 4]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(sorted(get_duplicates([4, 1, 2, 4, 3, 2, 2])))"
+          },
+          "description": "Finds multiple duplicates [2, 4] without repeating them."
+        },
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(sorted(get_duplicates([1, 2, 3, 4])))"
+          },
+          "description": "Returns [] when all elements are distinct."
+        }
+      ],
+      "questions": []
+    },
+    "encode": {
+      "id": "encode",
+      "sectionId": "py_interview_series",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Encode",
+      "body": "<p>String masking hides sensitive characters while leaving a short visible suffix. You can slice the last four characters with <code>text[-4:]</code> and multiply <code>\"*\"</code> by the hidden prefix length.</p><p>If the string has 4 or fewer characters, return it unchanged because no characters need masking.</p><pre><code class=\"language-python\">code = \"12345678\"\nmasked = \"*\" * (len(code) - 4) + code[-4:]\nprint(masked)  # ****5678</code></pre>",
+      "task": "<p>Write a function <code>encode(a1)</code> that takes a string <code>a1</code>.</p><p>Return a new string with every character replaced by <code>*</code> except the last four characters.</p><hr><p><strong>Example:</strong></p><p>Input: <code>\"4444444444444444\"</code> -> Output: <code>\"************4444\"</code></p>",
+      "hints": [
+        "Implement <code>encode()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>************4444</code>)."
+      ],
+      "starterCodes": {
+        "python": "def encode(a1):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def encode(a1):\n    return len(a1[:-4])*'*'+a1[-4:]\n    "
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "************4444",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(encode(\"4444444444444444\"))"
+          },
+          "description": "Masks all but the last four characters of a 16-digit string."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "******7890",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(encode(\"1234567890\"))"
+          },
+          "description": "Masks the first six characters and keeps '7890'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1234",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(encode(\"1234\"))"
+          },
+          "description": "Leaves a 4-character string unchanged."
+        }
+      ],
+      "questions": []
+    },
+    "hash_33": {
+      "id": "hash_33",
+      "sectionId": "py_interview_series",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Hash 33",
+      "body": "<p><strong>Hash 33</strong> combines defining <code>has_33(arr)</code>, <code>for</code> iteration and conditional branching to solve a focused Python task.</p><p>Keep <code>has_33(arr)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def has_33(data):\n    # Process input and return the expected result\n    return data\n\nprint(has_33(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>has_33</code> that gets,</p><ul><li><code>a1</code> - integer-array</li></ul><p>return True if the array contains a 3 next to a 3 somewhere.</p><hr><p><strong>Example:</strong></p><p>Input - [1, 3, 3]</p><p>Expected Output - True</p>",
+      "hints": [
+        "Implement <code>has_33()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def has_33(a1):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def has_33(arr):\n    for idx in range(1,len(arr)):\n        if arr[idx]== 3 and arr[idx-1]==3:\n           return True\n    return False"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(has_33([1, 3, 3]))"
+          },
+          "description": "Returns True when two 3s appear adjacent at the end."
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(has_33([1, 3, 1, 3]))"
+          },
+          "description": "Returns False when 3s are separated by another element."
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(has_33([3, 1, 3]))"
+          },
+          "description": "Returns False when 3s are at the ends with 1 between them."
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(has_33([3, 3, 1]))"
+          },
+          "description": "Returns True when two 3s appear adjacent at the start."
+        }
+      ],
+      "questions": []
+    },
+    "first_nonrepeating_character": {
+      "id": "first_nonrepeating_character",
+      "sectionId": "py_interview_series",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "First Non-Repeating Character",
+      "body": "<p><strong>First Non-Repeating Character</strong> combines the <code>collections</code> module, defining <code>firstNonRepeating(myStr)</code> and <code>for</code> iteration to solve a focused Python task.</p><p>Keep <code>firstNonRepeating(myStr)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">import collections\n\ndef firstNonRepeating(data):\n    # Process input and return the expected result\n    return data\n\nprint(firstNonRepeating(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>firstNonRepeating</code> that gets,</p><ul><li><code>a1</code> - string</li></ul><p>Given a string a1 consisting of lowercase Latin Letters, the task is to find the first non-repeating character in a1.</p><hr><p><strong>Example:</strong></p><p>Input - accompany</p><p>Expected Output - o</p>",
+      "hints": [
+        "Implement <code>firstNonRepeating()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>o</code>)."
+      ],
+      "starterCodes": {
+        "python": "def firstNonRepeating(a1):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "from collections import Counter\n\ndef firstNonRepeating(myStr):\n\n\tfreq = Counter(myStr)\n\tfor i in myStr:\n\t    if(freq[i] == 1):\n\t\t    return i\n\t\t    "
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "o",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(firstNonRepeating('accompany'))"
+          },
+          "description": "Returns 'o' as the first non-repeating character in 'accompany'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "g",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(firstNonRepeating('aabbccgdd'))"
+          },
+          "description": "Returns 'g' as the first non-repeating character in 'aabbccgdd'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "s",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(firstNonRepeating('abacbcsdd'))"
+          },
+          "description": "Returns 's' as the first non-repeating character in 'abacbcsdd'."
+        }
+      ],
+      "questions": []
+    },
+    "capstone_url_shortener_codec": {
+      "id": "capstone_url_shortener_codec",
+      "sectionId": "py_interview_series",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: Capstone Project",
+      "title": "URL Shortener Codec",
+      "body": "<p>URL shorteners are a classic Python interview design problem. Combine base-62 encoding with bidirectional dictionary maps to generate short links under <code>https://haydermuhib.me/s/</code> in O(1) time.</p><pre><code class=\"language-python\">ALPHABET = \"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n\ndef to_base62(num: int) -> str:\n    if num == 0:\n        return ALPHABET[0]\n    chars = []\n    while num &gt; 0:\n        num, rem = divmod(num, 62)\n        chars.append(ALPHABET[rem])\n    return \"\".join(reversed(chars))</code></pre>",
+      "task": "<p>Build a deterministic <code>UrlShortener</code> class:</p><ol><li>Use base-62 encoding starting from ID <code>1000</code> and base prefix <code>\"https://haydermuhib.me/s/\"</code>.</li><li><code>shorten(long_url)</code> returns the existing short URL if already stored; otherwise assigns the next base-62 code and stores both directions.</li><li><code>resolve(short_url)</code> returns the original URL or <code>None</code> if unknown.</li><li>Shorten <code>\"https://haydermuhib.me/python/loops\"</code> twice (verifying idempotency) and <code>\"https://haydermuhib.me/python/oop\"</code> once, then print both short URLs, whether the duplicate matched, and the resolved URL.</li></ol>",
+      "hints": [
+        "Keep two dictionaries: <code>self._long_to_code</code> and <code>self._code_to_long</code>.",
+        "Strip the prefix <code>self.PREFIX</code> inside <code>resolve()</code> before looking up the code."
+      ],
+      "starterCodes": {
+        "python": "ALPHABET = \"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n\n# Implement to_base62 and UrlShortener, then run the verification prints.\n"
+      },
+      "solutionCodes": {
+        "python": "ALPHABET = \"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n\n\ndef to_base62(num: int) -> str:\n    if num == 0:\n        return ALPHABET[0]\n    chars = []\n    while num > 0:\n        num, rem = divmod(num, 62)\n        chars.append(ALPHABET[rem])\n    return \"\".join(reversed(chars))\n\n\nclass UrlShortener:\n    PREFIX = \"https://haydermuhib.me/s/\"\n\n    def __init__(self, start_id: int = 1000) -> None:\n        self._next_id = start_id\n        self._long_to_code: dict[str, str] = {}\n        self._code_to_long: dict[str, str] = {}\n\n    def shorten(self, long_url: str) -> str:\n        if long_url in self._long_to_code:\n            return self.PREFIX + self._long_to_code[long_url]\n        code = to_base62(self._next_id)\n        self._next_id += 1\n        self._long_to_code[long_url] = code\n        self._code_to_long[code] = long_url\n        return self.PREFIX + code\n\n    def resolve(self, short_url: str) -> str | None:\n        if not short_url.startswith(self.PREFIX):\n            return None\n        return self._code_to_long.get(short_url[len(self.PREFIX):])\n\n\ncodec = UrlShortener()\ns1 = codec.shorten(\"https://haydermuhib.me/python/loops\")\ns1_again = codec.shorten(\"https://haydermuhib.me/python/loops\")\ns2 = codec.shorten(\"https://haydermuhib.me/python/oop\")\nprint(s1)\nprint(s2)\nprint(f\"Idempotent: {s1 == s1_again}\")\nprint(f\"Resolved: {codec.resolve(s2)}\")\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "aHR0cHM6Ly9oYXlkZXJtdWhpYi5tZS9zL2c4Cmh0dHBzOi8vaGF5ZGVybXVoaWIubWUvcy9nOQpJZGVtcG90ZW50OiBUcnVlClJlc29sdmVkOiBodHRwczovL2hheWRlcm11aGliLm1lL3B5dGhvbi9vb3AK",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Encodes URLs with base-62 codes, stays idempotent on duplicate URLs, and resolves back to the original URL."
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "URL Shortener Codec"
+    }
+  }
+}

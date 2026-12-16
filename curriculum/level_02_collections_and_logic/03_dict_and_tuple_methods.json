@@ -1,0 +1,716 @@
+{
+  "id": "py_dict_tuple_methods",
+  "title": "Built-in Dict & Tuple Methods",
+  "description": "Practice Python dictionary and tuple methods including keys, values, items, get, update, count, and index.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 9,
+      "lessonIds": [
+        "dictkeys",
+        "dictvalues",
+        "dictitems",
+        "dictgetkey_default",
+        "dictupdateother_dict",
+        "dict_pop_and_popitem",
+        "dict_setdefault_and_fromkeys",
+        "dict_copy_clear_and_merge",
+        "practice_2"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 2,
+      "lessonIds": [
+        "tuplecountitem",
+        "tupleindexitem"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3: Dictionary & Tuple Projects",
+      "lessonCount": 2,
+      "lessonIds": [
+        "problem_1",
+        "problem_2"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "dictkeys": {
+      "id": "dictkeys",
+      "sectionId": "py_dict_tuple_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "dict.keys()",
+      "body": "<p><code><strong>dict.keys()</strong></code> takes no parameters and returns a dynamic <code>dict_keys</code> view of every key in insertion order.</p><p>It does not modify the dictionary. Because it returns a live view, later changes to the dictionary appear in the view automatically. Wrap it in <code>list(d.keys())</code> when you need an ordinary list.</p><pre><code class=\"language-python\">d = {\"a\": 1, \"b\": 2}\nkeys = d.keys()\nprint(keys)        # Output: dict_keys(['a', 'b'])\nprint(list(keys))  # Output: ['a', 'b']</code></pre>",
+      "task": "<p>Complete the function to return a view object of the dictionary's keys</p>",
+      "hints": [
+        "Implement <code>get_keys()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>dict_keys(['a', 'b'])</code>)."
+      ],
+      "starterCodes": {
+        "python": "def get_keys(d):\n"
+      },
+      "solutionCodes": {
+        "python": "def get_keys(d):\n    return d.keys()"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "dict_keys(['a', 'b'])",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_keys({\"a\": 1, \"b\": 2}))"
+          },
+          "description": "get_keys({\"a\": 1, \"b\": 2}) returns dict_keys([\"a\", \"b\"])"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dict_keys(['x', 'y', 'z'])",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_keys({\"x\": 10, \"y\": 20, \"z\": 30}))"
+          },
+          "description": "get_keys({\"x\": 10, \"y\": 20, \"z\": 30}) returns dict_keys([\"x\", \"y\", \"z\"])"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dict_keys([])",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_keys({}))"
+          },
+          "description": "get_keys({}) returns dict_keys([])"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why do tuples have only .count() and .index() methods compared to lists?",
+          "options": [
+            "Tuples are immutable, so mutating methods like append() and sort() do not apply.",
+            "Tuples can only store numbers.",
+            "Tuples cannot be indexed.",
+            "Tuples do not support iteration."
+          ],
+          "correctIndex": 0,
+          "explanation": "Because tuples are immutable sequences, they only expose read-only methods: count() and index()."
+        }
+      ]
+    },
+    "dictvalues": {
+      "id": "dictvalues",
+      "sectionId": "py_dict_tuple_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "dict.values()",
+      "body": "<p><code><strong>dict.values()</strong></code> takes no parameters and returns a dynamic <code>dict_values</code> view of every value in insertion order.</p><p>It does not modify the dictionary, and duplicate values are kept. Wrap it in <code>list(d.values())</code> if you need indexing or list methods.</p><pre><code class=\"language-python\">d = {\"a\": 1, \"b\": 2, \"c\": 1}\nvals = d.values()\nprint(vals)        # Output: dict_values([1, 2, 1])\nprint(list(vals))  # Output: [1, 2, 1]</code></pre>",
+      "task": "<p>Complete the function to return a view object of the dictionary's values</p>",
+      "hints": [
+        "Implement <code>get_values()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>dict_values([1, 2])</code>)."
+      ],
+      "starterCodes": {
+        "python": "def get_values(d):"
+      },
+      "solutionCodes": {
+        "python": "def get_values(d):\n    return d.values()"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "dict_values([1, 2])",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_values({\"a\": 1, \"b\": 2}))"
+          },
+          "description": "get_values({\"a\": 1, \"b\": 2}) returns dict_values([1, 2])"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dict_values([1, 3])",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_values({\"a\": 1, \"b\": 3}))"
+          },
+          "description": "get_values({\"a\": 1, \"b\": 3}) returns dict_values([1, 3])"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dict_values([])",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_values({}))"
+          },
+          "description": "get_values({}) returns dict_values([])"
+        }
+      ],
+      "questions": []
+    },
+    "dictitems": {
+      "id": "dictitems",
+      "sectionId": "py_dict_tuple_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "dict.items()",
+      "body": "<p><code><strong>dict.items()</strong></code> takes no parameters and returns a dynamic <code>dict_items</code> view of <code>(key, value)</code> tuples.</p><p>It leaves the original dictionary unchanged and updates automatically when the dictionary changes. Use it with a <code>for</code> loop to unpack keys and values together.</p><pre><code class=\"language-python\">d = {\"a\": 1, \"b\": 2}\nprint(d.items())  # Output: dict_items([('a', 1), ('b', 2)])\nfor k, v in d.items():\n    print(k, v)</code></pre>",
+      "task": "<p>Complete the function to return a view object of the dictionary's items (key-value pairs)</p>",
+      "hints": [
+        "Implement <code>get_items()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>dict_items([('a', 1), ('b', 2)])</code>)."
+      ],
+      "starterCodes": {
+        "python": "def get_items(d):"
+      },
+      "solutionCodes": {
+        "python": "def get_items(d):\n    return d.items()"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "dict_items([('a', 1), ('b', 2)])",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_items({\"a\": 1, \"b\": 2}))"
+          },
+          "description": "get_items({\"a\": 1, \"b\": 2}) returns dict_items([(\"a\", 1), (\"b\", 2)])"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dict_items([('ad', 1), ('bd', 2)])",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_items({\"ad\": 1, \"bd\": 2}))"
+          },
+          "description": "get_items({\"ad\": 1, \"bd\": 2}) returns dict_items([(\"ad\", 1), (\"bd\", 2)])"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dict_items([])",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_items({}))"
+          },
+          "description": "get_items({}) returns dict_items([])"
+        }
+      ],
+      "questions": []
+    },
+    "dictgetkey_default": {
+      "id": "dictgetkey_default",
+      "sectionId": "py_dict_tuple_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "dict.get(key, default)",
+      "body": "<p><code><strong>dict.get(key, default=None)</strong></code> returns the value for <code>key</code> if it exists in the dictionary.</p><p>If <code>key</code> is missing, it returns <code>default</code> (which defaults to <code>None</code>) instead of raising a <code>KeyError</code>. Calling <code>get()</code> never modifies the dictionary.</p><pre><code class=\"language-python\">d = {\"a\": 1, \"b\": 2}\nprint(d.get(\"a\"))       # Output: 1\nprint(d.get(\"c\"))       # Output: None\nprint(d.get(\"c\", 3))    # Output: 3</code></pre>",
+      "task": "<p>Complete the function to return the value for a key if it exists in the dictionary, otherwise returns the default value</p>",
+      "hints": [
+        "Implement <code>get_value()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>1</code>)."
+      ],
+      "starterCodes": {
+        "python": "def get_value(d, key, default=None):\n    # Write code here\n"
+      },
+      "solutionCodes": {
+        "python": "def get_value(d, key, default=None):\n    return d.get(key, default)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_value({\"a\": 1, \"b\": 2}, \"a\"))"
+          },
+          "description": "get_value({\"a\": 1, \"b\": 2}, \"a\") returns 1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_value({\"a\": 1, \"b\": 2}, \"b\"))"
+          },
+          "description": "get_value({\"a\": 1, \"b\": 2}, \"b\") returns 2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "missing",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_value({\"a\": 1}, \"c\", \"missing\"))"
+          },
+          "description": "get_value({\"a\": 1}, \"c\", \"missing\") returns default \"missing\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "None",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_value({\"a\": 1}, \"c\"))"
+          },
+          "description": "get_value({\"a\": 1}, \"c\") returns None by default"
+        }
+      ],
+      "questions": []
+    },
+    "dictupdateother_dict": {
+      "id": "dictupdateother_dict",
+      "sectionId": "py_dict_tuple_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "dict.update(other_dict)",
+      "body": "<p><code><strong>dict.update(other_dict)</strong></code> merges all key-value pairs from <code>other_dict</code> into the target dictionary in place.</p><p>Existing keys are overwritten with the new values, and missing keys are inserted. Because <code>update()</code> modifies the dictionary directly, it returns <code>None</code>.</p><pre><code class=\"language-python\">d = {\"a\": 1, \"b\": 2}\nd.update({\"b\": 3, \"c\": 4})\nprint(d)  # Output: {'a': 1, 'b': 3, 'c': 4}</code></pre>",
+      "task": "<p>Complete the function to update the dictionary with elements from another dictionary</p>",
+      "hints": [
+        "Implement <code>update_dict()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>{'a': 1, 'b': 3, 'c': 4}</code>)."
+      ],
+      "starterCodes": {
+        "python": "def update_dict(d, other_dict):"
+      },
+      "solutionCodes": {
+        "python": "def update_dict(d, other_dict):\n    d.update(other_dict)\n    return d"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'a': 1, 'b': 3, 'c': 4}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(update_dict({\"a\": 1, \"b\": 2}, {\"b\": 3, \"c\": 4}))"
+          },
+          "description": "update_dict({\"a\": 1, \"b\": 2}, {\"b\": 3, \"c\": 4}) overwrites \"b\" and adds \"c\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'a': 1, 'b': 2, 'x': 3, 'y': 4}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(update_dict({\"a\": 1, \"b\": 2}, {\"x\": 3, \"y\": 4}))"
+          },
+          "description": "update_dict({\"a\": 1, \"b\": 2}, {\"x\": 3, \"y\": 4}) adds new keys"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'k': 9}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(update_dict({}, {\"k\": 9}))"
+          },
+          "description": "update_dict({}, {\"k\": 9}) updates empty dictionary"
+        }
+      ],
+      "questions": []
+    },
+    "dict_pop_and_popitem": {
+      "id": "dict_pop_and_popitem",
+      "sectionId": "py_dict_tuple_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "dict.pop(key, default) & dict.popitem()",
+      "body": "<p><code>dict.pop(key, default)</code> removes <code>key</code> and returns its value. Passing a <code>default</code> prevents <code>KeyError</code> when the key is missing.</p><p><code>dict.popitem()</code> removes and returns the last inserted <code>(key, value)</code> pair in LIFO order.</p><pre><code class=\"language-python\">cfg = {\"host\": \"localhost\", \"port\": 8000}\nprint(cfg.pop(\"timeout\", 30))   # 30 (safe default)\nprint(cfg.popitem())            # ('port', 8000)</code></pre>",
+      "task": "<p>Start with <code>env = {\"mode\": \"dev\", \"debug\": True, \"port\": 5000}</code>. Pop <code>\"retries\"</code> with default <code>3</code> and print it, then call <code>env.popitem()</code> and print the removed tuple, then print remaining <code>env</code>.</p>",
+      "hints": [
+        "Call <code>env.pop(\"retries\", 3)</code> so a missing key returns <code>3</code> instead of raising <code>KeyError</code>.",
+        "Call <code>env.popitem()</code> to remove and return <code>('port', 5000)</code>."
+      ],
+      "starterCodes": {
+        "python": "env = {\"mode\": \"dev\", \"debug\": True, \"port\": 5000}\n# Pop \"retries\" with default 3, call popitem(), and print remaining env\n"
+      },
+      "solutionCodes": {
+        "python": "env = {\"mode\": \"dev\", \"debug\": True, \"port\": 5000}\nprint(env.pop(\"retries\", 3))\nprint(env.popitem())\nprint(env)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "3\n('port', 5000)\n{'mode': 'dev', 'debug': True}\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Removes keys safely with pop(key, default) and popitem()"
+        }
+      ],
+      "questions": []
+    },
+    "dict_setdefault_and_fromkeys": {
+      "id": "dict_setdefault_and_fromkeys",
+      "sectionId": "py_dict_tuple_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "dict.setdefault() & dict.fromkeys()",
+      "body": "<p><code>dict.setdefault(key, default)</code> returns <code>d[key]</code> if present; otherwise it inserts <code>d[key] = default</code> and returns it. This simplifies grouping items into lists.</p><p><code>dict.fromkeys(keys, value=None)</code> creates a new dictionary with every key initialized to the same immutable value.</p><pre><code class=\"language-python\">groups = {}\nfor word in [\"ant\", \"ape\", \"bat\"]:\n    groups.setdefault(word[0], []).append(word)\nprint(groups)  # {'a': ['ant', 'ape'], 'b': ['bat']}\n\nflags = dict.fromkeys([\"r\", \"w\", \"x\"], False)\nprint(flags)   # {'r': False, 'w': False, 'x': False}</code></pre>",
+      "task": "<p>Group <code>pairs = [(\"a\", 1), (\"b\", 2), (\"a\", 3)]</code> into a dict using <code>setdefault(k, []).append(v)</code> and print it. Then create <code>counts = dict.fromkeys([\"x\", \"y\"], 0)</code> and print <code>counts</code>.</p>",
+      "hints": [
+        "Inside <code>for k, v in pairs:</code>, call <code>grouped.setdefault(k, []).append(v)</code>.",
+        "Use <code>dict.fromkeys([\"x\", \"y\"], 0)</code> to initialize both keys to <code>0</code>."
+      ],
+      "starterCodes": {
+        "python": "pairs = [(\"a\", 1), (\"b\", 2), (\"a\", 3)]\n# Group pairs with setdefault, then build counts with dict.fromkeys\n"
+      },
+      "solutionCodes": {
+        "python": "pairs = [(\"a\", 1), (\"b\", 2), (\"a\", 3)]\ngrouped = {}\nfor k, v in pairs:\n    grouped.setdefault(k, []).append(v)\nprint(grouped)\nprint(dict.fromkeys([\"x\", \"y\"], 0))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'a': [1, 3], 'b': [2]}\n{'x': 0, 'y': 0}\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Groups values with setdefault() and initializes keys with dict.fromkeys()"
+        }
+      ],
+      "questions": []
+    },
+    "dict_copy_clear_and_merge": {
+      "id": "dict_copy_clear_and_merge",
+      "sectionId": "py_dict_tuple_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "dict.copy(), clear() & Merge Operators (| and |=)",
+      "body": "<p>Python 3.9+ provides <code>d1 | d2</code> to return a new merged dictionary (right-hand keys win on conflict) and <code>d1 |= d2</code> to merge in place. Use <code>d.copy()</code> for a shallow copy and <code>d.clear()</code> to empty a dictionary in place.</p><pre><code class=\"language-python\">defaults = {\"theme\": \"light\", \"font\": 14}\noverrides = {\"theme\": \"dark\"}\nmerged = defaults | overrides\nprint(merged)  # {'theme': 'dark', 'font': 14}</code></pre>",
+      "task": "<p>Merge <code>base = {\"a\": 1, \"b\": 2}</code> and <code>extra = {\"b\": 20, \"c\": 3}</code> into <code>combined = base | extra</code>. Print <code>combined</code>, then clear a copy <code>tmp = combined.copy(); tmp.clear()</code> and print <code>tmp</code> and <code>combined</code>.</p>",
+      "hints": [
+        "Use the union operator <code>combined = base | extra</code> so <code>base</code> stays unchanged.",
+        "Copy with <code>tmp = combined.copy()</code> before calling <code>tmp.clear()</code>."
+      ],
+      "starterCodes": {
+        "python": "base = {\"a\": 1, \"b\": 2}\nextra = {\"b\": 20, \"c\": 3}\n# Merge with |, copy into tmp, clear tmp, and print\n"
+      },
+      "solutionCodes": {
+        "python": "base = {\"a\": 1, \"b\": 2}\nextra = {\"b\": 20, \"c\": 3}\ncombined = base | extra\nprint(combined)\ntmp = combined.copy()\ntmp.clear()\nprint(tmp)\nprint(combined)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'a': 1, 'b': 20, 'c': 3}\n{}\n{'a': 1, 'b': 20, 'c': 3}\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Merges dicts with | and isolates clear() via copy()"
+        }
+      ],
+      "questions": []
+    },
+    "practice_2": {
+      "id": "practice_2",
+      "sectionId": "py_dict_tuple_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Count Filter and Updater",
+      "body": "<p><strong>Practice</strong> combines defining <code>filter_and_modify_dict(input_dict)</code>, <code>for</code> iteration and conditional branching to solve a focused Python task.</p><p>Keep <code>filter_and_modify_dict(input_dict)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def filter_and_modify_dict(data):\n    # Process input and return the expected result\n    return data\n\nprint(filter_and_modify_dict(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>filter_and_modify_dict</code> that takes a dictionary of integers with their respective counts. The function should:</p><ol><li>Remove all entries with negative counts.</li><li>Increase the count of each remaining entry by 1.</li><li><p>Return the processed dictionary.</p><pre><code class=\"language-python\">input_dict = {\"apple\": 3, \"banana\": -1, \"cherry\": 2, \"date\": -5, \"fig\": 0}\noutput = filter_and_modify_dict(input_dict)\nprint(output)\n# Expected Output: {\"apple\": 4, \"cherry\": 3, \"fig\": 1}\n</code></pre></li></ol>",
+      "hints": [
+        "Implement <code>filter_and_modify_dict()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>{'apple': 4, 'cherry': 3, 'fig': 1}</code>)."
+      ],
+      "starterCodes": {
+        "python": "def filter_and_modify_dict(input_dict):\n"
+      },
+      "solutionCodes": {
+        "python": "def filter_and_modify_dict(input_dict):\n    # Step 1: Remove all entries with negative counts\n    filtered_dict = {}\n    for key, value in input_dict.items():\n        if value >= 0:\n            filtered_dict[key] = value + 1  # Increase count by 1\n\n    return filtered_dict"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'apple': 4, 'cherry': 3, 'fig': 1}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(filter_and_modify_dict({\"apple\": 3, \"banana\": -1, \"cherry\": 2, \"date\": -5, \"fig\": 0}))"
+          },
+          "description": "Filters negatives and increments remaining counts in sample dict"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(filter_and_modify_dict({\"x\": -2, \"y\": -10}))"
+          },
+          "description": "Returns empty dict when all counts are negative"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'a': 1, 'b': 6}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(filter_and_modify_dict({\"a\": 0, \"b\": 5, \"c\": -1}))"
+          },
+          "description": "Increments all non-negative counts including 0"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Count Filter and Updater"
+    },
+    "tuplecountitem": {
+      "id": "tuplecountitem",
+      "sectionId": "py_dict_tuple_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "tuple.count(item)",
+      "body": "<p><code><strong>tuple.count(item)</strong></code> returns an integer count of how many times <code>item</code> appears in the tuple.</p><p>It takes one required argument and never modifies the tuple (tuples are immutable). If <code>item</code> is not present, <code>count()</code> returns <code>0</code>.</p><pre><code class=\"language-python\">fruits = (\"apple\", \"banana\", \"apple\", \"cherry\")\nprint(fruits.count(\"apple\"))   # Output: 2\nprint(fruits.count(\"orange\"))  # Output: 0</code></pre>",
+      "task": "<p>Complete the function to count the occurrences of an item in a tuple</p>",
+      "hints": [
+        "Implement <code>count_item()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def count_item(t, item):\n"
+      },
+      "solutionCodes": {
+        "python": "def count_item(t, item):\n    return t.count(item)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "3",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(count_item((1, 2, 2, 3, 2), 2))"
+          },
+          "description": "count_item((1, 2, 2, 3, 2), 2) returns 3"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(count_item((\"a\", \"b\", \"a\"), \"a\"))"
+          },
+          "description": "count_item((\"a\", \"b\", \"a\"), \"a\") returns 2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(count_item((1, 2, 3), 9))"
+          },
+          "description": "count_item((1, 2, 3), 9) returns 0"
+        }
+      ],
+      "questions": []
+    },
+    "tupleindexitem": {
+      "id": "tupleindexitem",
+      "sectionId": "py_dict_tuple_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "tuple.index(item)",
+      "body": "<p><code><strong>tuple.index(item[, start[, end]])</strong></code> returns the zero-based index of the first occurrence of <code>item</code> in the tuple.</p><p>Optional <code>start</code> and <code>end</code> arguments limit the search range. The tuple stays unchanged, and Python raises a <code>ValueError</code> if <code>item</code> is not found.</p><pre><code class=\"language-python\">fruits = (\"apple\", \"banana\", \"apple\", \"cherry\")\nprint(fruits.index(\"banana\"))    # Output: 1\nprint(fruits.index(\"apple\", 1))  # Output: 2</code></pre>",
+      "task": "<p>Complete the function to find the index of the first occurrence of an item in a tuple</p>",
+      "hints": [
+        "Implement <code>index_of_item()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def index_of_item(t, item):\n"
+      },
+      "solutionCodes": {
+        "python": "def index_of_item(t, item):\n    return t.index(item)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(index_of_item((10, 20, 30, 20), 20))"
+          },
+          "description": "index_of_item((10, 20, 30, 20), 20) returns first index 1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(index_of_item((\"a\", \"b\", \"c\"), \"c\"))"
+          },
+          "description": "index_of_item((\"a\", \"b\", \"c\"), \"c\") returns 2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(index_of_item((\"first\", \"second\"), \"first\"))"
+          },
+          "description": "index_of_item((\"first\", \"second\"), \"first\") returns 0"
+        }
+      ],
+      "questions": []
+    },
+    "problem_1": {
+      "id": "problem_1",
+      "sectionId": "py_dict_tuple_methods",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Dictionary & Tuple Projects",
+      "title": "Dictionary Merger and Summer",
+      "body": "<p><strong>Problem 1</strong> combines defining <code>merge_and_sum(dict1, dict2)</code>, <code>for</code> iteration and conditional branching to solve a focused Python task.</p><p>Keep <code>merge_and_sum(dict1, dict2)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def merge_and_sum(data):\n    # Process input and return the expected result\n    return data\n\nprint(merge_and_sum(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>merge_and_sum</code> that takes two dictionaries. The function should:</p><ol><li>Merge the two dictionaries.</li><li>If a key exists in both dictionaries, sum their values.</li><li><p>Return the merged dictionary.</p><pre><code class=\"language-python\">dict1 = {\"apple\": 3, \"banana\": 2, \"cherry\": 1}\ndict2 = {\"banana\": 3, \"cherry\": 2, \"date\": 4}\noutput = merge_and_sum(dict1, dict2)\nprint(output)\n# Expected Output: {\"apple\": 3, \"banana\": 5, \"cherry\": 3, \"date\": 4}\n</code></pre></li></ol>",
+      "hints": [
+        "Implement <code>merge_and_sum()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>{'apple': 3, 'banana': 5, 'cherry': 3, 'date': 4}</code>)."
+      ],
+      "starterCodes": {
+        "python": "def merge_and_sum(dict1, dict2):"
+      },
+      "solutionCodes": {
+        "python": "def merge_and_sum(dict1, dict2):\n    merged_dict = dict1.copy()\n    for key, value in dict2.items():\n        if key in merged_dict:\n            merged_dict[key] += value\n        else:\n            merged_dict[key] = value\n    return merged_dict"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'apple': 3, 'banana': 5, 'cherry': 3, 'date': 4}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(merge_and_sum({\"apple\": 3, \"banana\": 2, \"cherry\": 1}, {\"banana\": 3, \"cherry\": 2, \"date\": 4}))"
+          },
+          "description": "Merges two overlapping dicts and sums shared keys"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'apple': 3, 'banana': 5, 'cherry': 6, 'date': 4}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(merge_and_sum({\"apple\": 3, \"banana\": 2, \"cherry\": 4}, {\"banana\": 3, \"cherry\": 2, \"date\": 4}))"
+          },
+          "description": "Sums larger overlapping values without mutating inputs"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'a': 1, 'b': 2}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(merge_and_sum({\"a\": 1}, {\"b\": 2}))"
+          },
+          "description": "Handles disjoint dictionaries"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Dictionary Merger and Summer"
+    },
+    "problem_2": {
+      "id": "problem_2",
+      "sectionId": "py_dict_tuple_methods",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Dictionary & Tuple Projects",
+      "title": "Nested List Filter and Transformer",
+      "body": "<p><strong>Problem 2</strong> combines defining <code>filter_and_transform(input_dict)</code>, comprehensions and <code>for</code> iteration to solve a focused Python task.</p><p>Keep <code>filter_and_transform(input_dict)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def filter_and_transform(data):\n    # Process input and return the expected result\n    return data\n\nprint(filter_and_transform(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>filter_and_transform</code> that takes a dictionary where the keys are strings and the values are lists of integers. The function should:</p><ol><li>Remove all entries where the list contains any negative numbers.</li><li>Sort the remaining lists in descending order.</li><li><p>Return the processed dictionary.</p><pre><code class=\"language-python\">input_dict = {\n    \"list1\": [3, -1, 2, -5, 0, 4, -2],\n    \"list2\": [3, 1, 2, 5, 0, 4, 2],\n    \"list3\": [1, 2, 3]\n}\noutput = filter_and_transform(input_dict)\nprint(output)\n# Expected Output: {\"list2\": [5, 4, 3, 2, 2, 1, 0], \"list3\": [3, 2, 1]}\n</code></pre></li></ol>",
+      "hints": [
+        "Implement <code>filter_and_transform()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>{'list2': [5, 4, 3, 2, 2, 1, 0], 'list3': [3, 2, 1]}</code>)."
+      ],
+      "starterCodes": {
+        "python": "def filter_and_transform(input_dict):\n"
+      },
+      "solutionCodes": {
+        "python": "def filter_and_transform(input_dict):\n    filtered_dict = {}\n    for key, value_list in input_dict.items():\n        if all(x >= 0 for x in value_list):\n            filtered_dict[key] = sorted(value_list, reverse=True)\n    return filtered_dict"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'list2': [5, 4, 3, 2, 2, 1, 0], 'list3': [3, 2, 1]}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(filter_and_transform({\"list1\": [3, -1, 2, -5, 0, 4, -2], \"list2\": [3, 1, 2, 5, 0, 4, 2], \"list3\": [1, 2, 3]}))"
+          },
+          "description": "Removes lists with negatives and sorts remaining lists descending"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'list3': [3, 2, 1]}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(filter_and_transform({\"list1\": [-1], \"list2\": [0, -2, 5], \"list3\": [2, 1, 3]}))"
+          },
+          "description": "Keeps only lists with all non-negative integers"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(filter_and_transform({\"a\": [-1, 2], \"b\": [3, -4]}))"
+          },
+          "description": "Returns empty dict when every list contains a negative number"
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "Nested List Filter and Transformer"
+    }
+  }
+}

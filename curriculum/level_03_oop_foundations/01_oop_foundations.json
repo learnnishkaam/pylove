@@ -1,0 +1,1333 @@
+{
+  "id": "py_oop_foundations",
+  "title": "OOP Foundations, Introspection & Enum",
+  "description": "Learn object-oriented programming in Python with classes, constructors, inheritance, and encapsulation.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 8,
+      "lessonIds": [
+        "introduction",
+        "class",
+        "objects",
+        "methods",
+        "class_variables",
+        "constructor",
+        "recap_challenge_1",
+        "recap_challenge_2"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 7,
+      "lessonIds": [
+        "understanding_inheritance",
+        "parent_class",
+        "child_class",
+        "class_inheritance",
+        "manipulate_class_data",
+        "recap_challenge_11",
+        "recap_challenge_21"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 6,
+      "lessonIds": [
+        "understanding_encapsulation",
+        "private_variables",
+        "getter_methods",
+        "setter_methods",
+        "recap_challenge_12",
+        "recap_challenge_22"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 5,
+      "lessonIds": [
+        "object_introspection_builtins",
+        "enum_named_constants",
+        "final_challenge_1",
+        "final_challenge_2",
+        "final_challenge_3"
+      ]
+    }
+  ],
+  "lessons": {
+    "introduction": {
+      "id": "introduction",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Introduction",
+      "body": "<p><strong>Object-Oriented Programming (OOP)</strong> organizes code around objects that bundle data and behavior together.</p><p>In Python, you define a blueprint called a <strong>class</strong>, then create individual <strong>objects</strong> (instances) from that blueprint.</p><p>Each object can store its own attributes and run methods that operate on its data.</p><p>Example:</p><pre><code class=\"language-python\">class Book:\n    title = \"Python Basics\"\n\nmy_book = Book()\nprint(my_book.title)  # Python Basics</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Introduction task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "What is the purpose of self in a Python instance method?",
+          "options": [
+            "It refers to the current class module.",
+            "It binds the method to the specific object instance being operated on.",
+            "It makes the method private.",
+            "It is an optional alias for global variables."
+          ],
+          "correctIndex": 1,
+          "explanation": "Python passes the instance as the first argument (conventionally named self) so methods can read and update instance attributes."
+        }
+      ]
+    },
+    "class": {
+      "id": "class",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Class",
+      "body": "<p>A <strong>class</strong> is a blueprint for creating objects.</p><p>Think of a car as an object. The engineering blueprint that defines its specs is the class.</p><p>Use the <code>class</code> keyword followed by the class name:</p><pre><code class=\"language-python\">class Car:\n    manufacturer = \"Aurora\"\n    build = 2022</code></pre><p>Variables defined directly inside a class body are <strong>class attributes</strong>.</p><p>You can read them on the class itself (<code>Car.manufacturer</code>) or on any instance created from that class.</p>",
+      "task": "<p>Write a class named <code>Sport</code> with a class variable <code>type</code> set to <code>\"Tennis\"</code>.</p>",
+      "hints": [
+        "Define <code>class Sport:</code> and set <code>type = \"Tennis\"</code> indented inside the class body.",
+        "Make sure <code>Sport.type</code> and <code>Sport().type</code> both evaluate to <code>\"Tennis\"</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Sport:\n    type = \"Tennis\""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Tennis",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(Sport.type)"
+          },
+          "description": "Defines class Sport with class attribute type = 'Tennis'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Tennis",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "s = Sport()\nprint(s.type)"
+          },
+          "description": "Accesses type attribute on a Sport instance"
+        }
+      ],
+      "questions": []
+    },
+    "objects": {
+      "id": "objects",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Objects",
+      "body": "<p>After defining a class blueprint, you can create an <strong>object</strong> (instance) from it.</p><p>Call the class name with parentheses <code>()</code> and assign the result to a variable:</p><pre><code class=\"language-python\">class Car:\n    manufacturer = \"Aurora\"\n    build = 2022\n\naurora = Car()</code></pre><p>Here, <code>aurora</code> is an object created from the <code>Car</code> class.</p><p>Read attributes stored on an object using <strong>dot notation</strong> (<code>.</code>):</p><pre><code class=\"language-python\">print(aurora.manufacturer)  # Aurora</code></pre>",
+      "task": "<p>Create a class <code>Person</code> with a class variable <code>name = \"Lord\"</code>.</p><p>Create an object named <code>lord</code> from <code>Person</code> and print <code>lord.name</code>.</p>",
+      "hints": [
+        "Create the object using <pre><code class=\"language-python\">lord = Person()</code></pre>",
+        "Print the attribute using <pre><code class=\"language-python\">print(lord.name)</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Person:\n    name = \"Lord\"\n\nlord = Person()\nprint(lord.name)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Lord",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Creates Person instance lord and prints lord.name"
+        }
+      ],
+      "questions": []
+    },
+    "methods": {
+      "id": "methods",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Methods",
+      "body": "<p><strong>Methods</strong> are functions defined inside a class.</p><p>Every instance method takes <code>self</code> as its first parameter. Python passes the current object as <code>self</code> automatically when you call the method.</p><pre><code class=\"language-python\">class Car:\n    manufacturer = \"Aurora\"\n    build_date = 2022\n\n    def print_info(self):\n        print(\"Manufacturer:\", self.manufacturer)\n        print(\"Build:\", self.build_date)</code></pre><p>Call a method on an object using dot notation (<code>.</code>):</p><pre><code class=\"language-python\">aurora = Car()\naurora.print_info()</code></pre><p>Inside a method, access the object's attributes through <code>self</code>, such as <code>self.manufacturer</code>.</p>",
+      "task": "<p>Create a class <code>Dog</code> with a class attribute <code>voice = \"Woof\"</code>.</p><p>Add a method <code>bark(self)</code> that prints <code>self.voice</code>.</p>",
+      "hints": [
+        "Define <code>class Dog</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>Woof</code>)."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Dog:\n    voice = \"Woof\"\n\n    def bark(self):\n        print(self.voice)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Woof",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "d = Dog()\nd.bark()"
+          },
+          "description": "Calls bark() on a Dog instance with default voice"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Arf",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "d = Dog()\nd.voice = \"Arf\"\nd.bark()"
+          },
+          "description": "Uses self.voice inside bark() when instance voice changes"
+        }
+      ],
+      "questions": []
+    },
+    "class_variables": {
+      "id": "class_variables",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Class Variables",
+      "body": "<p><strong>Class variables</strong> are defined directly inside a class body, outside any method.</p><blockquote><p>Notice the indentation: class variables sit at the same level as method definitions.</p></blockquote><pre><code class=\"language-python\">class Car:\n    category = \"Sedan\"\n    wheels = 4\n\n    def show_wheels(self):\n        print(self.wheels)</code></pre><p>Inside a method, read or update an attribute through <code>self</code>, such as <code>self.wheels</code>.</p><p>Outside the class, access the attribute on an object using dot notation:</p><pre><code class=\"language-python\">aurora = Car()\nprint(aurora.category)  # Sedan</code></pre>",
+      "task": "<p>Create a class <code>Point</code> with class variables <code>x = 0</code> and <code>y = 0</code>.</p><p>Add methods <code>update_x(self, new_x)</code> and <code>update_y(self, new_y)</code> that assign <code>new_x</code> to <code>self.x</code> and <code>new_y</code> to <code>self.y</code>.</p>",
+      "hints": [
+        "Example of one method solution, <pre><code class=\"language-python\">def update_x(self, new_x):\n       self.x = new_x</code></pre><p>Remember to add the right <strong>indentation</strong>!</p>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Point:\n    x = 0\n    y = 0\n\n    def update_x(self, new_x):\n        self.x = new_x\n    def update_y(self, new_y):\n        self.y = new_y"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "MAow",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "p = Point()\nprint(p.x)\nprint(p.y)"
+          },
+          "description": "Initializes Point coordinates x and y to 0"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "NQoxMg==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "p = Point()\np.update_x(5)\np.update_y(12)\nprint(p.x)\nprint(p.y)"
+          },
+          "description": "Updates Point coordinates via update_x(5) and update_y(12)"
+        }
+      ],
+      "questions": []
+    },
+    "constructor": {
+      "id": "constructor",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Constructor",
+      "body": "<p>The <code>__init__()</code> method is Python's <strong>constructor</strong> (initializer).</p><p>Python runs <code>__init__()</code> automatically whenever you create a new object from a class.</p><pre><code class=\"language-python\">class Car:\n    def __init__(self, manufacturer, year):\n        self.manufacturer = manufacturer\n        self.year = year</code></pre><p>Passing arguments to <code>__init__()</code> lets each object store its own starting data:</p><pre><code class=\"language-python\">class Sports:\n    def __init__(self, sports_name, sports_type):\n        self.name = sports_name\n        self.type = sports_type\n\nfootball = Sports(\"Football\", \"Outdoor Sports\")\nprint(football.name)\nprint(football.type)</code></pre>",
+      "task": "<p>Create a class <code>Car</code> with an <code>__init__(self, manufacturer, build_date)</code> method that stores both parameters on <code>self</code> as <code>self.manufacturer</code> and <code>self.build_date</code>.</p>",
+      "hints": [
+        "Define <code>def __init__(self, manufacturer, build_date):</code> inside <code>class Car</code>.",
+        "Assign <code>self.manufacturer = manufacturer</code> and <code>self.build_date = build_date</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Car:\n    def __init__(self, manufacturer, build_date):\n        self.manufacturer = manufacturer\n        self.build_date = build_date"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QXVyb3JhCjIwMDk=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = Car(\"Aurora\", 2009)\nprint(c.manufacturer)\nprint(c.build_date)"
+          },
+          "description": "Stores manufacturer and build_date for Car('Aurora', 2009)"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "U29tZSBDYXIKMTk5Nw==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = Car(\"Some Car\", 1997)\nprint(c.manufacturer)\nprint(c.build_date)"
+          },
+          "description": "Stores manufacturer and build_date for Car('Some Car', 1997)"
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge_1": {
+      "id": "recap_challenge_1",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Sports Class & Constructor",
+      "body": "<p>Combine a class variable with an <code>__init__()</code> constructor to store both shared and per-object data on <code>Sports</code>.</p><pre><code class=\"language-python\">class Club:\n    active = True\n\n    def __init__(self, name, city):\n        self.name = name\n        self.city = city\n\nclub = Club(\"Rowing\", \"Boston\")</code></pre>",
+      "task": "<p>Create a class <code>Sports</code> with a class variable <code>outdoor = True</code>.</p><p>Add an <code>__init__(self, sports_name, sports_team)</code> method that saves both arguments as <code>self.sports_name</code> and <code>self.sports_team</code>.</p>",
+      "hints": [
+        "Set <code>outdoor = True</code> directly inside <code>class Sports</code>.",
+        "Store <code>self.sports_name</code> and <code>self.sports_team</code> inside <code>__init__()</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Sports:\n    outdoor = True\n\n    def __init__(self, sports_name, sports_team):\n        self.sports_name = sports_name\n        self.sports_team = sports_team"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "R29sZgpBbWVyaWNh",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "s = Sports(\"Golf\", \"America\")\nprint(s.sports_name)\nprint(s.sports_team)"
+          },
+          "description": "Stores sports_name and sports_team in Sports constructor"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "s = Sports(\"Golf\", \"America\")\nprint(s.outdoor)"
+          },
+          "description": "Sets class variable outdoor = True on Sports"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "sports_class_project",
+      "projectTitle": "Sports Class Mini-Project",
+      "projectStep": 1,
+      "projectTotalSteps": 2
+    },
+    "recap_challenge_2": {
+      "id": "recap_challenge_2",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Sports Info Method",
+      "body": "<p>Add a display method to <code>Sports</code> that reads instance attributes via <code>self</code> and prints them in one formatted line.</p><pre><code class=\"language-python\">class Club:\n    def __init__(self, name, city):\n        self.name = name\n        self.city = city\n\n    def print_info(self):\n        print(self.name, \"-\", self.city)</code></pre>",
+      "task": "<p>Extend your <code>Sports</code> class with a method <code>print_info(self)</code> that prints <code>self.sports_name</code>, <code>\"-\"</code>, and <code>self.sports_team</code> separated by spaces.</p><p>For example, <code>Sports(\"Golf\", \"America\").print_info()</code> prints <code>Golf - America</code>, and empty strings print <code>-</code>.</p>",
+      "hints": [
+        "Define <code>class Sports</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>Golf - America</code>)."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Sports:\n    outdoor = True\n\n    def __init__(self, sports_name, sports_team):\n        self.sports_name = sports_name\n        self.sports_team = sports_team\n\n    def print_info(self):\n        print(self.sports_name, \"-\", self.sports_team)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Golf - America",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "s = Sports(\"Golf\", \"America\")\ns.print_info()"
+          },
+          "description": "Prints 'Golf - America' from print_info()"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "s = Sports(\"\", \"\")\ns.print_info()"
+          },
+          "description": "Prints '-' when sports_name and sports_team are empty"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "sports_class_project",
+      "projectTitle": "Sports Class Mini-Project",
+      "projectStep": 2,
+      "projectTotalSteps": 2
+    },
+    "understanding_inheritance": {
+      "id": "understanding_inheritance",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Understanding Inheritance",
+      "body": "<p><strong>Inheritance</strong> lets a new class reuse attributes and methods from an existing class.</p><p>Instead of repeating code, the new class inherits shared behavior from the original class:</p><pre><code class=\"language-python\">class Vehicle:\n    wheels = 4\n    fuel = \"petrol\"\n    seats = 5\n\nclass Car(Vehicle):\n    pass</code></pre><p>Because <code>Car</code> inherits from <code>Vehicle</code>, any <code>Car</code> object can access <code>wheels</code>, <code>fuel</code>, and <code>seats</code>.</p>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Understanding Inheritance task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "parent_class": {
+      "id": "parent_class",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Parent Class",
+      "body": "<p>The existing class that shares its attributes and methods is called the <strong>parent class</strong> (or base class).</p><p>Any child class that inherits from it automatically gains access to every attribute and method defined inside the parent class.</p><pre><code class=\"language-python\">class Vehicle:\n    wheels = 4\n    fuel = \"petrol\"\n    seats = 5\n\nclass Car(Vehicle):\n    pass</code></pre><p>In this example, <code>Vehicle</code> is the parent class.</p>",
+      "task": "<p>Create a parent class <code>Sports</code> with class variables <code>type = \"Outdoor\"</code>, <code>distance = \"short\"</code>, and <code>use_hands = False</code>.</p>",
+      "hints": [
+        "Define <code>class Sports</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>Outdoor</code>)."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Sports:\n    type = \"Outdoor\"\n    distance = \"short\"\n    use_hands = False"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Outdoor",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(Sports.type)"
+          },
+          "description": "Sets Sports.type to 'Outdoor'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "short",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(Sports.distance)"
+          },
+          "description": "Sets Sports.distance to 'short'"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(Sports.use_hands)"
+          },
+          "description": "Sets Sports.use_hands to False"
+        }
+      ],
+      "questions": []
+    },
+    "child_class": {
+      "id": "child_class",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Child Class",
+      "body": "<p>A class that inherits from a parent class is called a <strong>child class</strong> (or subclass).</p><p>Place the parent class name inside parentheses <code>()</code> after the child class name:</p><pre><code class=\"language-python\">class Vehicle:\n    wheels = 4\n    fuel = \"petrol\"\n    seats = 5\n\nclass Car(Vehicle):\n    pass</code></pre><p>Here, <code>Car</code> is the child class and <code>Vehicle</code> is its parent class. A child class inherits all parent attributes and can also add its own:</p><pre><code class=\"language-python\">class Child(Parent):\n    # child attributes and methods</code></pre>",
+      "task": "<p>Extend the starter code by creating a child class <code>Football</code> that inherits from <code>Sports</code>.</p><p>Add a class variable <code>name = \"Football\"</code> inside <code>Football</code>.</p>",
+      "hints": [
+        "Define <code>class Sports</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>short</code>)."
+      ],
+      "starterCodes": {
+        "python": "class Sports:\n    type = \"Outdoor\"\n    distance = \"short\"\n    use_hands = False\n\n# Create the Football child class below\n"
+      },
+      "solutionCodes": {
+        "python": "class Sports:\n    type = \"Outdoor\"\n    distance = \"short\"\n    use_hands = False\n\nclass Football(Sports):\n    name = \"Football\""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "short",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "f = Football()\nprint(f.distance)"
+          },
+          "description": "Inherits distance = 'short' from Sports"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Football",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "f = Football()\nprint(f.name)"
+          },
+          "description": "Defines child class variable name = 'Football'"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "f = Football()\nprint(f.use_hands)"
+          },
+          "description": "Inherits use_hands = False from Sports"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Outdoor",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "f = Football()\nprint(f.type)"
+          },
+          "description": "Inherits type = 'Outdoor' from Sports"
+        }
+      ],
+      "questions": []
+    },
+    "class_inheritance": {
+      "id": "class_inheritance",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Class Inheritance",
+      "body": "<p>Child classes inherit both class variables and constructors from their parent class.</p><p>First, define a parent class with an <code>__init__()</code> constructor:</p><pre><code class=\"language-python\">class Vehicle:\n    def __init__(self, fuel_type):\n        self.fuel_type = fuel_type</code></pre><p>Next, define a child class that inherits from <code>Vehicle</code>. Use <code>pass</code> when the child class has no extra code yet:</p><pre><code class=\"language-python\">class Car(Vehicle):\n    pass</code></pre><p>Create a child object and read the inherited attribute:</p><pre><code class=\"language-python\">aurora = Car(\"Electric\")\nprint(aurora.fuel_type)  # Electric</code></pre><p>Python calls <code>Vehicle.__init__()</code> automatically when you create <code>Car(\"Electric\")</code>.</p>",
+      "task": "<p>Create an object of the child class <code>Football</code> and print its inherited <code>distance</code> attribute.</p>",
+      "hints": [
+        "Use dot notation with the object and then your variable. E.g. <code>print(football.YOUR_VARIABLE)</code>"
+      ],
+      "starterCodes": {
+        "python": "class Sports:\n    type = \"Outdoor\"\n    distance = \"short\"\n    use_hands = False\n\nclass Football(Sports):\n    name = \"Football\"\n\n# Instantiate Football and print its inherited class variables below\n"
+      },
+      "solutionCodes": {
+        "python": "class Sports:\n    type = \"Outdoor\"\n    distance = \"short\"\n    use_hands = False\n\nclass Football(Sports):\n    name = \"Football\"\n\nh = Football()\nprint(h.distance)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "short",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Instantiates Football and prints inherited distance attribute"
+        }
+      ],
+      "questions": []
+    },
+    "manipulate_class_data": {
+      "id": "manipulate_class_data",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Manipulate Class Data",
+      "body": "<p>A child class can override its parent's <code>__init__()</code> constructor to customize how attributes are set.</p><p>Define a new <code>__init__()</code> method inside the child class:</p><pre><code class=\"language-python\">class Vehicle:\n    def __init__(self, fuel):\n        self.fuel = fuel\n\nclass Car(Vehicle):\n    def __init__(self, fuel):\n        self.fuel = \"Diesel\"</code></pre><p>Now, creating a <code>Car</code> object runs <code>Car.__init__()</code> and always sets <code>self.fuel</code> to <code>\"Diesel\"</code>.</p>",
+      "task": "<p>Add an <code>__init__(self, team)</code> constructor to both <code>Sports</code> and <code>Football</code>.</p><p>Store <code>self.team = team</code> in <code>Sports</code>, and override <code>self.team = \"Blue United\"</code> in <code>Football</code>.</p>",
+      "hints": [
+        "Define <code>def __init__(self, team):</code> in both <code>Sports</code> and <code>Football</code>.",
+        "In <code>Football.__init__</code>, set <code>self.team = \"Blue United\"</code> regardless of the passed argument."
+      ],
+      "starterCodes": {
+        "python": "class Sports:\n    type = \"Outdoor\"\n    distance = \"short\"\n    use_hands = False\n\nclass Football(Sports):\n    name = \"Football\"\n"
+      },
+      "solutionCodes": {
+        "python": "class Sports:\n    type = \"Outdoor\"\n    distance = \"short\"\n    use_hands = False\n\n    def __init__(self, team):\n        self.team = team\n\nclass Football(Sports):\n    name = \"Football\"\n\n    def __init__(self, team):\n        self.team = \"Blue United\"\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Blue United",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "f = Football(\"Red Rovers\")\nprint(f.team)"
+          },
+          "description": "Overrides self.team to 'Blue United' in Football.__init__"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Football",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "f = Football(\"Red Rovers\")\nprint(f.name)"
+          },
+          "description": "Preserves Football.name = 'Football'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "North FC",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "s = Sports(\"North FC\")\nprint(s.team)"
+          },
+          "description": "Stores team argument in parent Sports.__init__"
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge_11": {
+      "id": "recap_challenge_11",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Plant & Lotus Inheritance",
+      "body": "<p>Practice parent-child inheritance by sharing a constructor across classes.</p><p>When a child class uses <code>pass</code>, it automatically inherits <code>__init__()</code> and every attribute set by its parent class:</p><pre><code class=\"language-python\">class Tree:\n    def __init__(self, species, region):\n        self.species = species\n        self.region = region\n\nclass Oak(Tree):\n    pass\n\noak = Oak(\"Quercus\", \"Temperate\")</code></pre>",
+      "task": "<p>Create a class <code>Plant</code> with an <code>__init__(self, scientific_name, climate)</code> constructor that saves both parameters on <code>self</code>.</p><p>Then create an empty child class <code>Lotus</code> inheriting from <code>Plant</code> using <code>pass</code>.</p>",
+      "hints": [
+        "Refer to <strong>Class Inheritance</strong> lesson.",
+        "Don't print anything!"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Plant:\n    def __init__(self, scientific_name, climate):\n        self.scientific_name = scientific_name\n        self.climate = climate\n\nclass Lotus(Plant):\n    pass\n\na = Lotus(\"Nelumbo nucifera\", \"Summer\")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Nelumbo nucifera",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "p = Lotus(\"Nelumbo nucifera\", \"Summer\")\nprint(p.scientific_name)"
+          },
+          "description": "Inherits scientific_name in Lotus from Plant"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Summer",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "p = Lotus(\"Nelumbo nucifera\", \"Summer\")\nprint(p.climate)"
+          },
+          "description": "Inherits climate in Lotus from Plant"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Plant & Lotus Inheritance"
+    },
+    "recap_challenge_21": {
+      "id": "recap_challenge_21",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Animal & Dog Inheritance",
+      "body": "<p>A child class can inherit attributes from its parent constructor and add new methods that use those attributes.</p><pre><code class=\"language-python\">class Instrument:\n    def __init__(self, name, note):\n        self.name = name\n        self.note = note\n\nclass Drum(Instrument):\n    def play(self):\n        print(self.note)</code></pre>",
+      "task": "<p>Create a parent class <code>Animal</code> with <code>__init__(self, name, sound)</code> storing <code>self.name</code> and <code>self.sound</code>.</p><p>Create a child class <code>Dog</code> that inherits from <code>Animal</code> and adds a <code>make_sound(self)</code> method that prints <code>self.sound</code>.</p>",
+      "hints": [
+        "Define <code>class Animal</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>Bark</code>)."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Animal:\n    def __init__(self, name, sound):\n        self.name = name\n        self.sound = sound\n\nclass Dog(Animal):\n    def make_sound(self):\n        print(self.sound)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Bark",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "Dog(\"Rex\", \"Bark\").make_sound()"
+          },
+          "description": "Prints 'Bark' from Dog.make_sound()"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Meow",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "Dog(\"Whiskers\", \"Meow\").make_sound()"
+          },
+          "description": "Prints 'Meow' from Dog.make_sound()"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "test",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "Dog(\"Buddy\", \"test\").make_sound()"
+          },
+          "description": "Prints custom sound from Dog.make_sound()"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Animal & Dog Inheritance"
+    },
+    "understanding_encapsulation": {
+      "id": "understanding_encapsulation",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Understanding Encapsulation",
+      "body": "<p><strong>Encapsulation</strong> bundles an object's data and methods together inside a class and restricts direct outside access to internal data.</p><p>Restricting direct access helps prevent accidental changes to sensitive attributes.</p><p>Instead of changing protected data directly, external code uses dedicated methods on the object.</p><blockquote><p>Attributes hidden inside a class are called <strong>private variables</strong>.</p></blockquote><pre><code class=\"language-python\">class Vault:\n    locked = True\n\n    def __init__(self, code):\n        self.__code = code</code></pre>",
+      "task": "<p>Create a class <code>Capsule</code> with a class variable <code>test = True</code>.</p>",
+      "hints": [
+        "Define <code>class Capsule</code> with the required attributes and methods from the task.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Capsule:\n    test = True\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(Capsule.test)"
+          },
+          "description": "Defines class Capsule with class attribute test = True"
+        }
+      ],
+      "questions": []
+    },
+    "private_variables": {
+      "id": "private_variables",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Private Variables",
+      "body": "<p><strong>Private variables</strong> are attributes intended to be accessed only inside their own class.</p><p>To create a private attribute in Python, prefix its name with two underscores (<code>__</code>):</p><pre><code class=\"language-python\">class Vehicle:\n    def __init__(self, fuel):\n        self.__fuel = fuel</code></pre><p>Python hides <code>self.__fuel</code> using name mangling so outside code cannot read it directly.</p><p>Accessing <code>obj.__fuel</code> from outside the class raises an <code>AttributeError</code>:</p><pre><code class=\"language-python\">obj = Vehicle(\"Petrol\")\nprint(obj.__fuel)  # Raises AttributeError</code></pre>",
+      "task": "<p>Add an <code>__init__(self, value1)</code> constructor to <code>Capsule</code> and store <code>value1</code> as the private attribute <code>self.__value1</code>.</p>",
+      "hints": [
+        "Define <code>class Capsule</code> with the required attributes and methods from the task.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "class Capsule:\n    test = True\n\n    # Add __init__(self, value1) storing self.__value1\n\n    def get_value(self):\n        return self.__value1\n"
+      },
+      "solutionCodes": {
+        "python": "class Capsule:\n    test = True\n\n    ### Add your code below this line ...\n\n    def __init__(self, value1):\n        self.__value1 = value1\n\n    ### DO NOT CHANGE BELOW THIS LINE\n    def get_value(self):\n        return self.__value1\n\n\ndef test_answer(value1):\n    obj = Capsule(value1)\n    return obj.get_value()"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 0,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(Capsule(0).get_value())"
+          },
+          "description": "Stores and retrieves private __value1 = 0"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 42,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(Capsule(42).get_value())"
+          },
+          "description": "Stores and retrieves private __value1 = 42"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": -7,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(Capsule(-7).get_value())"
+          },
+          "description": "Stores and retrieves negative private __value1 = -7"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "obj = Capsule(99)\nprint(hasattr(obj, \"_Capsule__value1\") and not hasattr(obj, \"value1\"))"
+          },
+          "description": "Encapsulates value1 as a private name-mangled attribute"
+        }
+      ],
+      "questions": []
+    },
+    "getter_methods": {
+      "id": "getter_methods",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Getter Methods",
+      "body": "<p>A <strong>getter method</strong> is a public method that returns the value of a private attribute.</p><p>Because outside code cannot read <code>self.__fuel</code> directly, calling a getter method provides safe read access:</p><pre><code class=\"language-python\">class Vehicle:\n    def __init__(self, fuel):\n        self.__fuel = fuel\n\n    def get_fuel(self):\n        return self.__fuel\n\nobj = Vehicle(\"Petrol\")\nprint(obj.get_fuel())  # Petrol</code></pre><p>You can choose any clear method name for a getter, such as <code>get_fuel()</code> or <code>get_value()</code>.</p>",
+      "task": "<p>Add a getter method <code>get_value(self)</code> to <code>Capsule</code> that returns <code>self.__value1</code>.</p>",
+      "hints": [
+        "Define <code>class Capsule</code> with the required attributes and methods from the task.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "class Capsule:\n    test = True\n\n    def __init__(self, value1):\n        self.__value1 = value1\n\n    # Add get_value(self) returning self.__value1\n"
+      },
+      "solutionCodes": {
+        "python": "class Capsule:\n    test = True\n\n    ### Add your code below this line...\n    def __init__(self, value1):\n        self.__value1 = value1\n\n    ### DO NOT CHANGE BELOW THIS LINE\n    def get_value(self):\n        return self.__value1\n\n\ndef test_answer(value1):\n    obj = Capsule(value1)\n    return obj.get_value()"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 0,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(Capsule(0).get_value())"
+          },
+          "description": "Returns 0 via get_value()"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 15,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(Capsule(15).get_value())"
+          },
+          "description": "Returns 15 via get_value()"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": -3,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(Capsule(-3).get_value())"
+          },
+          "description": "Returns -3 via get_value()"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "secret",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(Capsule(\"secret\").get_value())"
+          },
+          "description": "Returns string value via get_value()"
+        }
+      ],
+      "questions": []
+    },
+    "setter_methods": {
+      "id": "setter_methods",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Setter Methods",
+      "body": "<p>A <strong>setter method</strong> is a public method that updates the value of a private attribute.</p><p>Setters let you control how internal data changes while keeping the attribute private:</p><pre><code class=\"language-python\">class Vehicle:\n    def __init__(self, fuel):\n        self.__fuel = fuel\n\n    def set_fuel(self, new_val):\n        self.__fuel = new_val\n\nobj = Vehicle(\"Petrol\")\nobj.set_fuel(\"Diesel\")</code></pre><p>Calling <code>obj.set_fuel(\"Diesel\")</code> safely updates the private <code>self.__fuel</code> attribute to <code>\"Diesel\"</code>.</p>",
+      "task": "<p>Add a setter method <code>set_value(self, new_val)</code> to <code>Capsule</code> that updates <code>self.__value1</code> to <code>new_val</code>.</p>",
+      "hints": [
+        "Define <code>class Capsule</code> with the required attributes and methods from the task.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "class Capsule:\n    test = True\n\n    def __init__(self, value1):\n        self.__value1 = value1\n\n    def get_value(self):\n        return self.__value1\n\n    # Add set_value(self, new_val) updating self.__value1\n"
+      },
+      "solutionCodes": {
+        "python": "class Capsule:\n    test = True\n\n    def __init__(self, value1):\n        self.__value1 = value1\n    \n    def get_value(self):\n        return self.__value1\n\n    ### Add your code below this line...\n    def set_value(self, new_val):\n        self.__value1 = new_val\n\n### DO NOT CHANGE BELOW THIS LINE\n\ndef test_answer(value1, new_val):\n    obj = Capsule(value1)\n    obj.set_value(new_val)\n    return obj.get_value()"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 0,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = Capsule(10)\nc.set_value(0)\nprint(c.get_value())"
+          },
+          "description": "Updates private __value1 from 10 to 0 via set_value()"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 42,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = Capsule(5)\nc.set_value(42)\nprint(c.get_value())"
+          },
+          "description": "Updates private __value1 from 5 to 42 via set_value()"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": -99,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = Capsule(1)\nc.set_value(-99)\nprint(c.get_value())"
+          },
+          "description": "Updates private __value1 from 1 to -99 via set_value()"
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge_12": {
+      "id": "recap_challenge_12",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Private Login Credentials",
+      "body": "<p>Combine private attributes (prefixed with <code>__</code>) with a getter method to protect sensitive fields inside a class.</p><p>Outside code cannot read the private attributes directly, so it calls the getter method instead.</p><pre><code class=\"language-python\">class Account:\n    def __init__(self, email, pin):\n        self.__email = email\n        self.__pin = pin\n\n    def get_details(self):\n        return (self.__email, self.__pin)</code></pre>",
+      "task": "<p>Create a class <code>Login</code> with <code>__init__(self, username, password)</code> that stores both values privately as <code>self.__username</code> and <code>self.__password</code>.</p><p>Add a getter method <code>see_credentials(self)</code> that returns the tuple <code>(self.__username, self.__password)</code>.</p>",
+      "hints": [
+        "Use <code>return (self.__username, self.__password)</code> to return a tuple of username and password"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Login:\n    def __init__(self, username, password):\n        self.__username = username\n        self.__password = password\n    \n    def see_credentials(self):\n        return (self.__username, self.__password)\n\ndef test_answer(username, password):\n    obj = Login(username, password)\n    return obj.see_credentials()"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-tuple",
+            "value": "('user', 'pass')",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(Login(\"user\", \"pass\").see_credentials())"
+          },
+          "description": "Returns ('user', 'pass') from see_credentials()"
+        },
+        {
+          "expected": {
+            "type": "mixed-tuple",
+            "value": "('test_u', 'test_p')",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(Login(\"test_u\", \"test_p\").see_credentials())"
+          },
+          "description": "Returns ('test_u', 'test_p') from see_credentials()"
+        },
+        {
+          "expected": {
+            "type": "mixed-tuple",
+            "value": "('test_u2', 'test_p2')",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "obj = Login(\"test_u2\", \"test_p2\")\nassert not hasattr(obj, \"username\") and not hasattr(obj, \"password\")\nprint(obj.see_credentials())"
+          },
+          "description": "Encapsulates credentials privately and returns ('test_u2', 'test_p2')"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "secure_login_project",
+      "projectTitle": "Secure Login Class",
+      "projectStep": 1,
+      "projectTotalSteps": 2
+    },
+    "recap_challenge_22": {
+      "id": "recap_challenge_22",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Password Setter Method",
+      "body": "<p>Extend an encapsulated class by adding setter methods that safely update private attributes.</p><p>Each setter method assigns the new value to the matching double-underscore attribute inside the class.</p><pre><code class=\"language-python\">class Account:\n    def __init__(self, email):\n        self.__email = email\n\n    def set_email(self, new_email):\n        self.__email = new_email</code></pre>",
+      "task": "<p>Add two setter methods to <code>Login</code>:</p><ol><li><code>set_new_pass(self, new_pass)</code> updates <code>self.__password</code> to <code>new_pass</code>.</li><li><code>set_new_user(self, new_user)</code> updates <code>self.__username</code> to <code>new_user</code>.</li></ol>",
+      "hints": [
+        "Define <code>class Login</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>('user1', 'pass1')</code>)."
+      ],
+      "starterCodes": {
+        "python": "class Login:\n    def __init__(self, username, password):\n        self.__username = username\n        self.__password = password\n\n    def see_credentials(self):\n        return (self.__username, self.__password)\n\n    # Add set_new_pass(self, new_pass) and set_new_user(self, new_user)\n"
+      },
+      "solutionCodes": {
+        "python": "class Login:\n    def __init__(self, username, password):\n        self.__username = username\n        self.__password = password\n    \n    def see_credentials(self):\n        return (self.__username, self.__password)\n\n    ### Write Your Code Here ...\n\n    def set_new_pass(self, new_pass):\n        self.__password = new_pass\n    \n    def set_new_user(self, new_user):\n        self.__username = new_user\n\n\n### DO NOT CHANGE BELOW THIS LINE\n\ndef test_answer(username, password, new_user1, new_pass1):\n    obj = Login(username, password)\n    obj.set_new_pass(new_pass1)\n    obj.set_new_user(new_user1)\n    return obj.see_credentials()"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-tuple",
+            "value": "('user1', 'pass1')",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "obj = Login(\"user\", \"pass\")\nobj.set_new_user(\"user1\")\nobj.set_new_pass(\"pass1\")\nprint(obj.see_credentials())"
+          },
+          "description": "Updates username and password to ('user1', 'pass1')"
+        },
+        {
+          "expected": {
+            "type": "mixed-tuple",
+            "value": "('test', 'test')",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "obj = Login(\"old\", \"old\")\nobj.set_new_user(\"test\")\nobj.set_new_pass(\"test\")\nprint(obj.see_credentials())"
+          },
+          "description": "Updates username and password to ('test', 'test')"
+        },
+        {
+          "expected": {
+            "type": "mixed-tuple",
+            "value": "('user', 'pass1')",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "obj = Login(\"user\", \"pass\")\nobj.set_new_pass(\"pass1\")\nprint(obj.see_credentials())"
+          },
+          "description": "Updates only password via set_new_pass('pass1')"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "secure_login_project",
+      "projectTitle": "Secure Login Class",
+      "projectStep": 2,
+      "projectTotalSteps": 2
+    },
+    "object_introspection_builtins": {
+      "id": "object_introspection_builtins",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Object Introspection Built-ins: getattr(), hasattr(), setattr(), repr() & callable()",
+      "body": "<p>Python's introspection built-ins inspect and update objects dynamically by attribute name:</p><ul><li><code>getattr(obj, name, default)</code> reads an attribute safely with a fallback default.</li><li><code>hasattr(obj, name)</code> checks if an attribute exists; <code>setattr(obj, name, value)</code> sets it dynamically.</li><li><code>callable(obj)</code> returns <code>True</code> if <code>obj</code> can be called like a function.</li><li><code>repr(obj)</code> returns an unambiguous developer representation (vs user-facing <code>str(obj)</code>).</li></ul><pre><code class=\"language-python\">class Config:\n    host = \"localhost\"\n\nc = Config()\nsetattr(c, \"port\", 8080)\nprint(hasattr(c, \"port\"), getattr(c, \"timeout\", 30))  # True 30\nprint(callable(len), repr(\"hi\"))                      # True 'hi'</code></pre>",
+      "task": "<p>Create a <code>Service</code> instance, dynamically set <code>status = \"up\"</code> using <code>setattr(svc, \"status\", \"up\")</code>, then print on separate lines: (1) <code>getattr(svc, \"status\")</code>, (2) <code>getattr(svc, \"region\", \"us-east\")</code>, (3) <code>hasattr(svc, \"region\")</code>, and (4) <code>callable(svc.ping)</code>.</p>",
+      "hints": [
+        "Call <code>setattr(svc, \"status\", \"up\")</code> to attach the attribute at runtime.",
+        "Pass a third default argument <code>\"us-east\"</code> to <code>getattr(svc, \"region\", \"us-east\")</code>."
+      ],
+      "starterCodes": {
+        "python": "class Service:\n    def ping(self):\n        return \"pong\"\n\nsvc = Service()\n# Use setattr, getattr, hasattr, and callable\n"
+      },
+      "solutionCodes": {
+        "python": "class Service:\n    def ping(self):\n        return \"pong\"\n\nsvc = Service()\nsetattr(svc, \"status\", \"up\")\nprint(getattr(svc, \"status\"))\nprint(getattr(svc, \"region\", \"us-east\"))\nprint(hasattr(svc, \"region\"))\nprint(callable(svc.ping))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "up\nus-east\nFalse\nTrue\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Uses setattr(), getattr(obj, name, default), hasattr(), and callable()"
+        }
+      ],
+      "questions": []
+    },
+    "enum_named_constants": {
+      "id": "enum_named_constants",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Named Constants with enum.Enum & IntEnum",
+      "body": "<p><code>enum.Enum</code> groups related symbolic constants into a clear type instead of scattering magic strings or numbers across your codebase. Every member exposes <code>.name</code> and <code>.value</code>, and <code>IntEnum</code> also compares directly with integers.</p><pre><code class=\"language-python\">from enum import Enum, IntEnum\n\nclass Status(Enum):\n    PENDING = \"pending\"\n    DONE = \"done\"\n\nclass HttpCode(IntEnum):\n    OK = 200\n    NOT_FOUND = 404\n\nprint(Status.DONE.name, Status.DONE.value)  # DONE done\nprint(HttpCode.OK == 200)                   # True</code></pre>",
+      "task": "<p>Define <code>class Role(Enum)</code> with <code>ADMIN = \"admin\"</code> and <code>GUEST = \"guest\"</code>. Print <code>Role.ADMIN.name</code>, <code>Role.ADMIN.value</code>, and <code>[r.value for r in Role]</code> on separate lines.</p>",
+      "hints": [
+        "Import <code>Enum</code> from <code>enum</code> and inherit <code>class Role(Enum):</code>.",
+        "Iterate over <code>Role</code> directly in a list comprehension to collect each member's <code>.value</code>."
+      ],
+      "starterCodes": {
+        "python": "from enum import Enum\n\n# Define Role(Enum) and print name, value, and list of values\n"
+      },
+      "solutionCodes": {
+        "python": "from enum import Enum\n\nclass Role(Enum):\n    ADMIN = \"admin\"\n    GUEST = \"guest\"\n\nprint(Role.ADMIN.name)\nprint(Role.ADMIN.value)\nprint([r.value for r in Role])\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "ADMIN\nadmin\n['admin', 'guest']\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Defines Enum members, reads .name/.value, and iterates over Enum"
+        }
+      ],
+      "questions": []
+    },
+    "final_challenge_1": {
+      "id": "final_challenge_1",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Vehicle and Car Fuel Range",
+      "body": "<p>Build a vehicle hierarchy using inheritance and methods that read and update instance state.</p><p>Calculate required fuel with <code>distance_km / self.mileage_per_litre</code> and compare it against <code>self.fuel_amt</code>:</p><pre><code class=\"language-python\">class Machine:\n    def __init__(self, energy):\n        self.energy = energy\n\nclass Robot(Machine):\n    def work(self, cost):\n        if self.energy >= cost:\n            self.energy -= cost\n            print(\"Done\")</code></pre>",
+      "task": "<p>Create a parent class <code>Vehicle</code> with <code>__init__(self, company, fuel_amt, mileage_per_litre)</code> saving all three parameters on <code>self</code>.</p><p>Create a child class <code>Car(Vehicle)</code> with a method <code>run(self, distance_km)</code>:</p><ol><li>Check whether <code>self.fuel_amt</code> covers <code>distance_km / self.mileage_per_litre</code>.</li><li>If enough fuel exists, subtract the fuel used from <code>self.fuel_amt</code> and print <code>\"Ran Successfully\"</code>.</li><li>Otherwise, print <code>\"Not Enough Fuel\"</code>.</li></ol>",
+      "hints": [
+        "To calculate how much fuel the distance_km might consume, use this formula, <code>fuel_taken = distance_km / mileage_per_litre</code>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Vehicle:\n    def __init__(self, company, fuel_amt, mileage_per_litre):\n        self.company = company\n        self.fuel_amt = fuel_amt\n        self.mileage_per_litre = mileage_per_litre\n    \nclass Car(Vehicle):\n    def run(self, distance_km):\n        if self.fuel_amt - distance_km / self.mileage_per_litre < 0:\n            print(\"Not Enough Fuel\")\n        else:\n            self.fuel_amt = self.fuel_amt - distance_km / self.mileage_per_litre\n            print(\"Ran Successfully\")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Ran Successfully",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = Car(\"Aurora\", 10, 15)\nc.run(100)"
+          },
+          "description": "Runs successfully when fuel covers 100 km"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Ran Successfully",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = Car(\"Horizon\", 5, 20)\nc.run(100)"
+          },
+          "description": "Runs successfully at exact fuel range limit"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Not Enough Fuel",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = Car(\"Summit\", 2, 10)\nc.run(50)"
+          },
+          "description": "Prints 'Not Enough Fuel' when distance exceeds fuel range"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "UmFuIFN1Y2Nlc3NmdWxseQpOb3QgRW5vdWdoIEZ1ZWw=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = Car(\"Nova\", 5, 10)\nc.run(40)\nc.run(20)"
+          },
+          "description": "Deducts fuel after first trip so second trip runs out of fuel"
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "Vehicle and Car Fuel Range"
+    },
+    "final_challenge_2": {
+      "id": "final_challenge_2",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Encapsulated Login System",
+      "body": "<p>Use encapsulation to hide login credentials inside private double-underscore attributes and validate attempts through a method.</p><p>The public method compares incoming credentials against the private attributes without exposing them directly.</p><pre><code class=\"language-python\">class Gate:\n    def __init__(self, secret):\n        self.__secret = secret\n\n    def unlock(self, guess):\n        if guess == self.__secret:\n            print(\"Unlocked\")</code></pre>",
+      "task": "<p>Create a class <code>System</code> with <code>__init__(self, username, password)</code> that stores both values privately as <code>self.__username</code> and <code>self.__password</code>.</p><p>Add a method <code>login(self, user, passw)</code> that prints <code>\"Login Successful\"</code> when both match, or <code>\"Invalid Credentials\"</code> otherwise.</p>",
+      "hints": [
+        "Use <code>self.__username</code> and <code>self.__password</code> while saving the values in the self within the <code>__init__()</code> constructor."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class System:\n    def __init__(self, username, password):\n        self.__username = username\n        self.__password = password\n    \n    def login(self, user, passw):\n        if user == self.__username and passw == self.__password:\n            print(\"Login Successful\")\n        else:\n            print(\"Invalid Credentials\")\n    \n\n### Don't change below this line\n\ndef test_answer(username, password, user, passw):\n        obj = System(username, password)\n        obj.login(user, passw)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Login Successful",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "s = System(\"admin\", \"secret\")\ns.login(\"admin\", \"secret\")"
+          },
+          "description": "Prints 'Login Successful' for matching credentials"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Login Successful",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "s = System(\"alice\", \"p@ss123\")\nassert not hasattr(s, \"username\") and not hasattr(s, \"password\")\ns.login(\"alice\", \"p@ss123\")"
+          },
+          "description": "Stores credentials privately and authenticates valid login"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid Credentials",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "s = System(\"admin\", \"secret\")\ns.login(\"admin\", \"wrong\")"
+          },
+          "description": "Prints 'Invalid Credentials' for wrong password"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid Credentials",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "s = System(\"admin\", \"secret\")\ns.login(\"guest\", \"secret\")"
+          },
+          "description": "Prints 'Invalid Credentials' for wrong username"
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "Encapsulated Login System"
+    },
+    "final_challenge_3": {
+      "id": "final_challenge_3",
+      "sectionId": "py_oop_foundations",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Numbers and Inherited Calculator",
+      "body": "<p>Use inheritance so a child class can compute multiple operations on numbers stored by its parent constructor.</p><pre><code class=\"language-python\">class Pair:\n    def __init__(self, a, b):\n        self.a = a\n        self.b = b\n\nclass Adder(Pair):\n    def total(self):\n        return self.a + self.b</code></pre>",
+      "task": "<p>Create a parent class <code>Numbers</code> with <code>__init__(self, value1, value2)</code> storing <code>self.value1</code> and <code>self.value2</code>.</p><p>Create a child class <code>Calculator(Numbers)</code> with three methods: <code>add(self)</code>, <code>multiply(self)</code>, and <code>subtract(self)</code> that return the sum, product, and difference of <code>value1</code> and <code>value2</code>.</p>",
+      "hints": [
+        "Define <code>class Numbers</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>(2, 1, 0)</code>)."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Numbers:\n    def __init__(self, value1, value2):\n        self.value1 = value1\n        self.value2 = value2\n\nclass Calculator(Numbers):\n    def add(self):\n        return self.value1 + self.value2 \n    \n    def multiply(self):\n        return self.value1 * self.value2 \n    \n    def subtract(self):\n        return self.value1 - self.value2 \n\n### Do not change below this line\n\ndef test_answer(num1, num2):\n    obj = Calculator(num1, num2)\n    return obj.add(), obj.multiply(), obj.subtract()\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-tuple",
+            "value": "(2, 1, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = Calculator(1, 1)\nprint((c.add(), c.multiply(), c.subtract()))"
+          },
+          "description": "Computes add, multiply, and subtract for (1, 1)"
+        },
+        {
+          "expected": {
+            "type": "mixed-tuple",
+            "value": "(200000, 10000000000, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = Calculator(100000, 100000)\nprint((c.add(), c.multiply(), c.subtract()))"
+          },
+          "description": "Computes add, multiply, and subtract for large values (100000, 100000)"
+        },
+        {
+          "expected": {
+            "type": "mixed-tuple",
+            "value": "(6, 9, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = Calculator(3, 3)\nprint((c.add(), c.multiply(), c.subtract()))"
+          },
+          "description": "Computes add, multiply, and subtract for (3, 3)"
+        },
+        {
+          "expected": {
+            "type": "mixed-tuple",
+            "value": "(9, 8, -7)",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = Calculator(1, 8)\nprint((c.add(), c.multiply(), c.subtract()))"
+          },
+          "description": "Computes add, multiply, and subtract for (1, 8) with negative difference"
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "Numbers and Inherited Calculator"
+    }
+  }
+}

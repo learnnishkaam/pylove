@@ -1,0 +1,646 @@
+{
+  "id": "proj_json_search",
+  "title": "Project: JSON Social Media Search Engine",
+  "description": "Parse JSON records and build a multi-filter social media search engine in Python.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 3,
+      "lessonIds": [
+        "project_background",
+        "what_is_json",
+        "dealing_with_json_in_python"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "json_search_engine",
+      "projectTitle": "JSON Social Media Search Engine"
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 1,
+      "lessonIds": [
+        "familiarizing_with_the_json"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "json_search_engine",
+      "projectTitle": "JSON Social Media Search Engine"
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 2,
+      "lessonIds": [
+        "get_all_records",
+        "search_by_userpage"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "json_search_engine",
+      "projectTitle": "JSON Social Media Search Engine"
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 2,
+      "lessonIds": [
+        "python_strings",
+        "search_filters_integration"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "json_search_engine",
+      "projectTitle": "JSON Social Media Search Engine"
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5",
+      "lessonCount": 2,
+      "lessonIds": [
+        "complete_search_implementation",
+        "next_steps"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "json_search_engine",
+      "projectTitle": "JSON Social Media Search Engine"
+    }
+  ],
+  "lessons": {
+    "project_background": {
+      "id": "project_background",
+      "sectionId": "proj_json_search",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Project Background",
+      "body": "<h3>Background</h3><p>You've joined the \"Search\" team of a popular social media company as a python developer.</p><p>This team implements the search module that lets the users search for <strong>users/pages</strong> with additional filters to narrow down the results.</p><p><strong>Users/Pages</strong> are the <strong>entities/account types</strong> available in this social media website. Personal accounts are <strong>users.</strong></p><p>For example: <br>They can type in \"<strong>David</strong>\" into the search box and click on search - they get all the <strong>entities</strong> that start with \"<strong>David</strong>\".</p><p>Search UI contains additional filters like <strong>location. </strong>User can type in a city name like \"<strong>Toronto</strong>\". Clicking on the search button would show all the <strong>entities</strong> that starts with name \"<strong>David</strong>\" from <strong>the city of Toronto</strong>.</p><h3>Task</h3><p>The data of all the entities are stored in <strong>JSON </strong>format in the backend.</p><blockquote><p>JSON stands for JavaScript Object Notation. This is a popular format for storing and exchanging data.</p></blockquote><p>The JSON querying service is broken and it always returns a JSON containing ALL the information of its entities.</p><p>Unfortunately, the team who were supposed to fix this were fired by a billionaire who recently bought this company.</p><p>Your task is to implement a new querying service in <strong>Python</strong> as an alternative.</p><p>Based on the search queries and filters received from the UI, you have to write python code that returns the correct values from the JSON file.</p><p>We'll use a step-by-step approach for completing this implementation. Let's go!</p><p>Example:</p><pre><code class=\"language-python\">import json\n\ndata = json.loads('{\"name\": \"Ada\", \"active\": true}')\nprint(data[\"name\"])  # Ada</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Project Background task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "When filtering JSON records against multiple query criteria (key=value pairs), when should a record be included?",
+          "options": [
+            "When it matches at least one key.",
+            "When it contains every requested key and all values match.",
+            "When the record has no extra keys.",
+            "Only when the JSON array has one item."
+          ],
+          "correctIndex": 1,
+          "explanation": "An AND-based multi-filter includes a record only when every filter key exists in the record with the expected value."
+        }
+      ],
+      "projectType": "series",
+      "projectGroupId": "json_search_engine",
+      "projectTitle": "JSON Social Media Search Engine",
+      "projectStep": 1,
+      "projectTotalSteps": 10
+    },
+    "what_is_json": {
+      "id": "what_is_json",
+      "sectionId": "proj_json_search",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "What is JSON?",
+      "body": "<p>JSON stands for JavaScript Object Notation. This is a popular format for storing and exchanging data.</p><p>Here's a sample JSON object</p><pre><code class=\"language-javascript\">{\n\t\"id\": 101,\n\t\"name\": \"Alfred Dines\",\n\t\"address\": \"Obere Str. 57\",\n\t\"city\": \"Atlanta\",\n\t\"country\": \"USA\"\n}</code></pre><p>The above JSON object contains 5 properties - <i>id, name, address, city, country. </i>These properties together form a meaningful representation of the object which is a data record of <i>Alfred Dines</i>.</p><p>In a JSON, everything included inside curly braces { } is a single object. Every property or object inside these braces belongs to the original object.</p><p>Array of objects are represented using square brackets [ ]. An example is given below:</p><pre><code class=\"language-javascript\">\"customers\": [\n{\n\t\"id\": 101,\n\t\"name\": \"Alfred Dines\",\n\t\"address\": \"Obere Str. 57\",\n\t\"city\": \"Atlanta\",\n\t\"country\": \"USA\"\n}, {\n\t\"id\": 101,\n\t\"name\": \"Boris Klassen\",\n\t\"address\": \"Obere Str. 57\",\n\t\"city\": \"Amsterdam\",\n\t\"country\": \"Netherlands\"\n}\n]</code></pre><p>In the above example, we have an array of objects called <strong>customers </strong>and there are 2 objects within it representing information about <i>Alfred Dines </i>and <i>Boris Klassen</i>.</p>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the What is JSON? task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "json_search_engine",
+      "projectTitle": "JSON Social Media Search Engine",
+      "projectStep": 2,
+      "projectTotalSteps": 10
+    },
+    "dealing_with_json_in_python": {
+      "id": "dealing_with_json_in_python",
+      "sectionId": "proj_json_search",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Dealing with JSON in Python",
+      "body": "<p>Let's learn how to deal with a JSON string in Python</p><p><strong>Python's built-in json </strong>package is required for dealing with json objects. Remember to import the <strong>json </strong>package to access its features.</p><pre><code class=\"language-python\">import json</code></pre><p>Python allows JSON strings to be converted as python dictionary object and vice versa. This allows us to process the data within the JSON efficiently in python.</p><p>Let's say you have a JSON string variable with you - <strong>name_json</strong>:</p><pre><code class=\"language-javascript\">name_json = '{ \"name\": \"David\" }'</code></pre><p>The variable <strong>name_json </strong>is just another <strong>str </strong>type variable. However, we can see that this is indeed in JSON format.</p><p>This means, this particular kind of string can be converted to a dictionary object in python.</p><p>This conversion can be done using the <strong>loads </strong>method in the <strong>json </strong>package. Here's how we can do that:</p><pre><code class=\"language-python\">dict_name_json = json.loads(name_json)</code></pre><p>You can convert ANY python dictionaries back into a JSON string as well - using the <strong>dumps </strong>method.</p><pre><code class=\"language-python\">name_json = json.dumps(dict_name_json)</code></pre>",
+      "task": "<p>Write a function <code>get_json()</code> that gets no input.</p><p>And returns the JSON dictionary object with the below information:</p><figure class=\"table\"><table><thead><tr><th>name</th><th>city</th><th>gender</th></tr></thead><tbody><tr><td>Aaron</td><td>Paris</td><td>Male</td></tr></tbody></table></figure>",
+      "hints": [
+        "Ensure that the import statement for json package is present",
+        "Call <strong>json.loads() </strong>and pass the JSON string as the parameter. <br>P.S. You may run into issues if you use single-quotes in the JSON property keys. <p>Use the sample JSON below as a guide:</p><pre><code class=\"language-python\">json_str = '{\"name\":\"Aaron\"}'</code></pre>"
+      ],
+      "starterCodes": {
+        "python": "def get_json():\n    json_str = '' # << Write JSON string here\n    # For Example: json_str = '{\"name\":\"Aaron\"}'\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import json\n\ndef get_json():\n    json_str = '{\"name\": \"Aaron\", \"city\": \"Paris\", \"gender\": \"Male\"}'\n    \n    return json.loads(json_str)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{'name': 'Aaron', 'city': 'Paris', 'gender': 'Male'}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_json())"
+          },
+          "description": "Returns the parsed dictionary with name Aaron, city Paris, and gender Male."
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "json_search_engine",
+      "projectTitle": "JSON Social Media Search Engine",
+      "projectStep": 3,
+      "projectTotalSteps": 10
+    },
+    "familiarizing_with_the_json": {
+      "id": "familiarizing_with_the_json",
+      "sectionId": "proj_json_search",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Familiarizing with the JSON",
+      "body": "<p>Review the JSON structure that stores all <strong>users</strong> and <strong>pages</strong> for this social platform.</p><p>Here's a JSON object representing an employee:</p><pre><code class=\"language-json\">{\n\t\"first_name\": \"Robert\",\n\t\"last_name\": \"Newell\",\n\t\"city\": \"Atlanta\",\n\t\"type\": \"user\",\n\t\"gender\": \"M\",\n\t\"country\": \"United States\",\n\t\"job\": \"Software Engineer\"\n}</code></pre><p>This is a single record in the database that represents the details of a <strong>user</strong>. Notice that the <strong>type </strong>is set as <strong>user.</strong></p><p>Now let's pick another kind of <strong>entity </strong>in our social media - <strong>a page.</strong></p><pre><code class=\"language-json\">{\n\t\"name\": \"Python Study Hub\",\n\t\"category\": \"Technology, Education &amp; Engineering\",\n\t\"city\": \"Trivandrum\",\n\t\"type\": \"page\",\n\t\"followers\": 1080,\n\t\"country\": \"India\",\n\t\"description\": \"Community page for Python developers practicing JSON and search filters\"\n}</code></pre><p>The final JSON you get from the social media backend service will be a list of records. Some of these will be <strong>user </strong>records, and some will be <strong>page </strong>records. A list of these JSON objects and assigned to a JSON array - <strong>results</strong>. Format will look like below:</p><pre><code class=\"language-json\">{\n\t\"results\": [\n\t\t{\n\t\t\t\"first_name\": \"Robert\",\n\t\t\t\"last_name\": \"Newell\",\n\t\t\t\"city\": \"Atlanta\",\n\t\t\t\"type\": \"user\",\n\t\t\t\"gender\": \"M\",\n\t\t\t\"country\": \"United States\",\n\t\t\t\"job\": \"Software Engineer\"\n\t\t}, {\n\t\t\t\"name\": \"Python Study Hub\",\n\t\t\t\"category\": \"Technology, Education &amp; Engineering\",\n\t\t\t\"city\": \"Trivandrum\",\n\t\t\t\"type\": \"page\",\n\t\t\t\"followers\": 1080,\n\t\t\t\"country\": \"India\",\n\t\t\t\"description\": \"Community page for Python developers practicing JSON and search filters\"\n\t\t}\n\t]\n}</code></pre><p>In some of the challenges in this course, you'll be seeing JSON objects in the above format.</p>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Familiarizing with the JSON task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "json_search_engine",
+      "projectTitle": "JSON Social Media Search Engine",
+      "projectStep": 4,
+      "projectTotalSteps": 10
+    },
+    "get_all_records": {
+      "id": "get_all_records",
+      "sectionId": "proj_json_search",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Get All Records",
+      "body": "<p>When the user doesn't type in anything in the search box and then click on the Search button, the result should display the entire set of records.</p><p>To display the entire list, we just need to return an array of JSON objects each following the below format:</p><pre><code class=\"language-javascript\">{\n\t\"full_name\": \"Robert Newell\",\n\t\"city\": \"Hawaii\",\n\t\"type\": \"user\"\n}</code></pre><p>There is ONE problem. The JSON object in our backend service follows this format:</p><pre><code class=\"language-javascript\">{\n\t\"first_name\": \"Robert\",\n\t\"last_name\": \"Newell\",\n\t\"city\": \"Hawaii\",\n\t\"type\": \"user\"\n}</code></pre><p>Notice how the <strong>first_name</strong> and <strong>last_name</strong> are kept separately? You need to merge this and construct a new JSON object matching the expected output format.</p>",
+      "task": "<p>Write a function <code>get_all_records</code> that gets,</p><ul><li><strong>full_json_str</strong> - string - the complete database records in JSON string format.</li></ul><p>And outputs mixed-dict, which is the entire set of records as a dictionary object.</p><hr><p><strong>Example 1:</strong></p><p>Input - <code>{\"results\": [{\"first_name\": \"Aaron\", \"last_name\": \"Taylor\", \"city\": \"Paris\", \"type\": \"user\"}]}</code></p><p>Expected Output - <code>{\"results\": [{\"full_name\": \"Aaron Taylor\", \"city\": \"Paris\", \"type\": \"user\"}]}</code></p><p>Explanation - Input contains a single record in the results JSON array. A new JSON object is constructed and assigned to the JSON array - <strong>results. </strong>Ultimately, a JSON object containing this <strong>results </strong>JSON array is returned.</p>",
+      "hints": [
+        "Make sure that the <strong>json </strong>package is imported with <code>import json</code>. Use <strong>json.loads</strong> to construct the dictionary from the json text in <strong>full_json_str</strong>.",
+        "Extract the <strong>python list </strong>against the <strong>results </strong>key from the extract dictionary.",
+        "Construct a new dictionary which will be the output. Construct a new JSON array to hold the transformed object. Iterate the extracted python list. For each object in the python list, construct a new JSON object as expected in the problem statement and add to the new JSON array. Add the JSON array to the new dictionary and return."
+      ],
+      "starterCodes": {
+        "python": "def get_all_records(full_json_str):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import json\ndef get_all_records(full_json_str):\n    full_json_obj = json.loads(full_json_str)\n\n    all_entities = full_json_obj['results']\n\n    result_dict = {}\n    results = list()\n    for entry in all_entities:\n        transformed_obj = dict()\n        transformed_obj['full_name'] = entry['first_name'] + \" \" + entry['last_name']\n        transformed_obj['city'] = entry['city']\n        transformed_obj['type'] = entry['type']\n        results.append(transformed_obj)\n\n    result_dict[\"results\"] = results\n    \n    return result_dict"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{'results': [{'full_name': 'Aaron Taylor', 'city': 'Paris', 'type': 'user'}, {'full_name': 'Maria Taylor', 'city': 'Paris', 'type': 'user'}]}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_all_records('{\"results\": [{\"first_name\": \"Aaron\", \"last_name\": \"Taylor\", \"city\": \"Paris\", \"type\": \"user\"}, {\"first_name\": \"Maria\", \"last_name\": \"Taylor\", \"city\": \"Paris\", \"type\": \"user\"}]}'))"
+          },
+          "description": "Merges first_name and last_name into full_name for two Paris users."
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{'results': []}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_all_records('{\"results\": []}'))"
+          },
+          "description": "Returns empty results list when input results array is empty."
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{'results': [{'full_name': 'Justin Taylor', 'city': 'New York', 'type': 'user'}, {'full_name': 'Marnus Kalamara', 'city': 'Johannesburg', 'type': 'user'}]}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_all_records('{\"results\": [{\"first_name\": \"Justin\", \"last_name\": \"Taylor\", \"city\": \"New York\", \"type\": \"user\", \"gender\": \"M\"}, {\"first_name\": \"Marnus\", \"last_name\": \"Kalamara\", \"city\": \"Johannesburg\", \"type\": \"user\", \"gender\": \"M\"}]}'))"
+          },
+          "description": "Transforms users from New York and Johannesburg while keeping only full_name, city, and type."
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{'results': []}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_all_records('{ \"results\": [] }'))"
+          },
+          "description": "Handles whitespace-padded JSON with an empty results array."
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "json_search_engine",
+      "projectTitle": "JSON Social Media Search Engine",
+      "projectStep": 5,
+      "projectTotalSteps": 10
+    },
+    "search_by_userpage": {
+      "id": "search_by_userpage",
+      "sectionId": "proj_json_search",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Search by User/Page",
+      "body": "<p>Now you're asked to implement search features one-by-one. As we've mentioned before, there are 2 kinds of entities/account types - <strong>user</strong> and <strong>page</strong>.</p><p>You need to add a new filter so that the search can be narrowed down to a particular entity.</p><p>For eg., a user might want to search for all the users in the system, then they select <strong>user </strong>in the <strong>entity</strong> dropdown filter and then click on <strong>Search</strong>.</p><p>You'll be receiving a JSON string containing entity records to your function.</p><p>JSON objects will follow the below format. <strong>type </strong>may be <strong>user </strong>or <strong>page</strong></p><p><strong>For eg., </strong>a user record will look like:</p><pre><code class=\"language-json\">{\n\t\"name\": \"Robert McNally\",\n\t\"city\": \"Hawaii\",\n\t\"type\": \"user\"\n}</code></pre><p>a <strong>page</strong> record will look like:</p><pre><code class=\"language-json\">{\n\t\"name\": \"Python Study Hub\",\n\t\"city\": \"Trivandrum\",\n\t\"type\": \"page\"\n}</code></pre><p>A bunch of these objects will be packaged in a JSON array called <strong>result.</strong></p><p>Please check the sample input in the challenge for input format.</p>",
+      "task": "<p>Write a function <code>searchby_entity</code> that gets,</p><ul><li><code>all_entities</code> - string-array - List of all entities from the JSON file in JSON string format</li><li><code>filter_entity</code> - string - Selected filter entity. Value could <strong>user</strong> or <strong>page</strong> or <strong>group</strong></li></ul><p>And outputs <strong>a python list</strong>, which is the <strong>all_entities</strong> list filtered by the <strong>filter_entity</strong>.</p><hr><blockquote><p>Please note that <strong>all_entities</strong> is a JSON string. String is a JSON object which <strong>you'll need to convert to a dictionary object</strong>.</p></blockquote><p><strong>Example:</strong></p><p>Input - <code>all_entities =&nbsp;</code></p><pre><code class=\"language-json\">{\"result\": [{\n\t\"name\": \"Robert McNally\",\n\t\"city\": \"Hawaii\",\n\t\"type\": \"user\"\n}, {\n\t\"name\": \"Python Study Hub\",\n\t\"city\": \"Trivandrum\",\n\t\"type\": \"page\"\n}, {\n\t\"name\": \"learnnishkaam\",\n\t\"city\": \"Haifa\",\n\t\"type\": \"page\"\n}]}</code></pre><p><code>filter_entity =&nbsp;page&nbsp;</code></p><p>Expected Output - <strong>Below list </strong></p><pre><code class=\"language-json\">[{\n\t\"name\": \"Python Study Hub\",\n\t\"city\": \"Trivandrum\",\n\t\"type\": \"page\"\n}, {\n\t\"name\": \"learnnishkaam\",\n\t\"city\": \"Haifa\",\n\t\"type\": \"page\"\n}]</code></pre><p>Explanation - The dictionary object with <strong>type=\"user\" </strong>was removed from the <strong>all_entities </strong>list.</p>",
+      "hints": [
+        "Make sure that the <strong>json </strong>package is imported with <code>import json</code>. Use <strong>json.loads</strong> to construct the dictionary from the json text in <strong>all_entities</strong>.",
+        "Extract the <strong>python list </strong>against the <strong>results </strong>key from the extract dictionary.",
+        "Construct the python list that will be returned. Now we need to add the proper items from dictionary constructed using <strong>all_entities.</strong>. Iterate the python list created from <strong>all_entities</strong>. For each dictionary object in the list, check if the type property is <strong>user</strong>. If it is, append that item to the python list. Return the python list."
+      ],
+      "starterCodes": {
+        "python": "def searchby_entity(all_entities, filter_entity):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import json\n\ndef searchby_entity(all_entities, filter_entity):\n    results = list()\n    \n    response = json.loads(all_entities)\n    entities = response['result']\n    \n    for record in entities:\n        if filter_entity == record['type']:\n            results.append(record)\n\n    return results"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[{'name': 'Python Study Hub', 'city': 'Trivandrum', 'type': 'page'}, {'name': 'learnnishkaam', 'city': 'Haifa', 'type': 'page'}]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(searchby_entity('{\"result\": [{\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\"}, {\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\"}, {\"name\": \"learnnishkaam\", \"city\": \"Haifa\", \"type\": \"page\"}]}', 'page'))"
+          },
+          "description": "Returns only 'page' entities from a mixed dataset."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[{'name': 'Robert McNally', 'city': 'Hawaii', 'type': 'user'}]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(searchby_entity('{\"result\": [{\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\"}, {\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\"}, {\"name\": \"learnnishkaam\", \"city\": \"Haifa\", \"type\": \"page\"}]}', 'user'))"
+          },
+          "description": "Returns only 'user' entities from a mixed dataset."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(searchby_entity('{\"result\": [{\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\"}, {\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\"}, {\"name\": \"learnnishkaam\", \"city\": \"Haifa\", \"type\": \"page\"}]}', 'group'))"
+          },
+          "description": "Returns empty list when no 'group' entities exist."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(searchby_entity('{\"result\": []}', 'user'))"
+          },
+          "description": "Returns empty list when the JSON result array is empty."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[{'name': 'Robert McNally', 'city': 'Michigan', 'type': 'user'}, {'name': 'Maria Taylor', 'city': 'New York', 'type': 'user'}]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(searchby_entity('{\"result\": [{\"name\": \"Robert McNally\", \"city\": \"Michigan\", \"type\": \"user\"}, {\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\"}, {\"name\": \"Maria Taylor\", \"city\": \"New York\", \"type\": \"user\"}]}', 'user'))"
+          },
+          "description": "Filters multiple users from Michigan and New York out of mixed entities."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[{'name': 'Programmers are not Humans', 'city': 'Frankfurt', 'type': 'page'}, {'name': 'Film Booth', 'city': 'Birmingham', 'type': 'page'}, {'name': 'learnnishkaam', 'city': 'Haifa', 'type': 'page'}]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(searchby_entity('{\"result\": [{\"name\": \"Programmers are not Humans\", \"city\": \"Frankfurt\", \"type\": \"page\"}, {\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\"}, {\"name\": \"Film Booth\", \"city\": \"Birmingham\", \"type\": \"page\"}, {\"name\": \"learnnishkaam\", \"city\": \"Haifa\", \"type\": \"page\"}]}', 'page'))"
+          },
+          "description": "Filters all three page records while excluding user records."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(searchby_entity('{\"result\": [{\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\"}]}', 'user'))"
+          },
+          "description": "Returns empty list when searching for users in a pages-only dataset."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(searchby_entity('{\"result\": [{\"name\": \"Programmers are not Humans\", \"city\": \"Frankfurt\", \"type\": \"page\"}, {\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\"}, {\"name\": \"Film Booth\", \"city\": \"Birmingham\", \"type\": \"page\"}, {\"name\": \"learnnishkaam\", \"city\": \"Haifa\", \"type\": \"page\"}]}', 'group'))"
+          },
+          "description": "Returns empty list when searching for nonexistent 'group' entity type."
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "json_search_engine",
+      "projectTitle": "JSON Social Media Search Engine",
+      "projectStep": 6,
+      "projectTotalSteps": 10
+    },
+    "python_strings": {
+      "id": "python_strings",
+      "sectionId": "proj_json_search",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Python Strings",
+      "body": "<p>Before we move on to our next task, we need to learn about Python Strings. It is presumed that you understand this from the python fundamentals course. Here is a quick review.</p><p>Python strings are basically arrays of characters.</p><pre><code class=\"language-python\">print(\"Hello world\")</code></pre><p>For example, the above code prints a string <strong>Hello world</strong> on to our standard output.</p><p>It is enclosed with double-quotes. However, we can use single-quotes as well, like the below example which returns the same output:</p><pre><code class=\"language-python\">print('Hello world')</code></pre><p>Having to deal with strings is very common in the real world.</p><p>There are a ton of methods that can be used to analyze and manipulate strings.</p><h3>Common string use cases</h3><p>Here are some common use cases and comments alongside each line of code</p><pre><code class=\"language-python\">s = \"I LOVE Python strings\" # assigns the string literal to the variable 's'\nprint(s) # prints to the standard output: I LOVE Python strings\n\nprint(len(s)) # prints the length of the string. =&gt; 21\n\n# Strings are arrays, so characters can be accessed using index\n\nprint(s[0]) # prints the value - I index starts from 0\nprint(s[-1]) # prints the value - s (s[-1] = last character of the string, s[-2] = second last character)\n\n# You can slice a string from index i to index j-1 using s[i:j]\n\nprint(s[0:4]) # prints the value - I LO (Slices the string from position 0 to position 4 (not including position 4). \n# Remember that space is also a character\nprint(s[2:6])  # prints the value - LOVE (Slicing from position 2 to position 6 - not including position 6)\n\n# Concatenation\na = \"Hello\"\nb = \"World\"\ns = a + b # this concatenates string a and string b and creates a new string s = \"Hello World\"</code></pre><h4>Splitting strings</h4><p>The split() method splits the original string into a list of substrings. This takes in a separator character as parameter.</p><p>Whenever this separator or the end of string is found, a substring up to that point is sliced and added to the resulting list of strings.</p><pre><code class=\"language-python\">s = \"apple,orange,mango\"\nfruits = s.split(\",\") # Constructs a list of substrings (fruits) from the original string s \nprint(fruits) # Prints the list to the standard output: [\"apple\", \"orange\", \"mango\"]</code></pre><h4>Formatting strings</h4><p>Python has a <strong>format() </strong>method that's very useful when constructing dynamic strings.</p><pre><code class=\"language-python\"># This is pretty easy. In this example we want to print the following:\n# Employee Name: Rodrick. Employee Id: 51. \n# However the values \"Rodrick\" and \"51\" could change.\n\n# Step 1: Make sure you have the dynamic values ready. \nname = \"Rodrick\"\nemp_id = 51 # note that the dynamic values doesn't necessarily have to be strings\n\n# Step 2: Define the static string with placeholders on the dynamic parts as {}\ns = \"Employee Name: {}. Employee Id: {}.\"\n\n# Step 3: Apply the format function\nprint(s.format(name, emp_id))</code></pre><p>This is not an exhaustive list of abilities of Python strings.</p><p>Take the python fundamentals course to learn python strings in depth.</p>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Python Strings task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "json_search_engine",
+      "projectTitle": "JSON Social Media Search Engine",
+      "projectStep": 7,
+      "projectTotalSteps": 10
+    },
+    "search_filters_integration": {
+      "id": "search_filters_integration",
+      "sectionId": "proj_json_search",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Search filters Integration",
+      "body": "<p>Your task for the day is to integrate the search UI and the backend.</p><p>User can type their search key along with several filters in the UI. This is sent to the backend system (your python code) in a string format.</p><p>Here's a sample format:</p><pre><code class=\"language-javascript\">\"key=David&amp;type=user&amp;city=Paris\"</code></pre><p>The above string is sent to the backend system when user types in \"David\" in the search input. Then selects the following filters - <strong>entity </strong>as <strong>user </strong>and <strong>city </strong>as <strong>Paris.</strong></p><p>This format is a string with key=value pairs separated by <strong>&amp; </strong>character. Keys and values <i>could be anything.</i></p><p>For better understanding, let's try another possible example:</p><pre><code class=\"language-javascript\">\"key=Alex&amp;gender=F&amp;job=Engineer\"</code></pre><p>This search string indicates that the user searched for <strong>Alex </strong>in the input and then selected the filters: <strong>Female</strong> for <strong>gender</strong> and <strong>job</strong> as <strong>Engineer</strong>.</p><p>Your company is implementing several more filters.</p><p>Because of that, you need to convert the query string you receive into a python dictionary object for further processing. Query string can contains any possible key/value.</p>",
+      "task": "<p>Write a function <code>get_search_filters(filter_str)</code> that parses a query string into a dictionary.</p><ul><li><code>filter_str</code> (string): Key-value pairs formatted as <code>key1=value1&amp;key2=value2&amp;key3=value3</code>.</li></ul><p>Return a dictionary matching <code>{\"key1\": \"value1\", \"key2\": \"value2\", \"key3\": \"value3\"}</code>.</p><p>Note 1: <code>filter_str</code> can hold any number of key-value pairs. Include all of them in the returned dictionary.</p><p>Note 2: <code>filter_str</code> can be an empty string. Return <code>{}</code> in that case.</p><hr><p><strong>Example:</strong></p><p>Input: <code>\"key=David&amp;type=user&amp;city=Paris\"</code>.</p><p>Expected Output: <code>{'key': 'David', 'type': 'user', 'city': 'Paris'}</code>.</p><p>Explanation: Each key-value pair in <code>filter_str</code> becomes an entry in the returned dictionary.</p>",
+      "hints": [
+        "Split the filter_str with the character '<strong>&amp;' </strong>to get the key-value pairs in the format \"<strong>key=value\"</strong>.",
+        "Create a dictionary that will be the output. For each key-value pairs, split the immediate key-value pairs with the character '<strong>='. </strong>This will give you an array of 2 elements. <strong>0-th</strong> element is the <strong>key</strong>. <strong>1st</strong> element is the <strong>value</strong>. Append this key and value to the output dictionary and return."
+      ],
+      "starterCodes": {
+        "python": "def get_search_filters(filter_str):\n    # write code here"
+      },
+      "solutionCodes": {
+        "python": "def get_search_filters(filter_str):\n    # write code here\n    filters = filter_str.split(\"&\")\n    \n    result = dict()\n    for key_value in filters:\n        if len(key_value) != 0:\n            key_value_split = key_value.split(\"=\")\n            result[key_value_split[0]] = key_value_split[1]\n    \n    return result"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{'key': 'David', 'type': 'user', 'city': 'Paris'}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_search_filters('key=David&type=user&city=Paris'))"
+          },
+          "description": "Parses three query parameters into a dictionary."
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{'key': '', 'type': 'user'}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_search_filters('key=&type=user'))"
+          },
+          "description": "Preserves an empty value when key has no text after '='."
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{'gender': 'M', 'type': 'user', 'handle': 'agent47', 'verified': 'true'}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_search_filters('gender=M&type=user&handle=agent47&verified=true'))"
+          },
+          "description": "Parses four arbitrary filter keys and values."
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_search_filters(''))"
+          },
+          "description": "Returns an empty dictionary for an empty filter string."
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "json_search_engine",
+      "projectTitle": "JSON Social Media Search Engine",
+      "projectStep": 8,
+      "projectTotalSteps": 10
+    },
+    "complete_search_implementation": {
+      "id": "complete_search_implementation",
+      "sectionId": "proj_json_search",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Complete Search Implementation",
+      "body": "<p>Complete the search module by combining filter parsing with JSON record filtering.</p><p>Parse the query string into a dictionary, load the JSON records with <code>json.loads()</code>, and keep only records that match every filter pair:</p><pre><code class=\"language-python\">import json\n\nrecord = {\"name\": \"Ada\", \"type\": \"user\", \"city\": \"Paris\"}\nfilters = {\"type\": \"user\", \"city\": \"Paris\"}\nmatches = all(record.get(k) == v for k, v in filters.items())\nprint(matches)  # True</code></pre>",
+      "task": "<p>Write a function <code>search(filter_query, full_json)</code> that filters JSON records using a query string.</p><ul><li><code>filter_query</code> (string): Key-value pairs separated by <code>&amp;</code> (for example: <code>type=user&amp;city=Hawaii</code>).</li><li><code>full_json</code> (string): Complete JSON string containing a <code>\"result\"</code> list of records.</li></ul><p>Return a Python list containing every record that matches all criteria in <code>filter_query</code>.</p><hr><p><strong>Example:</strong></p><p>Input:</p><pre><code class=\"language-python\">filter_query = \"type=user\"\nfull_json = '{\"result\": [{\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"M\"}, {\"name\": \"Elizabeth Minelli\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"F\"}, {\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\"}, {\"name\": \"learnnishkaam\", \"city\": \"Haifa\", \"type\": \"page\"}]}'</code></pre><p>Expected Output: <code>[{'name': 'Robert McNally', 'city': 'Hawaii', 'type': 'user', 'gender': 'M'}, {'name': 'Elizabeth Minelli', 'city': 'Hawaii', 'type': 'user', 'gender': 'F'}]</code>.</p><p>Explanation: Only records with <code>type == \"user\"</code> match the filter.</p>",
+      "hints": [
+        "Make sure that the <strong>json </strong>package is imported with <code>import json</code>. Use <strong>json.loads</strong> to construct the dictionary from the json text in <strong>full_json - full_json_dict</strong>. Convert<strong></strong>the <strong>filter_query </strong>string to a python dictionary object - <strong>filter_query_dict</strong>. Extract the <strong>result </strong>list - <strong>entities </strong>from the <strong>full_json_dict</strong>.",
+        "Iterate through the <strong>entities </strong>list. For each object in the list, iterate the <strong>filter_query_dict.items()</strong>. An object can be added to the output list <strong>only </strong>if it satisfies <strong>all the </strong>filter query criterions. How will you implement this?",
+        "Try using a <strong>Boolean flag</strong> to ensure that the criteria was successful for <strong>all</strong> inner loop iterations. Based on this <strong>Boolean flag</strong>, add the dictionary object to the output list."
+      ],
+      "starterCodes": {
+        "python": "def search(filter_query, full_json):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import json\n\ndef get_search_filters(filter_query):\n    filters = filter_query.split(\"&\")\n    \n    filter_dict = dict()\n    for key_value in filters:\n        if len(key_value) != 0:\n            key_value_split = key_value.split(\"=\")\n            filter_dict[key_value_split[0]] = key_value_split[1]\n    \n    return filter_dict\n\ndef search(filter_query, full_json):\n    results = list()\n    \n    filter_dict = get_search_filters(filter_query)\n\n    response = json.loads(full_json)\n    entities = response['result']\n    \n    for record in entities:\n        add_to_result = True\n        for key, value in filter_dict.items():\n            if key not in record.keys() or record[key] != value:\n                add_to_result = False\n\n        if add_to_result:\n            results.append(record)\n    \n    return results"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[{'name': 'Robert McNally', 'city': 'Hawaii', 'type': 'user', 'gender': 'M'}, {'name': 'Elizabeth Minelli', 'city': 'Hawaii', 'type': 'user', 'gender': 'F'}]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(search('type=user', '{\"result\": [{\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"M\"}, {\"name\": \"Elizabeth Minelli\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"F\"}, {\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\"}, {\"name\": \"learnnishkaam\", \"city\": \"Haifa\", \"type\": \"page\"}]}'))"
+          },
+          "description": "Filters all user entities across the dataset."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[{'name': 'learnnishkaam', 'city': 'Haifa', 'type': 'page'}]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(search('type=page&city=Haifa', '{\"result\": [{\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"M\"}, {\"name\": \"Elizabeth Minelli\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"F\"}, {\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\"}, {\"name\": \"learnnishkaam\", \"city\": \"Haifa\", \"type\": \"page\"}]}'))"
+          },
+          "description": "Filters pages matching both type=page and city=Haifa."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[{'name': 'Python Study Hub', 'city': 'Trivandrum', 'type': 'page'}, {'name': 'learnnishkaam', 'city': 'Haifa', 'type': 'page'}]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(search('type=page', '{\"result\": [{\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"M\"}, {\"name\": \"Elizabeth Minelli\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"F\"}, {\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\"}, {\"name\": \"learnnishkaam\", \"city\": \"Haifa\", \"type\": \"page\"}]}'))"
+          },
+          "description": "Returns all page entities."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[{'name': 'Robert McNally', 'city': 'Hawaii', 'type': 'user', 'gender': 'M'}]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(search('type=user&gender=M', '{\"result\": [{\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"M\"}, {\"name\": \"Elizabeth Minelli\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"F\"}, {\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\"}, {\"name\": \"learnnishkaam\", \"city\": \"Haifa\", \"type\": \"page\"}]}'))"
+          },
+          "description": "Filters male user entities using two criteria."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[{'name': 'Elizabeth Minelli', 'city': 'New York', 'type': 'user', 'gender': 'F'}]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(search('type=user&city=New York', '{\"result\": [{\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"M\"}, {\"name\": \"Elizabeth Minelli\", \"city\": \"New York\", \"type\": \"user\", \"gender\": \"F\"}, {\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\"}, {\"name\": \"learnnishkaam\", \"city\": \"Haifa\", \"type\": \"page\"}]}'))"
+          },
+          "description": "Filters users located in New York."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[{'name': 'Elizabeth Minelli', 'city': 'New York', 'type': 'user', 'gender': 'F', 'verified': 'true'}]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(search('type=user&verified=true', '{\"result\": [{\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"M\"}, {\"name\": \"Elizabeth Minelli\", \"city\": \"New York\", \"type\": \"user\", \"gender\": \"F\", \"verified\": \"true\"}, {\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\"}, {\"name\": \"learnnishkaam\", \"city\": \"Haifa\", \"type\": \"page\"}]}'))"
+          },
+          "description": "Filters verified users, ignoring records missing the verified key."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(search('type=user&city=Tokyo', '{\"result\": [{\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"M\"}, {\"name\": \"Elizabeth Minelli\", \"city\": \"New York\", \"type\": \"user\", \"gender\": \"F\", \"verified\": \"true\"}, {\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\"}, {\"name\": \"learnnishkaam\", \"city\": \"Haifa\", \"type\": \"page\"}]}'))"
+          },
+          "description": "Returns empty list when no record satisfies all filters."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[{'name': 'Robert McNally', 'city': 'Hawaii', 'type': 'user', 'gender': 'M'}, {'name': 'Elizabeth Minelli', 'city': 'New York', 'type': 'user', 'gender': 'F', 'verified': 'true'}, {'name': 'Python Study Hub', 'city': 'Trivandrum', 'type': 'page'}, {'name': 'learnnishkaam', 'city': 'Haifa', 'type': 'page'}]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(search('', '{\"result\": [{\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"M\"}, {\"name\": \"Elizabeth Minelli\", \"city\": \"New York\", \"type\": \"user\", \"gender\": \"F\", \"verified\": \"true\"}, {\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\"}, {\"name\": \"learnnishkaam\", \"city\": \"Haifa\", \"type\": \"page\"}]}'))"
+          },
+          "description": "Returns all records when filter_query is empty."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[{'name': 'Python Study Hub', 'city': 'Trivandrum', 'type': 'page', 'videohub': 'true'}, {'name': 'learnnishkaam', 'city': 'Haifa', 'type': 'page', 'videohub': 'true', 'verified': 'true'}]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(search('type=page&videohub=true', '{\"result\": [{\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"M\"}, {\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\", \"videohub\": \"true\"}, {\"name\": \"learnnishkaam\", \"city\": \"Haifa\", \"type\": \"page\", \"videohub\": \"true\", \"verified\": \"true\"}]}'))"
+          },
+          "description": "Filters pages that include videohub=true."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[{'name': 'Virat Kohli', 'city': 'Mumbai', 'type': 'user', 'gender': 'M', 'verified': 'true'}, {'name': 'Tapsee Pannu', 'city': 'Pune', 'type': 'user', 'gender': 'F', 'verified': 'true'}]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(search('type=user&verified=true', '{\"result\": [{\"name\": \"Virat Kohli\", \"city\": \"Mumbai\", \"type\": \"user\", \"gender\": \"M\", \"verified\": \"true\"}, {\"name\": \"Tapsee Pannu\", \"city\": \"Pune\", \"type\": \"user\", \"gender\": \"F\", \"verified\": \"true\"}, {\"name\": \"Python Study Hub\", \"city\": \"Trivandrum\", \"type\": \"page\", \"verified\": \"true\"}, {\"name\": \"Robert McNally\", \"city\": \"Hawaii\", \"type\": \"user\", \"gender\": \"M\"}]}'))"
+          },
+          "description": "Filters verified users while excluding verified pages and unverified users."
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "json_search_engine",
+      "projectTitle": "JSON Social Media Search Engine",
+      "projectStep": 9,
+      "projectTotalSteps": 10
+    },
+    "next_steps": {
+      "id": "next_steps",
+      "sectionId": "proj_json_search",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Next steps",
+      "body": "<h3>Project Complete</h3><p>You have finished implementing the JSON search and filter module.</p><h3>Next Steps</h3><p>You can extend this project locally:</p><ul><li>Load records from a local JSON file instead of an inline string.</li><li>Build a search UI with HTML and JavaScript.</li><li>Expose a REST search endpoint using Flask or FastAPI.</li><li>Replace the JSON file with a SQLite database and add endpoints for creating new users.</li></ul><p>Example:</p><pre><code class=\"language-python\">import json\n\ndata = json.loads('{\"name\": \"Ada\", \"active\": true}')\nprint(data[\"name\"])  # Ada</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Next steps task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "json_search_engine",
+      "projectTitle": "JSON Social Media Search Engine",
+      "projectStep": 10,
+      "projectTotalSteps": 10
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "id": "py_typing_dataclasses",
+  "title": "Type Hints & Dataclasses",
+  "description": "Annotate functions and collections with modern Python type hints and model structured data with dataclasses.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1: Type Annotations",
+      "lessonCount": 2,
+      "lessonIds": [
+        "function_type_hints",
+        "union_and_optional_types"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2: Structured Data Models",
+      "lessonCount": 2,
+      "lessonIds": [
+        "dataclasses_basics",
+        "frozen_dataclasses_and_protocol"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3: Capstone Project",
+      "lessonCount": 1,
+      "lessonIds": [
+        "capstone_typed_release_registry"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "function_type_hints": {
+      "id": "function_type_hints",
+      "sectionId": "py_typing_dataclasses",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1: Type Annotations",
+      "title": "Function Type Annotations",
+      "body": "<p><strong>Type hints</strong> declare the expected type for each parameter and the return value of a function. Place <code>: type</code> after a parameter name (before any <code>= default</code>) and add <code>-&gt; return_type</code> before the colon.</p><pre><code class=\"language-python\">def greet(name: str, times: int = 1) -&gt; str:\n    return (\"Hello, \" + name + \"! \") * times\n\nprint(greet(\"Ada\", 2).strip())</code></pre><p>Python does not block mismatched types at runtime. Instead, editors and static checkers like mypy or pyright inspect your annotations and catch type bugs before the code runs.</p>",
+      "task": "<p>Write a typed function <code>format_price(amount: float, currency: str = \"USD\") -&gt; str</code> that returns <code>f\"{currency} {amount:.2f}\"</code>. Print <code>format_price(19.5)</code> and <code>format_price(9.99, \"EUR\")</code>.</p>",
+      "hints": [
+        "Add <code>: float</code>, <code>: str = \"USD\"</code>, and <code>-&gt; str</code> to the function signature.",
+        "Format the float to two decimal places with <code>{amount:.2f}</code>."
+      ],
+      "starterCodes": {
+        "python": "def format_price(amount, currency=\"USD\"):\n    pass\n\nprint(format_price(19.5))\nprint(format_price(9.99, \"EUR\"))\n"
+      },
+      "solutionCodes": {
+        "python": "def format_price(amount: float, currency: str = \"USD\") -> str:\n    return f\"{currency} {amount:.2f}\"\n\nprint(format_price(19.5))\nprint(format_price(9.99, \"EUR\"))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "USD 19.50\nEUR 9.99\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Formats amounts with default and explicit currency codes"
+        }
+      ],
+      "questions": []
+    },
+    "union_and_optional_types": {
+      "id": "union_and_optional_types",
+      "sectionId": "py_typing_dataclasses",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1: Type Annotations",
+      "title": "Optional & Union Types (| None)",
+      "body": "<p>In modern Python (3.10+), write union types with the pipe operator <code>|</code>, such as <code>str | None</code> for a value that may be missing.</p><p>Always narrow <code>None</code> explicitly with <code>if value is None:</code> before calling methods on the value.</p><pre><code class=\"language-python\">def find_user(users: dict[int, str], user_id: int) -&gt; str | None:\n    return users.get(user_id)\n\nname = find_user({1: \"Maya\"}, 2)\nprint(name if name is not None else \"Guest\")</code></pre>",
+      "task": "<p>Write <code>parse_port(raw: str | None, default: int = 8000) -&gt; int</code>. Return <code>default</code> when <code>raw is None</code>; otherwise return <code>int(raw)</code>. Print <code>parse_port(\"3000\")</code> and <code>parse_port(None)</code>.</p>",
+      "hints": [
+        "Annotate <code>raw</code> as <code>str | None</code> and the return type as <code>int</code>.",
+        "Check <code>if raw is None: return default</code> before calling <code>int(raw)</code>."
+      ],
+      "starterCodes": {
+        "python": "def parse_port(raw: str | None, default: int = 8000) -> int:\n    pass\n\nprint(parse_port(\"3000\"))\nprint(parse_port(None))\n"
+      },
+      "solutionCodes": {
+        "python": "def parse_port(raw: str | None, default: int = 8000) -> int:\n    if raw is None:\n        return default\n    return int(raw)\n\nprint(parse_port(\"3000\"))\nprint(parse_port(None))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "3000\n8000\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Parses string port or falls back to default when None"
+        }
+      ],
+      "questions": []
+    },
+    "dataclasses_basics": {
+      "id": "dataclasses_basics",
+      "sectionId": "py_typing_dataclasses",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: Structured Data Models",
+      "title": "Structured Models with @dataclass",
+      "body": "<p>The <code>@dataclass</code> decorator generates <code>__init__</code>, <code>__repr__</code>, and <code>__eq__</code> automatically from typed class fields.</p><p>Use <code>field(default_factory=list)</code> for mutable defaults so instances do not share the same list.</p><pre><code class=\"language-python\">from dataclasses import dataclass, field\n\n@dataclass\nclass Task:\n    title: str\n    done: bool = False\n    tags: list[str] = field(default_factory=list)\n\nt = Task(\"Write tests\")\nprint(t)</code></pre>",
+      "task": "<p>Define a <code>@dataclass</code> named <code>Book</code> with fields <code>title: str</code>, <code>pages: int</code>, and <code>available: bool = True</code>. Create <code>Book(\"Clean Python\", 240)</code> and print its title and availability in the format <code>Clean Python (240p) - available=True</code>.</p>",
+      "hints": [
+        "Import <code>dataclass</code> from <code>dataclasses</code> and decorate <code>class Book:</code>.",
+        "Declare typed fields <code>title: str</code>, <code>pages: int</code>, and <code>available: bool = True</code>."
+      ],
+      "starterCodes": {
+        "python": "from dataclasses import dataclass\n\n# Define Book dataclass here\n"
+      },
+      "solutionCodes": {
+        "python": "from dataclasses import dataclass\n\n@dataclass\nclass Book:\n    title: str\n    pages: int\n    available: bool = True\n\nb = Book(\"Clean Python\", 240)\nprint(f\"{b.title} ({b.pages}p) - available={b.available}\")\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Clean Python (240p) - available=True\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Creates Book dataclass instance with default available=True"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should mutable defaults in a @dataclass use field(default_factory=list) instead of []?",
+          "options": [
+            "Python raises a ValueError for mutable defaults in dataclasses because sharing one list across instances causes bugs.",
+            "Lists cannot be stored inside dataclasses.",
+            "default_factory converts lists into tuples.",
+            "It makes the field read-only."
+          ],
+          "correctIndex": 0,
+          "explanation": "Dataclasses reject bare mutable defaults like [] with a ValueError; default_factory creates a fresh list per instance."
+        }
+      ]
+    },
+    "frozen_dataclasses_and_protocol": {
+      "id": "frozen_dataclasses_and_protocol",
+      "sectionId": "py_typing_dataclasses",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: Structured Data Models",
+      "title": "Immutable Dataclasses & Structural Typing",
+      "body": "<p>Pass <code>frozen=True</code> to <code>@dataclass(frozen=True)</code> to make instances immutable. Attempting to reassign a field raises a <code>FrozenInstanceError</code>, and Python automatically generates <code>__hash__</code> so instances work as dictionary keys or <code>set</code> elements.</p><pre><code class=\"language-python\">from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Point:\n    x: int\n    y: int\n\nvisited = {Point(0, 0), Point(1, 2), Point(0, 0)}\nprint(len(visited))  # 2</code></pre><p>Pair immutable dataclasses with <code>typing.Protocol</code> when you want structural typing. Any class that defines the expected attributes or methods satisfies a <code>Protocol</code> without explicit inheritance.</p>",
+      "task": "<p>Create a frozen dataclass <code>Coord(x: int, y: int)</code>. Store <code>[Coord(1, 2), Coord(3, 4), Coord(1, 2)]</code> in a <code>set</code> and print the number of unique coordinates.</p>",
+      "hints": [
+        "Decorate <code>class Coord:</code> with <code>@dataclass(frozen=True)</code> so instances are hashable.",
+        "Pass the list of <code>Coord</code> objects to <code>set(...)</code> and print <code>len(...)</code>."
+      ],
+      "starterCodes": {
+        "python": "from dataclasses import dataclass\n\n# Define frozen Coord dataclass and deduplicate in a set\n"
+      },
+      "solutionCodes": {
+        "python": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Coord:\n    x: int\n    y: int\n\nunique = {Coord(1, 2), Coord(3, 4), Coord(1, 2)}\nprint(len(unique))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Deduplicates equal frozen Coord instances inside a set"
+        }
+      ],
+      "questions": []
+    },
+    "capstone_typed_release_registry": {
+      "id": "capstone_typed_release_registry",
+      "sectionId": "py_typing_dataclasses",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Capstone Project",
+      "title": "Typed Release Registry",
+      "body": "<p>Frozen dataclasses with explicit type annotations keep data models immutable and self-documenting. Use <code>@dataclass(frozen=True)</code> and union types (<code>ReleaseNote | None</code>) to model software releases.</p><pre><code class=\"language-python\">from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass ReleaseNote:\n    version: str\n    changes: tuple[str, ...]\n    prerelease: bool = False</code></pre>",
+      "task": "<p>Build a typed release registry:</p><ol><li>Define a frozen dataclass <code>ReleaseNote</code> with fields <code>version: str</code>, <code>changes: tuple[str, ...]</code>, and <code>prerelease: bool = False</code>.</li><li>Write <code>latest_stable(releases: list[ReleaseNote]) -&gt; ReleaseNote | None</code> returning the last item where <code>prerelease</code> is <code>False</code> (or <code>None</code> if none exist).</li><li>Create the 3 releases in the starter comment, call <code>latest_stable(releases)</code>, and print <code>Stable: &lt;version&gt; (&lt;len&gt; changes)</code> followed by each change prefixed with <code>- </code>.</li></ol>",
+      "hints": [
+        "Iterate with <code>for rel in reversed(releases):</code> to return the last stable release cleanly.",
+        "Check <code>if stable is not None:</code> before accessing <code>stable.version</code>."
+      ],
+      "starterCodes": {
+        "python": "from dataclasses import dataclass\n\n# Define ReleaseNote(frozen=True) and latest_stable().\n# Releases:\n# 1) version='1.0.0', changes=('Initial studio',)\n# 2) version='1.1.0', changes=('Added Ruff formatter', 'Added module overview')\n# 3) version='1.2.0-beta', changes=('Experimental worker',), prerelease=True\n"
+      },
+      "solutionCodes": {
+        "python": "from dataclasses import dataclass\n\n\n@dataclass(frozen=True)\nclass ReleaseNote:\n    version: str\n    changes: tuple[str, ...]\n    prerelease: bool = False\n\n\ndef latest_stable(releases: list[ReleaseNote]) -> ReleaseNote | None:\n    for rel in reversed(releases):\n        if not rel.prerelease:\n            return rel\n    return None\n\n\nreleases = [\n    ReleaseNote(\"1.0.0\", (\"Initial studio\",)),\n    ReleaseNote(\"1.1.0\", (\"Added Ruff formatter\", \"Added module overview\")),\n    ReleaseNote(\"1.2.0-beta\", (\"Experimental worker\",), prerelease=True),\n]\n\nstable = latest_stable(releases)\nif stable is not None:\n    print(f\"Stable: {stable.version} ({len(stable.changes)} changes)\")\n    for item in stable.changes:\n        print(f\"- {item}\")\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "U3RhYmxlOiAxLjEuMCAoMiBjaGFuZ2VzKQotIEFkZGVkIFJ1ZmYgZm9ybWF0dGVyCi0gQWRkZWQgbW9kdWxlIG92ZXJ2aWV3Cg==",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Uses a frozen typed dataclass and union return type to select and print the latest stable release."
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "Typed Release Registry"
+    }
+  }
+}

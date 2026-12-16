@@ -1,0 +1,53 @@
+{
+  "brand": "PyLove",
+  "tagline": "Learn Python with joy, zero friction, 100% offline",
+  "brief": "An offline-capable, keyboard-first interactive Python learning studio (part of learnnishkaam) pairing a warm storybook Fiction visual language with rigorous Python engineering.",
+  "adjectives": [
+    "warm",
+    "playful",
+    "confident",
+    "craft-first",
+    "approachable"
+  ],
+  "criteria": "Success: unmistakable heart + python read in one glance, survives 16 px favicons and Tauri desktop icons, works in one colour, harmonizes with PyLove's warm cream and Python Blue palette.",
+  "industry": "software",
+  "mockups": [
+    "app-icon",
+    "website",
+    "readme",
+    "terminal",
+    "favicon-tab",
+    "sticker"
+  ],
+  "nav": [
+    "Curriculum",
+    "Studio",
+    "Shortcuts"
+  ],
+  "brand_color": "#2B6CB0",
+  "greyscale": false,
+  "designer": "PyLove Brand Studio",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Storybook Right-Gaze",
+      "symbol": "../masters/pylove-symbol-color.svg",
+      "symbol_on_tile": "../masters/pylove-symbol-white.svg",
+      "lockup": "../masters/pylove-horizontal-color.svg",
+      "lockup_on_dark": "../masters/pylove-horizontal-dark.svg",
+      "tile_color": "#2B6CB0",
+      "idea": "One continuous, chunky python curling into an open heart, gazing right across a crisp cleft channel toward its gracefully tapered tail.",
+      "rationale": [
+        "Balances the heart and python reads 50/50 with zero stethoscope or clip-art literalism",
+        "Forward/right-facing gaze feels optimistic and inviting; chunky curves match the Fiction design system",
+        "Dedicated 16–32 px small-size cut and thinned reversed white master keep edges crisp on every display"
+      ]
+    }
+  ],
+  "recommendation": "Storybook Right-Gaze — approved final direction in Python Blue (#2B6CB0) and Storybook Ink (#222222).",
+  "next_steps": [
+    "Drop exports/symbol/favicon.ico and web-icons into public/",
+    "Use pylove-horizontal-color.svg in the top studio bar and README",
+    "Use pylove-symbol-color-app-icon.svg for Tauri desktop app icons"
+  ]
+}

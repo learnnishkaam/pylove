@@ -1,0 +1,782 @@
+{
+  "id": "py_lambdas",
+  "title": "Lambda Functions & Higher-Order Tools",
+  "description": "Learn how to write and apply anonymous lambda functions in Python.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 4,
+      "lessonIds": [
+        "introduction",
+        "syntax",
+        "with_arguments",
+        "returned_from_function"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 2,
+      "lessonIds": [
+        "filter",
+        "map"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3: Lambda Projects",
+      "lessonCount": 3,
+      "lessonIds": [
+        "practice_1",
+        "practice_2",
+        "practice_3"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "introduction": {
+      "id": "introduction",
+      "sectionId": "py_lambdas",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Introduction",
+      "body": "<p>A <strong>lambda function</strong> is a small anonymous function.</p><p>An anonymous function has no name. You write it inline for a short, single-expression operation.</p><p>Lambda functions are common in Python and many other languages. Make sure you know basic Python functions before continuing.</p><p>Example:</p><pre><code class=\"language-python\">double = lambda x: x * 2\nprint(double(4))  # 8</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Introduction task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "What is a key limitation of a Python lambda function compared to def?",
+          "options": [
+            "A lambda cannot accept arguments.",
+            "A lambda is restricted to a single expression and cannot contain multi-line statements.",
+            "A lambda cannot be passed to sorted() or map().",
+            "A lambda always returns None."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lambda functions consist of a single expression whose value is returned automatically."
+        }
+      ]
+    },
+    "syntax": {
+      "id": "syntax",
+      "sectionId": "py_lambdas",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Syntax",
+      "body": "<p>A lambda function can take any number of arguments, but can only have <strong>one expression</strong>.</p><p>This is the syntax of lambda,</p><pre><code class=\"language-python\">lambda arguments : expression</code></pre><p>The expression is executed and the result is returned.</p><p>Let's start with examples without arguments,</p><pre><code class=\"language-python\">hello = lambda : print(\"Hello World\")</code></pre><p>To execute,</p><pre><code class=\"language-python\">hello()  # Prints \"Hello World\"</code></pre><p>Another example,</p><pre><code class=\"language-python\">calc = lambda : 3 + 5\na = calc()  # a holds 8</code></pre>",
+      "task": "<p>Create a lambda function without arguments which returns an empty list (<code>[]</code>), assign the lambda to <code>empty_list</code> variable.</p><blockquote><p>You don't need to execute the lambda, we do that for you!</p></blockquote>",
+      "hints": [
+        "Assign the required value to <code>empty_list</code> and verify its type and exact spelling.",
+        "Verify your output matches the expected format (for example: <code>empty_list() = []</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Write code here"
+      },
+      "solutionCodes": {
+        "python": "empty_list = lambda : []"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "empty_list() = []",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(empty_list) and empty_list.__name__ == \"<lambda>\"\nprint(f\"empty_list() = {empty_list()}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ]
+            }
+          },
+          "description": "Calls empty_list() lambda and verifies it returns []."
+        }
+      ],
+      "questions": []
+    },
+    "with_arguments": {
+      "id": "with_arguments",
+      "sectionId": "py_lambdas",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "With arguments",
+      "body": "<p>Now let's see some examples of lambda functions with arguments,</p><pre><code class=\"language-python\">cube = lambda x : x * x * x\nprint(cube(3))  # prints 27\nprint(cube(5))  # prints 125</code></pre><p>Another example, (Using the one line format of if-else statement)</p><pre><code class=\"language-python\">max_num = lambda a, b : a if(a &gt; b) else b\nprint(max_num(5, 9))  # prints 9</code></pre><p>You can add as many arguments as you want!</p><blockquote><p>Notice the main usage of lambdas is short and simple operations.</p></blockquote>",
+      "task": "<p>Create a lambda function that gets <strong>three </strong>variables as arguments and returns <code>True</code> if the arguments are equal, otherwise <code>False</code>, assign the lambda to <code>is_equal</code> variable.</p><p>If one of the arguments is <code>None</code>, ignore it!</p>",
+      "hints": [
+        "Assign the required value to <code>is_equal</code> and verify its type and exact spelling.",
+        "Verify your output matches the expected format (for example: <code>is_equal(a, b, c) = True</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Write code here"
+      },
+      "solutionCodes": {
+        "python": "is_equal = lambda a, b, c : (a is None and b == c) or (b is None and a == c) or (c is None and a == b) or (a == b and b == c)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "is_equal(a, b, c) = True",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(is_equal) and is_equal.__name__ == \"<lambda>\"\nprint(f\"is_equal(a, b, c) = {is_equal(5, 5, 5)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ]
+            }
+          },
+          "description": "Returns True when all three arguments are equal (5, 5, 5)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "is_equal(a, b, c) = False",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(f\"is_equal(a, b, c) = {is_equal(5, 5, 3)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ]
+            }
+          },
+          "description": "Returns False when arguments differ (5, 5, 3)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "is_equal(a, b, c) = True",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(f\"is_equal(a, b, c) = {is_equal(None, 7, 7)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ]
+            }
+          },
+          "description": "Ignores leading None and returns True for (None, 7, 7)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "is_equal(a, b, c) = False",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(f\"is_equal(a, b, c) = {is_equal(None, 7, 8)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ]
+            }
+          },
+          "description": "Ignores leading None and returns False for (None, 7, 8)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "is_equal(a, b, c) = False",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(f\"is_equal(a, b, c) = {is_equal(1, 2, 3)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ]
+            }
+          },
+          "description": "Returns False when all three arguments are distinct (1, 2, 3)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "is_equal(a, b, c) = True",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(f\"is_equal(a, b, c) = {is_equal(4, None, 4)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ]
+            }
+          },
+          "description": "Ignores middle None and returns True for (4, None, 4)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "is_equal(a, b, c) = True",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(f\"is_equal(a, b, c) = {is_equal('hi', 'hi', None)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ]
+            }
+          },
+          "description": "Ignores trailing None and returns True for ('hi', 'hi', None)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "is_equal(a, b, c) = False",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(f\"is_equal(a, b, c) = {is_equal('hi', 'bye', None)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ]
+            }
+          },
+          "description": "Ignores trailing None and returns False for ('hi', 'bye', None)."
+        }
+      ],
+      "questions": []
+    },
+    "returned_from_function": {
+      "id": "returned_from_function",
+      "sectionId": "py_lambdas",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Returned from function",
+      "body": "<p>Another interesting use case of lambda function is returning it from a function.</p><p>For example,</p><pre><code class=\"language-python\">def power_of(a):\n\treturn lambda b : b ** a\n\ncube = power_of(3)  # holds lambda b : b ** 3\nsquare = power_of(2)  # holds lambda b : b ** 2\nsquare_root = power_of(0.5)  # holds lambda b : b ** 0.5\n\nprint(cube(4))  # prints 64\nprint(square(4))  # prints 16\nprint(square_root(4))  # prints 2</code></pre><p>As you see it's a way to generate multiple small functions.</p><p>It's also possible to create a lambda which returns lambda (when it's one expression),</p><pre><code class=\"language-python\">power_of = lambda a : lambda b : b ** a\n\nprint(power_of(2)(5))  # prints 25 = 5 ** 2</code></pre>",
+      "task": "<p>Create a function named <code>message_constructor(first, last)</code> that takes two strings: a first name and a last name. The last name can be <code>None</code>.</p><p>Build the full name using these rules:</p><ul><li>If <code>last</code> is <code>None</code>, use only the first name.</li><li>If both names exist, join them with a single space.</li></ul><p>Return a lambda function that takes one string argument <code>message</code> and returns <code>f\"{message}, {name}\"</code>.</p><p>Check the test cases for the exact output format.</p>",
+      "hints": [
+        "The first two inputs is the first and last name, the following 4 inputs are the input for the returned lambda functions!"
+      ],
+      "starterCodes": {
+        "python": "def message_constructor(first, last):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def message_constructor(first, last):\n    name = f'{first} {last}' if last is not None else first\n    return lambda message : f'{message}, {name}' "
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "bWVzc2FnZV9jb25zdHJ1Y3RvcihKb2huLCBHKShIZWxsbykgPSBIZWxsbywgSm9obiBHCm1lc3NhZ2VfY29uc3RydWN0b3IoSm9obiwgRykoQnllKSA9IEJ5ZSwgSm9obiBHCm1lc3NhZ2VfY29uc3RydWN0b3IoSm9obiwgRykoWW91IGRpZCBpdCkgPSBZb3UgZGlkIGl0LCBKb2huIEcKbWVzc2FnZV9jb25zdHJ1Y3RvcihKb2huLCBHKShEZWFyKSA9IERlYXIsIEpvaG4gRw==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "fn = message_constructor(\"John\", \"G\")\nassert callable(fn) and fn.__name__ == \"<lambda>\"\nfor m in [\"Hello\", \"Bye\", \"You did it\", \"Dear\"]:\n    print(f\"message_constructor(John, G)({m}) = {fn(m)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ]
+            }
+          },
+          "description": "Formats four messages with full name \"John G\"."
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "bWVzc2FnZV9jb25zdHJ1Y3RvcihBbGV4LCBOb25lKShIZWxsbykgPSBIZWxsbywgQWxleAptZXNzYWdlX2NvbnN0cnVjdG9yKEFsZXgsIE5vbmUpKEJ5ZSkgPSBCeWUsIEFsZXgKbWVzc2FnZV9jb25zdHJ1Y3RvcihBbGV4LCBOb25lKShZb3UgZGlkIGl0KSA9IFlvdSBkaWQgaXQsIEFsZXgKbWVzc2FnZV9jb25zdHJ1Y3RvcihBbGV4LCBOb25lKShEZWFyKSA9IERlYXIsIEFsZXg=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "fn = message_constructor(\"Alex\", None)\nassert callable(fn) and fn.__name__ == \"<lambda>\"\nfor m in [\"Hello\", \"Bye\", \"You did it\", \"Dear\"]:\n    print(f\"message_constructor(Alex, None)({m}) = {fn(m)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ]
+            }
+          },
+          "description": "Formats four messages with first name \"Alex\" when last name is None."
+        }
+      ],
+      "questions": []
+    },
+    "filter": {
+      "id": "filter",
+      "sectionId": "py_lambdas",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "filter",
+      "body": "<p>The built-in <strong>filter</strong> function selects matching elements from an iterable:</p><pre><code class=\"language-python\">filter(function, iterable)</code></pre><p>Python passes each element of <code>iterable</code> (such as a list, tuple, or string) to <code>function</code>. If <code>function</code> returns <code>True</code>, <code>filter()</code> keeps the element.</p><p><code>filter()</code> returns an iterator, which you can convert to a list or tuple.</p><p>Here is an example of using a lambda with <code>filter()</code>:</p><pre><code class=\"language-python\">lst = [1, 4, 2, 9, 13, 92, 6]\nlmbd = lambda x: x % 2 == 0\nonly_even = list(filter(lmbd, lst))\nprint(only_even)  # [4, 2, 92, 6]</code></pre>",
+      "task": "<p><strong>Reminder:</strong> Strings are iterables too.</p><p>Assign a lambda function to <code>function</code> in the starter code. It should take one character and return <code>True</code> if that character is <strong>not a vowel</strong>.</p><p>Vowels are <code>'a'</code>, <code>'e'</code>, <code>'i'</code>, <code>'o'</code>, and <code>'u'</code>.</p>",
+      "hints": [
+        "Read the required input values with <code>input()</code> and convert numeric values with <code>int()</code> or <code>float()</code>.",
+        "Verify your output format matches the expected output (for example: <code>hll</code>)."
+      ],
+      "starterCodes": {
+        "python": "iterable = input() # Don't change this line\nfunction = ?\n\n# Don't change below this line\nno_vowels = filter(function, iterable)\nprint(''.join(list(no_vowels)))"
+      },
+      "solutionCodes": {
+        "python": "iterable = input() # Don't change this line\nvowels = ['a', 'e', 'i', 'o', 'u']\nfunction = lambda x : x not in vowels\n\n# Don't change below this line\nno_vowels = filter(function, iterable)\nprint(''.join(list(no_vowels)))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "hll",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "hello\n"
+          },
+          "description": "Removes vowels from 'hello' to produce 'hll'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "mxmm",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "maximum\n"
+          },
+          "description": "Removes vowels from 'maximum' to produce 'mxmm'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "lgrthm",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "algorithm\n"
+          },
+          "description": "Removes vowels from 'algorithm' to produce 'lgrthm'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pylv",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "pylove\n"
+          },
+          "description": "Removes vowels from 'pylove' to produce 'pylv'."
+        }
+      ],
+      "questions": []
+    },
+    "map": {
+      "id": "map",
+      "sectionId": "py_lambdas",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "map",
+      "body": "<p>The built-in <strong>map</strong> function transforms every element in an iterable:</p><pre><code class=\"language-python\">map(function, iterable)</code></pre><p><code>map()</code> applies <code>function</code> to each item in <code>iterable</code> and returns an iterator with the transformed values.</p><p>Here is an example of using a lambda with <code>map()</code>:</p><pre><code class=\"language-python\">lst = [1, 4, 2, 9, 13, 6]\nlmbd = lambda x: x * x\nsquares = list(map(lmbd, lst))\nprint(squares)  # [1, 16, 4, 81, 169, 36]</code></pre>",
+      "task": "<p>Assign a lambda function to <code>function</code> in the starter code.</p><p>It should take one character. If the character is a <strong>vowel</strong>, return it <strong>doubled</strong>. Otherwise, return the character unchanged.</p><p>Vowels are <code>'a'</code>, <code>'e'</code>, <code>'i'</code>, <code>'o'</code>, and <code>'u'</code>.</p>",
+      "hints": [
+        "Read the required input values with <code>input()</code> and convert numeric values with <code>int()</code> or <code>float()</code>.",
+        "Verify your output format matches the expected output (for example: <code>heelloo</code>)."
+      ],
+      "starterCodes": {
+        "python": "iterable = input() # Don't change this line\nfunction = ?\n\n# Don't change below this line\ndouble_vowels = map(function, iterable)\nprint(''.join(list(double_vowels)))"
+      },
+      "solutionCodes": {
+        "python": "iterable = input() # Don't change this line\nvowels = ['a', 'e', 'i', 'o', 'u']\nfunction = lambda x : x + x if x in vowels else x\n\n# Don't change below this line\ndouble_vowels = map(function, iterable)\nprint(''.join(list(double_vowels)))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "heelloo",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "hello\n"
+          },
+          "description": "Doubles vowels in 'hello' to produce 'heelloo'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "maaxiimuum",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "maximum\n"
+          },
+          "description": "Doubles vowels in 'maximum' to produce 'maaxiimuum'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "aalgooriithm",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "algorithm\n"
+          },
+          "description": "Doubles vowels in 'algorithm' to produce 'aalgooriithm'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pyloovee",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "pylove\n"
+          },
+          "description": "Doubles vowels in 'pylove' to produce 'pyloovee'."
+        }
+      ],
+      "questions": []
+    },
+    "practice_1": {
+      "id": "practice_1",
+      "sectionId": "py_lambdas",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Lambda Projects",
+      "title": "Pair Comparison Filter",
+      "body": "<p><strong>Pair Comparison Filter</strong> combines a lambda expression with <code>filter()</code> to keep matching tuples from a list.</p><p>You can nest one lambda inside another by calling <code>list(filter(...))</code> in the outer lambda body:</p><pre><code class=\"language-python\">only_positive = lambda nums: list(filter(lambda x: x &gt; 0, nums))\nprint(only_positive([-2, 3, 0, 5]))  # [3, 5]</code></pre>",
+      "task": "<p>Write a lambda function that receives a list of tuples that each tuple contains two integers. The lambda returns a new list containing only the tuples where the first integer is greater than the second integer.</p><p>Assign the lambda function to a variable named <code>first_bigger</code>.</p><p><strong>Don't use </strong><code><strong>def</strong></code><strong>!</strong></p>",
+      "hints": [
+        "Create a lambda function that executes <code>filter()</code> inside with another lambda function!"
+      ],
+      "starterCodes": {
+        "python": "# Write code here"
+      },
+      "solutionCodes": {
+        "python": "first_bigger = lambda a : list(filter(lambda x : x[0] > x[1], a))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "first_bigger([(1, 2), (3, 1), (4, 4), (5, 3), (2, 6)]) = [(3, 1), (5, 3)]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(first_bigger) and first_bigger.__name__ == \"<lambda>\"\ndata = [(1, 2), (3, 1), (4, 4), (5, 3), (2, 6)]\nprint(f\"first_bigger({data}) = {first_bigger(data)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ],
+              "forbidAst": [
+                "FunctionDef"
+              ]
+            }
+          },
+          "description": "Filters pairs where first element exceeds second."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "first_bigger([(10, 5), (2, 2), (3, 8), (9, 1), (7, 7), (4, 6)]) = [(10, 5), (9, 1)]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(first_bigger) and first_bigger.__name__ == \"<lambda>\"\ndata = [(10, 5), (2, 2), (3, 8), (9, 1), (7, 7), (4, 6)]\nprint(f\"first_bigger({data}) = {first_bigger(data)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ],
+              "forbidAst": [
+                "FunctionDef"
+              ]
+            }
+          },
+          "description": "Excludes ties and keeps strictly greater first elements."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "first_bigger([(0, 0), (1, 2), (2, 1), (3, 4), (4, 3)]) = [(2, 1), (4, 3)]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(first_bigger) and first_bigger.__name__ == \"<lambda>\"\ndata = [(0, 0), (1, 2), (2, 1), (3, 4), (4, 3)]\nprint(f\"first_bigger({data}) = {first_bigger(data)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ],
+              "forbidAst": [
+                "FunctionDef"
+              ]
+            }
+          },
+          "description": "Handles zero pairs and alternating comparisons."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "first_bigger([(1, 2), (3, 4)]) = []",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(first_bigger) and first_bigger.__name__ == \"<lambda>\"\ndata = [(1, 2), (3, 4)]\nprint(f\"first_bigger({data}) = {first_bigger(data)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ],
+              "forbidAst": [
+                "FunctionDef"
+              ]
+            }
+          },
+          "description": "Returns empty list when no tuple has first > second."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "first_bigger([(5, 5), (8, 6), (2, 7), (4, 2), (1, 9), (3, 3)]) = [(8, 6), (4, 2)]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(first_bigger) and first_bigger.__name__ == \"<lambda>\"\ndata = [(5, 5), (8, 6), (2, 7), (4, 2), (1, 9), (3, 3)]\nprint(f\"first_bigger({data}) = {first_bigger(data)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ],
+              "forbidAst": [
+                "FunctionDef"
+              ]
+            }
+          },
+          "description": "Keeps only (8, 6) and (4, 2) from mixed pairs."
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Pair Comparison Filter"
+    },
+    "practice_2": {
+      "id": "practice_2",
+      "sectionId": "py_lambdas",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Lambda Projects",
+      "title": "Triple Sum Aggregator",
+      "body": "<p><strong>Triple Sum Aggregator</strong> chains <code>map()</code> and <code>filter()</code> inside a single lambda expression.</p><p>Compute each tuple's sum with <code>map()</code>, then filter the sums that pass your threshold:</p><pre><code class=\"language-python\">big_lengths = lambda words: list(filter(lambda n: n &gt; 3, map(lambda w: len(w), words)))\nprint(big_lengths([\"hi\", \"python\", \"code\"]))  # [6, 4]</code></pre>",
+      "task": "<p>Write a lambda function that receives a list of tuples, where each tuple contains three integers. The lambda returns a new list containing only the <strong>sum of the tuples</strong> that the sum of the integers are greater than 20.</p><p>Assign the lambda function to a variable named <code>sum_bigger</code>.</p><p><strong>Don't use </strong><code><strong>def</strong></code><strong>!</strong></p>",
+      "hints": [
+        "Assign the required value to <code>sum_bigger</code> and verify its type and exact spelling.",
+        "Run your code and check both normal inputs and edge cases before submitting."
+      ],
+      "starterCodes": {
+        "python": "# Write code here"
+      },
+      "solutionCodes": {
+        "python": "sum_bigger = lambda a : list(filter(lambda x : x > 20, list(map(lambda x : sum(x), a))))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "sum_bigger([(1, 2, 3), (4, 5, 6), (7, 8, 9), (10, 11, 12)]) = [24, 33]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(sum_bigger) and sum_bigger.__name__ == \"<lambda>\"\ndata = [(1, 2, 3), (4, 5, 6), (7, 8, 9), (10, 11, 12)]\nprint(f\"sum_bigger({data}) = {sum_bigger(data)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ],
+              "forbidAst": [
+                "FunctionDef"
+              ]
+            }
+          },
+          "description": "Returns sums strictly greater than 20 ([24, 33])."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "sum_bigger([(2, 8, 11), (1, 7, 12), (5, 5, 10), (9, 9, 9)]) = [21, 27]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(sum_bigger) and sum_bigger.__name__ == \"<lambda>\"\ndata = [(2, 8, 11), (1, 7, 12), (5, 5, 10), (9, 9, 9)]\nprint(f\"sum_bigger({data}) = {sum_bigger(data)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ],
+              "forbidAst": [
+                "FunctionDef"
+              ]
+            }
+          },
+          "description": "Excludes tuples summing to exactly 20 and returns [21, 27]."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "sum_bigger([(5, 15, 5), (10, 10, 10), (20, 0, 5), (2, 4, 6)]) = [25, 30, 25]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(sum_bigger) and sum_bigger.__name__ == \"<lambda>\"\ndata = [(5, 15, 5), (10, 10, 10), (20, 0, 5), (2, 4, 6)]\nprint(f\"sum_bigger({data}) = {sum_bigger(data)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ],
+              "forbidAst": [
+                "FunctionDef"
+              ]
+            }
+          },
+          "description": "Returns sums [25, 30, 25] for triples exceeding 20."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "sum_bigger([(0, 0, 0), (1, 1, 1), (2, 2, 2), (3, 3, 3)]) = []",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(sum_bigger) and sum_bigger.__name__ == \"<lambda>\"\ndata = [(0, 0, 0), (1, 1, 1), (2, 2, 2), (3, 3, 3)]\nprint(f\"sum_bigger({data}) = {sum_bigger(data)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ],
+              "forbidAst": [
+                "FunctionDef"
+              ]
+            }
+          },
+          "description": "Returns empty list when all tuple sums are <= 20."
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Triple Sum Aggregator"
+    },
+    "practice_3": {
+      "id": "practice_3",
+      "sectionId": "py_lambdas",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Lambda Projects",
+      "title": "Lambda Median Calculator",
+      "body": "<p><strong>Lambda Median Calculator</strong> uses <code>sorted()</code>, list slicing, and a conditional expression inside a single lambda.</p><p>A conditional expression inside a lambda picks between two results based on list length:</p><pre><code class=\"language-python\">middle = lambda nums: sorted(nums)[len(nums) // 2]\nprint(middle([9, 1, 5]))  # 5</code></pre>",
+      "task": "<p>Write a lambda function that receives a list of integers and returns the median value of the list.</p><p>The median is the middle value in a sorted list, or the average of the two middle values if the list has an even number of elements</p><p>Assign the lambda function to a variable named <code>median</code>.</p><p><strong>Don't use </strong><code><strong>def</strong></code><strong>!</strong></p>",
+      "hints": [
+        "You can use the function <code>sorted(lst)</code> where <code>lst</code> is the list you want to sort, this operation will return the sorted version of <code>lst</code>."
+      ],
+      "starterCodes": {
+        "python": "# Write code here"
+      },
+      "solutionCodes": {
+        "python": "median = lambda a : sum(sorted(a)[len(a) // 2 - 1: len(a) // 2 + 1]) / 2 if len(a) % 2 == 0 else sorted(a)[len(a) // 2]"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "median([10, 5, 8, 7, 9, 4]) = 7.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(median) and median.__name__ == \"<lambda>\"\ndata = [10, 5, 8, 7, 9, 4]\nprint(f\"median({data}) = {median(data)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ],
+              "forbidAst": [
+                "FunctionDef"
+              ]
+            }
+          },
+          "description": "Computes median 7.5 for an unsorted even-length list."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "median([2, 1, 5, 4, 3]) = 3",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(median) and median.__name__ == \"<lambda>\"\ndata = [2, 1, 5, 4, 3]\nprint(f\"median({data}) = {median(data)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ],
+              "forbidAst": [
+                "FunctionDef"
+              ]
+            }
+          },
+          "description": "Computes median 3 for an unsorted odd-length list."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "median([15, 7, 4, 19, 3, 8]) = 7.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(median) and median.__name__ == \"<lambda>\"\ndata = [15, 7, 4, 19, 3, 8]\nprint(f\"median({data}) = {median(data)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ],
+              "forbidAst": [
+                "FunctionDef"
+              ]
+            }
+          },
+          "description": "Computes median 7.5 for six unsorted integers."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "median([100, 5, 2, 7, 9, 12, 4, 1, 50, 25]) = 8.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(median) and median.__name__ == \"<lambda>\"\ndata = [100, 5, 2, 7, 9, 12, 4, 1, 50, 25]\nprint(f\"median({data}) = {median(data)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ],
+              "forbidAst": [
+                "FunctionDef"
+              ]
+            }
+          },
+          "description": "Computes median 8.0 for ten wide-ranging integers."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "median([10, 20, 30, 40]) = 25.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert callable(median) and median.__name__ == \"<lambda>\"\ndata = [10, 20, 30, 40]\nprint(f\"median({data}) = {median(data)}\")",
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ],
+              "forbidAst": [
+                "FunctionDef"
+              ]
+            }
+          },
+          "description": "Computes median 25.0 for an already sorted even-length list."
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "Lambda Median Calculator"
+    }
+  }
+}

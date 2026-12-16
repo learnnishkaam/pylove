@@ -1,0 +1,1622 @@
+{
+  "id": "py_regex",
+  "title": "Regular Expressions (re)",
+  "description": "Learn regular expressions in Python for text searching, pattern matching, and data extraction.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 2,
+      "lessonIds": [
+        "introduction",
+        "regex_flags_and_sub_count"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "findall",
+        "search",
+        "split",
+        "sub"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 6,
+      "lessonIds": [
+        "basic_metacharacters",
+        "literals",
+        "character_classes",
+        "ranges",
+        "common_predefined_classes",
+        "advanced_predefined_classes"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 4,
+      "lessonIds": [
+        "anchors",
+        "boundaries",
+        "quantifiers",
+        "repetitions"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5",
+      "lessonCount": 6,
+      "lessonIds": [
+        "grouping",
+        "capturing",
+        "pipe_operator",
+        "alternation",
+        "lookaheads",
+        "lookbehinds"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Chapter 6",
+      "lessonCount": 2,
+      "lessonIds": [
+        "escape_metacharacters",
+        "escape_sequences"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "Chapter 7: Real-World Regex Projects",
+      "lessonCount": 5,
+      "lessonIds": [
+        "extracting_hashtags",
+        "finding_email_addresses",
+        "valid_phone_numbers",
+        "finding_dates",
+        "capitalized_words"
+      ]
+    },
+    {
+      "index": 8,
+      "title": "Chapter 8: Capstone Project",
+      "lessonCount": 1,
+      "lessonIds": [
+        "capstone_server_log_extractor"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "introduction": {
+      "id": "introduction",
+      "sectionId": "py_regex",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Introduction",
+      "body": "<p><strong>Regular expressions (regex)</strong> define search patterns for finding, validating, and transforming text.</p><p>Python's built-in <code>re</code> module lets you match patterns in strings cleanly and quickly.</p><h4>Why Learn Regex?</h4><ol><li><strong>Fast searching</strong>: locate complex text patterns in large strings.</li><li><strong>Input validation</strong>: check formats like email addresses, phone numbers, and dates.</li><li><strong>Text extraction</strong>: pull structured fields from logs or documents.</li><li><strong>Search and replace</strong>: clean or redact text automatically.</li></ol><pre><code class=\"language-python\">import re\n\nmatches = re.findall(r\"\\d+\", \"Order 42 has 3 items\")\nprint(matches)  # ['42', '3']</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Introduction task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "What is the difference between re.match() and re.search()?",
+          "options": [
+            "re.match() checks only at the start of the string; re.search() scans the entire string.",
+            "re.match() returns all matches; re.search() returns only the first.",
+            "re.search() is case-insensitive by default.",
+            "They are identical aliases."
+          ],
+          "correctIndex": 0,
+          "explanation": "re.match() anchors at index 0, whereas re.search() finds the first match anywhere in the string."
+        }
+      ]
+    },
+    "regex_flags_and_sub_count": {
+      "id": "regex_flags_and_sub_count",
+      "sectionId": "py_regex",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Regex Flags (re.IGNORECASE, re.MULTILINE) & re.sub(count=...)",
+      "body": "<p>Regex functions accept a <code>flags</code> parameter to adjust matching behavior:</p><ul><li><code>re.IGNORECASE</code> (<code>re.I</code>): matches letters regardless of case.</li><li><code>re.MULTILINE</code> (<code>re.M</code>): makes <code>^</code> and <code>$</code> match the start and end of every line.</li><li><code>re.DOTALL</code> (<code>re.S</code>): lets <code>.</code> match newlines as well.</li></ul><p><code>re.sub(pattern, repl, string, count=0, flags=0)</code> also accepts <code>count</code> to limit how many replacements are performed.</p><pre><code class=\"language-python\">import re\n\nprint(re.findall(r\"py\", \"Py and PY\", flags=re.IGNORECASE))   # ['Py', 'PY']\nprint(re.sub(r\"\\d+\", \"#\", \"a1 b2 c3\", count=2))             # a# b# c3</code></pre>",
+      "task": "<p>Using <code>re</code>, print on separate lines: (1) <code>re.findall(r\"error\", \"Error: disk ERROR\", flags=re.IGNORECASE)</code>, (2) <code>re.findall(r\"^\\w+\", \"first\\nsecond\", flags=re.MULTILINE)</code>, and (3) <code>re.sub(r\"\\d+\", \"X\", \"v1-v2-v3\", count=2)</code>.</p>",
+      "hints": [
+        "Pass <code>flags=re.IGNORECASE</code> to the first <code>re.findall()</code> and <code>flags=re.MULTILINE</code> to the second.",
+        "Pass <code>count=2</code> to <code>re.sub()</code> so only the first two numbers are replaced."
+      ],
+      "starterCodes": {
+        "python": "import re\n\n# Print findall with IGNORECASE, findall with MULTILINE, and sub with count=2\n"
+      },
+      "solutionCodes": {
+        "python": "import re\n\nprint(re.findall(r\"error\", \"Error: disk ERROR\", flags=re.IGNORECASE))\nprint(re.findall(r\"^\\w+\", \"first\\nsecond\", flags=re.MULTILINE))\nprint(re.sub(r\"\\d+\", \"X\", \"v1-v2-v3\", count=2))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['Error', 'ERROR']\n['first', 'second']\nvX-vX-v3\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Applies re.IGNORECASE, re.MULTILINE, and re.sub(..., count=2)"
+        }
+      ],
+      "questions": []
+    },
+    "findall": {
+      "id": "findall",
+      "sectionId": "py_regex",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "findall",
+      "body": "<p>The <code>re</code> library provides several functions for working with regular expressions. To start using it, import the library:</p><pre><code class=\"language-python\">import re</code></pre><p>The <code>findall</code> function searches a string for all occurrences that match a specified pattern and returns them as a list. It's a great way to extract multiple matching substrings from a text.</p><pre><code class=\"language-python\">re.findall(pattern, string)</code></pre><ul><li><strong>pattern</strong>: The regular expression pattern you want to search for.</li><li><strong>string</strong>: The string in which you want to search for the pattern.</li></ul><p>For example:</p><pre><code class=\"language-python\">import re\n\ntext = \"I have 2 apples and 3 bananas.\"\npattern = r\"\\d\"  # This pattern simply matches any digit\n\nmatches = re.findall(pattern, text)\n\nprint(matches)  # Output: ['2', '3']</code></pre><p>In the above example, <code>r\"\\d\"</code> is a simple regex pattern that matches any digit. The <code>findall</code> function finds all digits in the string <code>text</code> and returns them as a list.</p>",
+      "task": "<p>Extract all words from <code>text</code> using <code>re.findall()</code> with the pattern <code>r\"\\w+\"</code>, then print the resulting list.</p>",
+      "hints": [
+        "Start by importing <code>re</code> at the top of your code.",
+        "Use <code>.findall()</code> to transform or inspect the value as requested."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ntext = \"Python is amazing! Let's learn regex.\"\n\n# Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ntext = \"Python is amazing! Let's learn regex.\"\npattern = r\"\\w+\"\n\nmatches = re.findall(pattern, text)\n\nprint(matches)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['Python', 'is', 'amazing', 'Let', 's', 'learn', 'regex']",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Extracts all word tokens from text using r'\\w+'"
+        }
+      ],
+      "questions": []
+    },
+    "search": {
+      "id": "search",
+      "sectionId": "py_regex",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "search",
+      "body": "<p>While the <code>findall</code> function returns all matches in a list, the <code>search</code> function searches the string for a pattern and returns the first occurrence as a match object.</p><pre><code class=\"language-python\">re.search(pattern, string)</code></pre><ul><li><strong>pattern</strong>: The regular expression pattern you want to search for.</li><li><strong>string</strong>: The string in which you want to search for the pattern.</li></ul><pre><code class=\"language-python\">import re\n\ntext = \"Hello, world!\"\npattern = \"world\"\n\nmatch = re.search(pattern, text)\n\nif match:\n    print(\"Match found:\", match.group())  # Output: Match found: world\nelse:\n    print(\"No match found\")</code></pre><p>In the above example, we searched for the word \"world\" in the string <code>text</code>. The <code>search</code> function returns a match object, and we use the <code>group()</code> method to extract the matched text.</p>",
+      "task": "<p>Write a program that uses the <code>search</code> function to check if the string <code>s</code> contains the word <code>w</code>. Print <code>\"Found\"</code> if the word is present, otherwise print <code>\"Not found\"</code>.</p>",
+      "hints": [
+        "Read the required input values with <code>input()</code> and convert numeric values with <code>int()</code> or <code>float()</code>.",
+        "Verify your output format matches the expected output (for example: <code>Found</code>)."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ns = input()\nw = input()\n\n# Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ns = input()\nw = input()\n\nmatch = re.search(w, s)\n\nif match:\n    print(\"Found\")  # Output: Found\nelse:\n    print(\"Not found\")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Found",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Python is great\ngreat\n"
+          },
+          "description": "Finds word 'great' inside sentence"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Not found",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Python is great\nJava\n"
+          },
+          "description": "Prints 'Not found' when word is absent"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Found",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Regular expressions are powerful\nexpressions\n"
+          },
+          "description": "Finds word 'expressions' inside sentence"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Not found",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Hello world\nPython\n"
+          },
+          "description": "Prints 'Not found' when pattern does not match"
+        }
+      ],
+      "questions": []
+    },
+    "split": {
+      "id": "split",
+      "sectionId": "py_regex",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "split",
+      "body": "<p><code>re.split()</code> splits a string into a list wherever a regex pattern matches. It works like <code>str.split()</code>, but supports full regex patterns.</p><pre><code class=\"language-python\">re.split(pattern, string, maxsplit=0)</code></pre><ul><li><strong>pattern</strong>: the regex delimiter to split on.</li><li><strong>string</strong>: the input string to split.</li><li><strong>maxsplit</strong>: optional limit on splits (default <code>0</code> means no limit).</li></ul><pre><code class=\"language-python\">import re\n\ntext = \"one, two, three, four\"\nresult = re.split(\", \", text)\nprint(result)  # ['one', 'two', 'three', 'four']</code></pre>",
+      "task": "<p>Write a program that uses the <code>split</code> function to split the string <code>\"apple;banana;cherry;date\"</code> into a list of fruits. Use the semicolon <code>;</code> as the delimiter. Print the result at the end.</p>",
+      "hints": [
+        "Start by importing <code>re</code> at the top of your code.",
+        "Use <code>.split()</code> to transform or inspect the value as requested."
+      ],
+      "starterCodes": {
+        "python": "# Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ntext = \"apple;banana;cherry;date\"\npattern = \";\"\n\nresult = re.split(pattern, text)\n\nprint(result)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['apple', 'banana', 'cherry', 'date']",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Splits semicolon-delimited fruit string with re.split()"
+        }
+      ],
+      "questions": []
+    },
+    "sub": {
+      "id": "sub",
+      "sectionId": "py_regex",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "sub",
+      "body": "<p>The <code>sub</code> function is used to replace occurrences of a pattern in a string with a specified replacement string. It's a flexible tool for performing search-and-replace operations with regular expressions.</p><pre><code class=\"language-python\">re.sub(pattern, repl, string, count=0)</code></pre><ul><li><strong>pattern</strong>: The regular expression pattern to search for.</li><li><strong>repl</strong>: The replacement string.</li><li><strong>string</strong>: The string in which to search and replace.</li><li><strong>count</strong>: Optional. The maximum number of replacements to perform. The default value is 0, which means replace all occurrences.</li></ul><pre><code class=\"language-python\">import re\n\ntext = \"I have 2 apples and 3 bananas.\"\npattern = r\"\\d\"  # This pattern matches any digit\nreplacement = \"#\"\n\nresult = re.sub(pattern, replacement, text)\n\nprint(result)  # Output: I have # apples and # bananas.</code></pre><p>In the above example, we used the <code>sub</code> function to replace all digits in the string <code>text</code> with the <code>replacement</code> string \"#\". The result is a new string with the replacements made.</p>",
+      "task": "<p>Write a program that uses the <code>sub</code> function to replace all occurrences of the word \"Python\" with \"JavaScript\" in the string \"Python is great. I love Python!\". Print the result at the end.</p>",
+      "hints": [
+        "Start by importing <code>re</code> at the top of your code.",
+        "Use <code>.sub()</code> to transform or inspect the value as requested."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ntext = \"Python is great. I love Python!\"\n\n# Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ntext = \"Python is great. I love Python!\"\npattern = \"Python\"\nreplacement = \"JavaScript\"\n\nresult = re.sub(pattern, replacement, text)\n\nprint(result)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "JavaScript is great. I love JavaScript!",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Replaces all occurrences of 'Python' with 'JavaScript'"
+        }
+      ],
+      "questions": []
+    },
+    "basic_metacharacters": {
+      "id": "basic_metacharacters",
+      "sectionId": "py_regex",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Basic Metacharacters",
+      "body": "<p>Metacharacters are special characters in regex that have unique meanings and functions. They help define the patterns for matching text in a clear and flexible way.</p><p>Here are some of the most common metacharacters and their meanings:</p><ul><li><code><strong>.</strong></code><strong>(Dot)</strong>: Matches any single character except a newline.</li><li><code><strong>^</strong></code><strong>(Caret)</strong>: Matches the start of a string.</li><li><code><strong>$</strong></code><strong>(Dollar Sign)</strong>: Matches the end of a string.</li><li><code><strong>*</strong></code><strong>(Asterisk)</strong>: Matches zero or more repetitions of the preceding element.</li><li><code><strong>+</strong></code><strong>(Plus Sign)</strong>: Matches one or more repetitions of the preceding element.</li><li><code><strong>?</strong></code><strong>(Question Mark)</strong>: Matches zero or one repetition of the preceding element.</li><li><code><strong>[]</strong></code><strong>(Square Brackets)</strong>: Used to define a character class.</li><li><code><strong>|</strong></code><strong>(Pipe)</strong>: Acts as an OR operator.</li><li><code><strong>()</strong></code><strong>(Parentheses)</strong>: Groups patterns together.</li></ul><p>Here is a simple example using the dot <code>.</code> metacharacter:</p><pre><code class=\"language-python\">import re\n\ntext = \"cat, cot, cut, c.t\"\npattern = \"c.t\"\n\nmatches = re.findall(pattern, text)\n\nprint(matches)  # Output: ['cat', 'cot', 'cut', 'c.t']</code></pre><p>In the above example, the pattern <code>c.t</code> matches any three-character string that starts with \"c\" and ends with \"t\", with any single character in between.</p>",
+      "task": "<p>Write a program that uses the <code>.</code> metacharacter to find all three-letter words in the string \"bat, bet, bit, but, bot\".</p>",
+      "hints": [
+        "Start by importing <code>re</code> at the top of your code.",
+        "Use <code>.findall()</code> to transform or inspect the value as requested."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ntext = \"bat, bet, bit, but, bot\"\npattern = \"???\" # Complete here\n\nmatches = re.findall(pattern, text)\n\nprint(matches)"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ntext = \"bat, bet, bit, but, bot\"\npattern = \"b.t\"\n\nmatches = re.findall(pattern, text)\n\nprint(matches)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['bat', 'bet', 'bit', 'but', 'bot']",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Finds all three-letter 'b.t' matches using dot metacharacter"
+        }
+      ],
+      "questions": []
+    },
+    "literals": {
+      "id": "literals",
+      "sectionId": "py_regex",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Literals",
+      "body": "<p>Literal characters are the simplest form of regex patterns. They match exactly what you type.</p><p>Let's see a basic example using literal characters:</p><pre><code class=\"language-python\">import re\n\ntext = \"I have 2 apples and 3 bananas.\"\npattern = \"apples\"\n\nmatches = re.findall(pattern, text)\n\nprint(matches)  # Output: ['apples']</code></pre><p>In the above example, the pattern <code>apples</code> matches the exact word \"apples\" in the string <code>text</code>.</p><blockquote><p>We've already seen this pattern in previous lessons</p></blockquote>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Literals task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "character_classes": {
+      "id": "character_classes",
+      "sectionId": "py_regex",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Character Classes",
+      "body": "<p>Character classes allow you to define a set of characters that you want to match. They are created using square brackets <code>[]</code>, and they match any one character within the brackets.</p><p>Here are some basic examples of character classes:</p><ul><li><code>[abc]</code>: Matches any one of the characters <code>a</code>, <code>b</code>, or <code>c</code>.</li><li><code>[15]</code>: Matches the digit <code>1</code> or <code>5</code>.</li></ul><pre><code class=\"language-python\">import re\n\ntext = \"bat, bet, bit, but, bot\"\npattern = \"b[aeiou]t\"\n\nmatches = re.findall(pattern, text)\n\nprint(matches)  # Output: ['bat', 'bet', 'bit', 'but', 'bot']</code></pre><p>In the above example, the pattern <code>b[aeiou]t</code> matches any three-letter word that starts with \"b\" and ends with \"t\", with any vowel in between.</p>",
+      "task": "<p>Write a function named <code>find_vowel_words</code> that takes a text string as input and returns a list of words that start with \"c\", followed by any vowel (a, e, i, o, u), and end with \"t\".</p>",
+      "hints": [
+        "Implement <code>find_vowel_words()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_vowel_words(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_vowel_words(text):\n    pattern = r\"c[aeiou]t\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['cat', 'cut', 'cot', 'cit', 'cet']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_vowel_words(\"cat cut cot cit cet cbt\"))"
+          },
+          "description": "Matches c + vowel + t words and ignores non-vowels"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['cat', 'cot', 'cut']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_vowel_words(\"The cat sat on a cot and cut paper.\"))"
+          },
+          "description": "Extracts matching words from a sentence"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_vowel_words(\"dog bird fish\"))"
+          },
+          "description": "Returns empty list when no words match"
+        }
+      ],
+      "questions": []
+    },
+    "ranges": {
+      "id": "ranges",
+      "sectionId": "py_regex",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Ranges",
+      "body": "<p>Ranges are a shorthand way to specify a sequence of characters inside brackets <code>[]</code>.</p><ul><li><code>[a-z]</code>: matches any lowercase letter from <code>a</code> to <code>z</code>.</li><li><code>[A-Z]</code>: matches any uppercase letter from <code>A</code> to <code>Z</code>.</li><li><code>[0-9]</code>: matches any digit from <code>0</code> to <code>9</code>.</li><li><code>[a-zA-Z]</code>: matches any ASCII letter.</li></ul><p>Wrap a pattern in word boundaries <code>\\b...\\b</code> when you only want standalone tokens (not parts of longer words like <code>ab12</code>):</p><pre><code class=\"language-python\">import re\n\ntext = \"A1, B2, C3, D4, AB12\"\npattern = r\"\\b[A-D][1-4]\\b\"\nprint(re.findall(pattern, text))  # ['A1', 'B2', 'C3', 'D4']</code></pre>",
+      "task": "<p>Write a function <code>find_letter_digit_pairs(text)</code> that returns all standalone two-character strings from <code>text</code>.</p><p>Each match must start with a lowercase letter from <code>a</code> to <code>c</code> and end with a digit from <code>1</code> to <code>3</code>.</p>",
+      "hints": [
+        "Implement <code>find_letter_digit_pairs()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_letter_digit_pairs(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_letter_digit_pairs(text):\n    pattern = r\"\\b[a-c][1-3]\\b\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['a1', 'b2', 'c3']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_letter_digit_pairs(\"a1 b2 c3 d4 a5 z9\"))"
+          },
+          "description": "Matches standalone pairs in a-c and 1-3"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_letter_digit_pairs(\"d1 e2 f3 a4 b9\"))"
+          },
+          "description": "Returns empty list when all pairs are out of range"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['a3', 'b1', 'c2']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_letter_digit_pairs(\"codes: a3 b1 c2 ab12\"))"
+          },
+          "description": "Ignores longer tokens and matches standalone valid pairs"
+        }
+      ],
+      "questions": []
+    },
+    "common_predefined_classes": {
+      "id": "common_predefined_classes",
+      "sectionId": "py_regex",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Common Predefined Classes",
+      "body": "<p>Predefined character classes simplify the process of writing regular expressions by providing shortcuts for commonly used character classes. Here are some of the most commonly used predefined character classes:</p><ul><li><code><strong>\\d</strong></code>: Matches any digit (equivalent to <code>[0-9]</code>).</li><li><code><strong>\\w</strong></code>: Matches any word character, which includes letters, digits, and underscores (equivalent to <code>[a-zA-Z0-9_]</code>).</li><li><code><strong>\\s</strong></code>: Matches any whitespace character, including spaces, tabs, and line breaks (equivalent to <code>[ \\t\\n\\r\\f\\v]</code>).</li></ul><pre><code class=\"language-python\">import re\n\ntext = \"I have 2 apples and 3 bananas.\"\npattern = r\"\\d\"\n\nmatches = re.findall(pattern, text)\n\nprint(matches)  # Output: ['2', '3']</code></pre><p>In the above example, the pattern <code>\\d</code> matches any digit in the string <code>text</code>.</p>",
+      "task": "<p>Write a function named <code>find_all_digits</code> that takes a text string as input and returns a list of all digits found in the text.</p>",
+      "hints": [
+        "Implement <code>find_all_digits()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_all_digits(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_all_digits(text):\n    pattern = r\"\\d\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['1', '0', '4', '2']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_all_digits(\"Room 104 has 2 doors\"))"
+          },
+          "description": "Extracts every digit character from text"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_all_digits(\"No numbers here!\"))"
+          },
+          "description": "Returns empty list when text contains no digits"
+        }
+      ],
+      "questions": []
+    },
+    "advanced_predefined_classes": {
+      "id": "advanced_predefined_classes",
+      "sectionId": "py_regex",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Advanced Predefined Classes",
+      "body": "<p>Here are some additional predefined character classes that are the complements of the common ones:</p><ul><li><code><strong>\\D</strong></code>: Matches any non-digit character (equivalent to <code>[^0-9]</code>).</li><li><code><strong>\\W</strong></code>: Matches any non-word character (equivalent to <code>[^a-zA-Z0-9_]</code>).</li><li><code><strong>\\S</strong></code>: Matches any non-whitespace character (equivalent to <code>[^ \\t\\n\\r\\f\\v]</code>).</li></ul><pre><code class=\"language-python\">import re\n\ntext = \"Hello, world! Welcome to regex 101.\"\npattern = r\"\\W\"\n\nmatches = re.findall(pattern, text)\n\nprint(matches)  # Output: [',', ' ', '!', ' ', ' ', ' ', ' ', '.']</code></pre><p>In the above example, the pattern <code>\\W</code> matches any non-word character in the string <code>text</code>.</p>",
+      "task": "<p>Write a function named <code>find_non_digit_characters</code> that takes a text string as input and returns a list of all non-digit characters found in the text.</p>",
+      "hints": [
+        "Implement <code>find_non_digit_characters()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_non_digit_characters(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_non_digit_characters(text):\n    pattern = r\"\\D\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['a', 'b', 'c']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_non_digit_characters(\"a1b2c3\"))"
+          },
+          "description": "Extracts all non-digit characters from mixed string"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_non_digit_characters(\"123456\"))"
+          },
+          "description": "Returns empty list for digit-only string"
+        }
+      ],
+      "questions": []
+    },
+    "anchors": {
+      "id": "anchors",
+      "sectionId": "py_regex",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Anchors",
+      "body": "<p>Anchors are special characters in regex that match positions rather than actual characters. The two most common anchors are <code>^</code> and <code>$</code>.</p><ul><li><code><strong>^</strong></code>: Matches the start of a string.</li><li><code><strong>$</strong></code>: Matches the end of a string.</li></ul><pre><code class=\"language-python\">import re\n\ntext = \"Hello, world!\"\npattern_start = r\"^Hello\"\npattern_end = r\"world!$\"\n\nmatch_start = re.search(pattern_start, text)\nmatch_end = re.search(pattern_end, text)\n\nif match_start:\n    print(\"Start anchor match found:\", match_start.group())  # Output: Start anchor match found: Hello\nelse:\n    print(\"No start anchor match found\")\n\nif match_end:\n    print(\"End anchor match found:\", match_end.group())  # Output: End anchor match found: world!\nelse:\n    print(\"No end anchor match found\")</code></pre><p>In the above example, the pattern <code>^Hello</code> matches \"Hello\" at the start of the string, and the pattern <code>world!$</code> matches \"world!\" at the end of the string.</p>",
+      "task": "<p>Write a function named <code>find_lines_starting_with</code> that takes a list of strings and a word as input, and returns a list of strings that start with the given word.</p>",
+      "hints": [
+        "Implement <code>find_lines_starting_with()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_lines_starting_with(lines, word):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_lines_starting_with(lines, word):\n    pattern = rf\"^{word}\"\n    return [line for line in lines if re.search(pattern, line)]"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['Python is fun', 'Python rocks']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_lines_starting_with([\"Python is fun\", \"I love Python\", \"Python rocks\"], \"Python\"))"
+          },
+          "description": "Returns only lines starting with 'Python'"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_lines_starting_with([\"Hello world\", \"Say hello\"], \"Goodbye\"))"
+          },
+          "description": "Returns empty list when no lines start with target word"
+        }
+      ],
+      "questions": []
+    },
+    "boundaries": {
+      "id": "boundaries",
+      "sectionId": "py_regex",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Boundaries",
+      "body": "<p>Word boundaries are used to match positions where a word starts or ends. The two main word boundary markers are <code>\\b</code> and <code>\\B</code>.</p><ul><li><code><strong>\\b</strong></code>: Matches a word boundary, the position where a word starts or ends.</li><li><code><strong>\\B</strong></code>: Matches a non-word boundary, the position where there isn't a word boundary.</li></ul><pre><code class=\"language-python\">import re\n\ntext = \"cat scatter cater\"\npattern = r\"\\bcat\\b\"\n\nmatches = re.findall(pattern, text)\n\nprint(matches)  # Output: ['cat']</code></pre><p>In the above example, the pattern <code>\\bcat\\b</code> matches the word \"cat\" only when it appears as a whole word, thanks to the word boundary markers <code>\\b</code> on either side.</p>",
+      "task": "<p>Write a function named <code>find_whole_words</code> that takes a text string and a word as input, and returns a list of all occurrences of the whole word in the text.</p>",
+      "hints": [
+        "Implement <code>find_whole_words()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_whole_words(text, word):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_whole_words(text, word):\n    pattern = rf\"\\b{word}\\b\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['cat', 'cat']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_whole_words(\"cat scatter catalog cat\", \"cat\"))"
+          },
+          "description": "Matches whole word 'cat' and ignores substrings"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_whole_words(\"concatenate education\", \"cat\"))"
+          },
+          "description": "Returns empty list when word only appears inside other words"
+        }
+      ],
+      "questions": []
+    },
+    "quantifiers": {
+      "id": "quantifiers",
+      "sectionId": "py_regex",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Quantifiers",
+      "body": "<p>Quantifiers control how many times the preceding character or group can repeat:</p><ul><li><code>*</code>: matches 0 or more repetitions.</li><li><code>+</code>: matches 1 or more repetitions.</li><li><code>?</code>: matches 0 or 1 repetition.</li></ul><pre><code class=\"language-python\">import re\n\ntext = \"Spn Span Spain\"\nprint(re.findall(r\"Sp\\w*n\", text))  # ['Spn', 'Span', 'Spain']\nprint(re.findall(r\"Sp\\w+n\", text))  # ['Span', 'Spain']\nprint(re.findall(r\"Sp\\w?n\", text))  # ['Spn', 'Span']</code></pre><p>Here, <code>\\w*</code> matches 0 or more letters, <code>\\w+</code> requires at least 1 letter, and <code>\\w?</code> allows at most 1 letter between <code>Sp</code> and <code>n</code>.</p>",
+      "task": "<p>Write a function named <code>find_repeated_words</code> that takes a text string as input and returns a list of words that contain the letter <code>\"a\"</code> surrounded by zero or more word characters (using the <code>*</code> quantifier).</p>",
+      "hints": [
+        "Implement <code>find_repeated_words()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_repeated_words(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_repeated_words(text):\n    pattern = r\"\\b\\w*a\\w*\\b\"\n    words = text.split()\n    return [word for word in words if re.search(pattern, word)]"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['apple', 'banana', 'date']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_repeated_words(\"apple banana cherry date\"))"
+          },
+          "description": "Finds words containing 'a'"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_repeated_words(\"sky rhythm gym\"))"
+          },
+          "description": "Returns empty list when no words contain 'a'"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['a', 'cat', 'sat', 'mat']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_repeated_words(\"a cat sat on the mat\"))"
+          },
+          "description": "Matches single-letter 'a' and words containing 'a'"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['data', 'and', 'machine', 'learning']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_repeated_words(\"data science and machine learning\"))"
+          },
+          "description": "Extracts all words containing 'a' from phrase"
+        }
+      ],
+      "questions": []
+    },
+    "repetitions": {
+      "id": "repetitions",
+      "sectionId": "py_regex",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Repetitions",
+      "body": "<p>The curly braces <code>{}</code> quantifier allows you to specify the exact number of repetitions, or a range of repetitions, for the preceding element.</p><ul><li><code><strong>{n}</strong></code>: Matches exactly <code>n</code> repetitions.</li><li><code><strong>{n,}</strong></code>: Matches <code>n</code> or more repetitions.</li><li><code><strong>{n,m}</strong></code>: Matches between <code>n</code> and <code>m</code> repetitions.</li></ul><pre><code class=\"language-python\">import re\n\ntext = \"The numbers are 1234, 5678, 12345, and 678901.\"\npattern_exact = r\"\\b\\d{4}\\b\"\npattern_range = r\"\\b\\d{4,5}\\b\"\n\nmatches_exact = re.findall(pattern_exact, text)\nmatches_range = re.findall(pattern_range, text)\n\nprint(\"Matches for '{4}':\", matches_exact)  # Output: ['1234', '5678']\nprint(\"Matches for '{4,5}':\", matches_range)  # Output: ['1234', '5678', '12345']</code></pre><p>In the above example, the pattern <code>\\b\\d{4}\\b</code> matches any four-digit number, and the pattern <code>\\b\\d{4,5}\\b</code> matches any number that is four or five digits long.</p>",
+      "task": "<p>Write a function named <code>find_four_letter_words</code> that takes a text string as input and returns a list of all four-letter words.</p>",
+      "hints": [
+        "Implement <code>find_four_letter_words()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_four_letter_words(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_four_letter_words(text):\n    pattern = r\"\\b\\w{4}\\b\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['This', 'test', 'with', 'four', 'word', 'text']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_four_letter_words(\"This is a test with four word text\"))"
+          },
+          "description": "Finds all four-letter words in sentence"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_four_letter_words(\"Python programming language\"))"
+          },
+          "description": "Returns empty list when no four-letter words exist"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['code', 'fast', 'ship', 'well']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_four_letter_words(\"code fast, ship well!\"))"
+          },
+          "description": "Matches four-letter words next to punctuation"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['four', 'five', 'nine']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_four_letter_words(\"one two four five nine\"))"
+          },
+          "description": "Ignores shorter words and keeps four-letter words"
+        }
+      ],
+      "questions": []
+    },
+    "grouping": {
+      "id": "grouping",
+      "sectionId": "py_regex",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Grouping",
+      "body": "<p>Grouping in regex is used to group parts of a pattern together. This is useful when you want to apply quantifiers to an entire group of characters or to capture parts of the match for later use.</p><pre><code class=\"language-python\">import re\n\ntext = \"The rain in Spain falls mainly in the plain.\"\npattern = r\"(in\\s\\w+)\"\nmatches = re.findall(pattern, text)\n\nprint(matches)  # Output: ['in Spain', 'in the', 'in the']</code></pre><p>In the above example, the pattern <code>(in\\s\\w+)</code> groups the string \"in\" followed by a whitespace character and one or more word characters. The <code>findall</code> function returns a list of all matching groups.</p>",
+      "task": "<p>Write a function named <code>find_repeated_phrases</code> that takes a text string as input and returns a list of phrases that contain a word followed by an exclamation mark <code>!</code>.</p>",
+      "hints": [
+        "Implement <code>find_repeated_phrases()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_repeated_phrases(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_repeated_phrases(text):\n    pattern = r\"(\\w+!)\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['Hello!', 'World!']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_repeated_phrases(\"Hello! World! How are you?\"))"
+          },
+          "description": "Extracts words followed by exclamation marks"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_repeated_phrases(\"No excitement here.\"))"
+          },
+          "description": "Returns empty list when no exclamation marks appear"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['Go!', 'Run!', 'Jump!']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_repeated_phrases(\"Go! Run! Jump!\"))"
+          },
+          "description": "Extracts multiple consecutive exclamation words"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['stop!']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_repeated_phrases(\"Wait, stop! Really?\"))"
+          },
+          "description": "Matches only the word followed by '!'"
+        }
+      ],
+      "questions": []
+    },
+    "capturing": {
+      "id": "capturing",
+      "sectionId": "py_regex",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Capturing",
+      "body": "<p>Capturing groups organize parts of a pattern and save the matched text for reuse. These captured groups can be referenced later in the pattern or used in the replacement string in substitution.</p><pre><code class=\"language-python\">import re\n\ntext = \"abab abab abab\"\npattern = r\"(ab)\\1\"\nmatches = re.findall(pattern, text)\n\nprint(matches)  # Output: ['ab', 'ab', 'ab']</code></pre><p>In the above example, the pattern <code>(ab)\\1</code> captures the group \"ab\" and then looks for the same group immediately after it. The <code>\\1</code> is a backreference to the first captured group.</p><p>Another example:</p><pre><code class=\"language-python\">import re\n\ntext = \"My email is example@example.com and my backup is backup@example.com.\"\npattern = r\"(\\w+)@example\\.com\"\nmatches = re.findall(pattern, text)\n\nprint(matches)  # Output: ['example', 'backup']</code></pre><p>In the above example, the pattern <code>(\\w+)@example\\.com</code> captures the part of the email address before <code>@example.com</code>.</p>",
+      "task": "<p>Write a function named <code>find_repeated_patterns</code> that takes a text string as input and returns a list of repeated patterns of two characters.</p>",
+      "hints": [
+        "Implement <code>find_repeated_patterns()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_repeated_patterns(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_repeated_patterns(text):\n    pattern = r\"(\\w{2})\\1\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['ab', 'cd']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_repeated_patterns(\"abab cdcd efgh\"))"
+          },
+          "description": "Captures repeated two-character patterns"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_repeated_patterns(\"abcd efgh ijkl\"))"
+          },
+          "description": "Returns empty list when no two-character pattern repeats"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['12', 'xy', '99']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_repeated_patterns(\"1212 xyxy 9999\"))"
+          },
+          "description": "Captures repeated digit and letter pairs"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['an', 'pa', 'ma']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_repeated_patterns(\"banana papa mama\"))"
+          },
+          "description": "Captures repeated two-character substrings inside words"
+        }
+      ],
+      "questions": []
+    },
+    "pipe_operator": {
+      "id": "pipe_operator",
+      "sectionId": "py_regex",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Pipe Operator",
+      "body": "<p>The pipe <code>|</code> operator is used for alternation in regex, meaning it allows you to match one pattern or another. It works like a logical OR operator.</p><pre><code class=\"language-python\">import re\n\ntext = \"cat dog bird fish\"\npattern = r\"cat|dog|fish\"\nmatches = re.findall(pattern, text)\n\nprint(matches)  # Output: ['cat', 'dog', 'fish']</code></pre><p>In the above example, the pattern <code>cat|dog|fish</code> matches any of the words \"cat\", \"dog\", or \"fish\" in the string <code>text</code>.</p>",
+      "task": "<p>Write a function named <code>find_fruits_or_colors</code> that takes a text string as input and returns a list of words that are either fruits (apple, banana) or colors (red, blue).</p>",
+      "hints": [
+        "Implement <code>find_fruits_or_colors()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_fruits_or_colors(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_fruits_or_colors(text):\n    pattern = r\"apple|banana|red|blue\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['red', 'apple', 'blue', 'banana']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_fruits_or_colors(\"I ate a red apple and a blue banana.\"))"
+          },
+          "description": "Matches fruits and colors in order of appearance"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_fruits_or_colors(\"green grape orange\"))"
+          },
+          "description": "Returns empty list when no target fruits or colors match"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['blue', 'red']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_fruits_or_colors(\"blue sky and red rose\"))"
+          },
+          "description": "Matches only target colors"
+        },
+        {
+          "expected": {
+            "type": "string-array",
+            "value": "['apple', 'banana']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_fruits_or_colors(\"apple pie and banana split\"))"
+          },
+          "description": "Matches only target fruits"
+        }
+      ],
+      "questions": []
+    },
+    "alternation": {
+      "id": "alternation",
+      "sectionId": "py_regex",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Alternation",
+      "body": "<p>You can combine alternation with other regex patterns to create more complex expressions. This allows you to match different patterns in different contexts.</p><pre><code class=\"language-python\">import re\n\ntext = \"The quick brown fox jumps over the lazy dog. The quick blue cat sleeps.\"\npattern = r\"quick (brown|blue)\"\nmatches = re.findall(pattern, text)\n\nprint(matches)  # Output: ['brown', 'blue']</code></pre><p>In the above example, the pattern <code>quick (brown|blue)</code> matches the word \"quick\" followed by either \"brown\" or \"blue\".</p>",
+      "task": "<p>Write a function <code>find_pet_names(text)</code> that returns a list of <code>(color, pet)</code> tuples found in <code>text</code>.</p><p>Match a color (<code>black</code>, <code>white</code>, or <code>red</code>) followed by a space and a pet (<code>dog</code>, <code>cat</code>, or <code>fish</code>).</p>",
+      "hints": [
+        "Implement <code>find_pet_names()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>[('black', 'dog'), ('white', 'cat'), ('red', 'fish')]</code>)."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_pet_names(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_pet_names(text):\n    pattern = r\"(black|white|red) (dog|cat|fish)\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[('black', 'dog'), ('white', 'cat'), ('red', 'fish')]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_pet_names(\"I have a black dog, a white cat, and a red fish.\"))"
+          },
+          "description": "Matches all three color-pet pairs"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[('red', 'dog'), ('white', 'fish')]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_pet_names(\"A red dog chased a white fish.\"))"
+          },
+          "description": "Matches red dog and white fish"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_pet_names(\"A green bird and a blue turtle.\"))"
+          },
+          "description": "Returns empty list when colors or pets do not match"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[('black', 'cat'), ('black', 'dog')]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_pet_names(\"The black cat met the black dog.\"))"
+          },
+          "description": "Matches repeated color with different pets"
+        }
+      ],
+      "questions": []
+    },
+    "lookaheads": {
+      "id": "lookaheads",
+      "sectionId": "py_regex",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Lookaheads",
+      "body": "<p>Lookaheads are assertions that allow you to match a group of characters only if they are followed (positive lookahead) or not followed (negative lookahead) by a specific pattern. Lookaheads do not consume characters in the string, they only assert whether a match is possible.</p><ul><li><strong>Positive Lookahead </strong><code><strong>(?=...)</strong></code>: Matches a group of characters only if they are followed by a specific pattern.</li><li><strong>Negative Lookahead </strong><code><strong>(?!...)</strong></code>: Matches a group of characters only if they are not followed by a specific pattern.</li></ul><pre><code class=\"language-python\">import re\n\ntext = \"foo1 foo2 foo3 foo\"\npattern_positive = r\"foo(?=\\d)\"\npattern_negative = r\"foo(?!\\d)\"\n\nmatches_positive = re.findall(pattern_positive, text)\nmatches_negative = re.findall(pattern_negative, text)\n\nprint(\"Matches with positive lookahead:\", matches_positive)  # Output: ['foo', 'foo', 'foo']\nprint(\"Matches with negative lookahead:\", matches_negative)  # Output: ['foo']</code></pre><p>In the above example, the pattern <code>foo(?=\\d)</code> matches \"foo\" only if it is followed by a digit, while the pattern <code>foo(?!\\d)</code> matches \"foo\" only if it is not followed by a digit.</p>",
+      "task": "<p>Write a function named <code>find_numbers_followed_by_words</code> that takes a text string as input and returns a list of numbers that are followed by a word.</p>",
+      "hints": [
+        "Implement <code>find_numbers_followed_by_words()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>['1', '2', '3']</code>)."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_numbers_followed_by_words(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_numbers_followed_by_words(text):\n    pattern = r\"\\d+(?=\\s\\w+)\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['1', '2', '3']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_numbers_followed_by_words(\"1 apple, 2 bananas, 3 grapes, 4\"))"
+          },
+          "description": "Finds numbers followed by a space and word, ignoring trailing number"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['5', '7', '8']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_numbers_followed_by_words(\"5 dogs and 7 cats with 8 birds and 9!\"))"
+          },
+          "description": "Matches digits followed by words and ignores digit before punctuation"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['10', '20', '30']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_numbers_followed_by_words(\"10 houses, 20 cars, 30 trees\"))"
+          },
+          "description": "Matches multi-digit numbers followed by words"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_numbers_followed_by_words(\"100, 200, 300\"))"
+          },
+          "description": "Returns empty list when no number is followed by a word"
+        }
+      ],
+      "questions": []
+    },
+    "lookbehinds": {
+      "id": "lookbehinds",
+      "sectionId": "py_regex",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Lookbehinds",
+      "body": "<p>Lookbehinds are assertions that allow you to match a group of characters only if they are preceded (positive lookbehind) or not preceded (negative lookbehind) by a specific pattern. Like lookaheads, lookbehinds do not consume characters in the string.</p><ul><li><strong>Positive Lookbehind </strong><code><strong>(?&lt;=...)</strong></code>: Matches a group of characters only if they are preceded by a specific pattern.</li><li><strong>Negative Lookbehind </strong><code><strong>(?&lt;!...)</strong></code>: Matches a group of characters only if they are not preceded by a specific pattern.</li></ul><pre><code class=\"language-python\">import re\n\ntext = \"1foo 2foo 3foo foo\"\npattern_positive = r\"(?&lt;=\\d)foo\"\npattern_negative = r\"(?&lt;!\\d)foo\"\n\nmatches_positive = re.findall(pattern_positive, text)\nmatches_negative = re.findall(pattern_negative, text)\n\nprint(\"Matches with positive lookbehind:\", matches_positive)  # Output: ['foo', 'foo', 'foo']\nprint(\"Matches with negative lookbehind:\", matches_negative)  # Output: ['foo']</code></pre><p>In the above example, the pattern <code>(?&lt;=\\d)foo</code> matches \"foo\" only if it is preceded by a digit, while the pattern <code>(?&lt;!\\d)foo</code> matches \"foo\" only if it is not preceded by a digit.</p>",
+      "task": "<p>Write a function named <code>find_words_preceded_by_numbers</code> that takes a text string as input and returns a list of words that are preceded by a number.</p>",
+      "hints": [
+        "Implement <code>find_words_preceded_by_numbers()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>['apple', 'bananas', 'grapes']</code>)."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_words_preceded_by_numbers(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_words_preceded_by_numbers(text):\n    pattern = r\"(?<=\\d\\s)\\w+\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['apple', 'bananas', 'grapes']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_words_preceded_by_numbers(\"1 apple, 2 bananas, 3 grapes\"))"
+          },
+          "description": "Extracts fruit words preceded by a number and space"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['dogs', 'cats', 'birds']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_words_preceded_by_numbers(\"5 dogs, 7 cats, 8 birds\"))"
+          },
+          "description": "Extracts animal words preceded by numbers"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['houses', 'cars', 'trees']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_words_preceded_by_numbers(\"10 houses, 20 cars, 30 trees\"))"
+          },
+          "description": "Extracts nouns preceded by multi-digit numbers"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_words_preceded_by_numbers(\"only words here\"))"
+          },
+          "description": "Returns empty list when no word follows a number"
+        }
+      ],
+      "questions": []
+    },
+    "escape_metacharacters": {
+      "id": "escape_metacharacters",
+      "sectionId": "py_regex",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Escape Metacharacters",
+      "body": "<p>In regex, certain characters have special meanings. To match these characters literally, you need to \"escape\" them by prefixing them with a backslash <code>\\</code>. Here are some common metacharacters that need to be escaped:</p><ul><li><code>.</code>: Matches any character except newline.</li><li><code>*</code>: Matches 0 or more repetitions of the preceding element.</li><li><code>+</code>: Matches 1 or more repetitions of the preceding element.</li><li><code>?</code>: Matches 0 or 1 repetition of the preceding element.</li><li><code>^</code>: Matches the start of a string.</li><li><code>$</code>: Matches the end of a string.</li><li><code>|</code>: Acts as an OR operator.</li><li><code>()</code>: Groups patterns.</li><li><code>[]</code>: Creates a character class.</li><li><code>{}</code>: Specifies repetitions.</li></ul><pre><code class=\"language-python\">import re\n\ntext = \"The price is $5.99\"\npattern = r\"\\$5\\.99\"\nmatches = re.findall(pattern, text)\n\nprint(matches)  # Output: ['$5.99']</code></pre><p>In the above example, the pattern <code>\\$5\\.99</code> matches the literal string \"$5.99\". The <code>$</code> and <code>.</code> characters are escaped to match them literally.</p>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Escape Metacharacters task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "escape_sequences": {
+      "id": "escape_sequences",
+      "sectionId": "py_regex",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Escape Sequences",
+      "body": "<p>Escape sequences allow you to include special characters in your regex patterns. Here are some common escape sequences:</p><ul><li><code>\\d</code>: Matches any digit (equivalent to <code>[0-9]</code>).</li><li><code>\\D</code>: Matches any non-digit character (equivalent to <code>[^0-9]</code>).</li><li><code>\\w</code>: Matches any word character (equivalent to <code>[a-zA-Z0-9_]</code>).</li><li><code>\\W</code>: Matches any non-word character (equivalent to <code>[^a-zA-Z0-9_]</code>).</li><li><code>\\s</code>: Matches any whitespace character (equivalent to <code>[ \\t\\n\\r\\f\\v]</code>).</li><li><code>\\S</code>: Matches any non-whitespace character (equivalent to <code>[^ \\t\\n\\r\\f\\v]</code>).</li></ul><pre><code class=\"language-python\">import re\n\ntext = \"The price is $5.99 on 06/12/2024.\"\npattern = r\"\\d{2}/\\d{2}/\\d{4}\"\nmatches = re.findall(pattern, text)\n\nprint(matches)  # Output: ['06/12/2024']</code></pre><p>In the above example, the pattern <code>\\d{2}/\\d{2}/\\d{4}</code> matches a date in the format \"MM/DD/YYYY\". The <code>\\d</code> escape sequence matches any digit.</p>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Escape Sequences task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "extracting_hashtags": {
+      "id": "extracting_hashtags",
+      "sectionId": "py_regex",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7: Real-World Regex Projects",
+      "title": "Extracting Hashtags",
+      "body": "<p>Combine literal symbols like <code>#</code> with predefined classes such as <code>\\w+</code> to extract social-media hashtags from text.</p><pre><code class=\"language-python\">import re\n\ntags = re.findall(r\"#\\w+\", \"Learning #Python and #regex\")\nprint(tags)  # ['#Python', '#regex']</code></pre>",
+      "task": "<p>Write a function named <code>extract_hashtags</code> that takes a text string as input and returns a list of all hashtags. A hashtag starts with the <code>#</code> symbol and is followed by one or more word characters (letters, digits, and underscores).</p>",
+      "hints": [
+        "Implement <code>extract_hashtags()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>['#weather', '#sunshine', '#happy']</code>)."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef extract_hashtags(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef extract_hashtags(text):\n    pattern = r\"#\\w+\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['#weather', '#sunshine', '#happy']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(extract_hashtags(\"Great #weather today! #sunshine makes me #happy\"))"
+          },
+          "description": "Extracts three hashtags from a social post"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(extract_hashtags(\"No hashtags in this sentence.\"))"
+          },
+          "description": "Returns empty list when no hashtags are present"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['#Python', '#coding', '#regex']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(extract_hashtags(\"Learning #Python and #coding with #regex\"))"
+          },
+          "description": "Extracts mixed-case hashtags"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['#start', '#end']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(extract_hashtags(\"#start middle #end\"))"
+          },
+          "description": "Extracts hashtags at start and end of string"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Extracting Hashtags"
+    },
+    "finding_email_addresses": {
+      "id": "finding_email_addresses",
+      "sectionId": "py_regex",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7: Real-World Regex Projects",
+      "title": "Finding Email Addresses",
+      "body": "<p>Combine word boundaries <code>\\b</code>, word classes <code>\\w+</code>, and escaped dots <code>\\.</code> to match simple email addresses.</p><pre><code class=\"language-python\">import re\n\nemails = re.findall(r\"\\b\\w+@\\w+\\.\\w+\\b\", \"Email ada@example.com today\")\nprint(emails)  # ['ada@example.com']</code></pre>",
+      "task": "<p>Write a function named <code>find_emails</code> that takes a text string as input and returns a list of all email addresses. An email address consists of word characters, followed by an <code>@</code> symbol, followed by more word characters, a dot, and a domain.</p>",
+      "hints": [
+        "Implement <code>find_emails()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>['support@example.com', 'sales@example.org']</code>)."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_emails(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_emails(text):\n    pattern = r\"\\b\\w+@\\w+\\.\\w+\\b\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['support@example.com', 'sales@example.org']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_emails(\"Contact support@example.com or sales@example.org for help.\"))"
+          },
+          "description": "Extracts support and sales email addresses"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_emails(\"No emails here, just plain text.\"))"
+          },
+          "description": "Returns empty list when no emails are present"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['admin@domain.com', 'info@domain.org']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_emails(\"Reach admin@domain.com and info@domain.org\"))"
+          },
+          "description": "Extracts admin and info email addresses"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['user1@mail.com', 'user2@mail.net', 'user3@mail.co']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_emails(\"Users: user1@mail.com, user2@mail.net, user3@mail.co\"))"
+          },
+          "description": "Extracts multiple numbered user email addresses"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Finding Email Addresses"
+    },
+    "valid_phone_numbers": {
+      "id": "valid_phone_numbers",
+      "sectionId": "py_regex",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7: Real-World Regex Projects",
+      "title": "Valid Phone Numbers",
+      "body": "<p>Escape literal parentheses with <code>\\(</code> and <code>\\)</code> and use exact digit counts like <code>\\d{3}</code> and <code>\\d{4}</code> to match formatted phone numbers.</p><pre><code class=\"language-python\">import re\n\nnums = re.findall(r\"\\(\\d{3}\\) \\d{3}-\\d{4}\", \"Call (555) 123-4567\")\nprint(nums)  # ['(555) 123-4567']</code></pre>",
+      "task": "<p>Write a function named <code>find_phone_numbers</code> that takes a text string as input and returns a list of valid phone numbers. A valid phone number is in the format <code>(XXX) XXX-XXXX</code> where X is a digit.</p>",
+      "hints": [
+        "Implement <code>find_phone_numbers()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>['(123) 456-7890', '(987) 654-3210']</code>)."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_phone_numbers(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_phone_numbers(text):\n    pattern = r\"\\(\\d{3}\\) \\d{3}-\\d{4}\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['(123) 456-7890', '(987) 654-3210']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_phone_numbers(\"Call (123) 456-7890 or (987) 654-3210 today.\"))"
+          },
+          "description": "Extracts two valid (XXX) XXX-XXXX phone numbers"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_phone_numbers(\"Invalid: 123-456-7890 and (12) 345-6789\"))"
+          },
+          "description": "Ignores malformed phone numbers"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['(555) 555-5555']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_phone_numbers(\"Office line: (555) 555-5555.\"))"
+          },
+          "description": "Extracts single valid phone number"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['(800) 123-4567', '(900) 765-4321']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_phone_numbers(\"Toll-free: (800) 123-4567 and (900) 765-4321\"))"
+          },
+          "description": "Extracts multiple toll-free style phone numbers"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Valid Phone Numbers"
+    },
+    "finding_dates": {
+      "id": "finding_dates",
+      "sectionId": "py_regex",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7: Real-World Regex Projects",
+      "title": "Finding Dates",
+      "body": "<p>Combine alternation (<code>|</code>), word boundaries (<code>\\b</code>), and exact digit counts (<code>\\d{2}</code>, <code>\\d{4}</code>) to match dates written in multiple formats.</p><pre><code class=\"language-python\">import re\n\npat = r\"\\b\\d{2}/\\d{2}/\\d{4}\\b|\\b\\d{4}\\.\\d{2}\\.\\d{2}\\b\"\nprint(re.findall(pat, \"06/12/2024 and 2024.06.12\"))</code></pre>",
+      "task": "<p>Write a function named <code>find_dates_various_formats</code> that takes a text string as input and returns a list of dates in the formats \"MM/DD/YYYY\", \"DD-MM-YYYY\", or \"YYYY.MM.DD\".</p>",
+      "hints": [
+        "Implement <code>find_dates_various_formats()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>['12/25/2024', '25-12-2024', '2024.12.25']</code>)."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef find_dates_various_formats(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef find_dates_various_formats(text):\n    pattern = r\"\\b\\d{2}/\\d{2}/\\d{4}\\b|\\b\\d{2}-\\d{2}-\\d{4}\\b|\\b\\d{4}\\.\\d{2}\\.\\d{2}\\b\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['12/25/2024', '25-12-2024', '2024.12.25']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_dates_various_formats(\"Dates: 12/25/2024, 25-12-2024, and 2024.12.25\"))"
+          },
+          "description": "Matches MM/DD/YYYY, DD-MM-YYYY, and YYYY.MM.DD formats"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['01/01/2023', '02-01-2023']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_dates_various_formats(\"Start 01/01/2023 and end 02-01-2023\"))"
+          },
+          "description": "Matches slash and hyphen date formats"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_dates_various_formats(\"No valid dates like 2024/1/1 here\"))"
+          },
+          "description": "Returns empty list for unsupported date formats"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['31-12-2023', '2023.12.31']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_dates_various_formats(\"Year end: 31-12-2023 or 2023.12.31\"))"
+          },
+          "description": "Matches hyphen and dot date formats"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['31-10-2023', '2023.12.31']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_dates_various_formats(\"Halloween 31-10-2023 and New Year Eve 2023.12.31\"))"
+          },
+          "description": "Matches October and December dates across formats"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Finding Dates"
+    },
+    "capitalized_words": {
+      "id": "capitalized_words",
+      "sectionId": "py_regex",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7: Real-World Regex Projects",
+      "title": "Capitalized Words",
+      "body": "<p>Use character ranges <code>[A-Z]</code> and <code>[a-z]*</code> inside word boundaries <code>\\b</code> to extract capitalized words from text.</p><pre><code class=\"language-python\">import re\n\nwords = re.findall(r\"\\b[A-Z][a-z]*\\b\", \"Alice met Bob in Paris.\")\nprint(words)  # ['Alice', 'Bob', 'Paris']</code></pre>",
+      "task": "<p>Write a function named <code>extract_capitalized_words</code> that takes a text string as input and returns a list of all words that start with a capital letter.</p>",
+      "hints": [
+        "Implement <code>extract_capitalized_words()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>['Alice', 'Bob', 'Wonderland']</code>)."
+      ],
+      "starterCodes": {
+        "python": "import re\n\ndef extract_capitalized_words(text):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "import re\n\ndef extract_capitalized_words(text):\n    pattern = r\"\\b[A-Z][a-z]*\\b\"\n    return re.findall(pattern, text)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['Alice', 'Bob', 'Wonderland']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(extract_capitalized_words(\"Alice and Bob went to Wonderland.\"))"
+          },
+          "description": "Extracts capitalized proper nouns"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['No', 'Capitalized']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(extract_capitalized_words(\"No other Capitalized words here.\"))"
+          },
+          "description": "Extracts capitalized words at start and middle of sentence"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['Dr', 'Smith', 'New', 'York']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(extract_capitalized_words(\"Dr. Smith lives in New York.\"))"
+          },
+          "description": "Extracts capitalized words around punctuation"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['The', 'Brown', 'Fox', 'Lazy', 'Dog']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(extract_capitalized_words(\"The quick Brown Fox jumps over the Lazy Dog.\"))"
+          },
+          "description": "Extracts five capitalized words including sentence start"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['Brown', 'Fox', 'Lazy', 'Dog']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(extract_capitalized_words(\"the quick Brown Fox jumps over the Lazy Dog.\"))"
+          },
+          "description": "Extracts capitalized words when sentence starts lowercase"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Capitalized Words"
+    },
+    "capstone_server_log_extractor": {
+      "id": "capstone_server_log_extractor",
+      "sectionId": "py_regex",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8: Capstone Project",
+      "title": "Server Log Extractor",
+      "body": "<p>Combine <code>re.compile()</code>, named capture groups <code>(?P&lt;name&gt;...)</code>, and <code>re.sub()</code> to extract structured fields from log text and redact private user names.</p><pre><code class=\"language-python\">import re\n\npat = re.compile(r\"\\[(?P&lt;level&gt;[A-Z]+)\\] (?P&lt;email&gt;[\\w.]+@[\\w.]+) code=(?P&lt;code&gt;\\d{3})\")\nmasked = re.sub(r\"([\\w.]+)@\", \"***@\", \"ada@haydermuhib.me\")</code></pre>",
+      "task": "<p>Parse <code>log_text</code> and redact usernames:</p><ol><li>Use a compiled regex with named groups <code>level</code>, <code>email</code>, and <code>code</code>.</li><li>For every match where <code>level == \"ERROR\"</code>, replace the local part of the email with <code>\"***\"</code> using <code>re.sub()</code> and print <code>&lt;code&gt; | &lt;masked_email&gt;</code>.</li><li>Print <code>Total errors: &lt;count&gt;</code> on the last line.</li></ol>",
+      "hints": [
+        "Iterate with <code>for match in pattern.finditer(log_text):</code>.",
+        "Mask the email with <code>re.sub(r\"^[^@]+(?=@)\", \"***\", email)</code>."
+      ],
+      "starterCodes": {
+        "python": "import re\n\nlog_text = (\n    \"[INFO] sara@haydermuhib.me code=200\\n\"\n    \"[ERROR] bilal@haydermuhib.me code=500\\n\"\n    \"[ERROR] nadia@haydermuhib.me code=404\\n\"\n)\n\n# Extract ERROR records, mask email usernames, and print the report.\n"
+      },
+      "solutionCodes": {
+        "python": "import re\n\nlog_text = (\n    \"[INFO] sara@haydermuhib.me code=200\\n\"\n    \"[ERROR] bilal@haydermuhib.me code=500\\n\"\n    \"[ERROR] nadia@haydermuhib.me code=404\\n\"\n)\n\npattern = re.compile(r\"\\[(?P<level>[A-Z]+)\\] (?P<email>[\\w.]+@[\\w.]+) code=(?P<code>\\d{3})\")\nerrors = 0\nfor match in pattern.finditer(log_text):\n    if match.group(\"level\") == \"ERROR\":\n        errors += 1\n        masked = re.sub(r\"^[^@]+(?=@)\", \"***\", match.group(\"email\"))\n        print(f\"{match.group('code')} | {masked}\")\nprint(f\"Total errors: {errors}\")\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "NTAwIHwgKioqQGhheWRlcm11aGliLm1lCjQwNCB8ICoqKkBoYXlkZXJtdWhpYi5tZQpUb3RhbCBlcnJvcnM6IDIK",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Extracts ERROR log entries with named regex groups, masks email usernames, and prints the total error count."
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "Server Log Extractor"
+    }
+  }
+}

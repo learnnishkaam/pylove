@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.learnnishkaam.PyLove</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>PyLove</name>
+  <summary>Offline-first interactive Python learning studio</summary>
+  <description>
+    <p>
+      PyLove pairs 33 structured Python tracks and 665 interactive lessons with an
+      embedded CodeMirror 6 workspace, offline Python 3.14 WebAssembly runtime,
+      real-time Ruff formatting and linting, interactive concept mind maps, and
+      hands-on projects.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.learnnishkaam.PyLove.desktop</launchable>
+  <url type="homepage">https://learnnishkaam.github.io/pylove/</url>
+  <url type="bugtracker">https://github.com/learnnishkaam/pylove/issues</url>
+  <url type="vcs-browser">https://github.com/learnnishkaam/pylove</url>
+  <releases>
+    <release version="0.1.0" date="2026-12-17" />
+  </releases>
+  <content_rating type="oars-1.1" />
+</component>

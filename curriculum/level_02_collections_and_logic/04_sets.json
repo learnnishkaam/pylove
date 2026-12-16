@@ -1,0 +1,699 @@
+{
+  "id": "py_sets",
+  "title": "Sets, Set Operations & frozenset",
+  "description": "Learn how to create, update, and combine Python sets through practical exercises.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 11,
+      "lessonIds": [
+        "introduction",
+        "sets_in_python",
+        "access_items",
+        "add_items",
+        "remove_items",
+        "join_operations_i",
+        "join_operations_ii",
+        "set_remove_vs_discard_update",
+        "set_relations_subset_superset_disjoint",
+        "frozenset_immutable_sets",
+        "all_methods"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2: Set Operations Projects",
+      "lessonCount": 3,
+      "lessonIds": [
+        "practice_1",
+        "practice_2",
+        "practice_3"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "introduction": {
+      "id": "introduction",
+      "sectionId": "py_sets",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Introduction",
+      "body": "<p>In this course, you will be introduced to sets. You'll learn what sets are, their unique characteristics, and why they are a flexible tool in programming. By understanding the basics, you'll be prepared to explore deeper into their various applications and operations.</p><hr><h4><strong>Overview of Sets</strong></h4><p>A set is a collection of distinct elements, often used to eliminate duplicates and perform mathematical operations. Key features of sets include:</p><ul><li><strong>Unordered</strong>: Elements do not follow a specific order.</li><li><strong>Unique Elements</strong>: Each element appears only once.</li><li><strong>Efficiency</strong>: Sets allow fast membership testing and common set operations like union, intersection, and difference.</li></ul><p>Sets are valuable for managing collections of unique items and performing quick checks for element existence.</p><p>Example:</p><pre><code class=\"language-python\">a = {1, 2, 3}\nb = {3, 4, 5}\nprint(a | b)  # union\nprint(a &amp; b)  # intersection</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Introduction task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "What is the result of {1, 2, 3} & {2, 3, 4} in Python?",
+          "options": [
+            "{1, 2, 3, 4}",
+            "{2, 3}",
+            "{1, 4}",
+            "{1}"
+          ],
+          "correctIndex": 1,
+          "explanation": "The & operator computes set intersection, keeping only elements present in both sets."
+        }
+      ]
+    },
+    "sets_in_python": {
+      "id": "sets_in_python",
+      "sectionId": "py_sets",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Sets in Python",
+      "body": "<p>In Python, you can create a set using curly braces <code>{}</code> or the <code>set()</code> function. Here are the basic ways to declare a set:</p><ol><li><p><strong>Using Curly Braces {}</strong>:</p><pre><code class=\"language-python\">fruits = {\"apple\", \"banana\", \"cherry\"}\nprint(fruits)</code></pre><p>This creates a set named <strong>fruits</strong> containing the elements \"apple,\" \"banana,\" and \"cherry.\"</p></li><li><p><strong>Using the set() Function</strong>:</p><pre><code class=\"language-python\">vegetables = set([\"carrot\", \"broccoli\", \"spinach\"])\nprint(vegetables)</code></pre><p>This creates a set named <strong>vegetables</strong> from a list of elements.</p></li><li><p><strong>Creating an Empty Set</strong>:</p><pre><code class=\"language-python\">empty_set = set()\nprint(empty_set)</code></pre></li></ol><blockquote><p>Note that you cannot create an empty set with <code>{}</code> as that would create an empty dictionary instead.</p></blockquote>",
+      "task": "<p>Create a set with the following numbers: <code>1</code>, <code>3</code>, <code>5</code>, <code>3</code>.</p><p>In the end, print the set.</p><blockquote><p>Note that 3 occurs twice, see what happens!</p></blockquote>",
+      "hints": [
+        "Assign the required value to <code>nums</code> and verify its type and exact spelling.",
+        "Verify your output matches the expected format (for example: <code>{1, 3, 5}</code>)."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "nums = {1, 3, 5, 3}\nprint(nums)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{1, 3, 5}",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"{1, 3, 5}\""
+        }
+      ],
+      "questions": []
+    },
+    "access_items": {
+      "id": "access_items",
+      "sectionId": "py_sets",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Access Items",
+      "body": "<p>In Python, unlike lists or tuples, sets do not support direct indexing or slicing. However, you can loop through the items or check if an item exists in the set.</p><ol><li><p><strong>Looping Through a Set</strong>:</p><p>You can use a <strong>for</strong> loop to iterate through all the items in a set. Since sets are unordered, the items will be returned in an arbitrary order.</p><pre><code class=\"language-python\">fruits = {\"apple\", \"banana\", \"cherry\"}\nfor fruit in fruits:\n\tprint(fruit)</code></pre></li><li><p><strong>Checking for Existence</strong>:</p><p>You can use the <strong>in</strong> keyword to check if an item exists in a set. This is a fast and efficient way to test for membership.</p><pre><code class=\"language-python\">fruits = {\"apple\", \"banana\", \"cherry\"}\nprint(\"banana\" in fruits)  # Output: True\nprint(\"orange\" in fruits)  # Output: False</code></pre></li></ol><p>While you cannot access items in a set directly using an index, these methods provide flexible ways to work with the elements in a set.</p>",
+      "task": "<p>Loop through <code>my_set</code> and print each item on its own line.</p>",
+      "hints": [
+        "Assign the required value to <code>my_set</code> and verify its type and exact spelling.",
+        "Use a <code>for</code> loop to process each item without hardcoding values for a single test case."
+      ],
+      "starterCodes": {
+        "python": "my_set = {\"apple\", \"banana\", \"cherry\", \"date\", \"elderberry\"}\n\n"
+      },
+      "solutionCodes": {
+        "python": "my_set = {\"apple\", \"banana\", \"cherry\", \"date\", \"elderberry\"}\n\nfor item in my_set:\n    print(item)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "apple\nbanana\ncherry\ndate\nelderberry",
+            "inverse": false
+          },
+          "properties": {
+            "matchMode": "unordered_lines"
+          },
+          "description": "Prints all five fruits from my_set, one per line (any order)"
+        }
+      ],
+      "questions": []
+    },
+    "add_items": {
+      "id": "add_items",
+      "sectionId": "py_sets",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Add Items",
+      "body": "<p>Sets are mutable, which means you can modify them after creation by adding new elements. Python provides several ways to add items to a set:</p><ol><li><p><strong>Using add() Method</strong>:</p><p>The <code>add()</code> method adds a single element to the set. If the element is already present, the set remains unchanged.</p><pre><code class=\"language-python\">fruits = {\"apple\", \"banana\", \"cherry\"}\nfruits.add(\"date\")\nprint(fruits)  # Output: {'apple', 'banana', 'cherry', 'date'}</code></pre></li><li><p><strong>Using update() Method</strong>:</p><p>The <code>update()</code> method can add multiple elements to the set. You can pass a list, tuple, string, or another set to the <code>update()</code> method.</p><pre><code class=\"language-python\">fruits = {\"apple\", \"banana\", \"cherry\"}\nfruits.update([\"elderberry\", \"fig\", \"grape\"])\nprint(fruits)  # Output: {'apple', 'banana', 'cherry', 'elderberry', 'fig', 'grape'}</code></pre></li><li><p><strong>Using update() with Different Iterables</strong>:</p><p>The <code>update()</code> method can also accept other iterables like strings or sets.</p><pre><code class=\"language-python\">fruits = {\"apple\", \"banana\", \"cherry\"}\nfruits.update(\"date\")  # Adds each character in \"date\"\nprint(fruits)  # Output: {'apple', 'banana', 'cherry', 'd', 'a', 't', 'e'}\n\nfruits.update({\"elderberry\", \"fig\"})\nprint(fruits)  # Output: {'apple', 'banana', 'cherry', 'elderberry', 'fig', 'd', 'a', 't', 'e'}</code></pre></li></ol>",
+      "task": "<ol><li>Create a set named <code>my_set</code> containing the following items: <code>\"apple\"</code>, <code>\"banana\"</code>, and <code>\"cherry\"</code>.</li><li>Use the <code>add()</code> method to add the item <code>\"date\"</code> to the set.</li><li>Use the <code>update()</code> method to add the items <code>\"elderberry\"</code> and <code>\"fig\"</code> to the set.</li><li>Use the <code>update()</code> method with a list to add the items <code>\"grape\"</code> and <code>\"honeydew\"</code> to the set.</li><li>Print the final set</li></ol>",
+      "hints": [
+        "Use <code>.add()</code> to transform or inspect the value as requested.",
+        "Verify your output matches the expected format (for example: <code>apple</code>)."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "# Step 1: Create the set\nmy_set = {\"apple\", \"banana\", \"cherry\"}\n\n# Step 2: Use the add() method to add \"date\" to the set\nmy_set.add(\"date\")\n\n# Step 3: Use the update() method to add \"elderberry\" and \"fig\" to the set\nmy_set.update({\"elderberry\", \"fig\"})\n\n# Step 4: Use the update() method with a list to add \"grape\" and \"honeydew\" to the set\nmy_set.update([\"grape\", \"honeydew\"])\n\n# Step 5: Print the final set\nprint(my_set)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "CHECK: True ['apple', 'banana', 'cherry', 'date', 'elderberry', 'fig', 'grape', 'honeydew']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print('CHECK:', isinstance(my_set, set), sorted(my_set))",
+            "matchMode": "contains"
+          },
+          "description": "my_set is a set containing all 8 required fruits"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "honeydew",
+            "inverse": false
+          },
+          "properties": {
+            "matchMode": "contains"
+          },
+          "description": "Prints the final set containing \"apple\" and \"honeydew\""
+        }
+      ],
+      "questions": []
+    },
+    "remove_items": {
+      "id": "remove_items",
+      "sectionId": "py_sets",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Remove Items",
+      "body": "<p>Python provides several methods to remove elements from a set, each with its own characteristics and use cases:</p><ol><li><p><strong>Using remove() Method</strong>:</p><p>The <code>remove()</code> method removes a specified element from the set. If the element is not found, it raises a <code>KeyError</code>.</p><pre><code class=\"language-python\">fruits = {\"apple\", \"banana\", \"cherry\"}\nfruits.remove(\"banana\")\nprint(fruits)  # Output: {'apple', 'cherry'}</code></pre></li><li><p><strong>Using discard() Method</strong>:</p><p>The <code>discard()</code> method also removes a specified element from the set, but it does not raise an error if the element is not found.</p><pre><code class=\"language-python\">fruits = {\"apple\", \"banana\", \"cherry\"}\nfruits.discard(\"banana\")\nprint(fruits)  # Output: {'apple', 'cherry'}\n\nfruits.discard(\"date\")  # No error raised\nprint(fruits)  # Output: {'apple', 'cherry'}</code></pre></li><li><p><strong>Using pop() Method</strong>:</p><p>The <code>pop()</code> method removes and returns an arbitrary element from the set. Since sets are unordered, you do not know which element will be removed. If the set is empty, it raises a <code>KeyError</code>.</p><pre><code class=\"language-python\">fruits = {\"apple\", \"banana\", \"cherry\"}\nitem = fruits.pop()\nprint(item)    # Output: (one of the elements, e.g., 'apple')\nprint(fruits)  # Output: (the set without the popped element, e.g., {'banana', 'cherry'})</code></pre></li><li><p><strong>Using clear() Method</strong>:</p><p>The <code>clear()</code> method removes all elements from the set, resulting in an empty set.</p><pre><code class=\"language-python\">fruits = {\"apple\", \"banana\", \"cherry\"}\nfruits.clear()\nprint(fruits)  # Output: set()</code></pre></li></ol>",
+      "task": "<p>Write a function named <code>remove_item</code> that gets a set and an item and removes this item from the set, if it does not exist, don't raise an error.</p>",
+      "hints": [
+        "Implement <code>remove_item()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>banana</code>)."
+      ],
+      "starterCodes": {
+        "python": "def remove_item(s, item):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def remove_item(s, item):\n    s.discard(item)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['apple', 'cherry']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "s = {'apple', 'banana', 'cherry'}\nremove_item(s, 'banana')\nprint(sorted(s))"
+          },
+          "description": "Removes existing item \"banana\" from {\"apple\", \"banana\", \"cherry\"}"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['apple', 'banana', 'cherry']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "s = {'apple', 'banana', 'cherry'}\nremove_item(s, 'grape')\nprint(sorted(s))"
+          },
+          "description": "Does not raise an error when removing a missing item"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "set()",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "s = {'apple'}\nremove_item(s, 'apple')\nprint(s)"
+          },
+          "description": "Leaves set empty when removing the only element"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "set()",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "s = set()\nremove_item(s, 'apple')\nprint(s)"
+          },
+          "description": "Handles removing from an already empty set safely"
+        }
+      ],
+      "questions": []
+    },
+    "join_operations_i": {
+      "id": "join_operations_i",
+      "sectionId": "py_sets",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Join Operations I",
+      "body": "<p>The union of two sets includes all unique elements from both sets. You can perform a union using the <code>union()</code> method or the <code>|</code> operator.</p><pre><code class=\"language-python\">set1 = {\"apple\", \"banana\", \"cherry\"}\nset2 = {\"banana\", \"date\", \"fig\"}\n\n# Using union() method\nunion_set = set1.union(set2)\nprint(union_set)  # Output: {'apple', 'banana', 'cherry', 'date', 'fig'}\n\n# Using | operator\nunion_set = set1 | set2\nprint(union_set)  # Output: {'apple', 'banana', 'cherry', 'date', 'fig'}</code></pre><p>The intersection of two sets includes only the elements that are present in both sets. You can perform an intersection using the <code>intersection()</code> method or the <code>&amp;</code> operator.</p><pre><code class=\"language-python\">set1 = {\"apple\", \"banana\", \"cherry\"}\nset2 = {\"banana\", \"date\", \"fig\"}\n\n# Using intersection() method\nintersection_set = set1.intersection(set2)\nprint(intersection_set)  # Output: {'banana'}\n\n# Using &amp; operator\nintersection_set = set1 &amp; set2\nprint(intersection_set)  # Output: {'banana'}</code></pre><p>These basic join operations allow you to combine sets in flexible ways, enabling efficient data manipulation and comparison.</p>",
+      "task": "<ol><li>Create two sets: <code>set1</code> with the items <code>\"apple\"</code>, <code>\"banana\"</code>, and <code>\"cherry\"</code>, and <code>set2</code> with the items <code>\"banana\"</code>, <code>\"date\"</code>, and <code>\"elderberry\"</code>.</li><li>Compute the union of <code>set1</code> and <code>set2</code> and store the result in a variable named <code>union_result</code>.</li><li>Compute the intersection of <code>set1</code> and <code>set2</code> and store the result in a variable named <code>intersection_result</code>.</li><li>Print both <code>union_result</code> and <code>intersection_result</code>.</li></ol>",
+      "hints": [
+        "Use <code>.union()</code> to transform or inspect the value as requested.",
+        "Verify your output matches the expected format (for example: <code>{'banana'}</code>)."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "# Step 1: Create the sets\nset1 = {\"apple\", \"banana\", \"cherry\"}\nset2 = {\"banana\", \"date\", \"elderberry\"}\n\n# Step 2: Compute the union\nunion_result = set1.union(set2)\n\n# Step 3: Compute the intersection\nintersection_result = set1.intersection(set2)\n\n# Step 4: Print the results\nprint(union_result)\nprint(intersection_result)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "UNION: True ['apple', 'banana', 'cherry', 'date', 'elderberry']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print('UNION:', isinstance(union_result, set), sorted(union_result))",
+            "matchMode": "contains"
+          },
+          "description": "union_result contains all 5 unique fruits across both sets"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "INTERSECTION: True ['banana']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print('INTERSECTION:', isinstance(intersection_result, set), sorted(intersection_result))",
+            "matchMode": "contains"
+          },
+          "description": "intersection_result contains only the shared fruit \"banana\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'banana'}",
+            "inverse": false
+          },
+          "properties": {
+            "matchMode": "contains"
+          },
+          "description": "Prints intersection result {\"banana\"}"
+        }
+      ],
+      "questions": []
+    },
+    "join_operations_ii": {
+      "id": "join_operations_ii",
+      "sectionId": "py_sets",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Join Operations II",
+      "body": "<p>The difference between two sets includes the elements that are present in the first set but not in the second set. You can perform a difference using the <code>difference()</code> method or the <code>-</code> operator.</p><pre><code class=\"language-python\">set1 = {\"apple\", \"banana\", \"cherry\"}\nset2 = {\"banana\", \"date\", \"fig\"}\n\n# Using difference() method\ndifference_set = set1.difference(set2)\nprint(difference_set)  # Output: {'apple', 'cherry'}\n\n# Using - operator\ndifference_set = set1 - set2\nprint(difference_set)  # Output: {'apple', 'cherry'}</code></pre><p>The symmetric difference between two sets includes the elements that are present in either set, but not in both. You can perform a symmetric difference using the <code>symmetric_difference()</code> method or the <code>^</code> operator.</p><pre><code class=\"language-python\">set1 = {\"apple\", \"banana\", \"cherry\"}\nset2 = {\"banana\", \"date\", \"fig\"}\n\n# Using symmetric_difference() method\nsymmetric_difference_set = set1.symmetric_difference(set2)\nprint(symmetric_difference_set)  # Output: {'apple', 'cherry', 'date', 'fig'}\n\n# Using ^ operator\nsymmetric_difference_set = set1 ^ set2\nprint(symmetric_difference_set)  # Output: {'apple', 'cherry', 'date', 'fig'}</code></pre><p>These join operations allow you to identify unique elements between sets and perform more advanced data comparisons.</p>",
+      "task": "<ol><li>Create two sets: <code>set1</code> with the items <code>\"apple\"</code>, <code>\"banana\"</code>, and <code>\"cherry\"</code>, and <code>set2</code> with the items <code>\"banana\"</code>, <code>\"date\"</code>, and <code>\"elderberry\"</code>.</li><li>Compute the difference of <code>set1</code> with <code>set2</code> and store the result in a variable named <code>difference_result</code>.</li><li>Compute the symmetric difference of <code>set1</code> with <code>set2</code> and store the result in a variable named <code>symmetric_difference_result</code>.</li><li>Print both <code>difference_result</code> and <code>symmetric_difference_result</code>.</li></ol>",
+      "hints": [
+        "Use <code>.difference()</code> to transform or inspect the value as requested.",
+        "Verify your output matches the expected format (for example: <code>apple</code>)."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "# Step 1: Create the sets\nset1 = {\"apple\", \"banana\", \"cherry\"}\nset2 = {\"banana\", \"date\", \"elderberry\"}\n\n# Step 2: Compute the difference\ndifference_result = set1.difference(set2)\n\n# Step 3: Compute the symmetric difference\nsymmetric_difference_result = set1.symmetric_difference(set2)\n\n# Step 4: Print the results\nprint(difference_result)\nprint(symmetric_difference_result)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "DIFF: True ['apple', 'cherry']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print('DIFF:', isinstance(difference_result, set), sorted(difference_result))",
+            "matchMode": "contains"
+          },
+          "description": "difference_result contains items in set1 not in set2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "SYMDIFF: True ['apple', 'cherry', 'date', 'elderberry']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print('SYMDIFF:', isinstance(symmetric_difference_result, set), sorted(symmetric_difference_result))",
+            "matchMode": "contains"
+          },
+          "description": "symmetric_difference_result contains items unique to either set"
+        }
+      ],
+      "questions": []
+    },
+    "set_remove_vs_discard_update": {
+      "id": "set_remove_vs_discard_update",
+      "sectionId": "py_sets",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "set.discard(), remove(), update(), copy() & clear()",
+      "body": "<p><code>set.remove(x)</code> raises <code>KeyError</code> if <code>x</code> is not present, whereas <code>set.discard(x)</code> does nothing when <code>x</code> is missing.</p><p>Use <code>set.update(*iterables)</code> to add multiple elements in place, <code>set.copy()</code> for a shallow copy, and <code>set.clear()</code> to empty a set.</p><pre><code class=\"language-python\">tags = {\"py\", \"cli\"}\ntags.update([\"web\", \"py\"])\ntags.discard(\"missing\")  # safe, no KeyError\nprint(sorted(tags))      # ['cli', 'py', 'web']</code></pre>",
+      "task": "<p>Start with <code>roles = {\"read\", \"write\"}</code>. Add <code>[\"admin\", \"read\"]</code> with <code>roles.update(...)</code>, call <code>roles.discard(\"guest\")</code>, remove <code>\"write\"</code> with <code>roles.remove(\"write\")</code>, and print <code>sorted(roles)</code>.</p>",
+      "hints": [
+        "Pass <code>[\"admin\", \"read\"]</code> to <code>roles.update(...)</code>.",
+        "Call <code>roles.discard(\"guest\")</code> (safe) and <code>roles.remove(\"write\")</code>, then print <code>sorted(roles)</code>."
+      ],
+      "starterCodes": {
+        "python": "roles = {\"read\", \"write\"}\n# Update, discard, remove, and print sorted(roles)\n"
+      },
+      "solutionCodes": {
+        "python": "roles = {\"read\", \"write\"}\nroles.update([\"admin\", \"read\"])\nroles.discard(\"guest\")\nroles.remove(\"write\")\nprint(sorted(roles))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['admin', 'read']\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Uses update(), discard() without KeyError, and remove()"
+        }
+      ],
+      "questions": []
+    },
+    "set_relations_subset_superset_disjoint": {
+      "id": "set_relations_subset_superset_disjoint",
+      "sectionId": "py_sets",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "set.issubset(), issuperset(), isdisjoint() & Algebra Methods",
+      "body": "<p>Sets provide both method names and operators for set algebra: <code>union()</code> (<code>|</code>), <code>intersection()</code> (<code>&amp;</code>), <code>difference()</code> (<code>-</code>), and <code>symmetric_difference()</code> (<code>^</code>).</p><p>To test relationships between sets, use <code>a.issubset(b)</code> (<code>a &lt;= b</code>), <code>a.issuperset(b)</code> (<code>a &gt;= b</code>), and <code>a.isdisjoint(b)</code> (<code>True</code> when two sets share no elements).</p><pre><code class=\"language-python\">required = {\"read\", \"write\"}\ngranted = {\"read\", \"write\", \"admin\"}\nblocked = {\"banned\"}\nprint(required.issubset(granted))     # True\nprint(granted.issuperset(required))   # True\nprint(granted.isdisjoint(blocked))    # True\nprint(sorted(granted.symmetric_difference(required)))  # ['admin']</code></pre>",
+      "task": "<p>Given <code>a = {1, 2}</code>, <code>b = {1, 2, 3}</code>, and <code>c = {4, 5}</code>, print on separate lines: <code>a.issubset(b)</code>, <code>b.issuperset(a)</code>, <code>a.isdisjoint(c)</code>, and <code>sorted(a.symmetric_difference(b))</code>.</p>",
+      "hints": [
+        "Call <code>a.issubset(b)</code>, <code>b.issuperset(a)</code>, and <code>a.isdisjoint(c)</code>.",
+        "Call <code>sorted(a.symmetric_difference(b))</code> to get elements present in only one of the two sets."
+      ],
+      "starterCodes": {
+        "python": "a = {1, 2}\nb = {1, 2, 3}\nc = {4, 5}\n# Print issubset, issuperset, isdisjoint, and sorted symmetric_difference\n"
+      },
+      "solutionCodes": {
+        "python": "a = {1, 2}\nb = {1, 2, 3}\nc = {4, 5}\nprint(a.issubset(b))\nprint(b.issuperset(a))\nprint(a.isdisjoint(c))\nprint(sorted(a.symmetric_difference(b)))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "True\nTrue\nTrue\n[3]\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Checks issubset(), issuperset(), isdisjoint(), and symmetric_difference()"
+        }
+      ],
+      "questions": []
+    },
+    "frozenset_immutable_sets": {
+      "id": "frozenset_immutable_sets",
+      "sectionId": "py_sets",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Immutable Sets with frozenset",
+      "body": "<p>A regular <code>set</code> is mutable and therefore unhashable, so it cannot be a dictionary key or an element inside another set. <code>frozenset(iterable)</code> creates an <strong>immutable, hashable</strong> set supporting all read-only set operations (<code>union</code>, <code>intersection</code>, <code>issubset</code>, <code>isdisjoint</code>).</p><pre><code class=\"language-python\">edge_a = frozenset([\"A\", \"B\"])\nedge_b = frozenset([\"B\", \"A\"])\nweights = {edge_a: 10}\nprint(weights[edge_b])  # 10 (order does not matter)</code></pre>",
+      "task": "<p>Create a dict <code>permissions = {frozenset([\"read\", \"write\"]): \"editor\", frozenset([\"read\"]): \"viewer\"}</code>. Look up <code>frozenset([\"write\", \"read\"])</code> and print its role, then print whether <code>frozenset([\"read\"]).issubset(frozenset([\"read\", \"write\"]))</code>.</p>",
+      "hints": [
+        "Build keys with <code>frozenset([\"read\", \"write\"])</code> so sets are hashable.",
+        "Order inside a <code>frozenset</code> does not matter, so <code>frozenset([\"write\", \"read\"])</code> matches the same key."
+      ],
+      "starterCodes": {
+        "python": "# Map frozenset keys to role names and test lookup + issubset()\n"
+      },
+      "solutionCodes": {
+        "python": "permissions = {frozenset([\"read\", \"write\"]): \"editor\", frozenset([\"read\"]): \"viewer\"}\nprint(permissions[frozenset([\"write\", \"read\"])])\nprint(frozenset([\"read\"]).issubset(frozenset([\"read\", \"write\"])))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "editor\nTrue\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Uses frozenset as order-independent dictionary key and checks issubset()"
+        }
+      ],
+      "questions": []
+    },
+    "all_methods": {
+      "id": "all_methods",
+      "sectionId": "py_sets",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "All Methods",
+      "body": "<p>Here is a recap table of all the common methods and operations for sets in Python:</p><figure class=\"table\"><table><thead><tr><th><strong>Method</strong></th><th><strong>Shortcut</strong></th><th><strong>Description</strong></th></tr></thead><tbody><tr><td><code>add()</code></td><td> </td><td>Adds an element to the set.</td></tr><tr><td><code>clear()</code></td><td> </td><td>Removes all elements from the set.</td></tr><tr><td><code>copy()</code></td><td> </td><td>Returns a shallow copy of the set.</td></tr><tr><td><code>difference()</code></td><td><code>-</code></td><td>Returns the difference between two or more sets as a new set.</td></tr><tr><td><code>discard()</code></td><td> </td><td>Removes a specified element from the set if present.</td></tr><tr><td><code>intersection()</code></td><td><code>&amp;</code></td><td>Returns the intersection of two or more sets as a new set.</td></tr><tr><td><code>isdisjoint()</code></td><td> </td><td>Returns <code>True</code> if two sets have no intersection.</td></tr><tr><td><code>issubset()</code></td><td> </td><td>Returns <code>True</code> if another set contains this set.</td></tr><tr><td><code>issuperset()</code></td><td> </td><td>Returns <code>True</code> if this set contains another set.</td></tr><tr><td><code>pop()</code></td><td> </td><td>Removes and returns an arbitrary element from the set.</td></tr><tr><td><code>remove()</code></td><td> </td><td>Removes a specified element from the set. Throws a <code>KeyError</code> if the element is not found.</td></tr><tr><td><code>symmetric_difference()</code></td><td><code>^</code></td><td>Returns the symmetric difference of two sets as a new set.</td></tr><tr><td><code>union()</code></td><td><code>|</code></td><td>Returns the union of sets as a new set.</td></tr><tr><td><code>update()</code></td><td> </td><td>Updates the set with the union of itself and others. Can accept lists, tuples, strings, or other sets.</td></tr></tbody></table></figure><p>Let's challenge the knowledge!</p><p>Example:</p><pre><code class=\"language-python\">a = {1, 2, 3}\nb = {3, 4, 5}\nprint(a | b)  # union\nprint(a &amp; b)  # intersection</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the All Methods task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "practice_1": {
+      "id": "practice_1",
+      "sectionId": "py_sets",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: Set Operations Projects",
+      "title": "Unique Sorted Numbers",
+      "body": "<p><strong>Practice #1</strong> combines defining <code>remove_duplicates(numbers)</code> to solve a focused Python task.</p><p>Keep <code>remove_duplicates(numbers)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def remove_duplicates(data):\n    # Process input and return the expected result\n    return data\n\nprint(remove_duplicates(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>remove_duplicates</code> that takes a list of numbers as input and returns a list of unique numbers (removing duplicates) in <strong>ascending order</strong>.</p>",
+      "hints": [
+        "Create a set out of the input list and then case it back to list using <code>list(s)</code>"
+      ],
+      "starterCodes": {
+        "python": "def remove_duplicates(numbers):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def remove_duplicates(numbers):\n    unique_numbers = sorted(set(numbers))\n    return unique_numbers\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[1, 2, 3, 4, 5]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(remove_duplicates([3, 1, 2, 3, 5, 4, 2, 1]))"
+          },
+          "description": "remove_duplicates([3, 1, 2, 3, 5, 4, 2, 1]) returns [1, 2, 3, 4, 5]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[1, 2, 5, 6, 8, 10]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(remove_duplicates([10, 2, 5, 8, 2, 1, 6, 10]))"
+          },
+          "description": "remove_duplicates([10, 2, 5, 8, 2, 1, 6, 10]) returns [1, 2, 5, 6, 8, 10]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[5]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(remove_duplicates([5, 5, 5]))"
+          },
+          "description": "remove_duplicates([5, 5, 5]) returns [5]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[1, 2, 3, 4, 5, 6]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(remove_duplicates([6, 4, 2, 1, 3, 5]))"
+          },
+          "description": "remove_duplicates([6, 4, 2, 1, 3, 5]) returns [1, 2, 3, 4, 5, 6]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(remove_duplicates([]))"
+          },
+          "description": "remove_duplicates([]) returns []"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Unique Sorted Numbers"
+    },
+    "practice_2": {
+      "id": "practice_2",
+      "sectionId": "py_sets",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: Set Operations Projects",
+      "title": "Common Elements Finder",
+      "body": "<p><strong>Practice #2</strong> combines defining <code>common_elements(arr1, arr2)</code> and methods such as <code>.intersection()</code> to solve a focused Python task.</p><p>Keep <code>common_elements(arr1, arr2)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def common_elements(data):\n    # Process input and return the expected result\n    return data\n\nprint(common_elements(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>common_elements</code> that takes two arrays as input and returns a list containing elements that are present in both arrays, ordered in ascending order.</p><blockquote><p>Use sets for that!</p></blockquote>",
+      "hints": [
+        "Implement <code>common_elements()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>[4, 5]</code>)."
+      ],
+      "starterCodes": {
+        "python": "def common_elements(arr1, arr2):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def common_elements(arr1, arr2):\n    set1 = set(arr1)\n    set2 = set(arr2)\n    common = sorted(set1.intersection(set2))\n    return common"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[4, 5]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(common_elements([1, 2, 3, 4, 5], [4, 5, 6, 7]))"
+          },
+          "description": "common_elements([1, 2, 3, 4, 5], [4, 5, 6, 7]) returns [4, 5]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[2, 3, 7]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(common_elements([7, 2, 3, 9, 2], [3, 7, 2, 1]))"
+          },
+          "description": "common_elements([7, 2, 3, 9, 2], [3, 7, 2, 1]) returns [2, 3, 7]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(common_elements([1, 2], [3, 4]))"
+          },
+          "description": "common_elements([1, 2], [3, 4]) returns []"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[5]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(common_elements([5, 5, 1], [5, 2, 3]))"
+          },
+          "description": "common_elements([5, 5, 1], [5, 2, 3]) returns [5]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(common_elements([], [1, 2, 3]))"
+          },
+          "description": "common_elements([], [1, 2, 3]) returns []"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Common Elements Finder"
+    },
+    "practice_3": {
+      "id": "practice_3",
+      "sectionId": "py_sets",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: Set Operations Projects",
+      "title": "Product Recommendation Engine",
+      "body": "<p>Convert both lists to sets and use the difference operator (<code>-</code>) to find items that appear in the first collection but not the second. Then pass the resulting set to <code>sorted()</code> to return an alphabetically ordered list.</p><pre><code class=\"language-python\">viewed = [\"Camera\", \"Tripod\", \"Camera\"]\npurchased = [\"Tripod\"]\nresult = sorted(set(viewed) - set(purchased))\nprint(result)  # Output: ['Camera']</code></pre>",
+      "task": "<p>Write a function named <code>recommended_products</code> that takes two lists as input: <code>viewed</code> (a list of products viewed by a user) and <code>purchased</code> (a list of products purchased by the same user). The function should return a list of products that were viewed but not purchased in alphabetical order.</p>",
+      "hints": [
+        "Implement <code>recommended_products()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>['Laptop', 'Phone']</code>)."
+      ],
+      "starterCodes": {
+        "python": "def recommended_products(viewed, purchased):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def recommended_products(viewed, purchased):\n    viewed_set = set(viewed)\n    purchased_set = set(purchased)\n    recommended_set = viewed_set - purchased_set\n    recommended_list = sorted(recommended_set)\n    return recommended_list"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['Laptop', 'Phone']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(recommended_products(['Phone', 'Earbuds', 'Laptop'], ['Earbuds']))"
+          },
+          "description": "Returns viewed but not purchased electronics sorted alphabetically"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['Pants', 'Shoes']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(recommended_products(['Shoes', 'Shirt', 'Pants'], ['Shirt', 'Hat']))"
+          },
+          "description": "Returns viewed clothing items not yet purchased"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['Book', 'Notebook', 'Pen']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(recommended_products(['Pen', 'Book', 'Notebook'], []))"
+          },
+          "description": "Returns all viewed items sorted when none were purchased"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['Tablet']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(recommended_products(['Tablet', 'Watch', 'Tablet'], ['Watch']))"
+          },
+          "description": "Deduplicates repeated views and excludes purchased items"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(recommended_products(['Mouse', 'Keyboard'], ['Keyboard', 'Mouse']))"
+          },
+          "description": "Returns empty list when all viewed items were purchased"
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "Product Recommendation Engine"
+    }
+  }
+}

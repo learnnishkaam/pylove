@@ -1,0 +1,779 @@
+{
+  "id": "proj_email_validator",
+  "title": "Project: Email Validator",
+  "description": "Build a Python email validator that checks recipient names, domains, and top-level domains.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 1,
+      "lessonIds": [
+        "introduction"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "email_validator_app",
+      "projectTitle": "Email Validator"
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "_symbol",
+        "recipient_name",
+        "domain_name",
+        "toplevel_domain"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "email_validator_app",
+      "projectTitle": "Email Validator"
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 3,
+      "lessonIds": [
+        "call_validate",
+        "last_additions",
+        "final_words"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "email_validator_app",
+      "projectTitle": "Email Validator"
+    }
+  ],
+  "lessons": {
+    "introduction": {
+      "id": "introduction",
+      "sectionId": "proj_email_validator",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Introduction",
+      "body": "<p>Build a working <strong>email validator</strong> in Python step by step.</p><p>Every email address has three main parts separated by <code>@</code> and <code>.</code>:</p><pre><code class=\"language-python\"># recipient  @  domain  .  top-level domain\n#   john     @   mail   .       com</code></pre><p>Your program will check each part inside a <code>validate(email)</code> function, ask the user for an email address, and print whether it is valid.</p>",
+      "task": "",
+      "hints": [
+        "Review the three parts of an email address before moving to the first coding step.",
+        "Notice how each step adds one validation rule to validate()."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "What is the first structural check an email validator should perform?",
+          "options": [
+            "Confirm the string contains exactly one '@' separating recipient and domain.",
+            "Check that the string ends with '.org'.",
+            "Verify the string contains only digits.",
+            "Convert the string to an integer."
+          ],
+          "correctIndex": 0,
+          "explanation": "A valid email address must have exactly one '@' symbol dividing the local recipient part and the domain part."
+        }
+      ],
+      "projectType": "series",
+      "projectGroupId": "email_validator_app",
+      "projectTitle": "Email Validator",
+      "projectStep": 1,
+      "projectTotalSteps": 8
+    },
+    "_symbol": {
+      "id": "_symbol",
+      "sectionId": "proj_email_validator",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "@ symbol",
+      "body": "<p>Start building <code>validate(email)</code> with the most basic structural rule.</p><p>Every valid email address contains <strong>exactly one</strong> <code>@</code> symbol separating the recipient from the domain.</p><p>Checking this first guarantees that splitting on <code>'@'</code> later will always produce exactly two parts.</p><p>Use Python's <code>str.count()</code> method to count how many times a character appears:</p><pre><code class=\"language-python\">print(\"a@b.com\".count('@'))    # 1\nprint(\"a@@b.com\".count('@'))   # 2\nprint(\"ab.com\".count('@'))     # 0</code></pre>",
+      "task": "<p>Write a function named <code>validate</code> that takes a string and returns <code>True</code> if <code>'@'</code> appears exactly once, or <code>False</code> otherwise.</p>",
+      "hints": [
+        "Define <code>def validate(email):</code> and check <code>email.count('@') == 1</code>.",
+        "Return the boolean result directly."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def validate(email):\n    return email.count('@') == 1"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john@mail.com'))"
+          },
+          "description": "Returns True for 'john@mail.com' with one '@' symbol"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('johnmail.com'))"
+          },
+          "description": "Returns False for 'johnmail.com' with no '@' symbol"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('user@haydermuhib.me'))"
+          },
+          "description": "Returns True for 'user@haydermuhib.me' with one '@' symbol"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john@@mail.com'))"
+          },
+          "description": "Returns False for 'john@@mail.com' with two '@' symbols"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('a@b'))"
+          },
+          "description": "Returns True for 'a@b' with one '@' symbol"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('a@b@c.com'))"
+          },
+          "description": "Returns False for 'a@b@c.com' with multiple '@' symbols"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate(''))"
+          },
+          "description": "Returns False for an empty string"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "email_validator_app",
+      "projectTitle": "Email Validator",
+      "projectStep": 2,
+      "projectTotalSteps": 8
+    },
+    "recipient_name": {
+      "id": "recipient_name",
+      "sectionId": "proj_email_validator",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Recipient name",
+      "body": "<p><strong>john</strong>@mail.com</p><p>The bold part before <code>@</code> is the <strong>recipient name</strong>.</p><p>It identifies the specific mailbox on a mail server, such as a person, team, or mailing list.</p><p>In the official email standard, recipient names can be up to 64 characters long and allow letters, digits, and several symbols, except that special characters cannot start, end, or repeat consecutively.</p><p>To extract and inspect the recipient name, split on <code>'@'</code> and check every character against an allowed set:</p><pre><code class=\"language-python\">PERMITS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._'\nrecipient = \"john.doe@mail.com\".split('@')[0]  # 'john.doe'\nprint('j' in PERMITS)  # True\nprint('!' in PERMITS)  # False</code></pre>",
+      "task": "<p>Add <strong>recipient name validation</strong> to <code>validate(email)</code>.</p><p>Use these rules for the recipient name:</p><ul><li>Length must be between <strong>3 and 24 characters</strong> (inclusive).</li><li>Allowed characters: English letters (<code>A-Z</code>, <code>a-z</code>), digits (<code>0-9</code>), dot (<code>.</code>), and underscore (<code>_</code>).</li><li>A dot or underscore cannot be the first or last character of the recipient name.</li></ul><p>Return <code>True</code> only if both the <code>@</code> check and recipient checks pass; otherwise return <code>False</code>.</p>",
+      "hints": [
+        "Define <code>PERMITS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._'</code> and check each character with <code>if c not in PERMITS: return False</code>.",
+        "Check length with <code>3 &lt;= len(recipient_name) &lt;= 24</code> and reject <code>recipient_name[0] in '._'</code> or <code>recipient_name[-1] in '._'</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "PERMITS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._'\n\ndef validate(email):\n    if not email.count('@') == 1:\n        return False\n\n    recipient_name = email.split('@')[0]\n    if len(recipient_name) > 24 or len(recipient_name) < 3:\n        return False\n    for c in recipient_name:\n        if c not in PERMITS:\n            return False\n    if '.' == recipient_name[0] or '.' == recipient_name[-1] or '_' == recipient_name[0] or '_' == recipient_name[-1]:\n        return False\n    return True\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john@mail.com'))"
+          },
+          "description": "Returns True for valid recipient 'john@mail.com'"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('jo@mail.com'))"
+          },
+          "description": "Returns False when recipient has fewer than 3 characters ('jo')"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('abcdefghijklmnopqrstuvwxyz@mail.com'))"
+          },
+          "description": "Returns False when recipient exceeds 24 characters"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john.doe_99@mail.com'))"
+          },
+          "description": "Returns True for recipient with letters, digits, dot, and underscore"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('.john@mail.com'))"
+          },
+          "description": "Returns False when recipient starts with a dot"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john.@mail.com'))"
+          },
+          "description": "Returns False when recipient ends with a dot"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('_john@mail.com'))"
+          },
+          "description": "Returns False when recipient starts with an underscore"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('abc@mail.com'))"
+          },
+          "description": "Returns True for 3-character minimum recipient 'abc'"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john_@mail.com'))"
+          },
+          "description": "Returns False when recipient ends with an underscore"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('User12345678901234567890@mail.com'))"
+          },
+          "description": "Returns True for 24-character maximum recipient"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john!doe@mail.com'))"
+          },
+          "description": "Returns False when recipient contains an invalid character '!'"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "email_validator_app",
+      "projectTitle": "Email Validator",
+      "projectStep": 3,
+      "projectTotalSteps": 8
+    },
+    "domain_name": {
+      "id": "domain_name",
+      "sectionId": "proj_email_validator",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Domain name",
+      "body": "<p>john@<strong>mail</strong>.com</p><p>The bold part between <code>@</code> and <code>.</code> is the <strong>domain name</strong>.</p><p>A domain name identifies the mail server or organization that hosts the mailbox.</p><p>On the Internet, domain names can be up to 253 characters long and may include letters, digits, hyphens (<code>-</code>), and periods (<code>.</code>) for subdomains such as <code>docs.haydermuhib.me</code>.</p><p>Extract the domain name by splitting after <code>'@'</code> and then before <code>'.'</code>:</p><pre><code class=\"language-python\">rest = \"john@my-mail.com\".split('@')[1]  # 'my-mail.com'\ndomain = rest.split('.')[0]              # 'my-mail'</code></pre>",
+      "task": "<p>Add <strong>domain name validation</strong> to <code>validate(email)</code>.</p><p>Use these rules for the domain name:</p><ul><li>Length must be between <strong>3 and 12 characters</strong> (inclusive).</li><li>Allowed characters: English letters (<code>A-Z</code>, <code>a-z</code>), digits (<code>0-9</code>), and hyphen (<code>-</code>).</li></ul><p>Return <code>True</code> only when all checks so far pass; otherwise return <code>False</code>.</p><blockquote><p>You do not need to support subdomains; assume the domain name contains no periods.</p></blockquote>",
+      "hints": [
+        "Extract the domain with <code>email.split('@')[1].split('.')[0]</code>.",
+        "Check that its length is between 3 and 12 and every character is in letters, digits, or <code>'-'</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "PERMITS_RECIEPENT = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._'\nPERMITS_DOMAIN = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-'\n\ndef validate(email):\n    if not email.count('@') == 1:\n        return False\n\n    recipient_name = email.split('@')[0]\n    if len(recipient_name) > 24 or len(recipient_name) < 3:\n        return False\n    for c in recipient_name:\n        if c not in PERMITS_RECIEPENT:\n            return False\n    if '.' == recipient_name[0] or '.' == recipient_name[-1] or '_' == recipient_name[0] or '_' == recipient_name[-1]:\n        return False\n    \n    domain_name = email.split('@')[1].split('.')[0]\n    if len(domain_name) > 12 or len(domain_name) < 3:\n        return False\n    for c in domain_name:\n        if c not in PERMITS_DOMAIN:\n            return False\n    return True\n    "
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john@mail.com'))"
+          },
+          "description": "Returns True for standard domain 'mail'"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('alice_1@my-mail.com'))"
+          },
+          "description": "Returns True for domain containing a hyphen ('my-mail')"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john@ab.com'))"
+          },
+          "description": "Returns False when domain has fewer than 3 characters ('ab')"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john@abc.com'))"
+          },
+          "description": "Returns True for 3-character minimum domain ('abc')"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john@abcdefghijklm.com'))"
+          },
+          "description": "Returns False when domain exceeds 12 characters"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john@my_domain.com'))"
+          },
+          "description": "Returns False when domain contains an invalid underscore"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john@abcdefghijkl.com'))"
+          },
+          "description": "Returns True for 12-character maximum domain"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john@mail123.com'))"
+          },
+          "description": "Returns True for domain with letters and digits ('mail123')"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john@ma!l.com'))"
+          },
+          "description": "Returns False when domain contains an invalid character '!'"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "email_validator_app",
+      "projectTitle": "Email Validator",
+      "projectStep": 4,
+      "projectTotalSteps": 8
+    },
+    "toplevel_domain": {
+      "id": "toplevel_domain",
+      "sectionId": "proj_email_validator",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Top-level domain",
+      "body": "<p>john@mail.<strong>com</strong></p><p>The bold part after the dot is the <strong>top-level domain (TLD)</strong>.</p><p>Top-level domains sit at the highest level of the Internet domain hierarchy and appear at the end of an email address.</p><p>Common examples include <code>com</code>, <code>net</code>, and <code>org</code>.</p><p>Split the right side of the email on <code>'.'</code>, confirm there are exactly two parts, and check the TLD against a list of allowed values:</p><pre><code class=\"language-python\">parts = \"john@mail.com\".split('@')[1].split('.')  # ['mail', 'com']\ntld = parts[1]                                    # 'com'\nprint(tld in ['com', 'org', 'net', 'tech'])       # True</code></pre>",
+      "task": "<p>Add <strong>top-level domain validation</strong> to <code>validate(email)</code>.</p><p>Check that the right side splits into exactly two parts around <code>'.'</code>, and that the top-level domain is one of these values:</p><ul><li><code>com</code>.</li><li><code>net</code>.</li><li><code>org</code>.</li><li><code>tech</code>.</li></ul><p>Return <code>False</code> for any other top-level domain or if no dot is present.</p>",
+      "hints": [
+        "Split the right side with <code>domain_parts = rest.split('.')</code> and return <code>False</code> if <code>len(domain_parts) != 2</code>.",
+        "Check <code>if top_level_domain not in ['com', 'org', 'net', 'tech']: return False</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "PERMITS_RECIPIENT = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._'\nPERMITS_DOMAIN = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-'\n\ndef validate(email):\n    if not email.count('@') == 1:\n        return False\n\n    recipient_name, rest = email.split('@')\n    if len(recipient_name) > 24 or len(recipient_name) < 3:\n        return False\n    for c in recipient_name:\n        if c not in PERMITS_RECIPIENT:\n            return False\n    if '.' == recipient_name[0] or '.' == recipient_name[-1] or '_' == recipient_name[0] or '_' == recipient_name[-1]:\n        return False\n\n    domain_parts = rest.split('.')\n    if len(domain_parts) != 2:\n        return False\n\n    domain_name, top_level_domain_name = domain_parts\n    if len(domain_name) > 12 or len(domain_name) < 3:\n        return False\n    for c in domain_name:\n        if c not in PERMITS_DOMAIN:\n            return False\n\n    if top_level_domain_name not in ['com', 'org', 'net', 'tech']:\n        return False\n    return True\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john@mail.com'))"
+          },
+          "description": "Returns True for '.com' top-level domain"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john@mail.edu'))"
+          },
+          "description": "Returns False for unsupported '.edu' top-level domain"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('alice@example.org'))"
+          },
+          "description": "Returns True for '.org' top-level domain"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('dev_user@my-site.net'))"
+          },
+          "description": "Returns True for '.net' top-level domain"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('builder@startup.tech'))"
+          },
+          "description": "Returns True for '.tech' top-level domain"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('john@mail.co'))"
+          },
+          "description": "Returns False for unsupported '.co' top-level domain"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(validate('sam.smith@mail123.com'))"
+          },
+          "description": "Returns True for valid full email 'sam.smith@mail123.com'"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "email_validator_app",
+      "projectTitle": "Email Validator",
+      "projectStep": 5,
+      "projectTotalSteps": 8
+    },
+    "call_validate": {
+      "id": "call_validate",
+      "sectionId": "proj_email_validator",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Call validate",
+      "body": "<p>Your <code>validate(email)</code> function now checks every part of an email address.</p><p>Next, connect it to user input inside Python's main block.</p><p>Putting interactive code under <code>if __name__ == \"__main__\":</code> runs it only when the file runs directly, while keeping <code>validate</code> reusable in other scripts:</p><pre><code class=\"language-python\">if __name__ == \"__main__\":\n    email = input()\n    print(validate(email))</code></pre>",
+      "task": "<p>Add an <code>if __name__ == \"__main__\":</code> block that reads an email address with <code>input()</code>, passes it to <code>validate</code>, and prints the returned boolean.</p>",
+      "hints": [
+        "Read the user input with <code>email = input()</code> inside <code>if __name__ == \"__main__\":</code>.",
+        "Call <code>validate(email)</code> and print its result."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "PERMITS_RECIPIENT = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._'\nPERMITS_DOMAIN = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-'\n\ndef validate(email):\n    if not email.count('@') == 1:\n        return False\n\n    recipient_name, rest = email.split('@')\n    if len(recipient_name) > 24 or len(recipient_name) < 3:\n        return False\n    for c in recipient_name:\n        if c not in PERMITS_RECIPIENT:\n            return False\n    if '.' == recipient_name[0] or '.' == recipient_name[-1] or '_' == recipient_name[0] or '_' == recipient_name[-1]:\n        return False\n\n    domain_parts = rest.split('.')\n    if len(domain_parts) != 2:\n        return False\n\n    domain_name, top_level_domain_name = domain_parts\n    if len(domain_name) > 12 or len(domain_name) < 3:\n        return False\n    for c in domain_name:\n        if c not in PERMITS_DOMAIN:\n            return False\n\n    if top_level_domain_name not in ['com', 'org', 'net', 'tech']:\n        return False\n    return True\n\nif __name__ == \"__main__\":\n    email = input()\n    is_valid = validate(email)\n    print(is_valid)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "True",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "john@mail.com\n"
+          },
+          "description": "Prints True for valid email 'john@mail.com'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "False",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "john@mail.xyz\n"
+          },
+          "description": "Prints False for unsupported TLD 'john@mail.xyz'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "False",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "jo@mail.com\n"
+          },
+          "description": "Prints False for too-short recipient 'jo@mail.com'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "True",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "alice.dev@company.org\n"
+          },
+          "description": "Prints True for valid '.org' email 'alice.dev@company.org'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "True",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "bob_99@my-host.net\n"
+          },
+          "description": "Prints True for valid '.net' email 'bob_99@my-host.net'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "True",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "coder@future.tech\n"
+          },
+          "description": "Prints True for valid '.tech' email 'coder@future.tech'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "False",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "missing_at.com\n"
+          },
+          "description": "Prints False when '@' symbol is missing"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "email_validator_app",
+      "projectTitle": "Email Validator",
+      "projectStep": 6,
+      "projectTotalSteps": 8
+    },
+    "last_additions": {
+      "id": "last_additions",
+      "sectionId": "proj_email_validator",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Last additions",
+      "body": "<p>Printing raw <code>True</code> or <code>False</code> works for tests, but real users expect clear messages.</p><p>Add a prompt before reading input and use an <code>if / else</code> statement to print a readable result.</p><p>Printing the prompt on its own line with <code>print('Enter email:')</code> keeps output formatting predictable:</p><pre><code class=\"language-python\">print('Enter email:')\nemail = input()\nif validate(email):\n    print('Email is valid')\nelse:\n    print('Email is invalid')</code></pre>",
+      "task": "<p>Update your <code>if __name__ == \"__main__\":</code> block with user-friendly messages:</p><ul><li>Print <code>Enter email:</code> on its own line before calling <code>input()</code>.</li><li>Print <code>Email is valid</code> when <code>validate(email)</code> returns <code>True</code>.</li><li>Print <code>Email is invalid</code> when <code>validate(email)</code> returns <code>False</code>.</li></ul>",
+      "hints": [
+        "Call <code>print('Enter email:')</code> before <code>email = input()</code>.",
+        "Use an <code>if / else</code> statement to print <code>'Email is valid'</code> or <code>'Email is invalid'</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "PERMITS_RECIPIENT = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._'\nPERMITS_DOMAIN = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-'\n\ndef validate(email):\n    if not email.count('@') == 1:\n        return False\n\n    recipient_name, rest = email.split('@')\n    if len(recipient_name) > 24 or len(recipient_name) < 3:\n        return False\n    for c in recipient_name:\n        if c not in PERMITS_RECIPIENT:\n            return False\n    if '.' == recipient_name[0] or '.' == recipient_name[-1] or '_' == recipient_name[0] or '_' == recipient_name[-1]:\n        return False\n\n    domain_parts = rest.split('.')\n    if len(domain_parts) != 2:\n        return False\n\n    domain_name, top_level_domain_name = domain_parts\n    if len(domain_name) > 12 or len(domain_name) < 3:\n        return False\n    for c in domain_name:\n        if c not in PERMITS_DOMAIN:\n            return False\n\n    if top_level_domain_name not in ['com', 'org', 'net', 'tech']:\n        return False\n    return True\n\nif __name__ == \"__main__\":\n    print('Enter email:')\n    email = input()\n    is_valid = validate(email)\n    if is_valid:\n        print('Email is valid')\n    else:\n        print('Email is invalid')\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "RW50ZXIgZW1haWw6CkVtYWlsIGlzIHZhbGlk",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "john@mail.com\n"
+          },
+          "description": "Prompts and reports valid for 'john@mail.com'"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "RW50ZXIgZW1haWw6CkVtYWlsIGlzIGludmFsaWQ=",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": ".bad@mail.com\n"
+          },
+          "description": "Prompts and reports invalid for leading-dot recipient"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "RW50ZXIgZW1haWw6CkVtYWlsIGlzIGludmFsaWQ=",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "john@mail.info\n"
+          },
+          "description": "Prompts and reports invalid for unsupported '.info' TLD"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "RW50ZXIgZW1haWw6CkVtYWlsIGlzIHZhbGlk",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "alice_1@my-site.org\n"
+          },
+          "description": "Prompts and reports valid for 'alice_1@my-site.org'"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "RW50ZXIgZW1haWw6CkVtYWlsIGlzIHZhbGlk",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "dev.team@cloud.tech\n"
+          },
+          "description": "Prompts and reports valid for 'dev.team@cloud.tech'"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "email_validator_app",
+      "projectTitle": "Email Validator",
+      "projectStep": 7,
+      "projectTotalSteps": 8
+    },
+    "final_words": {
+      "id": "final_words",
+      "sectionId": "proj_email_validator",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Final words",
+      "body": "<p>You have built a working <strong>email validator</strong> in Python.</p><p>Ways to extend this project:</p><ul><li>Wrap the main block in a loop that validates multiple addresses until the user types <code>quit</code>.</li><li>Add support for subdomains (such as <code>mail.company.org</code>) and reject consecutive dots like <code>..</code>.</li><li>Split <code>validate()</code> into smaller helper functions: <code>valid_recipient()</code>, <code>valid_domain()</code>, and <code>valid_tld()</code>.</li></ul><pre><code class=\"language-python\"># Example extension: validate a batch of emails\nfor addr in ['alice@mail.com', '.bad@mail.com', 'dev@site.tech']:\n    print(addr, '-&gt;', validate(addr))</code></pre>",
+      "task": "",
+      "hints": [
+        "Try refactoring validate() into smaller helper functions for each part of the email.",
+        "Experiment with adding a loop that checks multiple email addresses."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "email_validator_app",
+      "projectTitle": "Email Validator",
+      "projectStep": 8,
+      "projectTotalSteps": 8
+    }
+  }
+}

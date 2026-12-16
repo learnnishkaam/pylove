@@ -1,0 +1,537 @@
+{
+  "id": "proj_register_login",
+  "title": "Project: Register & Login System",
+  "description": "Build a basic user registration and login system in Python.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 2,
+      "lessonIds": [
+        "introduction",
+        "how_to_use_a_set"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "register_login_system",
+      "projectTitle": "Register & Login System"
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "initializing",
+        "register",
+        "login",
+        "sign_out"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "register_login_system",
+      "projectTitle": "Register & Login System"
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 2,
+      "lessonIds": [
+        "basic_password_encryption",
+        "final_words"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "register_login_system",
+      "projectTitle": "Register & Login System"
+    }
+  ],
+  "lessons": {
+    "introduction": {
+      "id": "introduction",
+      "sectionId": "proj_register_login",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Introduction",
+      "body": "<p>Build a simple <strong>Register and Login System</strong> in Python using classes, dictionaries, and sets.</p><p>Across this project, you will learn how to:</p><ul><li>Use a Python <code>set</code> to track active logged-in sessions without duplicates.</li><li>Build a <code>LoginSystem</code> class with <code>register</code>, <code>login</code>, and <code>sign_out</code> methods.</li><li>Encrypt stored passwords with a character substitution mapping.</li></ul><pre><code class=\"language-python\"># Preview of the finished system:\nsystem = LoginSystem()\nsystem.register('alice', 'secret')\nsystem.login('alice', 'secret')\nsystem.sign_out('alice')</code></pre>",
+      "task": "",
+      "hints": [
+        "Review how dictionaries store key-value pairs and sets store unique items.",
+        "Move to the next step to practice working with Python sets."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "Why is a set or dictionary key lookup preferred for checking if a username already exists?",
+          "options": [
+            "Membership checks run in O(1) average time instead of scanning a list in O(n).",
+            "Sets automatically encrypt passwords.",
+            "Lists cannot store strings.",
+            "Dictionaries sort usernames alphabetically."
+          ],
+          "correctIndex": 0,
+          "explanation": "Hash-based containers (dict and set) provide constant-time average membership lookups."
+        }
+      ],
+      "projectType": "series",
+      "projectGroupId": "register_login_system",
+      "projectTitle": "Register & Login System",
+      "projectStep": 1,
+      "projectTotalSteps": 8
+    },
+    "how_to_use_a_set": {
+      "id": "how_to_use_a_set",
+      "sectionId": "proj_register_login",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "How to use a set",
+      "body": "<p>A <code>set</code> in Python stores unique values with no duplicates, similar to dictionary keys without values.</p><p>Create an empty set with <code>set()</code>:</p><pre><code class=\"language-python\">new_set = set()</code></pre><p>Add items with <code>.add(element)</code>. Adding an item that already exists leaves the set unchanged.</p><pre><code class=\"language-python\">new_set.add(1)\nnew_set.add(1)\nprint(new_set)  # {1}</code></pre><p>Check membership fast using <code>in</code>, and remove an item using <code>.remove(element)</code>.</p><pre><code class=\"language-python\">if 1 in new_set:\n    print(\"1 is in new_set\")\nnew_set.remove(1)\nprint(new_set)  # set()</code></pre><p>Our login system will use a <code>set</code> to track logged-in users because each user should only appear once.</p>",
+      "task": "<p>Write a function named <code>maintain_set(a_set, number)</code> that takes a set of integers and an integer.</p><ul><li>If <code>number</code> is already in <code>a_set</code>, return <code>number * 2</code>.</li><li>Otherwise, add <code>number</code> to <code>a_set</code> and return the updated set.</li></ul>",
+      "hints": [
+        "Check membership with <code>if number in a_set:</code> and return <code>number * 2</code>.",
+        "In the <code>else:</code> branch, call <code>a_set.add(number)</code> and return <code>a_set</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def maintain_set(a_set, number):\n    if number in a_set:\n        return number*2\n    else:\n        a_set.add(number)\n        return a_set"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "4",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(maintain_set({1, 2, 3}, 2))"
+          },
+          "description": "Returns number * 2 when 2 is already in {1, 2, 3}"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{1, 2, 3}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "res = maintain_set({1, 2}, 3)\nprint('{1, 2, 3}' if isinstance(res, set) and res == {1, 2, 3} else res)"
+          },
+          "description": "Adds 3 to {1, 2} and returns the updated set"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{2}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "res = maintain_set(set(), 2)\nprint('{2}' if isinstance(res, set) and res == {2} else res)"
+          },
+          "description": "Adds 2 to an empty set and returns {2}"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{5, 999, 1032, 412, 222}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "res = maintain_set({5, 999, 1032, 412}, 222)\nprint('{5, 999, 1032, 412, 222}' if isinstance(res, set) and res == {5, 999, 1032, 412, 222} else res)"
+          },
+          "description": "Adds 222 to {5, 999, 1032, 412} and returns the updated set"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1110",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(maintain_set({555, 10, 20}, 555))"
+          },
+          "description": "Returns 555 * 2 = 1110 when 555 is already in the set"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "register_login_system",
+      "projectTitle": "Register & Login System",
+      "projectStep": 2,
+      "projectTotalSteps": 8
+    },
+    "initializing": {
+      "id": "initializing",
+      "sectionId": "proj_register_login",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Initializing",
+      "body": "<p>A user account system needs to track two separate pieces of state:</p><ul><li><strong>Registered accounts</strong>: maps each username to its password using a dictionary (<code>{}</code>).</li><li><strong>Logged-in sessions</strong>: tracks which usernames are currently active using a set (<code>set()</code>).</li></ul><p>Initialize both attributes on <code>self</code> inside the class constructor <code>__init__(self)</code>:</p><pre><code class=\"language-python\">class SessionStore:\n    def __init__(self):\n        self.records = {}\n        self.active = set()</code></pre><p>Every method you add next (<code>register</code>, <code>login</code>, <code>sign_out</code>) will read and update these two attributes.</p>",
+      "task": "<p>Create a class named <code>LoginSystem</code> whose constructor <code>__init__(self)</code> takes no extra arguments.</p><p>Initialize <code>self.users</code> as an empty dictionary (<code>{}</code>) and <code>self.logged_users</code> as an empty set (<code>set()</code>).</p>",
+      "hints": [
+        "Initialize an empty dictionary with <code>self.users = {}</code>.",
+        "Initialize an empty set with <code>self.logged_users = set()</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class LoginSystem:\n    def __init__(self):\n        self.users = {}\n        self.logged_users = set()"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Correct",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nif isinstance(ls.users, dict) and ls.users == {} and isinstance(ls.logged_users, set) and ls.logged_users == set():\n    print('Correct')\nelse:\n    print('Incorrect')"
+          },
+          "description": "Initializes LoginSystem with empty dict users and empty set logged_users"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "register_login_system",
+      "projectTitle": "Register & Login System",
+      "projectStep": 3,
+      "projectTotalSteps": 8
+    },
+    "register": {
+      "id": "register",
+      "sectionId": "proj_register_login",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Register",
+      "body": "<p>Now add user registration to <code>LoginSystem</code>.</p><p>Store each registered account in <code>self.users</code> where the key is <code>username</code> and the value is <code>password</code>.</p><p>Always check whether the username already exists before saving it so a new registration cannot overwrite an existing user's password:</p><pre><code class=\"language-python\">def add_entry(self, key, value):\n    if key not in self.records:\n        self.records[key] = value\n        print(\"saved\")\n    else:\n        print(\"already exists\")</code></pre>",
+      "task": "<p>Add a method <code>register(self, username, password)</code> to <code>LoginSystem</code>.</p><ul><li>If <code>username</code> is not in <code>self.users</code>, store <code>self.users[username] = password</code> and print <code>user registered successfully</code>.</li><li>If <code>username</code> already exists in <code>self.users</code>, leave the stored password unchanged and print <code>user already exists</code>.</li></ul>",
+      "hints": [
+        "Check <code>if username not in self.users:</code> before inserting into <code>self.users</code>.",
+        "Match the exact lowercase messages: <code>\"user registered successfully\"</code> and <code>\"user already exists\"</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class LoginSystem:\n    def __init__(self):\n        self.users = {}\n        self.logged_users = set()\n    \n    def register(self, username, password):\n        if username not in self.users:\n            self.users[username] = password\n            print(\"user registered successfully\")\n        else:\n            print(\"user already exists\")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "user registered successfully",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.register('alice', 'pass')\nassert ls.users == {'alice': 'pass'}"
+          },
+          "description": "Registers a new user and stores credentials in users"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciByZWdpc3RlcmVkIHN1Y2Nlc3NmdWxseQp1c2VyIHJlZ2lzdGVyZWQgc3VjY2Vzc2Z1bGx5CnVzZXIgYWxyZWFkeSBleGlzdHM=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.register('alice', 'one')\nls.register('bob', 'two')\nls.register('alice', 'three')\nassert ls.users == {'alice': 'one', 'bob': 'two'}"
+          },
+          "description": "Registers two distinct users and rejects duplicate username"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciByZWdpc3RlcmVkIHN1Y2Nlc3NmdWxseQpzZWNyZXQ=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.register('charlie', 'secret')\nprint(ls.users['charlie'])"
+          },
+          "description": "Persists the registered password under self.users[username]"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciByZWdpc3RlcmVkIHN1Y2Nlc3NmdWxseQp1c2VyIGFscmVhZHkgZXhpc3Rz",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.register('dan', 'first')\nls.register('dan', 'second')\nassert ls.users == {'dan': 'first'}"
+          },
+          "description": "Keeps original password when duplicate registration is attempted"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "register_login_system",
+      "projectTitle": "Register & Login System",
+      "projectStep": 4,
+      "projectTotalSteps": 8
+    },
+    "login": {
+      "id": "login",
+      "sectionId": "proj_register_login",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Login",
+      "body": "<p>With registration working, add a <code>login</code> method to authenticate users.</p><p>Logging in requires a two-step check:</p><ol><li>Verify that <code>username</code> exists in <code>self.users</code>.</li><li>Verify that the given <code>password</code> matches <code>self.users[username]</code>.</li></ol><p>Only when both checks pass should you add <code>username</code> to <code>self.logged_users</code>:</p><pre><code class=\"language-python\">if username in self.users:\n    if password == self.users[username]:\n        self.logged_users.add(username)\n        print(\"user logged in successfully\")</code></pre><p>Because <code>self.logged_users</code> is a set, logging in twice safely keeps just one entry.</p>",
+      "task": "<p>Add a method <code>login(self, username, password)</code> to <code>LoginSystem</code>.</p><ul><li>If <code>username</code> is not in <code>self.users</code>, print <code>user isn't in the system</code>.</li><li>If the password does not match <code>self.users[username]</code>, print <code>password doesn't match</code>.</li><li>If both match, add <code>username</code> to <code>self.logged_users</code> and print <code>user logged in successfully</code>.</li></ul>",
+      "hints": [
+        "Check <code>if username in self.users:</code> first so you never trigger a <code>KeyError</code>.",
+        "Use <code>self.logged_users.add(username)</code> on a successful login and match the exact print messages."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class LoginSystem:\n    def __init__(self):\n        self.users = {}\n        self.logged_users = set()\n    \n    def register(self, username, password):\n        if username not in self.users:\n            self.users[username] = password\n            print(\"user registered successfully\")\n        else:\n            print(\"user already exists\")\n    \n    def login(self, username, password):\n        if username in self.users:\n            if password == self.users[username]:\n                self.logged_users.add(username)\n                print(\"user logged in successfully\")\n            else:\n                print(\"password doesn't match\")\n        else:\n            print(\"user isn't in the system\")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciByZWdpc3RlcmVkIHN1Y2Nlc3NmdWxseQpwYXNzd29yZCBkb2Vzbid0IG1hdGNoCnVzZXIgbG9nZ2VkIGluIHN1Y2Nlc3NmdWxseQp1c2VyIGxvZ2dlZCBpbiBzdWNjZXNzZnVsbHk=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.register('alice', 'secret')\nls.login('alice', 'wrong')\nls.login('alice', 'secret')\nls.login('alice', 'secret')\nassert ls.logged_users == {'alice'}"
+          },
+          "description": "Rejects wrong password and logs in user with matching password"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciByZWdpc3RlcmVkIHN1Y2Nlc3NmdWxseQp1c2VyIHJlZ2lzdGVyZWQgc3VjY2Vzc2Z1bGx5CnVzZXIgcmVnaXN0ZXJlZCBzdWNjZXNzZnVsbHkKdXNlciBhbHJlYWR5IGV4aXN0cwp1c2VyIHJlZ2lzdGVyZWQgc3VjY2Vzc2Z1bGx5CnBhc3N3b3JkIGRvZXNuJ3QgbWF0Y2gKdXNlciBsb2dnZWQgaW4gc3VjY2Vzc2Z1bGx5CnVzZXIgbG9nZ2VkIGluIHN1Y2Nlc3NmdWxseQ==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.register('u1', 'aaa')\nls.register('u2', 'bbb')\nls.register('u3', 'ccc')\nls.register('u1', 'ddd')\nls.register('u4', 'eee')\nls.login('u1', 'zzz')\nls.login('u1', 'aaa')\nls.login('u2', 'bbb')\nassert ls.logged_users == {'u1', 'u2'}"
+          },
+          "description": "Handles multiple registrations, duplicate rejection, and logins"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciBpc24ndCBpbiB0aGUgc3lzdGVtCnVzZXIgaXNuJ3QgaW4gdGhlIHN5c3RlbQp1c2VyIGlzbid0IGluIHRoZSBzeXN0ZW0=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.login('u1', 'aaa')\nls.login('u2', 'bbb')\nls.login('u3', 'ccc')\nassert ls.logged_users == set()"
+          },
+          "description": "Reports missing users when logging in before registration"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciByZWdpc3RlcmVkIHN1Y2Nlc3NmdWxseQp1c2VyIGFscmVhZHkgZXhpc3RzCnVzZXIgcmVnaXN0ZXJlZCBzdWNjZXNzZnVsbHkKcGFzc3dvcmQgZG9lc24ndCBtYXRjaAp1c2VyIGxvZ2dlZCBpbiBzdWNjZXNzZnVsbHkKcGFzc3dvcmQgZG9lc24ndCBtYXRjaA==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.register('alice', 'alpha')\nls.register('alice', 'beta')\nls.register('bob', 'gamma')\nls.login('alice', 'beta')\nls.login('alice', 'alpha')\nls.login('bob', 'alpha')\nassert ls.logged_users == {'alice'}"
+          },
+          "description": "Checks passwords independently across registered users"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciByZWdpc3RlcmVkIHN1Y2Nlc3NmdWxseQp1c2VyIHJlZ2lzdGVyZWQgc3VjY2Vzc2Z1bGx5CnVzZXIgbG9nZ2VkIGluIHN1Y2Nlc3NmdWxseQpwYXNzd29yZCBkb2Vzbid0IG1hdGNoCnVzZXIgaXNuJ3QgaW4gdGhlIHN5c3RlbQ==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.register('alice', 'alpha')\nls.register('bob', 'beta')\nls.login('alice', 'alpha')\nls.login('bob', 'wrong')\nls.login('carol', 'gamma')\nassert ls.logged_users == {'alice'}"
+          },
+          "description": "Covers successful login, wrong password, and unknown user in one flow"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "register_login_system",
+      "projectTitle": "Register & Login System",
+      "projectStep": 5,
+      "projectTotalSteps": 8
+    },
+    "sign_out": {
+      "id": "sign_out",
+      "sectionId": "proj_register_login",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Sign out",
+      "body": "<p>Logged-in users also need a way to sign out of their active session.</p><p>Before calling <code>self.logged_users.remove(username)</code>, check two conditions so the method never raises a <code>KeyError</code>:</p><ol><li>Check whether <code>username</code> is registered in <code>self.users</code>.</li><li>Check whether <code>username</code> is currently logged in (present in <code>self.logged_users</code>).</li></ol><pre><code class=\"language-python\">if username not in self.users:\n    print(\"user is not in the system\")\nelif username not in self.logged_users:\n    print(\"user is not logged in\")\nelse:\n    self.logged_users.remove(username)</code></pre>",
+      "task": "<p>Add a method <code>sign_out(self, username)</code> to <code>LoginSystem</code>.</p><ul><li>If <code>username</code> is not in <code>self.users</code>, print <code>user is not in the system</code>.</li><li>If <code>username</code> is not in <code>self.logged_users</code>, print <code>user is not logged in</code>.</li><li>Otherwise, remove <code>username</code> from <code>self.logged_users</code> and print <code>user signed out successfully</code>.</li></ul>",
+      "hints": [
+        "Check <code>username not in self.users</code> before checking <code>username not in self.logged_users</code>.",
+        "Call <code>self.logged_users.remove(username)</code> only when both checks pass."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class LoginSystem:\n    def __init__(self):\n        self.users = {}\n        self.logged_users = set()\n    \n    def register(self, username, password):\n        if username not in self.users:\n            self.users[username] = password\n            print(\"user registered successfully\")\n        else:\n            print(\"user already exists\")\n    \n    def login(self, username, password):\n        if username in self.users:\n            if password == self.users[username]:\n                self.logged_users.add(username)\n                print(\"user logged in successfully\")\n            else:\n                print(\"password doesn't match\")\n        else:\n            print(\"user isn't in the system\")\n    \n    def sign_out(self, username):\n        if username not in self.users:\n            print(\"user is not in the system\")\n        elif username not in self.logged_users:\n            print(\"user is not logged in\")\n        else:\n            self.logged_users.remove(username)\n            print(\"user signed out successfully\")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciByZWdpc3RlcmVkIHN1Y2Nlc3NmdWxseQpwYXNzd29yZCBkb2Vzbid0IG1hdGNoCnVzZXIgbG9nZ2VkIGluIHN1Y2Nlc3NmdWxseQp1c2VyIGxvZ2dlZCBpbiBzdWNjZXNzZnVsbHkKdXNlciBzaWduZWQgb3V0IHN1Y2Nlc3NmdWxseQp1c2VyIGlzIG5vdCBpbiB0aGUgc3lzdGVt",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.register('alice', 'secret')\nls.login('alice', 'wrong')\nls.login('alice', 'secret')\nls.login('alice', 'secret')\nls.sign_out('alice')\nls.sign_out('ghost')\nassert ls.logged_users == set()"
+          },
+          "description": "Signs out a logged-in user and rejects signing out an unregistered user"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciByZWdpc3RlcmVkIHN1Y2Nlc3NmdWxseQp1c2VyIHJlZ2lzdGVyZWQgc3VjY2Vzc2Z1bGx5CnVzZXIgcmVnaXN0ZXJlZCBzdWNjZXNzZnVsbHkKdXNlciBhbHJlYWR5IGV4aXN0cwp1c2VyIHJlZ2lzdGVyZWQgc3VjY2Vzc2Z1bGx5CnBhc3N3b3JkIGRvZXNuJ3QgbWF0Y2gKdXNlciBsb2dnZWQgaW4gc3VjY2Vzc2Z1bGx5CnVzZXIgbG9nZ2VkIGluIHN1Y2Nlc3NmdWxseQp1c2VyIHNpZ25lZCBvdXQgc3VjY2Vzc2Z1bGx5CnVzZXIgaXMgbm90IGxvZ2dlZCBpbgp1c2VyIGlzIG5vdCBsb2dnZWQgaW4KdXNlciBpcyBub3QgbG9nZ2VkIGlu",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.register('u1', 'aaa')\nls.register('u2', 'bbb')\nls.register('u3', 'ccc')\nls.register('u1', 'ddd')\nls.register('u4', 'eee')\nls.login('u1', 'zzz')\nls.login('u1', 'aaa')\nls.login('u2', 'bbb')\nls.sign_out('u1')\nls.sign_out('u1')\nls.sign_out('u3')\nls.sign_out('u4')\nassert ls.logged_users == {'u2'}"
+          },
+          "description": "Reports 'user is not logged in' after sign-out and for idle registered users"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciBpc24ndCBpbiB0aGUgc3lzdGVtCnVzZXIgaXNuJ3QgaW4gdGhlIHN5c3RlbQp1c2VyIGlzbid0IGluIHRoZSBzeXN0ZW0KdXNlciBpcyBub3QgaW4gdGhlIHN5c3RlbQp1c2VyIGlzIG5vdCBpbiB0aGUgc3lzdGVtCnVzZXIgaXMgbm90IGluIHRoZSBzeXN0ZW0=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.login('u1', 'aaa')\nls.login('u2', 'bbb')\nls.login('u3', 'ccc')\nls.sign_out('u1')\nls.sign_out('u2')\nls.sign_out('u3')"
+          },
+          "description": "Handles login and sign_out calls on an empty system"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciByZWdpc3RlcmVkIHN1Y2Nlc3NmdWxseQp1c2VyIGFscmVhZHkgZXhpc3RzCnVzZXIgcmVnaXN0ZXJlZCBzdWNjZXNzZnVsbHkKcGFzc3dvcmQgZG9lc24ndCBtYXRjaAp1c2VyIGxvZ2dlZCBpbiBzdWNjZXNzZnVsbHkKcGFzc3dvcmQgZG9lc24ndCBtYXRjaAp1c2VyIHNpZ25lZCBvdXQgc3VjY2Vzc2Z1bGx5CnVzZXIgaXMgbm90IGluIHRoZSBzeXN0ZW0KdXNlciBpcyBub3QgaW4gdGhlIHN5c3RlbQ==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.register('alice', 'alpha')\nls.register('alice', 'beta')\nls.register('bob', 'gamma')\nls.login('alice', 'beta')\nls.login('alice', 'alpha')\nls.login('bob', 'alpha')\nls.sign_out('alice')\nls.sign_out('carol')\nls.sign_out('dave')\nassert ls.logged_users == set()"
+          },
+          "description": "Full register, login, and sign_out sequence with unregistered sign-out checks"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "register_login_system",
+      "projectTitle": "Register & Login System",
+      "projectStep": 6,
+      "projectTotalSteps": 8
+    },
+    "basic_password_encryption": {
+      "id": "basic_password_encryption",
+      "sectionId": "proj_register_login",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Basic password encryption",
+      "body": "<p>Storing plain-text passwords is risky. If an attacker reads your database, every account is exposed.</p><p>One simple demonstration of protecting passwords is a <strong>substitution cipher</strong>: replace each letter using a lookup dictionary.</p><p>Suppose the password is <code>abc</code> and the mapping swaps letters like this:</p><pre><code class=\"language-python\">a -&gt; x\nb -&gt; c\nc -&gt; v</code></pre><p>Loop through each character and build the encoded string: <code>abc</code> becomes <code>xcv</code>.</p><p>Store <code>xcv</code> inside <code>self.users</code> instead of <code>abc</code>.</p><p>Later, when the user logs in with <code>abc</code>, encrypt their input to <code>xcv</code> and compare it against the stored value.</p><blockquote><p>Note: Never use a simple substitution cipher in production software! Real applications use salted cryptographic password hashes.</p></blockquote>",
+      "task": "<p>Store the following dictionary as <code>self.mapping</code> inside <code>__init__</code>:</p><pre><code class=\"language-python\">self.mapping = {\n    \"a\": \"i\", \"b\": \"l\", \"c\": \"q\", \"d\": \"f\", \"e\": \"z\", \"f\": \"s\",\n    \"g\": \"a\", \"h\": \"g\", \"i\": \"e\", \"j\": \"p\", \"k\": \"w\", \"l\": \"o\",\n    \"m\": \"v\", \"n\": \"u\", \"o\": \"b\", \"p\": \"j\", \"q\": \"k\", \"r\": \"n\",\n    \"s\": \"x\", \"t\": \"d\", \"u\": \"h\", \"v\": \"y\", \"w\": \"t\", \"x\": \"m\",\n    \"y\": \"r\", \"z\": \"c\"\n}</code></pre><p>Complete these three updates on <code>LoginSystem</code>:</p><ul><li>Add <code>encrypt(self, password)</code> to replace every character using <code>self.mapping</code> and return the encrypted string.</li><li>Update <code>register</code> to store <code>self.encrypt(password)</code> in <code>self.users</code>.</li><li>Update <code>login</code> to compare <code>self.encrypt(password)</code> against <code>self.users[username]</code>.</li></ul>",
+      "hints": [
+        "Inside <code>encrypt(self, password)</code>, loop <code>for char in password:</code> and append <code>self.mapping[char]</code> to a result string.",
+        "Call <code>self.encrypt(password)</code> inside both <code>register</code> and <code>login</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class LoginSystem:\n    def __init__(self):\n        self.users = {}\n        self.logged_users = set()\n        self.mapping = {\n                    \"a\" : \"i\", \"b\" : \"l\", \"c\" : \"q\", \"d\" : \"f\", \"e\" : \"z\", \"f\" : \"s\",\n                    \"g\" : \"a\", \"h\" : \"g\", \"i\" : \"e\", \"j\" : \"p\", \"k\" : \"w\", \"l\" : \"o\",\n                    \"m\" : \"v\", \"n\" : \"u\", \"o\" : \"b\", \"p\" : \"j\", \"q\" : \"k\", \"r\" : \"n\",\n                    \"s\" : \"x\", \"t\" : \"d\", \"u\" : \"h\", \"v\" : \"y\", \"w\" : \"t\", \"x\" : \"m\",\n                    \"y\" : \"r\", \"z\" : \"c\"\n                }\n    \n    def register(self, username, password):\n        if username not in self.users:\n            self.users[username] = self.encrypt(password)\n            print(\"user registered successfully\")\n        else:\n            print(\"user already exists\")\n    \n    def login(self, username, password):\n        if username in self.users:\n            if self.encrypt(password) == self.users[username]:\n                self.logged_users.add(username)\n                print(\"user logged in successfully\")\n            else:\n                print(\"password doesn't match\")\n        else:\n            print(\"user isn't in the system\")\n    \n    def sign_out(self, username):\n        if username not in self.users:\n            print(\"user is not in the system\")\n        elif username not in self.logged_users:\n            print(\"user is not logged in\")\n        else:\n            self.logged_users.remove(username)\n            print(\"user signed out successfully\")\n            \n    def encrypt(self, password):\n        new_pass = \"\"\n        for char in password:\n            new_pass += self.mapping[char]\n        return new_pass"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciByZWdpc3RlcmVkIHN1Y2Nlc3NmdWxseQpwYXNzd29yZCBkb2Vzbid0IG1hdGNoCnVzZXIgbG9nZ2VkIGluIHN1Y2Nlc3NmdWxseQp1c2VyIGxvZ2dlZCBpbiBzdWNjZXNzZnVsbHk=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nassert ls.encrypt('abc') == 'ilq'\nls.register('alice', 'secret')\nassert ls.users['alice'] == ls.encrypt('secret') and ls.users['alice'] != 'secret'\nls.login('alice', 'wrong')\nls.login('alice', 'secret')\nls.login('alice', 'secret')"
+          },
+          "description": "Encrypts stored password using mapping and verifies login against encrypted value"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciByZWdpc3RlcmVkIHN1Y2Nlc3NmdWxseQp1c2VyIHJlZ2lzdGVyZWQgc3VjY2Vzc2Z1bGx5CnVzZXIgcmVnaXN0ZXJlZCBzdWNjZXNzZnVsbHkKdXNlciBhbHJlYWR5IGV4aXN0cwp1c2VyIHJlZ2lzdGVyZWQgc3VjY2Vzc2Z1bGx5CnBhc3N3b3JkIGRvZXNuJ3QgbWF0Y2gKdXNlciBsb2dnZWQgaW4gc3VjY2Vzc2Z1bGx5CnVzZXIgbG9nZ2VkIGluIHN1Y2Nlc3NmdWxseQ==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.register('u1', 'aaa')\nls.register('u2', 'bbb')\nls.register('u3', 'ccc')\nls.register('u1', 'ddd')\nls.register('u4', 'eee')\nassert ls.users['u1'] == 'iii' and ls.users['u2'] == 'lll'\nls.login('u1', 'zzz')\nls.login('u1', 'aaa')\nls.login('u2', 'bbb')"
+          },
+          "description": "Stores encrypted passwords for multiple users and authenticates logins"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciBpc24ndCBpbiB0aGUgc3lzdGVtCnVzZXIgaXNuJ3QgaW4gdGhlIHN5c3RlbQp1c2VyIGlzbid0IGluIHRoZSBzeXN0ZW0=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nassert ls.encrypt('xyz') == 'mrc'\nls.login('u1', 'aaa')\nls.login('u2', 'bbb')\nls.login('u3', 'ccc')"
+          },
+          "description": "Reports missing users cleanly when system has no registered accounts"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciByZWdpc3RlcmVkIHN1Y2Nlc3NmdWxseQp1c2VyIGFscmVhZHkgZXhpc3RzCnVzZXIgcmVnaXN0ZXJlZCBzdWNjZXNzZnVsbHkKcGFzc3dvcmQgZG9lc24ndCBtYXRjaAp1c2VyIGxvZ2dlZCBpbiBzdWNjZXNzZnVsbHkKcGFzc3dvcmQgZG9lc24ndCBtYXRjaA==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.register('alice', 'alpha')\nls.register('alice', 'beta')\nls.register('bob', 'gamma')\nassert ls.users['alice'] == ls.encrypt('alpha') and ls.users['bob'] == ls.encrypt('gamma')\nls.login('alice', 'beta')\nls.login('alice', 'alpha')\nls.login('bob', 'alpha')"
+          },
+          "description": "Verifies encrypted password matching across multiple users"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dXNlciByZWdpc3RlcmVkIHN1Y2Nlc3NmdWxseQp1c2VyIHJlZ2lzdGVyZWQgc3VjY2Vzc2Z1bGx5CnVzZXIgbG9nZ2VkIGluIHN1Y2Nlc3NmdWxseQpwYXNzd29yZCBkb2Vzbid0IG1hdGNoCnVzZXIgaXNuJ3QgaW4gdGhlIHN5c3RlbQ==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "ls = LoginSystem()\nls.register('alice', 'alpha')\nls.register('bob', 'beta')\nls.login('alice', 'alpha')\nls.login('bob', ls.users['bob'])\nls.login('carol', 'gamma')"
+          },
+          "description": "Rejects logging in with raw ciphertext when plaintext password is required"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "register_login_system",
+      "projectTitle": "Register & Login System",
+      "projectStep": 7,
+      "projectTotalSteps": 8
+    },
+    "final_words": {
+      "id": "final_words",
+      "sectionId": "proj_register_login",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Final words",
+      "body": "<p>You have built a working <code>LoginSystem</code> class that handles registration, authentication, session tracking, and basic password encryption.</p><p>Next, explore how production applications secure passwords with salted hashing algorithms such as <code>hashlib.pbkdf2_hmac</code> or Argon2.</p><pre><code class=\"language-python\"># Example full workflow:\nls = LoginSystem()\nls.register('alice', 'secret')\nls.login('alice', 'secret')\nls.sign_out('alice')</code></pre>",
+      "task": "",
+      "hints": [
+        "Try extending LoginSystem with a change_password() method or a failed-attempt counter.",
+        "Explore Python's hashlib module to see how real one-way password hashing works."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "register_login_system",
+      "projectTitle": "Register & Login System",
+      "projectStep": 8,
+      "projectTotalSteps": 8
+    }
+  }
+}

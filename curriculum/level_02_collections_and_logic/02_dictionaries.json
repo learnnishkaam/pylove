@@ -1,0 +1,737 @@
+{
+  "id": "py_dictionaries",
+  "title": "Dictionaries Deep Dive",
+  "description": "Learn Python dictionaries from basic key-value lookups to nested structures through hands-on exercises.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 2,
+      "lessonIds": [
+        "dictionary",
+        "features"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 7,
+      "lessonIds": [
+        "create_dictionary",
+        "accessing_items",
+        "change_values",
+        "adding_items",
+        "removing_items",
+        "check_if_a_key_exists",
+        "loop_through_a_dictionary"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3: Library Catalog & Inventory Projects",
+      "lessonCount": 5,
+      "lessonIds": [
+        "challenge_1",
+        "challenge_2",
+        "challenge_3",
+        "challenge_4",
+        "challenge_5"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "library_catalog",
+      "projectTitle": "Library Catalog"
+    }
+  ],
+  "lessons": {
+    "dictionary": {
+      "id": "dictionary",
+      "sectionId": "py_dictionaries",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Dictionary",
+      "body": "<p>Python dictionaries (also called \"dicts\") store collections of data as <strong>key-value pairs</strong>.</p><p>A dictionary is ordered, changeable, and does not allow duplicate keys. Write dictionaries with curly braces <code>{}</code>, placing a colon between each key and its value.</p><pre><code class=\"language-python\">vehicle = {\n  \"type\": \"Sedan\",\n  \"model\": \"Cruiser\",\n  \"year\": 2024\n}\nprint(vehicle[\"model\"])  # Output: Cruiser</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Dictionary task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "Which dictionary method returns key-value pairs as (key, value) tuples?",
+          "options": [
+            "d.keys()",
+            "d.values()",
+            "d.items()",
+            "d.pairs()"
+          ],
+          "correctIndex": 2,
+          "explanation": "d.items() returns a view of (key, value) tuples suitable for unpacking in a for k, v in d.items() loop."
+        }
+      ]
+    },
+    "features": {
+      "id": "features",
+      "sectionId": "py_dictionaries",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Features",
+      "body": "<p>Dictionary items have three core properties: they are <strong>ordered</strong>, <strong>changeable</strong>, and <strong>unique by key</strong>.</p><ul><li><strong>Ordered:</strong> Items keep the order in which you insert them.</li><li><strong>Changeable:</strong> You can update, add, or remove items after creating the dictionary.</li><li><strong>No duplicate keys:</strong> Assigning the same key twice overwrites the earlier value.</li></ul><pre><code class=\"language-python\">vehicle = {\n  \"type\": \"Sedan\",\n  \"model\": \"Cruiser\",\n  \"year\": 2020,\n  \"year\": 2024\n}\nprint(vehicle[\"year\"])  # Output: 2024</code></pre><p>Because <code>\"year\"</code> appears twice, the second value (<code>2024</code>) replaces the first.</p>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Features task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "create_dictionary": {
+      "id": "create_dictionary",
+      "sectionId": "py_dictionaries",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Create Dictionary",
+      "body": "<p>Create a dictionary with curly braces <code>{}</code> containing comma-separated <code>key: value</code> pairs. An empty pair of braces <code>{}</code> creates an empty dictionary.</p><p>Keys must be immutable types such as strings, numbers, or tuples. Values can be any Python object.</p><pre><code class=\"language-python\">my_dict = {\n    \"name\": \"Alice\",\n    \"age\": 30,\n    \"city\": \"New York\"\n}\nprint(my_dict)</code></pre><p>Here, <code>\"name\"</code>, <code>\"age\"</code>, and <code>\"city\"</code> are keys. <code>\"Alice\"</code>, <code>30</code>, and <code>\"New York\"</code> are their values.</p>",
+      "task": "<p>Create a variable named <code>person</code> and assign it a dictionary with these key-value pairs:</p><ul><li>Key <code>\"name\"</code> with value <code>\"John Doe\"</code>.</li><li>Key <code>\"age\"</code> with value <code>25</code>.</li><li>Key <code>\"city\"</code> with value <code>\"Los Angeles\"</code>.</li><li>Key <code>\"email\"</code> with value <code>\"johndoe@example.com\"</code>.</li></ul>",
+      "hints": [
+        "Here is a part of the solution, <pre><code class=\"language-python\">person = {\n    \"name\": ?,\n    \"age\": ?,\n    \"city\": ?,\n    \"email\": ?\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "python": "# Write code here"
+      },
+      "solutionCodes": {
+        "python": "person = {\n    \"name\": \"John Doe\",\n    \"age\": 25,\n    \"city\": \"Los Angeles\",\n    \"email\": \"johndoe@example.com\"\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'name': 'John Doe', 'age': 25, 'city': 'Los Angeles', 'email': 'johndoe@example.com'}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(person)"
+          },
+          "description": "person dictionary has expected name, age, city, and email keys"
+        }
+      ],
+      "questions": []
+    },
+    "accessing_items": {
+      "id": "accessing_items",
+      "sectionId": "py_dictionaries",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Accessing Items",
+      "body": "<p>Look up a dictionary value by placing its key inside square brackets: <code>my_dict[key]</code>. This returns the value stored under that key without changing the dictionary.</p><p>If the key does not exist, bracket lookup raises a <code>KeyError</code>. Use <code>my_dict.get(key)</code> instead when a key might be missing, as it returns <code>None</code> safely.</p><pre><code class=\"language-python\">my_dict = {\"name\": \"Alice\", \"age\": 30, \"city\": \"New York\"}\nprint(my_dict[\"name\"])         # Output: Alice\nprint(my_dict[\"age\"])          # Output: 30\nprint(my_dict.get(\"country\"))  # Output: None</code></pre>",
+      "task": "<p>Access every value in the <code>book</code> dictionary and print each value on its own line in key order.</p>",
+      "hints": [
+        "Assign the required value to <code>book</code> and verify its type and exact spelling.",
+        "Run your code and check both normal inputs and edge cases before submitting."
+      ],
+      "starterCodes": {
+        "python": "# The book dictionary\nbook = {\n    \"title\": \"Python for Beginners\",\n    \"author\": \"Alice Smith\",\n    \"year\": 2022,\n    \"pages\": 200,\n    \"genre\": \"Programming\",\n    \"publisher\": \"Tech Books Inc.\"\n}\n\n# Write code here"
+      },
+      "solutionCodes": {
+        "python": "# The book dictionary\nbook = {\n    \"title\": \"Python for Beginners\",\n    \"author\": \"Alice Smith\",\n    \"year\": 2022,\n    \"pages\": 200,\n    \"genre\": \"Programming\",\n    \"publisher\": \"Tech Books Inc.\"\n}\n\nprint(book['title'])\nprint(book['author'])\nprint(book['year'])\nprint(book['pages'])\nprint(book['genre'])\nprint(book['publisher'])\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "UHl0aG9uIGZvciBCZWdpbm5lcnMKQWxpY2UgU21pdGgKMjAyMgoyMDAKUHJvZ3JhbW1pbmcKVGVjaCBCb29rcyBJbmMu",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: outputs \"Python for Beginners\""
+        }
+      ],
+      "questions": []
+    },
+    "change_values": {
+      "id": "change_values",
+      "sectionId": "py_dictionaries",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Change Values",
+      "body": "<p>Change an existing value in place by assigning to its key with square brackets: <code>my_dict[key] = new_value</code>.</p><p>You can also call <code>my_dict.update({...})</code> to update one or more keys in place. Both approaches modify the original dictionary directly, and <code>update()</code> returns <code>None</code>.</p><pre><code class=\"language-python\">my_dict = {\"name\": \"Alice\", \"age\": 30, \"city\": \"New York\"}\nmy_dict[\"age\"] = 31\nmy_dict.update({\"city\": \"Boston\"})\nprint(my_dict)  # Output: {'name': 'Alice', 'age': 31, 'city': 'Boston'}</code></pre>",
+      "task": "<p>Update the <code>stock</code> dictionary with these changes:</p><ol><li>Set the stock of <code>\"apple\"</code> to <code>12</code>.</li><li>Reduce the stock of <code>\"cherry\"</code> by <code>2</code>.</li><li>Increase the stock of <code>\"date\"</code> by <code>3</code>.</li><li>Decrease the stock of <code>\"banana\"</code> by <code>5</code>.</li></ol>",
+      "hints": [
+        "Assign the required value to <code>stock</code> and verify its type and exact spelling.",
+        "Run your code and check both normal inputs and edge cases before submitting."
+      ],
+      "starterCodes": {
+        "python": "# The stock dictionary\nstock = {\n    \"apple\": 10,\n    \"banana\": 15,\n    \"cherry\": 5,\n    \"date\": 8\n}\n\n# Your code here:\n\n# Don't change below this line\nprint(\"Updated Stock:\", stock)\n"
+      },
+      "solutionCodes": {
+        "python": "# The stock dictionary\nstock = {\n    \"apple\": 10,\n    \"banana\": 15,\n    \"cherry\": 5,\n    \"date\": 8\n}\n\nstock['apple'] = 12\nstock['cherry'] -= 2\nstock['date'] += 3\nstock['banana'] -= 5\n\n# Don't change below this line\nprint(\"Updated Stock:\", stock)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Updated Stock: {'apple': 12, 'banana': 10, 'cherry': 3, 'date': 11}",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"Updated Stock: {'apple': 12, 'banana': 10, 'cherry':...\""
+        }
+      ],
+      "questions": []
+    },
+    "adding_items": {
+      "id": "adding_items",
+      "sectionId": "py_dictionaries",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Adding Items",
+      "body": "<p>Add a new entry to a dictionary by assigning a value to a key that does not exist yet: <code>my_dict[new_key] = value</code>.</p><p>You can also pass new pairs to <code>my_dict.update({...})</code>. Both modify the dictionary in place, inserting missing keys and overwriting existing ones.</p><pre><code class=\"language-python\">my_dict = {\"name\": \"Alice\", \"age\": 30}\nmy_dict[\"city\"] = \"New York\"\nmy_dict.update({\"country\": \"USA\"})\nprint(my_dict)  # Output: {'name': 'Alice', 'age': 30, 'city': 'New York', 'country': 'USA'}</code></pre>",
+      "task": "<p>Modify the <code>courses</code> dictionary by updating existing enrollment numbers and adding new courses:</p><ol><li>Update <code>\"Math\"</code> enrollment to <code>35</code>.</li><li>Add <code>\"Art\"</code> with an enrollment of <code>15</code>.</li><li>Update <code>\"Science\"</code> enrollment to <code>22</code>.</li><li>Add <code>\"Music\"</code> with an enrollment of <code>18</code>.</li></ol>",
+      "hints": [
+        "Assign the required value to <code>courses</code> and verify its type and exact spelling.",
+        "Run your code and check both normal inputs and edge cases before submitting."
+      ],
+      "starterCodes": {
+        "python": "# The course dictionary\ncourses = {\n    \"Math\": 30,\n    \"History\": 25,\n    \"Science\": 20,\n    \"English\": 28\n}\n\n# Your code here:\n\n# Don't change below this line\nprint(\"Updated Courses:\", courses)"
+      },
+      "solutionCodes": {
+        "python": "# The course dictionary\ncourses = {\n    \"Math\": 30,\n    \"History\": 25,\n    \"Science\": 20,\n    \"English\": 28\n}\n\ncourses['Math'] = 35\ncourses['Art'] = 15\ncourses['Science'] = 22\ncourses['Music'] = 18\n\n# Don't change below this line\nprint(\"Updated Courses:\", courses)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Updated Courses: {'Math': 35, 'History': 25, 'Science': 22, 'English': 28, 'Art': 15, 'Music': 18}",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"Updated Courses: {'Math': 35, 'History': 25, 'Scienc...\""
+        }
+      ],
+      "questions": []
+    },
+    "removing_items": {
+      "id": "removing_items",
+      "sectionId": "py_dictionaries",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Removing Items",
+      "body": "<p>Remove a key-value pair in place with the <code>del</code> statement or the <code>pop(key)</code> method.</p><p><code>del my_dict[key]</code> deletes the entry directly. <code>my_dict.pop(key)</code> deletes the entry and also returns its value. Both raise a <code>KeyError</code> if the key is missing unless you give <code>pop(key, default)</code> a fallback.</p><pre><code class=\"language-python\">my_dict = {\"name\": \"Alice\", \"age\": 30, \"city\": \"New York\"}\ndel my_dict[\"city\"]\nremoved_age = my_dict.pop(\"age\")\nprint(removed_age)  # Output: 30\nprint(my_dict)      # Output: {'name': 'Alice'}</code></pre>",
+      "task": "<p>Modify the <code>playlist</code> dictionary with these updates:</p><ol><li>Update the duration of <code>\"Song1\"</code> to <code>200</code> seconds.</li><li>Add a new song <code>\"Song5\"</code> with a duration of <code>220</code> seconds.</li><li>Update the duration of <code>\"Song2\"</code> to <code>195</code> seconds.</li><li>Remove <code>\"Song3\"</code> from the playlist.</li></ol>",
+      "hints": [
+        "Assign the required value to <code>playlist</code> and verify its type and exact spelling.",
+        "Run your code and check both normal inputs and edge cases before submitting."
+      ],
+      "starterCodes": {
+        "python": "# The playlist dictionary\nplaylist = {\n    \"Song1\": 180,  # Duration in seconds\n    \"Song2\": 210,\n    \"Song3\": 160,\n    \"Song4\": 190\n}\n\n# Your code here\n\n# Don't change below this line\nprint(\"Updated Playlist:\", playlist)\n"
+      },
+      "solutionCodes": {
+        "python": "# The playlist dictionary\nplaylist = {\n    \"Song1\": 180,  # Duration in seconds\n    \"Song2\": 210,\n    \"Song3\": 160,\n    \"Song4\": 190\n}\n\nplaylist['Song1'] = 200\nplaylist['Song5'] = 220\nplaylist['Song2'] = 195\ndel playlist['Song3']\n\n# Don't change below this line\nprint(\"Updated Playlist:\", playlist)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Updated Playlist: {'Song1': 200, 'Song2': 195, 'Song4': 190, 'Song5': 220}",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"Updated Playlist: {'Song1': 200, 'Song2': 195, 'Song...\""
+        }
+      ],
+      "questions": []
+    },
+    "check_if_a_key_exists": {
+      "id": "check_if_a_key_exists",
+      "sectionId": "py_dictionaries",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Check if a key exists",
+      "body": "<p>Use the <code>in</code> keyword to check whether a key exists in a dictionary. It returns <code>True</code> if the key is present and <code>False</code> otherwise.</p><p>Use <code>not in</code> to check for absence. Keep in mind that <code>in</code> checks dictionary <strong>keys only</strong>, not values.</p><pre><code class=\"language-python\">my_dict = {\"name\": \"Alice\", \"age\": 30}\nprint(\"name\" in my_dict)   # Output: True\nprint(\"Alice\" in my_dict)  # Output: False\nprint(\"city\" not in my_dict)  # Output: True</code></pre>",
+      "task": "<p>Write a function named <code>find_meaning</code> that checks whether a given word exists as a key in <code>word_meanings</code> and returns <code>True</code> or <code>False</code>.</p>",
+      "hints": [
+        "Here is a part of the solution, <pre><code class=\"language-python\">def find_meaning ...\n    return ... in word_meanings</code></pre>"
+      ],
+      "starterCodes": {
+        "python": "# The dictionary of words and their meanings\nword_meanings = {\n    \"apple\": \"a fruit\",\n    \"book\": \"a written or printed work\",\n    \"car\": \"a motor vehicle with four wheels\",\n    \"dog\": \"a domesticated mammal\"\n}\n\n# Your code here\n\n# Don't change below this line\nprint(\"Does 'book' exist in the dictionary?\", find_meaning(\"book\"))\nprint(\"Does 'cat' exist in the dictionary?\", find_meaning(\"cat\"))\nprint(\"Does 'dog' exist in the dictionary?\", find_meaning(\"dog\"))\n"
+      },
+      "solutionCodes": {
+        "python": "# The dictionary of words and their meanings\nword_meanings = {\n    \"apple\": \"a fruit\",\n    \"book\": \"a written or printed work\",\n    \"car\": \"a motor vehicle with four wheels\",\n    \"dog\": \"a domesticated mammal\"\n}\n\ndef find_meaning(s):\n    return s in word_meanings\n\n# Don't change below this line\nprint(\"Does 'book' exist in the dictionary?\", find_meaning(\"book\"))\nprint(\"Does 'cat' exist in the dictionary?\", find_meaning(\"cat\"))\nprint(\"Does 'dog' exist in the dictionary?\", find_meaning(\"dog\"))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "RG9lcyAnYm9vaycgZXhpc3QgaW4gdGhlIGRpY3Rpb25hcnk/IFRydWUKRG9lcyAnY2F0JyBleGlzdCBpbiB0aGUgZGljdGlvbmFyeT8gRmFsc2UKRG9lcyAnZG9nJyBleGlzdCBpbiB0aGUgZGljdGlvbmFyeT8gVHJ1ZQ==",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: outputs \"Does 'book' exist in the dictionary? True\""
+        }
+      ],
+      "questions": []
+    },
+    "loop_through_a_dictionary": {
+      "id": "loop_through_a_dictionary",
+      "sectionId": "py_dictionaries",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Loop Through a Dictionary",
+      "body": "<p>Looping through a dictionary in Python allows you to iterate over its keys, values, or key-value pairs (items) to perform various operations. There are several ways to loop through a dictionary, depending on what you want to achieve:</p><p><strong>Loop Through Keys:</strong></p><p>You can use a <code>for</code> loop to iterate through the keys of a dictionary. Here's how you do it:</p><pre><code class=\"language-python\">my_dict = {\"a\": 1, \"b\": 2, \"c\": 3}\nfor key in my_dict:\n    print(key)</code></pre><p>This code will print the keys \"a,\" \"b,\" and \"c.\"</p><p><strong>Loop Through Values:</strong></p><p>If you want to loop through the values of a dictionary, you can use the <code>.values()</code> method</p><pre><code class=\"language-python\">my_dict = {\"a\": 1, \"b\": 2, \"c\": 3}\nfor value in my_dict.values():\n    print(value)</code></pre><p>This code will print the values 1, 2, and 3.</p><p><strong>Loop Through Key-Value Pairs (Items):</strong></p><p>To iterate through both the keys and values of a dictionary, you can use the <code>.items()</code> method:</p><pre><code class=\"language-python\">my_dict = {\"a\": 1, \"b\": 2, \"c\": 3}\nfor key, value in my_dict.items():\n    print(key, value)</code></pre><p>This code will print key-value pairs, like \"a 1,\" \"b 2,\" and \"c 3.\"</p><blockquote><p>You can use the <code>keys()</code> method to return the keys of a dictionary.</p></blockquote>",
+      "task": "<p>Create a function named <code>calculate_average_grade</code> that calculates the average grade of students in a class using a dictionary containing student names as keys and their corresponding grades as values. The function should loop through the dictionary and return the average grade.</p>",
+      "hints": [
+        "Implement <code>calculate_average_grade()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def calculate_average_grade(student_grades):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def calculate_average_grade(student_grades):\n    sum_grades = 0\n    count_grades = 0\n    for value in student_grades.values():\n        count_grades += 1\n        sum_grades += value\n    return sum_grades / count_grades"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "90.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calculate_average_grade({\"Alice\": 80, \"Bob\": 90, \"Carol\": 100}))"
+          },
+          "description": "Average of {\"Alice\": 80, \"Bob\": 90, \"Carol\": 100} is 90.0"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "77.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calculate_average_grade({\"Dan\": 70, \"Eve\": 85}))"
+          },
+          "description": "Average of {\"Dan\": 70, \"Eve\": 85} is 77.5"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "95.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calculate_average_grade({\"Sam\": 95}))"
+          },
+          "description": "Average of single student {\"Sam\": 95} is 95.0"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "75.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calculate_average_grade({\"A\": 60, \"B\": 70, \"C\": 80, \"D\": 90}))"
+          },
+          "description": "Average of {\"A\": 60, \"B\": 70, \"C\": 80, \"D\": 90} is 75.0"
+        }
+      ],
+      "questions": []
+    },
+    "challenge_1": {
+      "id": "challenge_1",
+      "sectionId": "py_dictionaries",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Library Catalog & Inventory Projects",
+      "title": "Add Book to Catalog",
+      "body": "<p>Dictionaries can store nested dictionaries as values. Assign a dictionary to <code>catalog[title]</code> to record multiple fields for each book.</p><pre><code class=\"language-python\">def add_entry(records, key, owner, year):\n    records[key] = {\"owner\": owner, \"year\": year, \"status\": \"available\"}\n\nrecords = {}\nadd_entry(records, \"Item A\", \"Alex\", 2024)\nprint(records)</code></pre>",
+      "task": "<p>Create a function named <code>add_book</code> that adds a book to a library catalog dictionary. Use <code>title</code> as the dictionary key, and store the book details with initial availability set to <code>\"available\"</code>.</p><p>Use this function signature:</p><pre><code class=\"language-python\">def add_book(catalog, title, author, year):\n    # Your code here</code></pre><ul><li><code>catalog</code> is the library catalog dictionary.</li><li><code>title</code> is the title of the book.</li><li><code>author</code> is the author of the book.</li><li><code>year</code> is the publication year of the book.</li></ul><p>Example calls:</p><pre><code class=\"language-python\">add_book(catalog, \"The Great Gatsby\", \"F. Scott Fitzgerald\", 1925)\nadd_book(catalog, \"To Kill a Mockingbird\", \"Harper Lee\", 1960)</code></pre><p>After these calls, <code>catalog</code> should hold both books with their details and initial availability status.</p>",
+      "hints": [
+        "Check the test cases for the correct format"
+      ],
+      "starterCodes": {
+        "python": "def add_book(catalog, title, author, year):\n    # Your code here"
+      },
+      "solutionCodes": {
+        "python": "def add_book(catalog, title, author, year):\n    catalog[title] = {\n        'author': author,\n        'year': year,\n        'available': True\n    }"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'The Catcher in the Rye': {'author': 'J.D. Salinger', 'year': 1951, 'available': True}}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = {}\nadd_book(c, 'The Catcher in the Rye', 'J.D. Salinger', 1951)\nprint(c)"
+          },
+          "description": "Adds \"The Catcher in the Rye\" to an empty catalog"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'1984': {'author': 'George Orwell', 'year': 1949, 'available': True}, 'Brave New World': {'author': 'Aldous Huxley', 'year': 1932, 'available': True}}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = {'1984': {'author': 'George Orwell', 'year': 1949, 'available': True}}\nadd_book(c, 'Brave New World', 'Aldous Huxley', 1932)\nprint(c)"
+          },
+          "description": "Adds \"Brave New World\" to an existing catalog with \"1984\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'The Old Man and the Sea': {'author': 'Ernest Hemingway', 'year': 1952, 'available': True}}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = {}\nadd_book(c, 'The Old Man and the Sea', 'Ernest Hemingway', 1952)\nprint(c)"
+          },
+          "description": "Adds \"The Old Man and the Sea\" to an empty catalog"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'The Hobbit': {'author': 'Tolkien', 'year': 1937, 'available': True}}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = {}\nadd_book(c, 'The Hobbit', 'Tolkien', 1937)\nprint(c)"
+          },
+          "description": "Adds \"The Hobbit\" to an empty catalog"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'Book1': {'author': 'Author1', 'year': 2000, 'available': True}, 'Book2': {'author': 'Author2', 'year': 2022, 'available': True}, 'Book3': {'author': 'Author3', 'year': 1995, 'available': True}}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = {}\nadd_book(c, 'Book1', 'Author1', 2000)\nadd_book(c, 'Book2', 'Author2', 2022)\nadd_book(c, 'Book3', 'Author3', 1995)\nprint(c)"
+          },
+          "description": "Adds multiple books sequentially to the same catalog"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "library_catalog",
+      "projectTitle": "Library Catalog",
+      "projectStep": 1,
+      "projectTotalSteps": 4
+    },
+    "challenge_2": {
+      "id": "challenge_2",
+      "sectionId": "py_dictionaries",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Library Catalog & Inventory Projects",
+      "title": "Search Catalog by Title",
+      "body": "<p><strong>Challenge #2</strong> combines defining <code>search_book(catalog, title)</code> and conditional branching to solve a focused Python task.</p><p>Keep <code>search_book(catalog, title)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def search_book(data):\n    # Process input and return the expected result\n    return data\n\nprint(search_book(\"example\"))</code></pre>",
+      "task": "<p>Create a function named <code>search_book</code> that allows you to search for a book in a library catalog by its title. The function should take the library catalog and a title as input and return the book's details (title, author, publication year, and availability) if the book is found. If the book is not in the catalog, the function should return a message indicating that the book is not found.</p>",
+      "hints": [
+        "Implement <code>search_book()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>{'author': 'George Orwell', 'year': 1949, 'available': True}</code>)."
+      ],
+      "starterCodes": {
+        "python": "def search_book(catalog, title):\n    # Your code here"
+      },
+      "solutionCodes": {
+        "python": "def search_book(catalog, title):\n    if title in catalog:\n        return catalog[title]\n    else:\n        return \"Book not found in the catalog\""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'author': 'George Orwell', 'year': 1949, 'available': True}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = {'1984': {'author': 'George Orwell', 'year': 1949, 'available': True}}\nprint(search_book(c, '1984'))"
+          },
+          "description": "Finds \"1984\" in catalog and returns its details dict"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Book not found in the catalog",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = {'1984': {'author': 'George Orwell', 'year': 1949, 'available': True}}\nprint(search_book(c, 'Dune'))"
+          },
+          "description": "Returns not-found message when title is missing"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'author': 'J.D. Salinger', 'year': 1951, 'available': True}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = {'1984': {'author': 'George Orwell', 'year': 1949, 'available': True}, 'The Catcher in the Rye': {'author': 'J.D. Salinger', 'year': 1951, 'available': True}}\nprint(search_book(c, 'The Catcher in the Rye'))"
+          },
+          "description": "Finds \"The Catcher in the Rye\" in multi-book catalog"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Book not found in the catalog",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(search_book({}, '1984'))"
+          },
+          "description": "Returns not-found message on an empty catalog"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'author': 'C.S. Lewis', 'year': 1950, 'available': True}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = {'Narnia': {'author': 'C.S. Lewis', 'year': 1950, 'available': True}}\nprint(search_book(c, 'Narnia'))"
+          },
+          "description": "Finds \"Narnia\" in catalog"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "library_catalog",
+      "projectTitle": "Library Catalog",
+      "projectStep": 2,
+      "projectTotalSteps": 4
+    },
+    "challenge_3": {
+      "id": "challenge_3",
+      "sectionId": "py_dictionaries",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Library Catalog & Inventory Projects",
+      "title": "Update Book Availability",
+      "body": "<p><strong>Challenge #3</strong> combines defining <code>update_availability(catalog, title, new_availability)</code> and conditional branching to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">def update_availability(data):\n    # Process input and return the expected result\n    return data\n\nprint(update_availability(\"example\"))</code></pre>",
+      "task": "<p>Create a function named <code>update_availability</code> that allows you to update the availability status of a book in a library catalog. The function should take the library catalog, a title, and a new availability status as input parameters and update the availability status of the specified book in the catalog.</p>",
+      "hints": [
+        "Implement <code>update_availability()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def update_availability(catalog, title, new_availability):\n    # Your code here"
+      },
+      "solutionCodes": {
+        "python": "def update_availability(catalog, title, new_availability):\n    if title in catalog:\n        catalog[title]['available'] = new_availability"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'1984': {'author': 'George Orwell', 'year': 1949, 'available': False}, 'Brave New World': {'author': 'Aldous Huxley', 'year': 1932, 'available': True}}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = {'1984': {'author': 'George Orwell', 'year': 1949, 'available': True}, 'Brave New World': {'author': 'Aldous Huxley', 'year': 1932, 'available': True}}\nupdate_availability(c, '1984', False)\nprint(c)"
+          },
+          "description": "Updates \"1984\" availability from True to False"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'1984': {'author': 'George Orwell', 'year': 1949, 'available': True}, 'Brave New World': {'author': 'Aldous Huxley', 'year': 1932, 'available': True}}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = {'1984': {'author': 'George Orwell', 'year': 1949, 'available': False}, 'Brave New World': {'author': 'Aldous Huxley', 'year': 1932, 'available': True}}\nupdate_availability(c, '1984', True)\nprint(c)"
+          },
+          "description": "Updates \"1984\" availability from False back to True"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'1984': {'author': 'George Orwell', 'year': 1949, 'available': True}, 'Brave New World': {'author': 'Aldous Huxley', 'year': 1932, 'available': True}}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = {'1984': {'author': 'George Orwell', 'year': 1949, 'available': True}, 'Brave New World': {'author': 'Aldous Huxley', 'year': 1932, 'available': True}}\nupdate_availability(c, 'Unknown Book', False)\nprint(c)"
+          },
+          "description": "Leaves catalog unchanged when book title does not exist"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'The Lion, the Witch and the Wardrobe': {'author': 'C.S. Lewis', 'year': 1950, 'available': False}}",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "c = {'The Lion, the Witch and the Wardrobe': {'author': 'C.S. Lewis', 'year': 1950, 'available': True}}\nupdate_availability(c, 'The Lion, the Witch and the Wardrobe', False)\nprint(c)"
+          },
+          "description": "Updates single-entry catalog availability to False"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "library_catalog",
+      "projectTitle": "Library Catalog",
+      "projectStep": 3,
+      "projectTotalSteps": 4
+    },
+    "challenge_4": {
+      "id": "challenge_4",
+      "sectionId": "py_dictionaries",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Library Catalog & Inventory Projects",
+      "title": "Find Most Recent Book",
+      "body": "<p><strong>Challenge #4</strong> combines defining <code>find_most_recent_book(library_catalog)</code>, <code>for</code> iteration and conditional branching to solve a focused Python task.</p><p>Keep <code>find_most_recent_book(library_catalog)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def find_most_recent_book(data):\n    # Process input and return the expected result\n    return data\n\nprint(find_most_recent_book(\"example\"))</code></pre>",
+      "task": "<p>Create a function named <code>find_most_recent_book</code> that finds the most recently published book in a library catalog. The function should take the library catalog as an input parameter and return the title of the book that is the most recently published.</p>",
+      "hints": [
+        "Implement <code>find_most_recent_book()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>Book1</code>)."
+      ],
+      "starterCodes": {
+        "python": "def find_most_recent_book(library_catalog):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def find_most_recent_book(library_catalog):\n    max_year = 0\n    res_title = ''\n    for d in library_catalog:\n        if max_year < d['year']:\n            max_year = d['year']\n            res_title = d['title']\n    return res_title"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Book1",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_most_recent_book([{'title': 'Book1', 'year': 2020}, {'title': 'Book2', 'year': 2015}]))"
+          },
+          "description": "Returns \"Book1\" when Book1 has the latest year (2020)"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Book2",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_most_recent_book([{'title': 'Book1', 'year': 2010}, {'title': 'Book2', 'year': 2022}, {'title': 'Book3', 'year': 2018}]))"
+          },
+          "description": "Returns \"Book2\" when Book2 has the latest year (2022)"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Starlight Atlas and the Philosopher's Stone",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_most_recent_book([{'title': \"Starlight Atlas and the Philosopher's Stone\", 'year': 1997}]))"
+          },
+          "description": "Returns only book when catalog has one entry"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2001",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_most_recent_book([{'title': '1984', 'year': 1949}, {'title': '2001', 'year': 1968}]))"
+          },
+          "description": "Returns \"2001\" when latest book title is \"2001\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(find_most_recent_book([]))"
+          },
+          "description": "Returns empty string for empty catalog"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "library_catalog",
+      "projectTitle": "Library Catalog",
+      "projectStep": 4,
+      "projectTotalSteps": 4
+    },
+    "challenge_5": {
+      "id": "challenge_5",
+      "sectionId": "py_dictionaries",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Library Catalog & Inventory Projects",
+      "title": "Inventory Value Calculator",
+      "body": "<p><strong>Challenge #5</strong> combines defining <code>calculate_total_value(items_dict)</code>, <code>for</code> iteration and methods such as <code>.values()</code> to solve a focused Python task.</p><p>Keep <code>calculate_total_value(items_dict)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def calculate_total_value(data):\n    # Process input and return the expected result\n    return data\n\nprint(calculate_total_value(\"example\"))</code></pre>",
+      "task": "<p>Create a function named <code>calculate_total_value</code> that calculates the total value of items in a dictionary, where the keys represent item names, and the values represent their prices. The function should take this dictionary as input and return the total value.</p>",
+      "hints": [
+        "Implement <code>calculate_total_value()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def calculate_total_value(items_dict):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def calculate_total_value(items_dict):\n    res = 0\n    for val in items_dict.values():\n        res += val\n    return res"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "5.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calculate_total_value({\"apple\": 1.5, \"banana\": 0.5, \"milk\": 3.0}))"
+          },
+          "description": "Total value of {\"apple\": 1.5, \"banana\": 0.5, \"milk\": 3.0} is 5.0"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "40",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calculate_total_value({\"book\": 12, \"pen\": 3, \"bag\": 25}))"
+          },
+          "description": "Total value of {\"book\": 12, \"pen\": 3, \"bag\": 25} is 40"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calculate_total_value({}))"
+          },
+          "description": "Total value of empty dictionary is 0"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "999.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calculate_total_value({\"laptop\": 999.5}))"
+          },
+          "description": "Total value of single item {\"laptop\": 999.5} is 999.5"
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "Inventory Value Calculator"
+    }
+  }
+}

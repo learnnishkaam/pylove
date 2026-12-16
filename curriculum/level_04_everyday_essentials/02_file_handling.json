@@ -1,0 +1,550 @@
+{
+  "id": "py_file_handling",
+  "title": "File Handling & OS I/O",
+  "description": "Create, read, write, append, and delete files in Python.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 3,
+      "lessonIds": [
+        "introduction",
+        "open",
+        "read"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 6,
+      "lessonIds": [
+        "open_modes",
+        "write",
+        "create",
+        "delete",
+        "more_read",
+        "close"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3: File Processing Projects",
+      "lessonCount": 3,
+      "lessonIds": [
+        "practice_1",
+        "practice_2",
+        "practice_3"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "introduction": {
+      "id": "introduction",
+      "sectionId": "py_file_handling",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Introduction",
+      "body": "<p><strong>File handling</strong> lets your Python programs save data permanently on disk and read it back later.</p><p>Every file workflow follows three basic steps: open the file, read or write data, and close the file.</p><p>Python's built-in <code>open()</code> function handles creating, reading, updating, and appending files. Wrapping it in a <code>with</code> block closes the file automatically when the block finishes:</p><pre><code class=\"language-python\">with open(\"sample.txt\", \"r\") as f:\n    content = f.read()\nprint(content)</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Introduction task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "Why should files be opened using a with open(...) as f: block?",
+          "options": [
+            "It makes files read-only.",
+            "It automatically closes the file handle when the block exits, even if an error occurs.",
+            "It loads files in binary mode only.",
+            "It skips encoding checks."
+          ],
+          "correctIndex": 1,
+          "explanation": "The with statement acts as a context manager that guarantees f.close() is called on exit."
+        }
+      ]
+    },
+    "open": {
+      "id": "open",
+      "sectionId": "py_file_handling",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Open",
+      "body": "<p>Before reading or writing a file, you must open it with Python's built-in <code>open()</code> function.</p><p><code>open(filename)</code> opens the file in text read mode (<code>\"r\"</code>) by default and returns a file object you can store in a variable.</p><p>If the file does not exist in read mode, Python raises a <code>FileNotFoundError</code>.</p><pre><code class=\"language-python\">f = open(\"hello.txt\")\nprint(f.name)  # hello.txt\nf.close()</code></pre>",
+      "task": "<p>Open the file named <code>notes.txt</code>, and store it in a variable named <code>f</code>.</p><blockquote><p>The content of the file is <code>I'm learning Python on learnnishkaam</code>, if you successfully store the open file in variable <code>f</code>, we will read the content and print it!</p></blockquote>",
+      "hints": [
+        "Assign the required value to <code>f</code> and verify its type and exact spelling.",
+        "Verify your output matches the expected format (for example: <code>I'm learning Python on learnnishkaam</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Write code here"
+      },
+      "solutionCodes": {
+        "python": "f = open(\"notes.txt\")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "I'm learning Python on learnnishkaam",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "notes.txt": "I'm learning Python on learnnishkaam"
+            },
+            "callCode": "print(f.read())\nf.close()"
+          },
+          "description": "Opens notes.txt in variable f and reads its contents"
+        }
+      ],
+      "questions": []
+    },
+    "read": {
+      "id": "read",
+      "sectionId": "py_file_handling",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Read",
+      "body": "<p>Call the <code>read()</code> method on an open file object to load its entire contents as a single Python string.</p><p>Once <code>read()</code> finishes, the file cursor reaches the end of the file, so calling <code>read()</code> a second time returns an empty string <code>\"\"</code>.</p><pre><code class=\"language-python\">f = open(\"notes.txt\")\ntext = f.read()\nprint(text)\nf.close()</code></pre><p>The code above opens <code>notes.txt</code>, reads all its text into <code>text</code>, prints it, and closes the file.</p>",
+      "task": "<p>Open the file named <code>a.txt</code>, read its entire content using <code>read()</code>, and print it.</p>",
+      "hints": [
+        "Use <code>.read()</code> to transform or inspect the value as requested.",
+        "Verify your output matches the expected format (for example: <code>This is the content of a.txt</code>)."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "f = open('a.txt')\nprint(f.read())"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "This is the content of a.txt",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "a.txt": "This is the content of a.txt"
+            }
+          },
+          "description": "Reads and prints the contents of a.txt"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Second sample file content",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "a.txt": "Second sample file content"
+            }
+          },
+          "description": "Reads and prints updated contents of a.txt"
+        }
+      ],
+      "questions": []
+    },
+    "open_modes": {
+      "id": "open_modes",
+      "sectionId": "py_file_handling",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Open Modes",
+      "body": "<p>Pass a second argument to <code>open(filename, mode)</code> to tell Python how you want to use the file.</p><p>Python supports four core file modes:</p><ul><li><code>'r'</code> (Read): Opens an existing file for reading and raises <code>FileNotFoundError</code> if it is missing.</li><li><code>'w'</code> (Write): Creates a new file or overwrites an existing file from the start.</li><li><code>'a'</code> (Append): Creates a new file or adds new text to the end of an existing file.</li><li><code>'x'</code> (Create): Creates a new file and raises <code>FileExistsError</code> if it already exists.</li></ul><p>You can combine these with text mode (<code>'t'</code>, the default), binary mode (<code>'b'</code>), or read-and-write mode (<code>'+'</code>):</p><ul><li><code>open('data.csv', 'a')</code> opens a text file for appending.</li><li><code>open('photo.bin', 'wb')</code> opens a binary file for writing.</li><li><code>open('bar.txt', 'r+')</code> opens an existing text file for both reading and writing.</li></ul><blockquote><p>The default mode is <code>'rt'</code>, so <code>open('a.txt')</code> equals <code>open('a.txt', 'rt')</code>.</p></blockquote><pre><code class=\"language-python\">with open(\"sample.txt\", \"r\") as f:\n    content = f.read()\nprint(content)</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Open Modes task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "write": {
+      "id": "write",
+      "sectionId": "py_file_handling",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Write",
+      "body": "<p>To write text into a file, open it in write mode (<code>'w'</code>) or append mode (<code>'a'</code>).</p><ul><li><code>'w'</code> overwrites any existing content in the file.</li><li><code>'a'</code> keeps existing content and adds new text at the end.</li></ul><p>Call <code>write(text)</code> on the file object to write a string:</p><pre><code class=\"language-python\"># Overwrite or create a.txt\nf = open(\"a.txt\", \"w\")\nf.write(\"Hello\")\nf.close()\n\n# Append to the end of a.txt\nf = open(\"a.txt\", \"a\")\nf.write(\" World\")\nf.close()</code></pre><p>After both calls, <code>a.txt</code> contains <code>Hello World</code>.</p>",
+      "task": "<p>Update the file <code>c.txt</code> so it contains <code>Hello World!</code>.</p><p>At the start, <code>c.txt</code> already contains <code>Hello World</code> (without <code>!</code>). Use append (<code>'a'</code>) or write (<code>'w'</code>) mode, and do not print anything.</p>",
+      "hints": [
+        "Use <code>.write()</code> to transform or inspect the value as requested.",
+        "Verify your output matches the expected format (for example: <code>Hello World!</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Write code here"
+      },
+      "solutionCodes": {
+        "python": "f = open('c.txt', 'a')\nf.write('!')"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Hello World!",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "c.txt": "Hello World"
+            },
+            "callCode": "import sys as _sys\nfor _v in list(globals().values()):\n    if hasattr(_v, \"flush\") and hasattr(_v, \"closed\") and not _v.closed and _v not in (_sys.stdout, _sys.stderr, _sys.stdin):\n        _v.flush()\nwith open(\"c.txt\", \"r\", encoding=\"utf-8\") as _fh:\n    print(_fh.read())"
+          },
+          "description": "Updates c.txt from 'Hello World' to 'Hello World!'"
+        }
+      ],
+      "questions": []
+    },
+    "create": {
+      "id": "create",
+      "sectionId": "py_file_handling",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Create",
+      "body": "<p>You can create a brand-new file in Python by passing mode <code>'x'</code>, <code>'w'</code>, or <code>'a'</code> to <code>open()</code>.</p><p>Mode <code>'x'</code> (exclusive creation) is safest when you never want to overwrite an existing file. It creates the file if missing, or raises <code>FileExistsError</code> if it already exists.</p><pre><code class=\"language-python\">f = open(\"notes.txt\", \"x\")\nf.close()</code></pre><p>By contrast, mode <code>'w'</code> erases an existing file, and mode <code>'a'</code> opens an existing file for appending.</p>",
+      "task": "<p>Create a new file named <code>myfile.txt</code> using <code>open()</code>.</p>",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Create task.",
+        "Verify your output matches the expected format (for example: <code>myfile.txt created!</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Write your code here"
+      },
+      "solutionCodes": {
+        "python": "open('myfile.txt', 'x')"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "myfile.txt created!",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "import os as _os\nif _os.path.isfile(\"myfile.txt\"):\n    print(\"myfile.txt created!\")\nelse:\n    print(\"myfile.txt not found\")"
+          },
+          "description": "Creates myfile.txt in the working directory"
+        }
+      ],
+      "questions": []
+    },
+    "delete": {
+      "id": "delete",
+      "sectionId": "py_file_handling",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Delete",
+      "body": "<p>Python's built-in <code>os</code> module lets you remove files from disk with <code>os.remove(filename)</code>.</p><p>If the file does not exist, <code>os.remove()</code> raises <code>FileNotFoundError</code>. You can check whether a file exists first with <code>os.path.exists()</code>:</p><pre><code class=\"language-python\">import os\n\nif os.path.exists(\"temp.txt\"):\n    os.remove(\"temp.txt\")</code></pre><p>Use <code>os.remove()</code> carefully because deleted files are removed permanently.</p>",
+      "task": "<p>Import <code>os</code> and delete the file named <code>deleteme.txt</code> using <code>os.remove()</code>.</p>",
+      "hints": [
+        "Start by importing <code>os</code> at the top of your code.",
+        "Use <code>.remove()</code> to transform or inspect the value as requested."
+      ],
+      "starterCodes": {
+        "python": "# Write code here"
+      },
+      "solutionCodes": {
+        "python": "import os\nos.remove('deleteme.txt')"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "deleteme.txt is deleted!",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "deleteme.txt": "Temporary file to be deleted"
+            },
+            "callCode": "import os as _os\nif not _os.path.exists(\"deleteme.txt\"):\n    print(\"deleteme.txt is deleted!\")\nelse:\n    print(\"deleteme.txt still exists\")"
+          },
+          "description": "Deletes deleteme.txt from the working directory"
+        }
+      ],
+      "questions": []
+    },
+    "more_read": {
+      "id": "more_read",
+      "sectionId": "py_file_handling",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "More Read",
+      "body": "<p>We have seen the basic <code>read()</code> function, but there is more!</p><p>You can also specify how many characters you want to read,</p><pre><code class=\"language-python\">f = open('file.txt')\ns = f.read(10)</code></pre><p>In this example, <code>s</code> will hold the 10 first characters from <code>file.txt</code>.</p><p>It's also possible to read line by line from a file using <code>readline()</code> or <code>readlines()</code> functions:</p><pre><code class=\"language-python\">f = open('file.txt')\nprint(f.readline())  # prints the first line of file.txt\nprint(f.readline())  # prints the second line of file.txt</code></pre><p>Or,</p><pre><code class=\"language-python\">f = open('file.txt')\nprint(f.readlines())  # prints an array of all the lines in file.txt</code></pre><p>It's also possible to simply loop over a file line by line,</p><pre><code class=\"language-python\">f = open('file.txt')\nfor line in f:\n\tprint(line)</code></pre><p>This prints the content of <code>file.txt</code> line by line.</p>",
+      "task": "<p>Open <code>numbers.txt</code> (which has one integer per line), read it line by line, and print only the even numbers.</p><blockquote><p>Each line read from a file is a string. Convert it to an integer with <code>int(line)</code> before checking divisibility by 2.</p></blockquote>",
+      "hints": [
+        "Assign the required value to <code>f</code> and verify its type and exact spelling.",
+        "Use a <code>for</code> loop to process each item without hardcoding values for a single test case."
+      ],
+      "starterCodes": {
+        "python": "# Write code here"
+      },
+      "solutionCodes": {
+        "python": "f = open('numbers.txt')\nfor line in f:\n    if int(line) % 2 == 0:\n        print(int(line))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "NAo4MzQKNgozMjQKMjgKNzYKMTIyCjQzMg==",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "numbers.txt": "3\n4\n17\n834\n9\n6\n51\n324\n28\n77\n76\n122\n15\n432\n99\n"
+            }
+          },
+          "description": "Prints only even numbers from numbers.txt"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "MgoxMAowCi00",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "numbers.txt": "1\n2\n3\n10\n11\n0\n-3\n-4\n"
+            }
+          },
+          "description": "Filters odd numbers and keeps even integers including zero and negatives"
+        }
+      ],
+      "questions": []
+    },
+    "close": {
+      "id": "close",
+      "sectionId": "py_file_handling",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Close",
+      "body": "<p>Always close files after using them with <code>close()</code> so the operating system flushes buffers and frees file handles.</p><pre><code class=\"language-python\">f = open(\"a.txt\")\ntext = f.read()\nf.close()</code></pre><p>An even cleaner approach is the <code>with</code> statement, which closes the file automatically when the block ends:</p><pre><code class=\"language-python\">with open(\"a.txt\") as f:\n    text = f.read()  # File closes automatically after this block</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Close task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "practice_1": {
+      "id": "practice_1",
+      "sectionId": "py_file_handling",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: File Processing Projects",
+      "title": "File Min-Max Number Scanner",
+      "body": "<p>Combine file reading, <code>split(',')</code>, and list comprehensions to parse comma-separated numbers from a text file.</p><pre><code class=\"language-python\">with open(\"data.txt\") as f:\n    nums = [int(x) for x in f.read().split(\",\")]\nprint(max(nums), min(nums))</code></pre>",
+      "task": "<p>Write a function <code>get_max_min_numbers(filename)</code> that reads comma-separated integers from <code>filename</code> and returns <code>\"max,min\"</code> as a string.</p><p>For example, if the file contains <code>1,4,12,241,32,-4,213</code>, return <code>\"241,-4\"</code>.</p>",
+      "hints": [
+        "Use <code>split(',')</code> on a string to get array of all the numbers."
+      ],
+      "starterCodes": {
+        "python": "def get_max_min_numbers(filename):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def get_max_min_numbers(filename):\n    with open(filename) as f:\n        numbers = f.read().split(',')\n        numbers = [int(num) for num in numbers]\n        \n        maximum = max(numbers)\n        minimum = min(numbers)\n        return f\"{maximum},{minimum}\""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "70,10",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "nums1.txt": "10,45,70,22,18,64"
+            },
+            "callCode": "print(get_max_min_numbers(\"nums1.txt\"))"
+          },
+          "description": "Finds max and min from positive comma-separated numbers"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "30,-35",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "nums2.txt": "-12,30,5,-35,14,0"
+            },
+            "callCode": "print(get_max_min_numbers(\"nums2.txt\"))"
+          },
+          "description": "Finds max and min including negative integers"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "900,100",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "nums3.txt": "100,450,900,250,720"
+            },
+            "callCode": "print(get_max_min_numbers(\"nums3.txt\"))"
+          },
+          "description": "Finds max and min from larger integers"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "98,12",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "nums4.txt": "55,12,98,41,73,29"
+            },
+            "callCode": "print(get_max_min_numbers(\"nums4.txt\"))"
+          },
+          "description": "Finds max and min in unsorted integer sequence"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "File Min-Max Number Scanner"
+    },
+    "practice_2": {
+      "id": "practice_2",
+      "sectionId": "py_file_handling",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: File Processing Projects",
+      "title": "Average Word Length Analyzer",
+      "body": "<p>Clean punctuation from file text with <code>replace()</code>, split into words with <code>split()</code>, and compute the rounded average length.</p><pre><code class=\"language-python\">text = \"Hello, world!\"\nwords = text.replace(\",\", \" \").replace(\"!\", \" \").split()\navg = round(sum(len(w) for w in words) / len(words), 2)</code></pre>",
+      "task": "<p>Write a function <code>average_word_length(filename)</code> that reads the file, removes punctuation (<code>!</code>, <code>?</code>, <code>'</code>, <code>\"</code>, <code>,</code>, <code>.</code>), and returns the average word length rounded to 2 decimal places.</p><p>For example, for <code>The quick brown fox jumps over the lazy dog. The dog barks, and the fox runs away.</code>, return <code>3.71</code>.</p>",
+      "hints": [
+        "Remove the characters <code>!</code>, <code>?</code>, <code>'</code>, <code>\"</code>, <code>,</code>, <code>.</code> from the words.",
+        "Use <code>round(res, 2)</code> function to round <code>res</code> to two decimal points,"
+      ],
+      "starterCodes": {
+        "python": "def average_word_length(filename):\n    # Write code here"
+      },
+      "solutionCodes": {
+        "python": "def average_word_length(filename):\n    with open(filename) as f:\n        words = f.read(). \\\n            replace('.', ' '). \\\n            replace(',', ' '). \\\n            replace(\"'\", ' '). \\\n            replace('?', ' '). \\\n            replace('!', ' '). \\\n            split()\n        words_length = [len(x) for x in words]\n        avg = sum(words_length) / len(words)\n        return round(avg, 2)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "3.71",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "input1.txt": "The quick brown fox jumps over the lazy dog. The dog barks, and the fox runs away.\n"
+            },
+            "callCode": "print(average_word_length(\"input1.txt\"))"
+          },
+          "description": "Computes average word length 3.71 ignoring punctuation"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4.29",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "input2.txt": "Coding in Python feels fun and smart!\n"
+            },
+            "callCode": "print(average_word_length(\"input2.txt\"))"
+          },
+          "description": "Computes average word length 4.29 for sentence with exclamation"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5.1",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "input3.txt": "Clean files store data safely, while neat scripts parse lines.\n"
+            },
+            "callCode": "print(average_word_length(\"input3.txt\"))"
+          },
+          "description": "Computes average word length 5.1 for longer sentence"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Average Word Length Analyzer"
+    },
+    "practice_3": {
+      "id": "practice_3",
+      "sectionId": "py_file_handling",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: File Processing Projects",
+      "title": "CSV Scoreboard Reporter",
+      "body": "<p>Read a header line with <code>readline()</code>, then iterate over the remaining rows with a <code>for</code> loop to track the top score per column.</p><pre><code class=\"language-python\">with open(\"scores.txt\") as f:\n    headers = f.readline().strip().split(\",\")\n    for line in f:\n        row = line.strip().split(\",\")</code></pre>",
+      "task": "<p>Tasks:</p><ol><li>Read the sample CSV file named <code>scores.txt</code> provided (See example below).</li><li>Determine the highest score in each subject and the student who achieved it.</li><li>Display the calculated information in a readable format (See example below).</li></ol><p>Example CSV File - <code>scores.txt</code>:</p><pre><code class=\"language-html\">Name,Math,Science,History\nAlice,85,90,78\nBob,92,78,85\nCarol,78,92,88\nDavid,88,82,90\nEve,95,88,75</code></pre><p>Example Output:</p><pre><code class=\"language-html\">Highest Scores:\nMath: Eve (95)\nScience: Carol (92)\nHistory: David (90)</code></pre>",
+      "hints": [
+        "Use <code>.split()</code> to transform or inspect the value as requested.",
+        "Use a <code>for</code> loop to process each item without hardcoding values for a single test case."
+      ],
+      "starterCodes": {
+        "python": "# Write code here"
+      },
+      "solutionCodes": {
+        "python": "f = open('scores.txt')\nsubjects = f.readline().strip().split(',')[1:]\nmax_dict = {}\nname_dict = {}\nfor s in subjects:\n    max_dict[s] = 0\n    name_dict[s] = ''\n\nfor x in f:\n    d = x.strip().split(',')\n    name = d[0]\n    s = d[1:]\n    for i in range(len(subjects)):\n        if max_dict[subjects[i]] < int(s[i]):\n            max_dict[subjects[i]] = int(s[i])\n            name_dict[subjects[i]] = name\n\n\nprint('Highest Scores:')\n\nfor s in subjects:\n    print(f'{s}: {name_dict[s]} ({max_dict[s]})')\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SGlnaGVzdCBTY29yZXM6Ck1hdGg6IEV2ZSAoOTUpClNjaWVuY2U6IEhlbGVuICg5NSkKSGlzdG9yeTogRnJhbmsgKDkyKQpFbmdsaXNoOiBFdmUgKDkyKQpDb21wdXRlcjogQWxpY2UgKDkyKQ==",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "scores.txt": "Name,Math,Science,History,English,Computer\nAlice,85,90,78,84,92\nBob,92,78,85,81,88\nCarol,78,92,88,86,84\nDavid,88,82,90,79,85\nEve,95,88,75,92,90\nFrank,82,84,92,80,79\nGrace,89,91,86,88,87\nHelen,90,95,83,85,89\n"
+            }
+          },
+          "description": "Reports top scorer for each of 5 subjects in scores.txt"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SGlnaGVzdCBTY29yZXM6Ck1hdGg6IEV2ZSAoOTUpClNjaWVuY2U6IENhcm9sICg5MikKSGlzdG9yeTogRGF2aWQgKDkwKQ==",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "scores.txt": "Name,Math,Science,History\nAlice,85,90,78\nBob,92,78,85\nCarol,78,92,88\nDavid,88,82,90\nEve,95,88,75\n"
+            }
+          },
+          "description": "Reports top scorer for each of 3 subjects in sample scores.txt"
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "CSV Scoreboard Reporter"
+    }
+  }
+}

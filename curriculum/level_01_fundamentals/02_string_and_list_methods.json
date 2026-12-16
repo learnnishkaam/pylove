@@ -1,0 +1,965 @@
+{
+  "id": "py_string_list_methods",
+  "title": "Built-in String & List Methods",
+  "description": "Practice essential Python string and list methods including upper, strip, replace, split, append, extend, and sort.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 11,
+      "lessonIds": [
+        "strupper",
+        "strlower",
+        "strstrip",
+        "strreplaceold_new",
+        "strsplitdelimiter",
+        "str_strip_chars_and_replace_count",
+        "str_split_maxsplit_and_join",
+        "str_find_count_and_affixes",
+        "str_case_padding_methods",
+        "str_predicates_and_partition",
+        "practice"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 9,
+      "lessonIds": [
+        "listappenditem",
+        "listextenditerable",
+        "listremoveitem",
+        "listpopindex",
+        "listsort",
+        "list_insert_index_count",
+        "list_sort_params_and_reverse",
+        "list_copy_and_clear",
+        "practice_1"
+      ]
+    }
+  ],
+  "lessons": {
+    "strupper": {
+      "id": "strupper",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "str.upper()",
+      "body": "<p><code><strong>str.upper()</strong></code> returns a new string with every lowercase letter converted to uppercase. It takes no parameters.</p><p>Python strings are immutable, so the original string stays unchanged. Digits, spaces, and punctuation marks remain untouched.</p><pre><code class=\"language-python\">text = \"hello 123!\"\nloud = text.upper()\nprint(loud)  # Output: HELLO 123!\nprint(text)  # Output: hello 123!</code></pre>",
+      "task": "<p>Write a convert_to_uppercase function to convert given string into uppercase. Return that string.</p>",
+      "hints": [
+        "Implement <code>convert_to_uppercase()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>123ABCDEF</code>)."
+      ],
+      "starterCodes": {
+        "python": "def convert_to_uppercase(Str):\n    "
+      },
+      "solutionCodes": {
+        "python": "def convert_to_uppercase(Str):\n    uppercase_text = Str.upper()\n    return uppercase_text"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "123ABCDEF",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(convert_to_uppercase(\"123abcdef\"))"
+          },
+          "description": "convert_to_uppercase(\"123abcdef\") returns \"123ABCDEF\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "ALREADY UPPERCASE",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(convert_to_uppercase(\"ALREADY UPPERCASE\"))"
+          },
+          "description": "convert_to_uppercase(\"ALREADY UPPERCASE\") returns \"ALREADY UPPERCASE\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "HELLO, PYTHON!",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(convert_to_uppercase(\"Hello, Python!\"))"
+          },
+          "description": "convert_to_uppercase(\"Hello, Python!\") returns \"HELLO, PYTHON!\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What is the difference between list.append(x) and list.extend(x)?",
+          "options": [
+            "append adds x as a single element; extend iterates over x and adds each item.",
+            "append returns a new list; extend modifies in place.",
+            "append works only on strings; extend works only on integers.",
+            "They behave identically for all inputs."
+          ],
+          "correctIndex": 0,
+          "explanation": "list.append([1, 2]) adds the nested list as one element, while list.extend([1, 2]) appends 1 and 2 individually."
+        }
+      ]
+    },
+    "strlower": {
+      "id": "strlower",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "str.lower()",
+      "body": "<p><code><strong>str.lower()</strong></code> returns a new string with every uppercase letter converted to lowercase. It takes no parameters.</p><p>The original string does not change because strings are immutable. Digits, spaces, and symbols stay the same, which makes <code>lower()</code> useful for case-insensitive comparisons.</p><pre><code class=\"language-python\">text = \"Hello PYTHON 3!\"\nquiet = text.lower()\nprint(quiet)  # Output: hello python 3!\nprint(text)   # Output: Hello PYTHON 3!</code></pre>",
+      "task": "<p>Complete the function to convert a string to lowercase</p>",
+      "hints": [
+        "Implement <code>to_lowercase()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>python programming</code>)."
+      ],
+      "starterCodes": {
+        "python": "def to_lowercase(s):"
+      },
+      "solutionCodes": {
+        "python": "def to_lowercase(s):\n    return s.lower()"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "python programming",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(to_lowercase(\"PYTHON PROGRAMMING\"))"
+          },
+          "description": "to_lowercase(\"PYTHON PROGRAMMING\") returns \"python programming\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "python",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(to_lowercase(\"PyThOn\"))"
+          },
+          "description": "to_lowercase(\"PyThOn\") returns \"python\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "already lower",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(to_lowercase(\"already lower\"))"
+          },
+          "description": "to_lowercase(\"already lower\") returns \"already lower\""
+        }
+      ],
+      "questions": []
+    },
+    "strstrip": {
+      "id": "strstrip",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "str.strip()",
+      "body": "<p><code><strong>str.strip([chars])</strong></code> returns a new string with leading and trailing whitespace removed. By default, it strips spaces, tabs (<code>\\t</code>), and newlines (<code>\\n</code>) from both ends.</p><p>The original string stays unchanged, and spaces inside the string are never removed. You can also pass an optional <code>chars</code> string to strip specific characters from both ends.</p><pre><code class=\"language-python\">text = \"  hello world\\n\"\nprint(text.strip())          # Output: hello world\nprint(\"---data---\".strip(\"-\"))  # Output: data</code></pre>",
+      "task": "<p>Complete the function to remove whitespace from the beginning and end of a string</p>",
+      "hints": [
+        "Implement <code>strip_whitespace()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>hello world</code>)."
+      ],
+      "starterCodes": {
+        "python": "def strip_whitespace(s):"
+      },
+      "solutionCodes": {
+        "python": "def strip_whitespace(s):\n    return s.strip()"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "hello world",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(strip_whitespace(\"   hello world   \"))"
+          },
+          "description": "strip_whitespace(\"   hello world   \") returns \"hello world\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "python",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(strip_whitespace(\"\\t  python\\n \"))"
+          },
+          "description": "strip_whitespace(\"\\t  python\\n \") returns \"python\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "no_spaces",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(strip_whitespace(\"no_spaces\"))"
+          },
+          "description": "strip_whitespace(\"no_spaces\") returns \"no_spaces\""
+        }
+      ],
+      "questions": []
+    },
+    "strreplaceold_new": {
+      "id": "strreplaceold_new",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "str.replace(old, new)",
+      "body": "<p><code><strong>str.replace(old, new[, count])</strong></code> returns a new string where occurrences of <code>old</code> are replaced by <code>new</code>.</p><p>By default, it replaces every match. Pass an optional integer <code>count</code> to limit replacements from left to right. If <code>old</code> is not found, it returns a copy of the original string unchanged.</p><pre><code class=\"language-python\">text = \"cat dog cat\"\nprint(text.replace(\"cat\", \"bird\"))     # Output: bird dog bird\nprint(text.replace(\"cat\", \"bird\", 1))  # Output: bird dog cat</code></pre>",
+      "task": "<p>Complete the function to replace occurrences of a substring within a string</p>",
+      "hints": [
+        "Implement <code>replace_substring()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>python world</code>)."
+      ],
+      "starterCodes": {
+        "python": "def replace_substring(s, old, new):"
+      },
+      "solutionCodes": {
+        "python": "def replace_substring(s, old, new):\n    return s.replace(old, new)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "python world",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(replace_substring(\"hello world\", \"hello\", \"python\"))"
+          },
+          "description": "replace_substring(\"hello world\", \"hello\", \"python\") returns \"python world\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "hii adi",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(replace_substring(\"hi adi\", \"hi\", \"hii\"))"
+          },
+          "description": "replace_substring(\"hi adi\", \"hi\", \"hii\") returns \"hii adi\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "bonono",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(replace_substring(\"banana\", \"a\", \"o\"))"
+          },
+          "description": "replace_substring(\"banana\", \"a\", \"o\") returns \"bonono\""
+        }
+      ],
+      "questions": []
+    },
+    "strsplitdelimiter": {
+      "id": "strsplitdelimiter",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "str.split(delimiter)",
+      "body": "<p><code><strong>str.split(sep=None, maxsplit=-1)</strong></code> splits a string into a list of substrings and returns that new list.</p><p>With a delimiter like <code>\",\"</code>, it splits on every exact match. With no argument, it splits on any run of whitespace and ignores leading or trailing spaces. The original string stays unchanged.</p><pre><code class=\"language-python\">csv_row = \"apple,banana,cherry\"\nprint(csv_row.split(\",\"))      # Output: ['apple', 'banana', 'cherry']\nprint(\"  a   b  c \".split())   # Output: ['a', 'b', 'c']</code></pre>",
+      "task": "<p>Complete the function to split a string into a list based on a delimiter.</p>",
+      "hints": [
+        "Implement <code>split_string()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>['hello', 'world']</code>)."
+      ],
+      "starterCodes": {
+        "python": "def split_string(s, delimiter):\n"
+      },
+      "solutionCodes": {
+        "python": "def split_string(s, delimiter):\n    return s.split(delimiter)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['hello', 'world']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(split_string(\"hello world\", \" \"))"
+          },
+          "description": "split_string(\"hello world\", \" \") returns [\"hello\", \"world\"]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['a', 'b', 'c']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(split_string(\"a,b,c\", \",\"))"
+          },
+          "description": "split_string(\"a,b,c\", \",\") returns [\"a\", \"b\", \"c\"]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['2026', '12', '16']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(split_string(\"2026-12-16\", \"-\"))"
+          },
+          "description": "split_string(\"2026-12-16\", \"-\") returns [\"2026\", \"12\", \"16\"]"
+        }
+      ],
+      "questions": []
+    },
+    "str_strip_chars_and_replace_count": {
+      "id": "str_strip_chars_and_replace_count",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "str.strip(chars), lstrip/rstrip & str.replace(count)",
+      "body": "<p><code>strip(chars)</code>, <code>lstrip(chars)</code>, and <code>rstrip(chars)</code> remove any matching characters from the ends of a string (not just whitespace).</p><p><code>replace(old, new, count)</code> accepts an optional <code>count</code> integer limiting how many occurrences are replaced from left to right.</p><pre><code class=\"language-python\">slug = \"///api/v1/users///\"\nprint(slug.strip(\"/\"))                  # api/v1/users\nprint(\"a-b-c-d\".replace(\"-\", \":\", 2))   # a:b:c-d</code></pre>",
+      "task": "<p>Strip leading and trailing <code>\"*\"</code> characters from <code>\"***py-love-dev***\"</code> using <code>strip(\"*\")</code>, then replace only the first <code>\"-\"</code> with <code>\"_\"</code> using <code>replace(\"-\", \"_\", 1)</code> and print the result.</p>",
+      "hints": [
+        "Call <code>text.strip(\"*\")</code> to remove asterisks from both ends.",
+        "Chain <code>.replace(\"-\", \"_\", 1)</code> so only the first hyphen changes."
+      ],
+      "starterCodes": {
+        "python": "text = \"***py-love-dev***\"\n# Clean asterisks and replace only the first hyphen\n"
+      },
+      "solutionCodes": {
+        "python": "text = \"***py-love-dev***\"\nprint(text.strip(\"*\").replace(\"-\", \"_\", 1))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "py_love-dev\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Uses strip(chars) and replace(old, new, count=1)"
+        }
+      ],
+      "questions": []
+    },
+    "str_split_maxsplit_and_join": {
+      "id": "str_split_maxsplit_and_join",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "str.split(maxsplit), splitlines() & str.join()",
+      "body": "<p><code>split(sep, maxsplit)</code> limits the number of splits, which is ideal for parsing <code>key:value</code> lines where the value itself contains colons. Use <code>str.splitlines()</code> to split multi-line text safely across <code>\\n</code> and <code>\\r\\n</code>, and <code>sep.join(items)</code> to combine strings back together.</p><pre><code class=\"language-python\">header = \"Authorization: Bearer abc:123\"\nkey, val = header.split(\": \", maxsplit=1)\nprint(key, \"|\", val)               # Authorization | Bearer abc:123\nprint(\"a\\nb\\nc\".splitlines())      # ['a', 'b', 'c']\nprint(\",\".join([\"py\", \"go\"]))      # py,go</code></pre>",
+      "task": "<p>Split <code>\"host:http://haydermuhib.me:8080\"</code> into <code>(key, url)</code> using <code>split(\":\", 1)</code>, then print <code>\" = \".join([key, url])</code>.</p>",
+      "hints": [
+        "Use <code>line.split(\":\", 1)</code> so the colons inside the URL stay intact.",
+        "Join the resulting parts with <code>\" = \".join([key, url])</code>."
+      ],
+      "starterCodes": {
+        "python": "line = \"host:http://haydermuhib.me:8080\"\n# Split once on \":\" and join with \" = \"\n"
+      },
+      "solutionCodes": {
+        "python": "line = \"host:http://haydermuhib.me:8080\"\nkey, url = line.split(\":\", 1)\nprint(\" = \".join([key, url]))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "host = http://haydermuhib.me:8080\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Splits with maxsplit=1 and rejoins with str.join()"
+        }
+      ],
+      "questions": []
+    },
+    "str_find_count_and_affixes": {
+      "id": "str_find_count_and_affixes",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "str.find(), count(), startswith(), endswith() & removeprefix()",
+      "body": "<p>Use <code>find(sub, start, end)</code> to locate a substring without raising <code>ValueError</code> (it returns <code>-1</code> when missing), and <code>count(sub)</code> to count non-overlapping occurrences.</p><p>Use <code>startswith()</code> and <code>endswith()</code> (accepting a string or tuple of strings) to test affixes, and <code>removeprefix()</code> / <code>removesuffix()</code> (Python 3.9+) to trim exact prefixes/suffixes safely.</p><pre><code class=\"language-python\">fname = \"test_auth.py\"\nprint(fname.startswith(\"test_\"))             # True\nprint(fname.endswith((\".py\", \".pyi\")))       # True\nprint(fname.removeprefix(\"test_\").removesuffix(\".py\"))  # auth\nprint(\"banana\".find(\"na\"), \"banana\".count(\"na\"))        # 2 2</code></pre>",
+      "task": "<p>Given <code>path = \"v2_report_final.csv\"</code>, print on separate lines: (1) whether it ends with <code>(\".csv\", \".tsv\")</code>, (2) the result of <code>path.removeprefix(\"v2_\").removesuffix(\".csv\")</code>, and (3) <code>path.find(\"missing\")</code>.</p>",
+      "hints": [
+        "Pass a tuple <code>(\".csv\", \".tsv\")</code> directly to <code>path.endswith(...)</code>.",
+        "Chain <code>removeprefix(\"v2_\")</code> and <code>removesuffix(\".csv\")</code>; <code>find(\"missing\")</code> returns <code>-1</code>."
+      ],
+      "starterCodes": {
+        "python": "path = \"v2_report_final.csv\"\n# Print endswith check, trimmed stem, and find(\"missing\")\n"
+      },
+      "solutionCodes": {
+        "python": "path = \"v2_report_final.csv\"\nprint(path.endswith((\".csv\", \".tsv\")))\nprint(path.removeprefix(\"v2_\").removesuffix(\".csv\"))\nprint(path.find(\"missing\"))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "True\nreport_final\n-1\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Tests endswith with tuple, removeprefix/removesuffix, and find returning -1"
+        }
+      ],
+      "questions": []
+    },
+    "str_case_padding_methods": {
+      "id": "str_case_padding_methods",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "str.casefold(), title(), capitalize(), zfill() & Alignment Methods",
+      "body": "<p>Beyond <code>upper()</code> and <code>lower()</code>, strings offer <code>title()</code>, <code>capitalize()</code>, <code>swapcase()</code>, and <code>casefold()</code> (recommended for case-insensitive comparisons across Unicode).</p><p>For fixed-width formatting, use <code>zfill(width)</code> (zero-pads numbers), <code>center(width, fillchar)</code>, <code>ljust(width, fillchar)</code>, and <code>rjust(width, fillchar)</code>.</p><pre><code class=\"language-python\">print(\"hello world\".title())          # Hello World\nprint(\"Straße\".casefold())            # strasse\nprint(\"42\".zfill(5))                  # 00042\nprint(\"OK\".center(6, \"-\"))            # --OK--</code></pre>",
+      "task": "<p>Print on separate lines: (1) <code>\"python dev\".title()</code>, (2) <code>\"7\".zfill(4)</code>, (3) <code>\"hi\".center(6, \"*\")</code>, and (4) <code>\"PyLove\".casefold() == \"pylove\".casefold()</code>.</p>",
+      "hints": [
+        "Call <code>.title()</code>, <code>.zfill(4)</code>, and <code>.center(6, \"*\")</code> directly on the string literals.",
+        "Compare two strings with <code>.casefold()</code> for case-insensitive equality."
+      ],
+      "starterCodes": {
+        "python": "# Print title(), zfill(4), center(6, '*'), and casefold() comparison\n"
+      },
+      "solutionCodes": {
+        "python": "print(\"python dev\".title())\nprint(\"7\".zfill(4))\nprint(\"hi\".center(6, \"*\"))\nprint(\"PyLove\".casefold() == \"pylove\".casefold())\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Python Dev\n0007\n**hi**\nTrue\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Uses title(), zfill(), center(width, fillchar), and casefold()"
+        }
+      ],
+      "questions": []
+    },
+    "str_predicates_and_partition": {
+      "id": "str_predicates_and_partition",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "str Character Predicates (isdigit/isalpha/isalnum) & partition()/rsplit()",
+      "body": "<p>Character predicate methods test every character in a non-empty string: <code>isdigit()</code>, <code>isalpha()</code>, <code>isalnum()</code>, <code>isspace()</code>, <code>isupper()</code>, and <code>islower()</code>.</p><p><code>partition(sep)</code> always returns a 3-tuple <code>(before, sep, after)</code> on the first match, while <code>rsplit(sep, maxsplit)</code> splits from the right end.</p><pre><code class=\"language-python\">print(\"2026\".isdigit(), \"abc123\".isalnum())    # True True\nprint(\"user=ada=admin\".partition(\"=\"))         # ('user', '=', 'ada=admin')\nprint(\"a/b/c.py\".rsplit(\"/\", maxsplit=1))      # ['a/b', 'c.py']</code></pre>",
+      "task": "<p>Print on separate lines: (1) <code>\"404\".isdigit()</code>, (2) <code>\"py3\".isalnum()</code>, (3) <code>\"key=a=b\".partition(\"=\")</code>, and (4) <code>\"src/lib/app.py\".rsplit(\"/\", 1)</code>.</p>",
+      "hints": [
+        "Call <code>\"404\".isdigit()</code> and <code>\"py3\".isalnum()</code>.",
+        "Call <code>.partition(\"=\")</code> for a 3-tuple and <code>.rsplit(\"/\", 1)</code> to split only at the last slash."
+      ],
+      "starterCodes": {
+        "python": "# Print isdigit(), isalnum(), partition(), and rsplit()\n"
+      },
+      "solutionCodes": {
+        "python": "print(\"404\".isdigit())\nprint(\"py3\".isalnum())\nprint(\"key=a=b\".partition(\"=\"))\nprint(\"src/lib/app.py\".rsplit(\"/\", 1))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "True\nTrue\n('key', '=', 'a=b')\n['src/lib', 'app.py']\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Uses isdigit(), isalnum(), partition(), and rsplit(sep, maxsplit=1)"
+        }
+      ],
+      "questions": []
+    },
+    "practice": {
+      "id": "practice",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Vowel Masker",
+      "body": "<p><strong>Practice</strong> combines defining <code>replace_vowels(input_string)</code>, <code>for</code> iteration and methods such as <code>.lower()</code>, <code>.replace()</code> to solve a focused Python task.</p><p>Keep <code>replace_vowels(input_string)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def replace_vowels(data):\n    # Process input and return the expected result\n    return data\n\nprint(replace_vowels(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>replace_vowels</code> that takes a single string. The function should:</p><ol><li>Convert the string to lowercase.</li><li>Replace all vowels (a, e, i, o, u) with asterisks (*).</li></ol><pre><code class=\"language-python\">input_string = \"hello world\"\noutput = replace_vowels(input_string)\nprint(output)\n# Expected Output: \"h*ll* w*rld\"\n\n</code></pre>",
+      "hints": [
+        "Use replace method with loop."
+      ],
+      "starterCodes": {
+        "python": "def replace_vowels(input_string):\n"
+      },
+      "solutionCodes": {
+        "python": "def replace_vowels(input_string):\n    lowercased_string = input_string.lower()\n\n    vowels = 'aeiou'\n    for vowel in vowels:\n        lowercased_string = lowercased_string.replace(vowel, '*')\n\n    return lowercased_string"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "h*ll* w*rld",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(replace_vowels(\"Hello World\"))"
+          },
+          "description": "replace_vowels(\"Hello World\") returns \"h*ll* w*rld\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "c*d*r",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(replace_vowels(\"Coder\"))"
+          },
+          "description": "replace_vowels(\"Coder\") returns \"c*d*r\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "***** pyth*n",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(replace_vowels(\"AEIOU Python\"))"
+          },
+          "description": "replace_vowels(\"AEIOU Python\") returns \"***** pyth*n\""
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Vowel Masker"
+    },
+    "listappenditem": {
+      "id": "listappenditem",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "list.append(item)",
+      "body": "<p><code><strong>list.append(item)</strong></code> adds a single element to the end of a list in place. It modifies the original list and returns <code>None</code>.</p><p>Avoid assigning the return value (<code>nums = nums.append(4)</code> sets <code>nums</code> to <code>None</code>). If you pass a list as <code>item</code>, it is added as one nested list element.</p><pre><code class=\"language-python\">fruits = [\"apple\", \"banana\"]\nfruits.append(\"cherry\")\nprint(fruits)  # Output: ['apple', 'banana', 'cherry']</code></pre>",
+      "task": "<p>Complete the function to add an item to the end of a list</p>",
+      "hints": [
+        "Implement <code>append_to_list()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>['apple', 'banana', 'cherry']</code>)."
+      ],
+      "starterCodes": {
+        "python": "def append_to_list(lst, item):\n    "
+      },
+      "solutionCodes": {
+        "python": "def append_to_list(lst, item):\n    lst.append(item)\n    return lst"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['apple', 'banana', 'cherry']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(append_to_list([\"apple\", \"banana\"], \"cherry\"))"
+          },
+          "description": "append_to_list([\"apple\", \"banana\"], \"cherry\") returns [\"apple\", \"banana\", \"cherry\"]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[1, 2, 3]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(append_to_list([1, 2], 3))"
+          },
+          "description": "append_to_list([1, 2], 3) returns [1, 2, 3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['first']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(append_to_list([], \"first\"))"
+          },
+          "description": "append_to_list([], \"first\") returns [\"first\"]"
+        }
+      ],
+      "questions": []
+    },
+    "listextenditerable": {
+      "id": "listextenditerable",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "list.extend(iterable)",
+      "body": "<p><code><strong>list.extend(iterable)</strong></code> appends every element from an iterable (such as a list, tuple, or string) to the end of the list in place.</p><p>Unlike <code>append()</code>, which inserts a list as a single nested item, <code>extend()</code> unpacks each item individually. It modifies the list directly and returns <code>None</code>.</p><pre><code class=\"language-python\">fruits = [\"apple\", \"banana\"]\nfruits.extend([\"cherry\", \"date\"])\nprint(fruits)  # Output: ['apple', 'banana', 'cherry', 'date']</code></pre>",
+      "task": "<p>Complete the function to extend the list by appending elements from an iterable</p>",
+      "hints": [
+        "Implement <code>extend_list()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>['apple', 'banana', 'cherry', 'date']</code>)."
+      ],
+      "starterCodes": {
+        "python": "def extend_list(items, extra):\n    # Extend items with extra and return items\n    pass\n"
+      },
+      "solutionCodes": {
+        "python": "def extend_list(items, extra):\n    items.extend(extra)\n    return items\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['apple', 'banana', 'cherry', 'date']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(extend_list([\"apple\", \"banana\"], [\"cherry\", \"date\"]))"
+          },
+          "description": "extend_list([\"apple\", \"banana\"], [\"cherry\", \"date\"]) returns 4 items"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['apple', 'banana', 'cherry']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(extend_list([\"apple\"], (\"banana\", \"cherry\")))"
+          },
+          "description": "extend_list([\"apple\"], (\"banana\", \"cherry\")) extends from a tuple"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[1, 2]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(extend_list([1, 2], []))"
+          },
+          "description": "extend_list([1, 2], []) returns [1, 2]"
+        }
+      ],
+      "questions": []
+    },
+    "listremoveitem": {
+      "id": "listremoveitem",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "list.remove(item)",
+      "body": "<p><code><strong>list.remove(item)</strong></code> deletes the first matching occurrence of <code>item</code> from the list in place and returns <code>None</code>.</p><p>Any later duplicates remain in the list. If <code>item</code> does not exist in the list, Python raises a <code>ValueError</code>, so check membership with <code>in</code> first when unsure.</p><pre><code class=\"language-python\">fruits = [\"apple\", \"banana\", \"cherry\", \"banana\"]\nfruits.remove(\"banana\")\nprint(fruits)  # Output: ['apple', 'cherry', 'banana']</code></pre>",
+      "task": "<p>Complete the function to remove the first occurrence of an item</p>",
+      "hints": [
+        "Implement <code>remove_from_list()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>['apple', 'cherry']</code>)."
+      ],
+      "starterCodes": {
+        "python": "def remove_from_list(lst, item):\n"
+      },
+      "solutionCodes": {
+        "python": "def remove_from_list(lst, item):\n    lst.remove(item)\n    return lst"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['apple', 'cherry']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(remove_from_list([\"apple\", \"banana\", \"cherry\"], \"banana\"))"
+          },
+          "description": "remove_from_list([\"apple\", \"banana\", \"cherry\"], \"banana\") returns [\"apple\", \"cherry\"]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['apple', 'banana']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(remove_from_list([\"apple\", \"banana\", \"cherry\"], \"cherry\"))"
+          },
+          "description": "remove_from_list([\"apple\", \"banana\", \"cherry\"], \"cherry\") returns [\"apple\", \"banana\"]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[1, 2, 3]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(remove_from_list([1, 2, 2, 3], 2))"
+          },
+          "description": "remove_from_list([1, 2, 2, 3], 2) removes only the first occurrence"
+        }
+      ],
+      "questions": []
+    },
+    "listpopindex": {
+      "id": "listpopindex",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "list.pop([index])",
+      "body": "<p><code><strong>list.pop([index])</strong></code> removes the element at <code>index</code> from the list in place and returns that removed element.</p><p>If you omit <code>index</code>, it defaults to <code>-1</code> and pops the last item. Calling <code>pop()</code> on an empty list or with an out-of-range index raises an <code>IndexError</code>.</p><pre><code class=\"language-python\">fruits = [\"apple\", \"banana\", \"cherry\"]\nlast = fruits.pop()\nfirst = fruits.pop(0)\nprint(last, first)  # Output: cherry apple\nprint(fruits)       # Output: ['banana']</code></pre>",
+      "task": "<p>Complete the function to remove and return the item at the given index</p>",
+      "hints": [
+        "Implement <code>pop_from_list()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>cherry</code>)."
+      ],
+      "starterCodes": {
+        "python": "def pop_from_list(lst, index=-1):\n    "
+      },
+      "solutionCodes": {
+        "python": "def pop_from_list(lst, index=-1):\n    return lst.pop(index)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "cherry",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(pop_from_list([\"apple\", \"banana\", \"cherry\"]))"
+          },
+          "description": "pop_from_list([\"apple\", \"banana\", \"cherry\"]) pops and returns last item \"cherry\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "banana",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(pop_from_list([\"apple\", \"banana\", \"cherry\"], 1))"
+          },
+          "description": "pop_from_list([\"apple\", \"banana\", \"cherry\"], 1) returns \"banana\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(pop_from_list([10, 20, 30], 0))"
+          },
+          "description": "pop_from_list([10, 20, 30], 0) returns 10"
+        }
+      ],
+      "questions": []
+    },
+    "listsort": {
+      "id": "listsort",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "list.sort()",
+      "body": "<p><code><strong>list.sort(key=None, reverse=False)</strong></code> sorts the list in place in ascending order and returns <code>None</code>.</p><p>Pass <code>reverse=True</code> for descending order, or pass a <code>key</code> function such as <code>len</code>. All items must be comparable (mixing strings and numbers raises a <code>TypeError</code>). Use <code>sorted(items)</code> instead when you need a new list without changing the original.</p><pre><code class=\"language-python\">fruits = [\"cherry\", \"apple\", \"banana\"]\nfruits.sort()\nprint(fruits)  # Output: ['apple', 'banana', 'cherry']</code></pre>",
+      "task": "<p>Complete the function to sort the list in ascending order</p>",
+      "hints": [
+        "Implement <code>sort_list()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>['apple', 'banana', 'cherry']</code>)."
+      ],
+      "starterCodes": {
+        "python": "def sort_list(lst):\n"
+      },
+      "solutionCodes": {
+        "python": "def sort_list(lst):\n    lst.sort()\n    return lst"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['apple', 'banana', 'cherry']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(sort_list([\"cherry\", \"apple\", \"banana\"]))"
+          },
+          "description": "sort_list([\"cherry\", \"apple\", \"banana\"]) returns [\"apple\", \"banana\", \"cherry\"]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['a', 'b', 'c']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(sort_list([\"c\", \"a\", \"b\"]))"
+          },
+          "description": "sort_list([\"c\", \"a\", \"b\"]) returns [\"a\", \"b\", \"c\"]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[-2, 0, 5, 10]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(sort_list([5, -2, 10, 0]))"
+          },
+          "description": "sort_list([5, -2, 10, 0]) returns [-2, 0, 5, 10]"
+        }
+      ],
+      "questions": []
+    },
+    "list_insert_index_count": {
+      "id": "list_insert_index_count",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "list.insert(), index() & count()",
+      "body": "<p><code>list.insert(i, x)</code> inserts <code>x</code> before index <code>i</code> in place. <code>list.index(x, start, end)</code> returns the first matching index (raising <code>ValueError</code> if absent), and <code>list.count(x)</code> counts occurrences of <code>x</code>.</p><pre><code class=\"language-python\">steps = [\"build\", \"deploy\"]\nsteps.insert(1, \"test\")\nprint(steps)               # ['build', 'test', 'deploy']\nprint(steps.index(\"test\")) # 1\nprint([1, 2, 1].count(1))  # 2</code></pre>",
+      "task": "<p>Start with <code>items = [\"a\", \"c\", \"a\"]</code>. Insert <code>\"b\"</code> at index <code>1</code>, then print the list, the index of <code>\"c\"</code>, and the count of <code>\"a\"</code> on separate lines.</p>",
+      "hints": [
+        "Call <code>items.insert(1, \"b\")</code> to place <code>\"b\"</code> between <code>\"a\"</code> and <code>\"c\"</code>.",
+        "Call <code>items.index(\"c\")</code> and <code>items.count(\"a\")</code>."
+      ],
+      "starterCodes": {
+        "python": "items = [\"a\", \"c\", \"a\"]\n# Insert \"b\" at index 1, then print list, index of \"c\", and count of \"a\"\n"
+      },
+      "solutionCodes": {
+        "python": "items = [\"a\", \"c\", \"a\"]\nitems.insert(1, \"b\")\nprint(items)\nprint(items.index(\"c\"))\nprint(items.count(\"a\"))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['a', 'b', 'c', 'a']\n2\n2\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Inserts at index 1 and computes index() and count()"
+        }
+      ],
+      "questions": []
+    },
+    "list_sort_params_and_reverse": {
+      "id": "list_sort_params_and_reverse",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "list.sort(key=..., reverse=...) & list.reverse()",
+      "body": "<p><code>list.sort(key=None, reverse=False)</code> sorts a list <strong>in place</strong> and returns <code>None</code>. Pass <code>key=len</code> or a function to customize sort order, and <code>reverse=True</code> for descending order.</p><p><code>list.reverse()</code> reverses elements in place without sorting.</p><pre><code class=\"language-python\">words = [\"fig\", \"apple\", \"kiwi\"]\nwords.sort(key=len, reverse=True)\nprint(words)  # ['apple', 'kiwi', 'fig']\nwords.reverse()\nprint(words)  # ['fig', 'kiwi', 'apple']</code></pre>",
+      "task": "<p>Given <code>words = [\"py\", \"python\", \"code\", \"api\"]</code>, sort <code>words</code> in place by length descending using <code>words.sort(key=len, reverse=True)</code>, print <code>words</code>, then call <code>words.reverse()</code> and print <code>words</code> again.</p>",
+      "hints": [
+        "Call <code>words.sort(key=len, reverse=True)</code> without assigning its return value (it returns <code>None</code>).",
+        "Call <code>words.reverse()</code> in place and print <code>words</code>."
+      ],
+      "starterCodes": {
+        "python": "words = [\"py\", \"python\", \"code\", \"api\"]\n# Sort by length descending, print, then reverse and print\n"
+      },
+      "solutionCodes": {
+        "python": "words = [\"py\", \"python\", \"code\", \"api\"]\nwords.sort(key=len, reverse=True)\nprint(words)\nwords.reverse()\nprint(words)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['python', 'code', 'api', 'py']\n['py', 'api', 'code', 'python']\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Sorts in place with key=len and reverse=True, then reverses in place"
+        }
+      ],
+      "questions": []
+    },
+    "list_copy_and_clear": {
+      "id": "list_copy_and_clear",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "list.copy() & list.clear()",
+      "body": "<p>Assigning <code>b = a</code> makes both variables reference the <strong>same</strong> list, so changing one changes both.</p><p>Use <code>list.copy()</code> to return an independent shallow copy of the outer list. Use <code>list.clear()</code> to remove every element in place (returning <code>None</code> and leaving <code>[]</code>).</p><pre><code class=\"language-python\">orig = [1, 2, 3]\nsnap = orig.copy()\norig.clear()\nprint(orig, snap)  # Output: [] [1, 2, 3]</code></pre>",
+      "task": "<p>Start with <code>queue = [10, 20, 30]</code>. Save a shallow copy in <code>backup = queue.copy()</code>, clear <code>queue</code> with <code>queue.clear()</code>, and print <code>queue</code> and <code>backup</code> on separate lines.</p>",
+      "hints": [
+        "Create the copy with <code>backup = queue.copy()</code> before clearing <code>queue</code>.",
+        "Call <code>queue.clear()</code> so <code>queue</code> becomes <code>[]</code> while <code>backup</code> keeps <code>[10, 20, 30]</code>."
+      ],
+      "starterCodes": {
+        "python": "queue = [10, 20, 30]\n# Copy queue into backup, clear queue, and print both\n"
+      },
+      "solutionCodes": {
+        "python": "queue = [10, 20, 30]\nbackup = queue.copy()\nqueue.clear()\nprint(queue)\nprint(backup)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[]\n[10, 20, 30]\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Preserves shallow copy after clearing original list in place"
+        }
+      ],
+      "questions": []
+    },
+    "practice_1": {
+      "id": "practice_1",
+      "sectionId": "py_string_list_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Positive Number Sorter",
+      "body": "<p><strong>Practice</strong> combines defining <code>filter_and_sort(input_list)</code>, <code>for</code> iteration and conditional branching to solve a focused Python task.</p><p>Keep <code>filter_and_sort(input_list)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def filter_and_sort(data):\n    # Process input and return the expected result\n    return data\n\nprint(filter_and_sort(\"example\"))</code></pre>",
+      "task": "<p>Write a function <code>filter_and_sort</code> that takes a list of integers. The function should:</p><ol><li>Remove all negative numbers from the list.</li><li>Sort the remaining numbers in ascending order.</li><li>Return the processed list.</li></ol><pre><code class=\"language-python\">input_list = [3, -1, 2, -5, 0, 4, -2]\noutput = filter_and_sort(input_list)\nprint(output)\n# Expected Output: [0, 2, 3, 4]</code></pre>",
+      "hints": [
+        "Think about how you can use append and sort methods!"
+      ],
+      "starterCodes": {
+        "python": "def filter_and_sort(input_list):\n"
+      },
+      "solutionCodes": {
+        "python": "def filter_and_sort(input_list):\n    # Step 1: Remove all negative numbers\n    positive_numbers = []\n    for num in input_list:\n        if num >= 0:\n            positive_numbers.append(num)\n\n    # Step 2: Sort the remaining numbers in ascending order\n    positive_numbers.sort()\n\n    return positive_numbers"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[0, 2, 3, 4]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(filter_and_sort([3, -1, 2, -5, 0, 4, -2]))"
+          },
+          "description": "filter_and_sort([3, -1, 2, -5, 0, 4, -2]) returns [0, 2, 3, 4]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(filter_and_sort([-10, -5, -1]))"
+          },
+          "description": "filter_and_sort([-10, -5, -1]) returns []"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[1, 5, 8, 10]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(filter_and_sort([10, 5, 1, 8, -3]))"
+          },
+          "description": "filter_and_sort([10, 5, 1, 8, -3]) returns [1, 5, 8, 10]"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Positive Number Sorter"
+    }
+  }
+}

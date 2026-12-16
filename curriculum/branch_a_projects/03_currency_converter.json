@@ -1,0 +1,489 @@
+{
+  "id": "proj_currency_converter",
+  "title": "Project: Currency Converter",
+  "description": "Build a Python currency converter that converts amounts between currencies.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 5,
+      "lessonIds": [
+        "introduction",
+        "to_usd",
+        "handle_errors",
+        "from_usd",
+        "the_converter"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "currency_converter",
+      "projectTitle": "Currency Converter"
+    }
+  ],
+  "lessons": {
+    "introduction": {
+      "id": "introduction",
+      "sectionId": "proj_currency_converter",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Introduction",
+      "body": "<p>Build a Python <strong>Currency Converter</strong> that converts amounts between six currencies.</p><p>Instead of storing separate exchange rates for every pair of currencies, this project converts through a single base currency: <strong>USD</strong>.</p><p>Here is the two-step conversion flow you will build:</p><pre><code class=\"language-python\"># Convert 100 EUR to GBP:\n# Step 1: to_usd('EUR', 100)      -> 106.0 USD\n# Step 2: from_usd('GBP', 106.0)  -> 86.1789 GBP\n# Step 3: convert('EUR', 100, 'GBP') prints the final sentence</code></pre><p>You only need basic Python functions, dictionaries, and error handling to complete this project.</p>",
+      "task": "",
+      "hints": [
+        "Notice how converting through USD lets you support N currencies with only N rates.",
+        "Continue to the next step to write the first helper function, to_usd()."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "Why does a multi-currency converter often convert through a single base currency (such as USD)?",
+          "options": [
+            "Python dictionaries only allow one key.",
+            "It requires only N exchange rates instead of N*(N-1) pairwise rates.",
+            "Floating-point numbers only work with USD.",
+            "It eliminates rounding."
+          ],
+          "correctIndex": 1,
+          "explanation": "Converting source -> base -> target scales linearly with the number of currencies instead of quadratically."
+        }
+      ],
+      "projectType": "series",
+      "projectGroupId": "currency_converter",
+      "projectTitle": "Currency Converter",
+      "projectStep": 1,
+      "projectTotalSteps": 5
+    },
+    "to_usd": {
+      "id": "to_usd",
+      "sectionId": "proj_currency_converter",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "To USD",
+      "body": "<p>Our converter uses <strong>USD</strong> (United States Dollar) as its base currency.</p><p>The starter code provides a <code>CURRENCIES</code> dictionary where each value is the price of 1 unit in USD:</p><pre><code class=\"language-python\">CURRENCIES = {\n    'USD': 1,\n    'EUR': 1.06,\n    'YEN': 0.0067,\n    'GBP': 1.23,\n    'AUD': 0.64,\n    'CAD': 0.74\n}</code></pre><p>For example, 1 CAD equals 0.74 USD, so 10 CAD equals <code>0.74 * 10 = 7.4</code> USD.</p><p>Look up the rate with <code>CURRENCIES[currency]</code> and multiply it by <code>amount</code>.</p><blockquote><p>Keep the <code>CURRENCIES</code> dictionary unchanged throughout this project.</p></blockquote>",
+      "task": "<p>Write a helper function named <code>to_usd(currency, amount)</code> that returns the equivalent value in USD.</p>",
+      "hints": [
+        "Look up the exchange rate using <code>CURRENCIES[currency]</code>.",
+        "Multiply the rate by <code>amount</code> and return the result."
+      ],
+      "starterCodes": {
+        "python": "CURRENCIES = {\n    'USD': 1,\n    'EUR': 1.06,\n    'YEN': 0.0067,\n    'GBP': 1.23,\n    'AUD': 0.64,\n    'CAD': 0.74\n}\n\n# Write code here"
+      },
+      "solutionCodes": {
+        "python": "CURRENCIES = {\n    'USD': 1,\n    'EUR': 1.06,\n    'YEN': 0.0067,\n    'GBP': 1.23,\n    'AUD': 0.64,\n    'CAD': 0.74\n}\n\n\ndef to_usd(currency, amount):\n    res = CURRENCIES[currency] * amount\n    return res"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "100",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(to_usd('USD', 100))"
+          },
+          "description": "Converts 100 USD to 100 USD"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "12.72",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(to_usd('EUR', 12))"
+          },
+          "description": "Converts 12 EUR to 12.72 USD"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "6.7",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(to_usd('YEN', 1000))"
+          },
+          "description": "Converts 1000 YEN to 6.7 USD"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "61.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(to_usd('GBP', 50))"
+          },
+          "description": "Converts 50 GBP to 61.5 USD"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(to_usd('AUD', 25))"
+          },
+          "description": "Converts 25 AUD to 16.0 USD"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "7.4",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(to_usd('CAD', 10))"
+          },
+          "description": "Converts 10 CAD to 7.4 USD"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "currency_converter",
+      "projectTitle": "Currency Converter",
+      "projectStep": 2,
+      "projectTotalSteps": 5
+    },
+    "handle_errors": {
+      "id": "handle_errors",
+      "sectionId": "proj_currency_converter",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Handle errors",
+      "body": "<p>Looking up an unknown currency in <code>CURRENCIES</code> causes a <code>KeyError</code>, and negative amounts make no sense.</p><p>Validate both inputs inside <code>to_usd</code> before doing any math.</p><p>In Python, use <code>raise Exception(...)</code> to signal an error with a custom message:</p><pre><code class=\"language-python\">if from_currency not in CURRENCIES:\n    raise Exception(f'{from_currency} is not supported')\nelif amount &lt; 0:\n    raise Exception('Invalid amount')</code></pre><p>Raising clear exceptions lets the final <code>convert</code> function catch and print helpful messages later.</p>",
+      "task": "<p>Add error handling to <code>to_usd(from_currency, amount)</code> for two cases:</p><ul><li>Unsupported currency: if <code>from_currency</code> is not in <code>CURRENCIES</code>, raise <code>Exception(f'{from_currency} is not supported')</code>.</li><li>Invalid amount: if <code>amount &lt; 0</code>, raise <code>Exception('Invalid amount')</code>.</li></ul>",
+      "hints": [
+        "Check <code>if from_currency not in CURRENCIES:</code> first, then <code>elif amount &lt; 0:</code>.",
+        "Match the exact message formats: <code>f'{from_currency} is not supported'</code> and <code>'Invalid amount'</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "CURRENCIES = {\n    'USD': 1,\n    'EUR': 1.06,\n    'YEN': 0.0067,\n    'GBP': 1.23,\n    'AUD': 0.64,\n    'CAD': 0.74\n}\n\n\ndef to_usd(from_currency, amount):\n    if from_currency not in CURRENCIES:\n        raise Exception(f'{from_currency} is not supported')\n    elif amount < 0:\n        raise Exception(f'Invalid amount')\n    else:\n        res = CURRENCIES[from_currency] * amount\n        return res"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "USF is not supported",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(to_usd('USF', 100))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises 'USF is not supported' for unknown currency 'USF'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "12.72",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(to_usd('EUR', 12))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Converts valid 12 EUR to 12.72 USD without error"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid amount",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(to_usd('USD', -5))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises 'Invalid amount' when amount is negative"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "EUD is not supported",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(to_usd('EUD', 50))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises 'EUD is not supported' for unknown currency 'EUD'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "MAX is not supported",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(to_usd('MAX', 10))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises 'MAX is not supported' for unknown currency 'MAX'"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "currency_converter",
+      "projectTitle": "Currency Converter",
+      "projectStep": 3,
+      "projectTotalSteps": 5
+    },
+    "from_usd": {
+      "id": "from_usd",
+      "sectionId": "proj_currency_converter",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "From USD",
+      "body": "<p>Now build the reverse helper function: <code>from_usd(to_currency, amount)</code>.</p><p>Because each rate in <code>CURRENCIES</code> gives USD per 1 unit of foreign currency, converting from USD divides instead of multiplies.</p><p>For example, 1 EUR is 1.06 USD, so 200 USD equals <code>200 / 1.06 = 188.679245...</code> EUR.</p><p>Use Python's built-in <code>round(value, 4)</code> to round the result to 4 decimal places:</p><pre><code class=\"language-python\">res = 200 / 1.06\nprint(round(res, 4))  # 188.6792</code></pre><p>Apply the same two error checks from <code>to_usd</code> so unsupported currencies and negative USD amounts raise clear exceptions.</p>",
+      "task": "<p>Write a function named <code>from_usd(to_currency, amount)</code> that converts a USD amount into <code>to_currency</code>.</p><ul><li>Raise <code>Exception(f'{to_currency} is not supported')</code> if <code>to_currency</code> is not in <code>CURRENCIES</code>.</li><li>Raise <code>Exception('Invalid amount')</code> if <code>amount &lt; 0</code>.</li><li>Divide <code>amount</code> by <code>CURRENCIES[to_currency]</code> and return the result rounded to 4 decimal places.</li></ul><blockquote><p>Keep your <code>to_usd</code> function in your code because the final step uses both helpers.</p></blockquote>",
+      "hints": [
+        "Divide <code>amount / CURRENCIES[to_currency]</code> and return <code>round(res, 4)</code>.",
+        "Include the same currency and negative-amount checks you used in <code>to_usd</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "CURRENCIES = {\n    'USD': 1,\n    'EUR': 1.06,\n    'YEN': 0.0067,\n    'GBP': 1.23,\n    'AUD': 0.64,\n    'CAD': 0.74\n}\n\n\ndef to_usd(from_currency, amount):\n    if from_currency not in CURRENCIES:\n        raise Exception(f'{from_currency} is not supported')\n    elif amount < 0:\n        raise Exception(f'Invalid amount')\n    else:\n        res = CURRENCIES[from_currency] * amount\n        return res\n\n\ndef from_usd(to_currency, amount):\n    if to_currency not in CURRENCIES:\n        raise Exception(f'{to_currency} is not supported')\n    elif amount < 0:\n        raise Exception(f'Invalid amount')\n    else:\n        res = amount / CURRENCIES[to_currency]\n        return round(res, 4)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "149253.7313",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(from_usd('YEN', 1000))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Converts 1000 USD to 149253.7313 YEN"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "188.6792",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(from_usd('EUR', 200))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Converts 200 USD to 188.6792 EUR"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid amount",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(from_usd('USD', -10))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises 'Invalid amount' for negative USD amount"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "RUF is not supported",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(from_usd('RUF', 50))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises 'RUF is not supported' for unknown currency 'RUF'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "30.3252",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(from_usd('GBP', 37.3))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Converts 37.3 USD to 30.3252 GBP"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4.6622",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(from_usd('CAD', 3.45))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Converts 3.45 USD to 4.6622 CAD"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3.45",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(from_usd('USD', 3.45))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Converts 3.45 USD to 3.45 USD"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "USDXM is not supported",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(from_usd('USDXM', 100))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises 'USDXM is not supported' for unknown currency 'USDXM'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "JPY is not supported",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(from_usd('JPY', 100))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises 'JPY is not supported' for unknown currency 'JPY'"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "currency_converter",
+      "projectTitle": "Currency Converter",
+      "projectStep": 4,
+      "projectTotalSteps": 5
+    },
+    "the_converter": {
+      "id": "the_converter",
+      "sectionId": "proj_currency_converter",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "The Converter",
+      "body": "<p>Now combine <code>to_usd</code> and <code>from_usd</code> into the main <code>convert</code> function.</p><p>To convert any currency to any other currency, pass the amount through USD in two steps:</p><ol><li>Convert the input amount from <code>from_currency</code> into USD with <code>to_usd(from_currency, amount)</code>.</li><li>Convert that USD value into <code>to_currency</code> with <code>from_usd(to_currency, usd_amount)</code>.</li></ol><p>Wrap both calls in a <code>try / except</code> block so any validation error prints cleanly instead of crashing:</p><pre><code class=\"language-python\">try:\n    usd = to_usd(from_currency, amount)\n    res = from_usd(to_currency, usd)\n    print(f'{amount} {from_currency} is {res} {to_currency}')\nexcept Exception as e:\n    print(e)</code></pre>",
+      "task": "<p>Write a function named <code>convert(from_currency, amount, to_currency)</code> that uses <code>to_usd</code> and <code>from_usd</code>.</p><ul><li>On success, print <code>f'{amount} {from_currency} is {res} {to_currency}'</code> (for example: <code>100.0 CAD is 69.8113 EUR</code>).</li><li>If an exception is raised, catch it and print the error message with <code>print(e)</code>.</li></ul>",
+      "hints": [
+        "Call <code>to_usd(from_currency, amount)</code> first, then pass its return value into <code>from_usd(to_currency, res)</code>.",
+        "Wrap the logic in <code>try: ... except Exception as e: print(e)</code> and match the output format <code>f'{amount} {from_currency} is {res} {to_currency}'</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "CURRENCIES = {\n    'USD': 1,\n    'EUR': 1.06,\n    'YEN': 0.0067,\n    'GBP': 1.23,\n    'AUD': 0.64,\n    'CAD': 0.74\n}\n\n\ndef to_usd(from_currency, amount):\n    if from_currency not in CURRENCIES:\n        raise Exception(f'{from_currency} is not supported')\n    elif amount < 0:\n        raise Exception(f'Invalid amount')\n    else:\n        res = CURRENCIES[from_currency] * amount\n        return res\n\n\ndef from_usd(to_currency, amount):\n    if to_currency not in CURRENCIES:\n        raise Exception(f'{to_currency} is not supported')\n    elif amount < 0:\n        raise Exception(f'Invalid amount')\n    else:\n        res = amount / CURRENCIES[to_currency]\n        return round(res, 4)\n\n\ndef convert(from_currency, amount, to_currency):\n    try:\n        res = to_usd(from_currency, amount)\n        res = from_usd(to_currency, res)\n        print(f'{amount} {from_currency} is {res} {to_currency}')\n    except Exception as e:\n        print(e)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "1202343.0 YEN is 8055.6981 USD",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "convert('YEN', 1202343.0, 'USD')"
+          },
+          "description": "Converts 1202343.0 YEN to USD"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "543.12 EUR is 468.0546 GBP",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "convert('EUR', 543.12, 'GBP')"
+          },
+          "description": "Converts 543.12 EUR to GBP"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1000.0 GBP is 183582.0896 YEN",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "convert('GBP', 1000.0, 'YEN')"
+          },
+          "description": "Converts 1000.0 GBP to YEN"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "100.0 CAD is 69.8113 EUR",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "convert('CAD', 100.0, 'EUR')"
+          },
+          "description": "Converts 100.0 CAD to EUR"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1500.0 AUD is 143283.5821 YEN",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "convert('AUD', 1500.0, 'YEN')"
+          },
+          "description": "Converts 1500.0 AUD to YEN"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "GPY is not supported",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "convert('GPY', 100.0, 'USD')"
+          },
+          "description": "Prints error when source currency 'GPY' is unsupported"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "GPY is not supported",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "convert('USD', 100.0, 'GPY')"
+          },
+          "description": "Prints error when target currency 'GPY' is unsupported"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid amount",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "convert('EUR', -50.0, 'USD')"
+          },
+          "description": "Prints 'Invalid amount' for negative conversion amount"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "XXX is not supported",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "convert('XXX', 10.0, 'EUR')"
+          },
+          "description": "Prints error when source currency 'XXX' is unsupported"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "currency_converter",
+      "projectTitle": "Currency Converter",
+      "projectStep": 5,
+      "projectTotalSteps": 5
+    }
+  }
+}

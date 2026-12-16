@@ -1,0 +1,2594 @@
+{
+  "id": "proj_calculator",
+  "title": "Project: Console Calculator",
+  "description": "Build a console calculator in Python step by step using functions and input validation.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 2,
+      "lessonIds": [
+        "the_project",
+        "how_it_works"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator"
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 5,
+      "lessonIds": [
+        "the_basics",
+        "more_operators",
+        "aliases",
+        "handling_errors",
+        "single_number"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator"
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 4,
+      "lessonIds": [
+        "basic_structure",
+        "recursive_structure",
+        "single_number_operator",
+        "handling_errors1"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator"
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 6,
+      "lessonIds": [
+        "basic_operators",
+        "level_one_operators",
+        "functions_operators",
+        "single_number_operator1",
+        "handling_errors2",
+        "structure_for_all"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator"
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5",
+      "lessonCount": 7,
+      "lessonIds": [
+        "get_number",
+        "get_operator",
+        "get_with_errors",
+        "simple_calculation",
+        "multiple_operators",
+        "parenthesis",
+        "handling_errors3"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator"
+    },
+    {
+      "index": 6,
+      "title": "Chapter 6",
+      "lessonCount": 2,
+      "lessonIds": [
+        "everything_together",
+        "errors"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator"
+    },
+    {
+      "index": 7,
+      "title": "Chapter 7",
+      "lessonCount": 3,
+      "lessonIds": [
+        "main_function",
+        "multiple_calculations",
+        "next_steps"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator"
+    }
+  ],
+  "lessons": {
+    "the_project": {
+      "id": "the_project",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "The project",
+      "body": "<p>Build a working <strong>console calculator</strong> in Python from scratch.</p><p>Your calculator reads math expressions from the user and prints the answer.</p><ul><li><code>1 + 2 * 3</code> produces <code>7</code>.</li><li><code>(1 + 2) mul (3 + 4)</code> produces <code>21</code>.</li><li><code>4 + (-2.1)</code> produces <code>1.9</code>.</li></ul><p>The program also catches bad input and reports a clear error message.</p><p>Here is the five-stage pipeline you will build:</p><pre><code class=\"language-python\"># \"1 + 2 * 3\"\n# 1. pre_parse()  -> checks balanced parentheses\n# 2. get_next()   -> splits text into numbers and operators\n# 3. struct()     -> groups tokens by math precedence\n# 4. eval()       -> evaluates nested expression lists\n# 5. calc()       -> runs each basic math operation</code></pre>",
+      "task": "",
+      "hints": [
+        "Read the five pipeline stages so you can see how each chapter connects.",
+        "Move to the next step when you are ready to build the first layer."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "Why should a console calculator validate operator input and guard against division by zero?",
+          "options": [
+            "To make the program exit silently.",
+            "To prevent unhandled ValueError and ZeroDivisionError crashes and report clear errors.",
+            "Because Python does not support floating-point division.",
+            "To disable negative numbers."
+          ],
+          "correctIndex": 1,
+          "explanation": "Explicit validation and error handling keep interactive programs predictable when users enter invalid operators or divide by zero."
+        }
+      ],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 1,
+      "projectTotalSteps": 29
+    },
+    "how_it_works": {
+      "id": "how_it_works",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "How it works",
+      "body": "<p>Large programs become much easier when you split them into small functions.</p><p>You will build this calculator from the bottom up, one function at a time.</p><p>Each step adds a new feature or error check on top of your previous code.</p><p>Here is how the layers call each other once everything is complete:</p><pre><code class=\"language-python\"># Top layer:  coordinate(\"3 * (2 + 4)\")\n#   calls -> pre_parse()   # checks parentheses\n#   calls -> parse()       # uses get_next() and struct()\n#   calls -> eval()        # walks nested lists recursively\n#   calls -> calc()        # computes +, -, *, /, %, ^</code></pre><p>Keep your functions from each step because later steps depend on them.</p>",
+      "task": "",
+      "hints": [
+        "Carry your working functions forward from each step into the next one.",
+        "Use the examples and hints whenever a step feels tricky."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 2,
+      "projectTotalSteps": 29
+    },
+    "the_basics": {
+      "id": "the_basics",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "The basics",
+      "body": "<p>Start at the core of the calculator: a function that performs one math operation.</p><p>Later layers will break complex expressions into simple pairs of numbers and one operator.</p><p>Your <code>calc(op, n1, n2)</code> function handles that final calculation.</p><p>Use <code>if</code> statements to check the operator string and return the matching result:</p><pre><code class=\"language-python\">def apply_basic(op, a, b):\n    if op == '+':\n        return a + b\n    if op == '-':\n        return a - b\n\nprint(apply_basic('+', 4, 5))  # 9</code></pre>",
+      "task": "<p>Write a function named <code>calc</code> that takes an operator string and two numbers, then returns the result.</p><p>Support these four basic operators: <code>+</code>, <code>-</code>, <code>*</code>, and <code>/</code>.</p><p>Examples:</p><ul><li><code>calc('+', 1, 3)</code> returns <code>4</code>.</li><li><code>calc('*', 2, 3)</code> returns <code>6</code>.</li><li><code>calc('/', 1, 4)</code> returns <code>0.25</code>.</li><li><code>calc('-', 1, 3)</code> returns <code>-2</code>.</li></ul><blockquote><p>Both <code>int</code> and <code>float</code> inputs and results are valid.</p></blockquote>",
+      "hints": [
+        "Define <code>def calc(op, n1, n2):</code> and check <code>op</code> with <code>if</code> statements.",
+        "Return <code>n1 + n2</code>, <code>n1 - n2</code>, <code>n1 * n2</code>, or <code>n1 / n2</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2):\n    if op == '+':\n        return n1 + n2\n    if op == '-':\n        return n1 - n2\n    if op == '*':\n        return n1 * n2\n    if op == '/':\n        return n1 / n2"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "3",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('+', 1, 2))"
+          },
+          "description": "calc('+', 1, 2) returns 3"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-0.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('-', 1.5, 2))"
+          },
+          "description": "calc('-', 1.5, 2) returns -0.5"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('*', 2, 5))"
+          },
+          "description": "calc('*', 2, 5) returns 10"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('/', 16, 2))"
+          },
+          "description": "calc('/', 16, 2) returns 8.0"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "33.4",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('+', 10.2, 23.2))"
+          },
+          "description": "calc('+', 10.2, 23.2) returns 33.4"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('/', 0, 5))"
+          },
+          "description": "calc('/', 0, 5) returns 0.0"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('/', 1, 2))"
+          },
+          "description": "calc('/', 1, 2) returns 0.5"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 3,
+      "projectTotalSteps": 29
+    },
+    "more_operators": {
+      "id": "more_operators",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "More operators",
+      "body": "<p>Your <code>calc</code> function now handles addition, subtraction, multiplication, and division.</p><p>Next, expand <code>calc</code> with two more math operators: modulo and exponentiation.</p><p>Watch out for the power symbol: users type <code>'^'</code>, while Python calculates powers with <code>**</code>.</p><p>In Python, <code>^</code> is bitwise XOR, not exponentiation. Always compute powers using <code>**</code>:</p><pre><code class=\"language-python\">print(7 % 3)   # 1 (remainder of 7 divided by 3)\nprint(2 ** 3)  # 8 (2 raised to the power of 3)</code></pre>",
+      "task": "<p>Add support for two new operators inside <code>calc</code>:</p><ul><li><code>'%'</code> computes the remainder (<code>n1 % n2</code>).</li><li><code>'^'</code> computes the power (<code>n1 ** n2</code>).</li></ul>",
+      "hints": [
+        "Keep your existing <code>+</code>, <code>-</code>, <code>*</code>, and <code>/</code> branches in <code>calc</code>.",
+        "Check <code>if op == '%': return n1 % n2</code> and <code>if op == '^': return n1 ** n2</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2):\n    if op == '+':\n        return n1 + n2\n    if op == '-':\n        return n1 - n2\n    if op == '*':\n        return n1 * n2\n    if op == '/':\n        return n1 / n2\n    if op == '%':\n        return n1 % n2\n    if op == '^':\n        return n1 ** n2"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "8",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('^', 2, 3))"
+          },
+          "description": "calc('^', 2, 3) returns 8"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('%', 7, 3))"
+          },
+          "description": "calc('%', 7, 3) returns 1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "552.25",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('^', 23.5, 2))"
+          },
+          "description": "calc('^', 23.5, 2) returns 552.25"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('%', 14, 4))"
+          },
+          "description": "calc('%', 14, 4) returns 2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "27",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('^', 3, 3))"
+          },
+          "description": "calc('^', 3, 3) returns 27"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 4,
+      "projectTotalSteps": 29
+    },
+    "aliases": {
+      "id": "aliases",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Aliases",
+      "body": "<p>Users might type words instead of symbols, such as <code>(1 + 2) mul (3 + 4)</code>.</p><p>Supporting word aliases makes the calculator easier to read and type.</p><p>Each symbol maps to one short word alias:</p><ul><li><code>add</code> for <code>+</code>.</li><li><code>sub</code> for <code>-</code>.</li><li><code>mul</code> for <code>*</code>.</li><li><code>div</code> for <code>/</code>.</li><li><code>mod</code> for <code>%</code>.</li><li><code>pow</code> for <code>^</code>.</li></ul><p>Use <code>or</code> in each <code>if</code> check to accept both forms:</p><pre><code class=\"language-python\">if op == '+' or op == 'add':\n    return n1 + n2</code></pre>",
+      "task": "<p>Update <code>calc</code> so it accepts all six word aliases alongside their symbols.</p><p>Examples:</p><ul><li><code>calc('add', 4, 5)</code> returns <code>9</code>.</li><li><code>calc('pow', 5, 2)</code> returns <code>25</code>.</li></ul>",
+      "hints": [
+        "Check both the symbol and alias with <code>or</code>, or use <code>if op in ('+', 'add'):</code>.",
+        "Add aliases for all six operators: <code>add</code>, <code>sub</code>, <code>mul</code>, <code>div</code>, <code>mod</code>, and <code>pow</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2):\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "9",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('add', 4, 5))"
+          },
+          "description": "calc('add', 4, 5) returns 9"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-2.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('sub', 1.5, 4))"
+          },
+          "description": "calc('sub', 1.5, 4) returns -2.5"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "9",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('mul', 3, 3))"
+          },
+          "description": "calc('mul', 3, 3) returns 9"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "54.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('add', 50, 4.5))"
+          },
+          "description": "calc('add', 50, 4.5) returns 54.5"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('div', 3, 2))"
+          },
+          "description": "calc('div', 3, 2) returns 1.5"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('mod', 10, 3))"
+          },
+          "description": "calc('mod', 10, 3) returns 1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('mod', 8, 4))"
+          },
+          "description": "calc('mod', 8, 4) returns 0"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "25",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(calc('pow', 5, 2))"
+          },
+          "description": "calc('pow', 5, 2) returns 25"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 5,
+      "projectTotalSteps": 29
+    },
+    "handling_errors": {
+      "id": "handling_errors",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Handling errors",
+      "body": "<p>Real users make mistakes. A calculator should report clear errors instead of crashing.</p><p>Check for three error cases inside <code>calc</code>:</p><ul><li>Invalid number: either operand is not an <code>int</code> or <code>float</code>.</li><li>Division by zero: dividing or taking modulo when <code>n2 == 0</code>.</li><li>Invalid operator: the operator does not match any supported symbol or alias.</li></ul><p>Use <code>isinstance</code> to check types and <code>raise Exception(...)</code> to signal an error:</p><pre><code class=\"language-python\">if not isinstance(n1, int) and not isinstance(n1, float):\n    raise Exception('Invalid number \"' + str(n1) + '\"')\n\nif n2 == 0:\n    raise Exception(\"Division by zero\")</code></pre>",
+      "task": "<p>Add error checks to <code>calc</code> and raise an <code>Exception</code> with these exact messages:</p><ul><li><code>calc('/', 3, 0)</code> or <code>calc('%', 5, 0)</code> raises <code>Division by zero</code>.</li><li><code>calc('$', 3, 2)</code> raises <code>Invalid operator \"$\"</code>.</li><li><code>calc('+', [], 3)</code> raises <code>Invalid number \"[]\"</code>.</li></ul><blockquote><p>Valid numbers are values of type <code>int</code> or <code>float</code>.</p></blockquote>",
+      "hints": [
+        "Raise an exception with <code>raise Exception(\"msg\")</code>.",
+        "Validate both <code>n1</code> and <code>n2</code> with <code>isinstance(var, int)</code> and <code>isinstance(var, float)</code> before checking the operator."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid operator \"$\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('$', 3, 2))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises Invalid operator \"$\" for calc(\"$\", 3, 2)"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Division by zero",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('/', 3, 0))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises Division by zero for calc('/', 3, 0)"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Division by zero",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('%', 5, 0))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises Division by zero for calc('%', 5, 0)"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid number \"[]\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('+', [], 3))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises Invalid number \"[]\" for calc(\"+\", [], 3)"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid number \"not_a_number\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('+', 'not_a_number', 2))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises Invalid number for string operand"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5.8",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('add', 2.3, 3.5))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "calc('add', 2.3, 3.5) returns 5.8"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('div', 9, 2))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "calc('div', 9, 2) returns 4.5"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid number \"[1, 2]\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('*', 4, [1, 2]))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises Invalid number \"[1, 2]\" for list second operand"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Division by zero",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('mod', 10, 0))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises Division by zero for calc('mod', 10, 0)"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid operator \"aaa\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('aaa', 1, 2))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises Invalid operator \"aaa\" for unknown alias"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid number \"test\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('-', 5, 'test'))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises Invalid number \"test\" for string second operand"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 6,
+      "projectTotalSteps": 29
+    },
+    "single_number": {
+      "id": "single_number",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Single number",
+      "body": "<p>So far, <code>calc</code> always requires two numbers.</p><p>Expressions like <code>(-18) / 2</code> or <code>+5.4</code> need a single-number (unary) operator.</p><p>Give the third parameter a default value of <code>None</code>: <code>def calc(op, n1, n2=None):</code>.</p><p>When <code>n2 is None</code>, handle unary <code>'+'</code>/<code>'add'</code> (returns <code>n1</code>) and unary <code>'-'</code>/<code>'sub'</code> (returns <code>-n1</code>).</p><p>Reject any other operator when <code>n2 is None</code>:</p><pre><code class=\"language-python\">def calc(op, n1, n2=None):\n    # Validate n1 first\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n        raise Exception('Invalid operator \"' + op + '\"')</code></pre>",
+      "task": "<p>Update <code>calc</code> to support single-number operations for <code>'+'</code>, <code>'add'</code>, <code>'-'</code>, and <code>'sub'</code>.</p><ul><li>Set the default value of the third parameter to <code>None</code>.</li><li>Validate <code>n1</code> before checking <code>n2 is None</code>.</li><li>Raise <code>Invalid operator \"&lt;op&gt;\"</code> for unsupported unary operators.</li></ul>",
+      "hints": [
+        "Define the signature as <code>def calc(op, n1, n2=None):</code>.",
+        "Check <code>if n2 is None:</code> after validating <code>n1</code>, and return <code>n1</code> or <code>-n1</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "3",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('+', 3))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Unary plus calc('+', 3) returns 3"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-2.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('-', 2.5))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Unary minus calc('-', 2.5) returns -2.5"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-5.2",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('sub', 5.2))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Unary alias calc('sub', 5.2) returns -5.2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid operator \"???\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('???', 5))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises Invalid operator \"???\" for unary unknown operator"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid number \"[1]\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('+', [1]))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises Invalid number \"[1]\" for unary non-numeric input"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid number \"aaa\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('-', 'aaa'))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises Invalid number \"aaa\" for unary string input"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3.43",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('add', 3.43))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Unary alias calc('add', 3.43) returns 3.43"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "6",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('*', 2, 3))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Binary calc('*', 2, 3) still returns 6"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-6",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(calc('-', 6))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Unary minus calc('-', 6) returns -6"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 7,
+      "projectTotalSteps": 29
+    },
+    "basic_structure": {
+      "id": "basic_structure",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Basic structure",
+      "body": "<p>Now build the next layer of the calculator: evaluating structured expression lists.</p><p>We represent a calculation as a three-item list: <code>[op, num1, num2]</code>.</p><p>Putting the operator first (prefix form) makes nested expressions easy to evaluate later.</p><p>Here is how each list maps to a <code>calc</code> call:</p><ul><li><code>['+', 1, 2]</code> calls <code>calc('+', 1, 2)</code>.</li><li><code>['*', 3, 2]</code> calls <code>calc('*', 3, 2)</code>.</li><li><code>['/', 5.3, 0]</code> calls <code>calc('/', 5.3, 0)</code>.</li></ul><pre><code class=\"language-python\">expr = ['+', 1, 2]\nop, n1, n2 = expr[0], expr[1], expr[2]\nresult = calc(op, n1, n2)  # 3</code></pre>",
+      "task": "<p>Write a function named <code>eval</code> that takes a three-element list <code>[op, num1, num2]</code> and returns the result using <code>calc</code>.</p><blockquote><p>Keep your existing <code>calc</code> function in your code and call it inside <code>eval</code>.</p></blockquote>",
+      "hints": [
+        "Unpack <code>op = lst[0]</code>, <code>n1 = lst[1]</code>, and <code>n2 = lst[2]</code> inside <code>eval(lst)</code>.",
+        "Return <code>calc(op, n1, n2)</code> directly."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    op = lst[0]\n    n1 = lst[1]\n    n2 = lst[2]\n    return calc(op, n1, n2)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "3",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['+', 1, 2]))"
+          },
+          "description": "eval(['+', 1, 2]) returns 3"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "21.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['*', 3.0, 7]))"
+          },
+          "description": "eval(['*', 3.0, 7]) returns 21.0"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-1",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['-', 2, 3]))"
+          },
+          "description": "eval(['-', 2, 3]) returns -1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['/', 1, 2]))"
+          },
+          "description": "eval(['/', 1, 2]) returns 0.5"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 8,
+      "projectTotalSteps": 29
+    },
+    "recursive_structure": {
+      "id": "recursive_structure",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Recursive structure",
+      "body": "<p>Prefix lists shine when we nest them inside each other using <strong>recursion</strong>.</p><p>Consider an expression with multiple operators: <code>2 + 3 * 4 + 5</code>.</p><p>By math rules, <code>3 * 4</code> must run before the additions.</p><p>We represent that order by nesting <code>['*', 3, 4]</code> inside the outer lists:</p><ul><li><code>['+', ['+', 2, ['*', 3, 4]], 5]</code>.</li><li><code>['+', 2, ['+', 5, ['*', 3, 4]]]</code>.</li><li><code>['+', 5, ['+', ['*', 3, 4], 2]]</code>.</li></ul><p>Notice the deepest list is always <code>['*', 3, 4]</code>. Every list still follows <code>[op, n1, n2]</code>.</p><p>When an operand is a list, call <code>eval</code> on it first to reduce it to a number:</p><pre><code class=\"language-python\">if isinstance(n1, list):\n    n1 = eval(n1)\nif isinstance(n2, list):\n    n2 = eval(n2)\nreturn calc(op, n1, n2)</code></pre>",
+      "task": "<p>Upgrade <code>eval</code> to handle nested expression lists recursively.</p><ul><li>If <code>n1</code> is a <code>list</code>, replace it with <code>eval(n1)</code>.</li><li>If <code>n2</code> is a <code>list</code>, replace it with <code>eval(n2)</code>.</li><li>Call <code>calc(op, n1, n2)</code> once both operands are numbers.</li></ul>",
+      "hints": [
+        "Check whether an operand is a nested list with <code>isinstance(val, list)</code>.",
+        "Recursively evaluate <code>n1</code> and <code>n2</code> whenever they are lists, then pass the numeric results to <code>calc(op, n1, n2)</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    op = lst[0]\n    n1 = lst[1]\n    n2 = lst[2]\n    if not isinstance(n1, list) and not isinstance(n2, list):\n        return calc(op, n1, n2)\n    \n    if isinstance(n1, list):\n        n1 = eval(n1)\n    if isinstance(n2, list):\n        n2 = eval(n2)\n\n    return calc(op, n1, n2)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "2",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['+', ['-', 1, 2], 3]))"
+          },
+          "description": "Evaluates nested ['+', ['-', 1, 2], 3] to 2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-4",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['-', ['*', 1, 2], 6]))"
+          },
+          "description": "Evaluates nested ['-', ['*', 1, 2], 6] to -4"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "19",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['+', ['+', 2, ['*', 3, 4]], 5]))"
+          },
+          "description": "Evaluates deeply nested ['+', ['+', 2, ['*', 3, 4]], 5] to 19"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['/', ['+', 1, 1], ['*', 2, 2]]))"
+          },
+          "description": "Evaluates nested division ['/', ['+', 1, 1], ['*', 2, 2]] to 0.5"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "6",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['mul', ['add', 1, 2], ['sub', 5, 3]]))"
+          },
+          "description": "Evaluates nested aliases ['mul', ['add', 1, 2], ['sub', 5, 3]] to 6"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['/', ['+', 2, 2], ['^', 2, 2]]))"
+          },
+          "description": "Evaluates nested power ['/', ['+', 2, 2], ['^', 2, 2]] to 1.0"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 9,
+      "projectTotalSteps": 29
+    },
+    "single_number_operator": {
+      "id": "single_number_operator",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Single number operator",
+      "body": "<p>Earlier, you added unary <code>'+'</code> and <code>'-'</code> support to <code>calc</code>.</p><p>In our list structure, a unary expression has length 2: <code>[op, operand]</code>.</p><p>The operand can be a number or another nested list:</p><ul><li><code>eval(['-', 4])</code> returns <code>-4</code>.</li><li><code>eval(['+', 4, ['-', 4]])</code> returns <code>0</code>.</li><li><code>eval(['-', ['+', 2, 4]])</code> returns <code>-6</code>.</li></ul><p>Check <code>len(lst)</code> inside <code>eval</code> to handle 2-item and 3-item lists separately:</p><pre><code class=\"language-python\">if len(lst) == 2:\n    op, n = lst[0], lst[1]\n    if isinstance(n, list):\n        n = eval(n)\n    return calc(op, n)</code></pre>",
+      "task": "<p>Update <code>eval</code> so it handles 2-element unary lists as well as 3-element binary lists.</p>",
+      "hints": [
+        "Branch on <code>if len(lst) == 2:</code> for unary lists and <code>elif len(lst) == 3:</code> for binary lists.",
+        "Remember that the single operand in a 2-element list can also be a nested list, so evaluate it recursively if needed."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "-4",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['-', 4]))"
+          },
+          "description": "eval(['-', 4]) returns -4"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['+', 4, ['-', 4]]))"
+          },
+          "description": "eval(['+', 4, ['-', 4]]) returns 0"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-16",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['*', ['+', 4], ['-', 4]]))"
+          },
+          "description": "eval(['*', ['+', 4], ['-', 4]]) returns -16"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['/', ['-', 2], ['-', 4]]))"
+          },
+          "description": "eval(['/', ['-', 2], ['-', 4]]) returns 0.5"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-6",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['-', ['+', 2, 4]]))"
+          },
+          "description": "eval(['-', ['+', 2, 4]]) negates nested expression to -6"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(eval(['+', ['-', 3], ['+', 3]]))"
+          },
+          "description": "eval(['+', ['-', 3], ['+', 3]]) returns 0"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 10,
+      "projectTotalSteps": 29
+    },
+    "handling_errors1": {
+      "id": "handling_errors1",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Handling errors",
+      "body": "<p>Right now, <code>eval</code> assumes its input is always a list of length 2 or 3.</p><p>Guard against two invalid inputs before indexing into <code>lst</code>:</p><ul><li>The input is not a <code>list</code> (for example, a string or integer).</li><li>The list length is not 2 and not 3 (for example, <code>[]</code> or a 4-item list).</li></ul><p>In either case, raise an exception showing the exact invalid value:</p><pre><code class=\"language-python\">if not isinstance(lst, list):\n    raise Exception('Failed to evaluate \"' + str(lst) + '\"')</code></pre>",
+      "task": "<p>Add input validation to <code>eval</code> so invalid inputs raise an <code>Exception</code>.</p><p>Expected error messages:</p><ul><li><code>eval('not a list')</code> raises <code>Failed to evaluate \"not a list\"</code>.</li><li><code>eval([])</code> raises <code>Failed to evaluate \"[]\"</code>.</li><li><code>eval(['+', 2, 3, 4])</code> raises <code>Failed to evaluate \"['+', 2, 3, 4]\"</code>.</li><li><code>eval(5)</code> raises <code>Failed to evaluate \"5\"</code>.</li></ul>",
+      "hints": [
+        "Check <code>if not isinstance(lst, list):</code> at the top of <code>eval</code>.",
+        "Add an <code>else:</code> branch after <code>len(lst) == 2</code> and <code>len(lst) == 3</code> that raises <code>Failed to evaluate \"...\"</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Failed to evaluate \"not a list\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(eval('not a list'))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises error when eval receives a string"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Failed to evaluate \"[]\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(eval([]))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises error when eval receives an empty list"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Failed to evaluate \"['+', 2, 3, 4]\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(eval(['+', 2, 3, 4]))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises error when eval receives a 4-element list"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Failed to evaluate \"5\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(eval(5))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises error when eval receives integer 5"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Failed to evaluate \"1\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(eval(1))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises error when eval receives integer 1"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 11,
+      "projectTotalSteps": 29
+    },
+    "basic_operators": {
+      "id": "basic_operators",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Basic operators",
+      "body": "<p>Next, build the <code>struct</code> function that converts flat token lists into nested <code>eval</code> lists.</p><p>For example, <code>1 + 2 + 3</code> starts as the flat list <code>[1, '+', 2, '+', 3]</code>.</p><p><code>struct</code> folds it left to right into <code>['+', ['+', 1, 2], 3]</code>.</p><p>Walk through the list with an index <code>i</code>. When <code>lst[i]</code> is an operator, replace <code>lst[i - 1]</code>, <code>lst[i]</code>, and <code>lst[i + 1]</code> with the grouped list <code>[lst[i], lst[i - 1], lst[i + 1]]</code>:</p><pre><code class=\"language-python\"># Step-by-step folding of [1, '+', 2, '+', 3]:\n# Start:  [1, '+', 2, '+', 3]        (operator at i=1)\n# Fold 1: [['+', 1, 2], '+', 3]      (list now has length 3)\n# Fold 2: ['+', ['+', 1, 2], 3]      (done!)</code></pre><p>Examples:</p><ul><li><code>[4.5, '-', 3]</code> becomes <code>['-', 4.5, 3]</code>.</li><li><code>[4.5, '-', 3, '+', 2]</code> becomes <code>['+', ['-', 4.5, 3], 2]</code>.</li><li><code>[1, 'sub', 2, 'add', 3, '+', 4]</code> becomes <code>['+', ['add', ['sub', 1, 2], 3], 4]</code>.</li></ul>",
+      "task": "<p>Write a function named <code>struct</code> that takes a flat token list and returns the nested list format used by <code>eval</code>.</p><p>Support the basic operators <code>'+'</code>, <code>'-'</code>, <code>'add'</code>, and <code>'sub'</code>.</p>",
+      "hints": [
+        "Store <code>OPERATORS = ['+', '-', 'add', 'sub']</code> and scan <code>lst</code> with a <code>while i &lt; len(lst):</code> loop.",
+        "When <code>lst[i]</code> is an operator, slice <code>lst[:i - 1]</code>, append <code>[lst[i], lst[i - 1], lst[i + 1]]</code>, and add <code>lst[i + 2:]</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nOPERATORS = ['+', '-', 'add', 'sub']\ndef struct(lst):\n    i = 0\n    while i < len(lst):\n        if lst[i] in OPERATORS:\n            if len(lst) == 3:\n                return [lst[i], lst[i - 1], lst[i + 1]]\n            temp = lst[:i - 1]\n            temp.append([lst[i], lst[i - 1], lst[i + 1]])\n            temp += lst[i + 2:]\n            lst = temp\n        else:\n            i += 1\n    return lst"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['-', 2, 3]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([2, '-', 3]))"
+          },
+          "description": "struct([2, '-', 3]) returns ['-', 2, 3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['+', ['-', 1, 3], 2]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([1, '-', 3, '+', 2]))"
+          },
+          "description": "Structures [1, '-', 3, '+', 2] left-to-right"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['+', ['+', ['+', 1, 2], 3], 4]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([1, '+', 2, '+', 3, '+', 4]))"
+          },
+          "description": "Structures chained additions left-to-right"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['sub', ['add', ['sub', 1, 2], 3], 4]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([1, 'sub', 2, 'add', 3, 'sub', 4]))"
+          },
+          "description": "Structures chained add/sub aliases left-to-right"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['-', ['-', 4.5, 3], 2]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([4.5, '-', 3, '-', 2]))"
+          },
+          "description": "Structures float subtraction chain [4.5, '-', 3, '-', 2]"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 12,
+      "projectTotalSteps": 29
+    },
+    "level_one_operators": {
+      "id": "level_one_operators",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Level one operators",
+      "body": "<p>In math, multiplication, division, and modulo run before addition and subtraction.</p><p>Group our operators into two priority levels:</p><ul><li><strong>Level one operators</strong> (higher priority): <code>'*'</code>, <code>'/'</code>, <code>'%'</code>, <code>'mul'</code>, <code>'div'</code>, <code>'mod'</code>.</li><li><strong>Level two operators</strong> (lower priority): <code>'+'</code>, <code>'-'</code>, <code>'add'</code>, <code>'sub'</code>.</li></ul><p>Run your folding loop twice: first fold all level-one operators, then fold all level-two operators:</p><pre><code class=\"language-python\"># Input:  [1, '+', 2, '*', 3]\n# Pass 1 (level one): [1, '+', ['*', 2, 3]]\n# Pass 2 (level two): ['+', 1, ['*', 2, 3]]</code></pre>",
+      "task": "<p>Add support for level-one operators (<code>'*'</code>, <code>'/'</code>, <code>'%'</code>, <code>'mul'</code>, <code>'div'</code>, <code>'mod'</code>) in <code>struct</code>.</p><p>Fold level-one operators before level-two operators so math precedence is preserved.</p><p>Examples:</p><ul><li><code>struct([3, '*', 2])</code> returns <code>['*', 3, 2]</code>.</li><li><code>struct([1, '+', 2, 'mul', 3])</code> returns <code>['+', 1, ['mul', 2, 3]]</code>.</li><li><code>struct([2, 'mod', 3, '-', 4, '/', 5.2])</code> returns <code>['-', ['mod', 2, 3], ['/', 4, 5.2]]</code>.</li></ul>",
+      "hints": [
+        "Put both operator lists in <code>operators_groups = [LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS]</code>.",
+        "Loop over each group in <code>operators_groups</code> and run your <code>while i &lt; len(lst):</code> folding pass."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\ndef struct(lst):\n    operators_groups = [LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS]\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if lst[i] in operators_group:\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n\n    return lst"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['*', 3, 2]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([3, '*', 2]))"
+          },
+          "description": "struct([3, '*', 2]) returns ['*', 3, 2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['+', 1, ['*', 2, 3]]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([1, '+', 2, '*', 3]))"
+          },
+          "description": "Gives '*' precedence over '+' in [1, '+', 2, '*', 3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['-', ['%', 2, 3], ['/', 4, 5.2]]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([2, '%', 3, '-', 4, '/', 5.2]))"
+          },
+          "description": "Gives '%' and '/' precedence over '-'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['-', ['add', 1, ['mod', 2, 3]], 4]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([1, 'add', 2, 'mod', 3, '-', 4]))"
+          },
+          "description": "Gives 'mod' precedence over 'add' and '-'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['-', 5, ['div', ['mul', 5, 5], 5]]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([5, '-', 5, 'mul', 5, 'div', 5]))"
+          },
+          "description": "Groups chained 'mul' and 'div' left-to-right before '-'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['+', ['/', ['*', 3, 2], 1], 5]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([3, '*', 2, '/', 1, '+', 5]))"
+          },
+          "description": "Groups '*' then '/' before '+'"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 13,
+      "projectTotalSteps": 29
+    },
+    "functions_operators": {
+      "id": "functions_operators",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Functions operators",
+      "body": "<p>Exponents run before multiplication, division, addition, and subtraction.</p><p>Call <code>'^'</code> and <code>'pow'</code> the <strong>function operators</strong> group.</p><p>Add this group at the start of <code>operators_groups</code> so <code>struct</code> folds powers first:</p><pre><code class=\"language-python\">FUNCTIONS_OPERATORS = ['^', 'pow']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\noperators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS]</code></pre><p>For example, <code>[4, '*', 2, 'pow', 3]</code> folds <code>['pow', 2, 3]</code> first, then returns <code>['*', 4, ['pow', 2, 3]]</code>.</p>",
+      "task": "<p>Add support for function operators (<code>'^'</code> and <code>'pow'</code>) in <code>struct</code> with the highest precedence.</p>",
+      "hints": [
+        "Define <code>FUNCTIONS_OPERATORS = ['^', 'pow']</code>.",
+        "Place <code>FUNCTIONS_OPERATORS</code> before <code>LEVEL_ONE_OPERATORS</code> in your precedence loop."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nFUNCTIONS_OPERATORS = ['^', 'pow']\ndef struct(lst):\n    operators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS]\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if lst[i] in operators_group:\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n\n    return lst"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['^', 2, 3]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([2, '^', 3]))"
+          },
+          "description": "struct([2, '^', 3]) returns ['^', 2, 3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['*', 4, ['pow', 2, 3]]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([4, '*', 2, 'pow', 3]))"
+          },
+          "description": "Gives 'pow' precedence over '*'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['div', ['^', 3, 4], ['pow', 2, 3]]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([3, '^', 4, 'div', 2, 'pow', 3]))"
+          },
+          "description": "Gives '^' and 'pow' precedence over 'div'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['+', ['*', 3, ['pow', 4, 2]], 1]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([3, '*', 4, 'pow', 2, '+', 1]))"
+          },
+          "description": "Orders 'pow' before '*' before '+'"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 14,
+      "projectTotalSteps": 29
+    },
+    "single_number_operator1": {
+      "id": "single_number_operator1",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Single number operator",
+      "body": "<p>Unary expressions like <code>-5</code> or <code>add 5</code> arrive at <code>struct</code> as 2-element lists: <code>['-', 5]</code> or <code>['add', 5]</code>.</p><p>Notice that a 2-element list is already in the exact prefix format that <code>eval</code> expects.</p><p>Add an early check at the top of <code>struct</code> to return 2-element lists unchanged:</p><pre><code class=\"language-python\">def struct(lst):\n    if len(lst) == 2:\n        return lst\n    # Continue folding 3+ element lists</code></pre>",
+      "task": "<p>Update <code>struct</code> so 2-element unary lists are returned as-is.</p>",
+      "hints": [
+        "Check <code>if len(lst) == 2: return lst</code> before starting the operator-folding loop."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nFUNCTIONS_OPERATORS = ['^', 'pow']\ndef struct(lst):\n    if len(lst) == 2:\n        return lst\n\n    operators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS]\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if lst[i] in operators_group:\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n\n    return lst"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['-', 5]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct(['-', 5]))"
+          },
+          "description": "Returns unary ['-', 5] unchanged"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['-', 2, 5]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([2, '-', 5]))"
+          },
+          "description": "Still structures binary [2, '-', 5]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['add', 5]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct(['add', 5]))"
+          },
+          "description": "Returns unary ['add', 5] unchanged"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['sub', 5]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct(['sub', 5]))"
+          },
+          "description": "Returns unary ['sub', 5] unchanged"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 15,
+      "projectTotalSteps": 29
+    },
+    "handling_errors2": {
+      "id": "handling_errors2",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Handling errors",
+      "body": "<p>Just like <code>calc</code> and <code>eval</code>, <code>struct</code> must reject malformed inputs with a clear message.</p><p>Catch three failure cases:</p><ul><li>The input is not a <code>list</code> (such as <code>4</code> or <code>4.5</code>).</li><li>The list has 0 or 1 elements (such as <code>['+']</code>).</li><li>An operator appears at the very end of the list with no right-hand operand (<code>i == len(lst) - 1</code>).</li></ul><p>Save a reference to the original list before folding so the error message shows the full input:</p><pre><code class=\"language-python\">if not isinstance(lst, list) or len(lst) &lt;= 1:\n    raise Exception('Failed to structure \"' + str(lst) + '\"')\n\noriginal = lst\n# Inside the loop, if an operator is at the last index:\nif i == len(lst) - 1:\n    raise Exception('Failed to structure \"' + str(original) + '\"')</code></pre>",
+      "task": "<p>Add error handling to <code>struct</code> for invalid inputs and trailing operators.</p><p>Expected behavior:</p><ul><li><code>struct(4)</code> raises <code>Failed to structure \"4\"</code>.</li><li><code>struct(['+'])</code> raises <code>Failed to structure \"['+']\"</code>.</li><li><code>struct([2, '+', 3, '+'])</code> raises <code>Failed to structure \"[2, '+', 3, '+']\"</code>.</li><li><code>struct([2, 'mul', '+'])</code> returns <code>['mul', 2, '+']</code> (no error).</li></ul>",
+      "hints": [
+        "Validate <code>isinstance(lst, list)</code> and <code>len(lst) &gt; 1</code> at the start of <code>struct</code>.",
+        "Keep a copy of the original <code>lst</code> and raise <code>Failed to structure \"...\"</code> if an operator is at index <code>len(lst) - 1</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nFUNCTIONS_OPERATORS = ['^', 'pow']\ndef struct(lst):\n    if not isinstance(lst, list) or len(lst) <= 1:\n        raise Exception('Failed to structure \"' + str(lst) + '\"')\n\n    if len(lst) == 2:\n        return lst\n\n    lst_cpy = lst\n    operators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS]\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if lst[i] in operators_group:\n                if len(lst) - 1 == i:\n                    raise Exception('Failed to structure \"' + str(lst_cpy) + '\"')\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n\n    return lst"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Failed to structure \"4\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(struct(4))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises error when struct receives non-list 4"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Failed to structure \"['+']\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(struct(['+']))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises error when struct receives 1-element list"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Failed to structure \"[2, '+', 3, '+']\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(struct([2, '+', 3, '+']))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises error on trailing operator [2, '+', 3, '+']"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['mul', 2, '+']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(struct([2, 'mul', '+']))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Structures [2, 'mul', '+'] without raising error"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Failed to structure \"4.5\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(struct(4.5))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises error when struct receives float 4.5"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 16,
+      "projectTotalSteps": 29
+    },
+    "structure_for_all": {
+      "id": "structure_for_all",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Structure for all",
+      "body": "<p>What happens if a user types a typo operator, such as <code>2 ? 3</code> or <code>32 divv 2</code>?</p><p>Right now, <code>struct([2, '?', 3])</code> skips <code>'?'</code> and returns <code>[2, '?', 3]</code>.</p><p>We want <code>struct([2, '?', 3])</code> to return <code>['?', 2, 3]</code> instead.</p><p>That way, <code>eval</code> passes <code>'?'</code> to <code>calc</code>, and <code>calc</code> raises the clear message <code>Invalid operator \"?\"</code>.</p><p>Add one final pass after level-two operators that folds any remaining non-number, non-list token:</p><pre><code class=\"language-python\">is_unknown_op = (\n    not isinstance(item, int)\n    and not isinstance(item, float)\n    and not isinstance(item, list)\n)</code></pre>",
+      "task": "<p>Update <code>struct</code> so any unknown or misspelled operator is folded in a final pass after all known operator groups.</p>",
+      "hints": [
+        "Add a final pass (for example, append <code>'all'</code> to <code>operators_groups</code>) after <code>LEVEL_TWO_OPERATORS</code>.",
+        "In that final pass, treat any element that is not an <code>int</code>, <code>float</code>, or <code>list</code> as an operator."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nFUNCTIONS_OPERATORS = ['^', 'pow']\ndef struct(lst):\n    if not isinstance(lst, list) or len(lst) <= 1:\n        raise Exception('Failed to structure \"' + str(lst) + '\"')\n\n    if len(lst) == 2:\n        return lst\n\n    lst_cpy = lst\n    operators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS, 'all']\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if (not isinstance(lst[i], int) and not isinstance(lst[i], float) and not isinstance(lst[i], list)) if operators_group == 'all' else (lst[i] in operators_group):\n                if len(lst) - 1 == i:\n                    raise Exception('Failed to structure \"' + str(lst_cpy) + '\"')\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n    return lst"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['?', 2, 3]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([2, '?', 3]))"
+          },
+          "description": "Structures unknown operator '?' in [2, '?', 3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['test', 3, ['+', 4.3, 1]]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([3, 'test', 4.3, '+', 1]))"
+          },
+          "description": "Structures known '+' before unknown 'test'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['??', ['t', 1, 3], 5]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([1, 't', 3, '??', 5]))"
+          },
+          "description": "Structures multiple unknown operators left-to-right"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['mol', ['+', 1, 2], ['+', 3, 4]]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([1, '+', 2, 'mol', 3, '+', 4]))"
+          },
+          "description": "Structures '+' groups before typo operator 'mol'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "['divv', 32, 2]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(struct([32, 'divv', 2]))"
+          },
+          "description": "Structures typo operator 'divv' in [32, 'divv', 2]"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 17,
+      "projectTotalSteps": 29
+    },
+    "get_number": {
+      "id": "get_number",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Get number",
+      "body": "<p>Now build the parsing layer that turns raw user strings into structured lists for <code>eval</code>.</p><p>For example, <code>'32 +12* 4'</code> will become <code>['+', 32, ['*', 12, 4]]</code>.</p><p>Start with a helper function <code>get_next(s, i)</code> that reads one token starting at index <code>i</code>.</p><p>In this step, focus on reading a full number (either an <code>int</code> or a <code>float</code>).</p><p>Scan forward while <code>s[i]</code> is a digit or <code>'.'</code>, track if you saw a decimal point, then cast the collected text:</p><pre><code class=\"language-python\">NUMBERS = '0123456789'\n# Starting at i=0 in '12.5+3':\n# Collects '1', '2', '.', '5' -> sees '.' -> returns float('12.5')</code></pre>",
+      "task": "<p>Write a function named <code>get_next(s, i)</code> that takes a spaceless string <code>s</code> and a start index <code>i</code>, and returns the number starting at <code>i</code>.</p><p>Examples:</p><ul><li><code>get_next('32+12*4', 0)</code> returns <code>32</code> (<code>int</code>).</li><li><code>get_next('1.2*3.54', 4)</code> returns <code>3.54</code> (<code>float</code>).</li><li><code>get_next('3/56-2', 3)</code> returns <code>6</code> (<code>int</code>).</li></ul><p>Assume index <code>i</code> starts on a number, and return an <code>int</code> or <code>float</code> (never a <code>str</code>).</p>",
+      "hints": [
+        "Loop while <code>i &lt; len(s)</code> and <code>s[i]</code> is a digit or <code>'.'</code>, appending each character to a string.",
+        "Return <code>float(res)</code> if <code>'.'</code> appeared, otherwise return <code>int(res)</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nFUNCTIONS_OPERATORS = ['^', 'pow']\ndef struct(lst):\n    if not isinstance(lst, list) or len(lst) <= 1:\n        raise Exception('Failed to structure \"' + str(lst) + '\"')\n\n    if len(lst) == 2:\n        return lst\n\n    lst_cpy = lst\n    operators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS]\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if lst[i] in operators_group:\n                if len(lst) - 1 == i:\n                    raise Exception('Failed to structure \"' + str(lst_cpy) + '\"')\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n\n    return lst\n\n\nNUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']\ndef get_next(s, i):\n    res = ''\n    is_float = False\n    while i < len(s) and (s[i] in NUMBERS or s[i] == '.'):\n        res += s[i]\n        if s[i] == '.':\n            is_float = True\n        i += 1\n    \n    if is_float:\n        return float(res)\n    return int(res)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "32",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "r = get_next('32+12*4', 0)\nassert type(r) is int\nprint(r)"
+          },
+          "description": "get_next('32+12*4', 0) returns int 32"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3.54",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "r = get_next('1.2*3.54', 4)\nassert type(r) is float\nprint(r)"
+          },
+          "description": "get_next('1.2*3.54', 4) returns float 3.54"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "6",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "r = get_next('3/56-2', 3)\nassert type(r) is int\nprint(r)"
+          },
+          "description": "get_next('3/56-2', 3) returns int 6"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3.14",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "r = get_next('3.14+2', 0)\nassert type(r) is float\nprint(r)"
+          },
+          "description": "get_next('3.14+2', 0) returns float 3.14"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "45",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "r = get_next('10+45', 3)\nassert type(r) is int\nprint(r)"
+          },
+          "description": "get_next('10+45', 3) returns int 45"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 18,
+      "projectTotalSteps": 29
+    },
+    "get_operator": {
+      "id": "get_operator",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Get operator",
+      "body": "<p>Your <code>get_next(s, i)</code> function can read numbers. Now teach it to read operators too.</p><p>An operator can be a single symbol like <code>'+'</code> or a word like <code>'mul'</code>.</p><p>Check the first character <code>s[i]</code>:</p><ul><li>If <code>s[i]</code> is a digit or <code>'.'</code>, read and return a number as before.</li><li>Otherwise, keep collecting characters until you hit a digit, <code>'.'</code>, or the end of the string, and return the string.</li></ul><pre><code class=\"language-python\"># In '42.2mul16+32':\n# get_next(s, 0) -> 42.2   (number)\n# get_next(s, 4) -> 'mul'  (operator stops before '1')\n# get_next(s, 7) -> 16     (number)</code></pre>",
+      "task": "<p>Update <code>get_next(s, i)</code> so it reads both numbers and operators.</p><p>Examples:</p><ul><li><code>get_next('12+34', 2)</code> returns <code>'+'</code>.</li><li><code>get_next('42.2mul16+32', 4)</code> returns <code>'mul'</code>.</li><li><code>get_next('42.2mul16+32', 6)</code> returns <code>'l'</code>.</li><li><code>get_next('42.2mul16+32', 7)</code> returns <code>16</code>.</li></ul><blockquote><p>Do not validate whether the operator is supported here; <code>calc</code> handles operator validation.</p></blockquote>",
+      "hints": [
+        "Check <code>if s[i] in NUMBERS or s[i] == '.':</code> for the number branch.",
+        "In the <code>else:</code> branch, loop while <code>i &lt; len(s)</code> and <code>s[i]</code> is not a digit or <code>'.'</code>, then return the collected string."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nFUNCTIONS_OPERATORS = ['^', 'pow']\ndef struct(lst):\n    if not isinstance(lst, list) or len(lst) <= 1:\n        raise Exception('Failed to structure \"' + str(lst) + '\"')\n\n    if len(lst) == 2:\n        return lst\n\n    lst_cpy = lst\n    operators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS]\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if lst[i] in operators_group:\n                if len(lst) - 1 == i:\n                    raise Exception('Failed to structure \"' + str(lst_cpy) + '\"')\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n\n    return lst\n\n\nNUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']\ndef get_next(s, i):\n    res = ''\n    if s[i] in NUMBERS or s[i] == '.':\n        is_float = False\n        while i < len(s) and (s[i] in NUMBERS or s[i] == '.'):\n            res += s[i]\n            if s[i] == '.':\n                is_float = True\n            i += 1\n\n        if is_float:\n            return float(res)\n        return int(res)\n    else:\n        while i < len(s) and not (s[i] in NUMBERS or s[i] == '.'):\n            res += s[i]\n            i += 1\n\n        return res"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "+",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_next('12+34', 2))"
+          },
+          "description": "get_next('12+34', 2) returns '+'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "mul",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_next('42.2mul16+32', 4))"
+          },
+          "description": "get_next('42.2mul16+32', 4) returns 'mul'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "l",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_next('42.2mul16+32', 6))"
+          },
+          "description": "get_next('42.2mul16+32', 6) returns 'l'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "r = get_next('42.2mul16+32', 7)\nassert type(r) is int\nprint(r)"
+          },
+          "description": "get_next('42.2mul16+32', 7) returns int 16"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "test",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_next('1test2', 1))"
+          },
+          "description": "get_next('1test2', 1) returns 'test'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "test",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(get_next('test3', 0))"
+          },
+          "description": "get_next('test3', 0) returns 'test'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "234.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "r = get_next('234.5+1', 0)\nassert type(r) is float\nprint(r)"
+          },
+          "description": "get_next('234.5+1', 0) returns float 234.5"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1.2",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "r = get_next('add1.2', 3)\nassert type(r) is float\nprint(r)"
+          },
+          "description": "get_next('add1.2', 3) returns float 1.2"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 19,
+      "projectTotalSteps": 29
+    },
+    "get_with_errors": {
+      "id": "get_with_errors",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Get with errors",
+      "body": "<p>Before indexing <code>s[i]</code> in <code>get_next(s, i)</code>, check that index <code>i</code> is inside the string.</p><p>Two cases can go out of bounds:</p><ul><li>The string <code>s</code> is empty (<code>len(s) == 0</code>).</li><li>The start index <code>i</code> is greater than or equal to <code>len(s)</code>.</li></ul><p>A single condition catches both cases cleanly:</p><pre><code class=\"language-python\">if i &gt;= len(s):\n    raise Exception('End of string')</code></pre>",
+      "task": "<p>Add a bounds check at the start of <code>get_next(s, i)</code> that raises <code>Exception('End of string')</code> when <code>i &gt;= len(s)</code>.</p>",
+      "hints": [
+        "Check <code>if i &gt;= len(s):</code> at the very top of <code>get_next</code>.",
+        "Raise <code>Exception('End of string')</code> when the check triggers."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nFUNCTIONS_OPERATORS = ['^', 'pow']\ndef struct(lst):\n    if not isinstance(lst, list) or len(lst) <= 1:\n        raise Exception('Failed to structure \"' + str(lst) + '\"')\n\n    if len(lst) == 2:\n        return lst\n\n    lst_cpy = lst\n    operators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS]\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if lst[i] in operators_group:\n                if len(lst) - 1 == i:\n                    raise Exception('Failed to structure \"' + str(lst_cpy) + '\"')\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n\n    return lst\n\n\nNUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']\ndef get_next(s, i):\n    if i >= len(s):\n        raise Exception('End of string')\n    res = ''\n    if s[i] in NUMBERS or s[i] == '.':\n        is_float = False\n        while i < len(s) and (s[i] in NUMBERS or s[i] == '.'):\n            res += s[i]\n            if s[i] == '.':\n                is_float = True\n            i += 1\n\n        if is_float:\n            return float(res)\n        return int(res)\n    else:\n        while i < len(s) and not (s[i] in NUMBERS or s[i] == '.'):\n            res += s[i]\n            i += 1\n\n        return res"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "End of string",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(get_next('', 0))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises End of string on empty string"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "End of string",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(get_next('12+3', 4))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises End of string when index equals string length"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(get_next('12+3', 3))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Returns 3 for valid last index get_next('12+3', 3)"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "End of string",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(get_next('12+3', 10))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises End of string when index exceeds string length"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 20,
+      "projectTotalSteps": 29
+    },
+    "simple_calculation": {
+      "id": "simple_calculation",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Simple calculation",
+      "body": "<p>With <code>get_next</code> and <code>struct</code> ready, build the <code>parse(s)</code> function.</p><p><code>parse</code> converts a raw user expression string into the nested list format that <code>eval</code> expects.</p><p>Start with single-operator expressions in three steps:</p><ol><li>Remove all spaces using <code>s = s.replace(' ', '')</code>.</li><li>Call <code>get_next</code> three times, advancing the index by the length of each token.</li><li>Pass the three tokens <code>[n1, op, n2]</code> to <code>struct</code> and return the result.</li></ol><pre><code class=\"language-python\"># '  3 *  5' -> '3*5'\n# n1 = get_next('3*5', 0)  -> 3   (length 1)\n# op = get_next('3*5', 1)  -> '*' (length 1)\n# n2 = get_next('3*5', 2)  -> 5\n# struct([3, '*', 5])      -> ['*', 3, 5]</code></pre>",
+      "task": "<p>Write a function named <code>parse(s)</code> that removes spaces, extracts a simple one-operator expression using <code>get_next</code>, and returns the structured list from <code>struct</code>.</p><p>Examples:</p><ul><li><code>parse('1+2')</code> returns <code>['+', 1, 2]</code>.</li><li><code>parse('  3*  5')</code> returns <code>['*', 3, 5]</code>.</li><li><code>parse('3 pow 2.5')</code> returns <code>['pow', 3, 2.5]</code>.</li></ul>",
+      "hints": [
+        "First remove spaces with <code>s = s.replace(' ', '')</code>.",
+        "Advance the index using <code>len(str(n1))</code> and <code>len(str(n1)) + len(op)</code>, then return <code>struct([n1, op, n2])</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nFUNCTIONS_OPERATORS = ['^', 'pow']\ndef struct(lst):\n    if not isinstance(lst, list) or len(lst) <= 1:\n        raise Exception('Failed to structure \"' + str(lst) + '\"')\n\n    if len(lst) == 2:\n        return lst\n\n    lst_cpy = lst\n    operators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS]\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if lst[i] in operators_group:\n                if len(lst) - 1 == i:\n                    raise Exception('Failed to structure \"' + str(lst_cpy) + '\"')\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n\n    return lst\n\n\nNUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']\ndef get_next(s, i):\n    if i >= len(s):\n        raise Exception('End of string')\n    res = ''\n    if s[i] in NUMBERS or s[i] == '.':\n        is_float = False\n        while i < len(s) and (s[i] in NUMBERS or s[i] == '.'):\n            res += s[i]\n            if s[i] == '.':\n                is_float = True\n            i += 1\n\n        if is_float:\n            return float(res)\n        return int(res)\n    else:\n        while i < len(s) and not (s[i] in NUMBERS or s[i] == '.'):\n            res += s[i]\n            i += 1\n\n        return res\n\n\ndef parse(s):\n    s = s.replace(' ', '')\n    n1 = get_next(s, 0)\n    op = get_next(s, len(str(n1)))\n    n2 = get_next(s, len(str(n1)) + len(op))\n    return struct([n1, op, n2])"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['+', 1, 2]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(parse('1+2'))"
+          },
+          "description": "parse('1+2') returns ['+', 1, 2]"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['*', 3, 5]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(parse('  3*  5'))"
+          },
+          "description": "parse('  3*  5') strips spaces and returns ['*', 3, 5]"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['pow', 3, 2.5]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(parse('3 pow 2.5'))"
+          },
+          "description": "parse('3 pow 2.5') returns ['pow', 3, 2.5]"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['%', 24, 2]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(parse('24 % 2'))"
+          },
+          "description": "parse('24 % 2') returns ['%', 24, 2]"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 21,
+      "projectTotalSteps": 29
+    },
+    "multiple_operators": {
+      "id": "multiple_operators",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Multiple operators",
+      "body": "<p>Right now, <code>parse(s)</code> only calls <code>get_next</code> three times, so it fails on longer expressions.</p><p>Replace those three fixed calls with a <code>while</code> loop that reads tokens until the end of the string.</p><p>In each iteration, append the token to a list <code>res</code> and advance <code>i</code> by <code>len(str(token))</code>:</p><pre><code class=\"language-python\">s = s.replace(' ', '')\ni = 0\nres = []\nwhile i &lt; len(s):\n    token = get_next(s, i)\n    res.append(token)\n    i += len(str(token))\nreturn struct(res)</code></pre><p>Once the loop finishes, <code>struct(res)</code> automatically arranges all operators by precedence.</p>",
+      "task": "<p>Update <code>parse(s)</code> to loop through the entire string and support expressions with any number of operators.</p>",
+      "hints": [
+        "Keep an index <code>i = 0</code> and an empty list <code>res = []</code>, looping while <code>i &lt; len(s)</code>.",
+        "Call <code>temp = get_next(s, i)</code>, append <code>temp</code> to <code>res</code>, add <code>len(str(temp))</code> to <code>i</code>, and return <code>struct(res)</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nFUNCTIONS_OPERATORS = ['^', 'pow']\ndef struct(lst):\n    if not isinstance(lst, list) or len(lst) <= 1:\n        raise Exception('Failed to structure \"' + str(lst) + '\"')\n\n    if len(lst) == 2:\n        return lst\n\n    lst_cpy = lst\n    operators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS]\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if lst[i] in operators_group:\n                if len(lst) - 1 == i:\n                    raise Exception('Failed to structure \"' + str(lst_cpy) + '\"')\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n\n    return lst\n\n\nNUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']\ndef get_next(s, i):\n    if i >= len(s):\n        raise Exception('End of string')\n    res = ''\n    if s[i] in NUMBERS or s[i] == '.':\n        is_float = False\n        while i < len(s) and (s[i] in NUMBERS or s[i] == '.'):\n            res += s[i]\n            if s[i] == '.':\n                is_float = True\n            i += 1\n\n        if is_float:\n            return float(res)\n        return int(res)\n    else:\n        while i < len(s) and not (s[i] in NUMBERS or s[i] == '.'):\n            res += s[i]\n            i += 1\n\n        return res\n\n\ndef parse(s):\n    s = s.replace(' ', '')\n    i = 0\n    res = []\n    while i < len(s):\n        temp = get_next(s, i)\n        res.append(temp)\n        i += len(str(temp))\n    return struct(res)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['-', ['+', 1, 2], 3]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(parse('1 + 2 - 3'))"
+          },
+          "description": "parse('1 + 2 - 3') groups left-to-right"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['add', 5.4, ['div', 3, 1.2]]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(parse('5.4 add 3 div 1.2'))"
+          },
+          "description": "parse('5.4 add 3 div 1.2') respects precedence"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['-', ['+', 1, ['*', 2, 3]], 6]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(parse('1 + 2 * 3 - 6'))"
+          },
+          "description": "parse('1 + 2 * 3 - 6') groups multiplication first"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['+', ['+', ['+', 1, 2], 3], 4]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(parse('1 + 2 + 3 + 4'))"
+          },
+          "description": "parse('1 + 2 + 3 + 4') chains additions"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 22,
+      "projectTotalSteps": 29
+    },
+    "parenthesis": {
+      "id": "parenthesis",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Parenthesis",
+      "body": "<p>Parentheses let users override normal operator precedence, such as <code>2 * (3 + 4)</code>.</p><p>Two small changes make <code>parse</code> handle parentheses of any nesting depth:</p><ol><li>Update <code>get_next</code> so its operator loop stops when it sees <code>'('</code> or <code>')'</code> (otherwise <code>'2*(3+4)'</code> would read <code>'*('</code> as one operator).</li><li>Inside <code>parse</code>, treat <code>'('</code> as a recursive call on the remaining substring <code>s[i + 1:]</code>, and treat <code>')'</code> as the base case that returns <code>(struct(res), i)</code>.</li></ol><p>Trace <code>parse('2*(3+4)')</code>:</p><pre><code class=\"language-python\"># Outer parse reads: 2, '*', then hits '(' at index 2\n# Recursive call: parse('3+4)')\n#   reads 3, '+', 4, then hits ')' at sub-index 3\n#   returns (['+', 3, 4], 3)\n# Outer parse appends ['+', 3, 4] and advances i by 3 + 2\n# Outer parse returns struct([2, '*', ['+', 3, 4]]) -> ['*', 2, ['+', 3, 4]]</code></pre>",
+      "task": "<p>Update <code>get_next</code> and <code>parse</code> to support single and nested parentheses.</p><p>Example: <code>parse('2*(3+4)')</code> returns <code>['*', 2, ['+', 3, 4]]</code>.</p>",
+      "hints": [
+        "In <code>get_next</code>, stop the operator loop when <code>s[i]</code> is <code>'('</code> or <code>')'</code> so <code>get_next('2*(3+5)', 1)</code> returns <code>'*'</code>.",
+        "In <code>parse</code>, when <code>s[i] == ')'</code>, return <code>struct(res), i</code>.",
+        "When <code>s[i] == '('</code>, call <code>sub_expr, consumed = parse(s[i + 1:])</code>, append <code>sub_expr</code> to <code>res</code>, and add <code>consumed + 2</code> to <code>i</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nFUNCTIONS_OPERATORS = ['^', 'pow']\ndef struct(lst):\n    if not isinstance(lst, list) or len(lst) <= 1:\n        raise Exception('Failed to structure \"' + str(lst) + '\"')\n\n    if len(lst) == 2:\n        return lst\n\n    lst_cpy = lst\n    operators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS]\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if lst[i] in operators_group:\n                if len(lst) - 1 == i:\n                    raise Exception('Failed to structure \"' + str(lst_cpy) + '\"')\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n\n    return lst\n\n\nNUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']\nPARENTHESIS = ['(', ')']\ndef get_next(s, i):\n    if i >= len(s):\n        raise Exception('End of string')\n    res = ''\n    if s[i] in NUMBERS or s[i] == '.':\n        is_float = False\n        while i < len(s) and (s[i] in NUMBERS or s[i] == '.'):\n            res += s[i]\n            if s[i] == '.':\n                is_float = True\n            i += 1\n\n        if is_float:\n            return float(res)\n        return int(res)\n    else:\n        while i < len(s) and not (s[i] in NUMBERS or s[i] == '.' or s[i] in PARENTHESIS):\n            res += s[i]\n            i += 1\n\n        return res\n\n\ndef parse(s):\n    s = s.replace(' ', '')\n    i = 0\n    res = []\n    while i < len(s):\n        if s[i] in PARENTHESIS:\n            if s[i] == ')':\n                return struct(res), i\n            elif s[i] == '(':\n                temp = parse(s[i + 1:])\n                i += temp[1] + 2\n                res.append(temp[0])\n        else:\n            temp = get_next(s, i)\n            res.append(temp)\n            i += len(str(temp))\n    return struct(res)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['*', 2, ['+', 3, 4]]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(parse('2*(3+4)'))"
+          },
+          "description": "parse('2*(3+4)') groups parenthesized sum first"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['mul', ['add', 1, 3], ['sub', 2, 1]]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(parse('(1 add 3) mul (2 sub 1)'))"
+          },
+          "description": "parse('(1 add 3) mul (2 sub 1)') handles two groups"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['^', 2, ['*', 3, 4]]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(parse('2 ^ (3 * 4)'))"
+          },
+          "description": "parse('2 ^ (3 * 4)') groups exponent expression"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['*', ['^', 2, 3], 4]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(parse('(2 ^ 3) * 4'))"
+          },
+          "description": "parse('(2 ^ 3) * 4') groups base expression"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['+', 1, ['*', 2.12, ['/', 3, 4.4]]]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(parse('1 + (2.12 * (3 / 4.4))'))"
+          },
+          "description": "parse('1 + (2.12 * (3 / 4.4))') handles nested parentheses"
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['/', ['*', 2, 3], ['%', 4, 5]]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(parse('(2 * 3) / (4 % 5)'))"
+          },
+          "description": "parse('(2 * 3) / (4 % 5)') handles sibling groups"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 23,
+      "projectTotalSteps": 29
+    },
+    "handling_errors3": {
+      "id": "handling_errors3",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Handling errors",
+      "body": "<p>Unmatched parentheses break recursive parsing. Look at these broken inputs:</p><ul><li><code>'3+(1*2'</code> is missing a closing parenthesis.</li><li><code>'3+5)'</code> has an extra closing parenthesis.</li><li><code>'2*(3+(2-1))+1)'</code> has one extra closing parenthesis.</li></ul><p>Checking parenthesis balance in a separate <code>pre_parse(s)</code> step keeps <code>parse</code> simple and readable.</p><p>Count opening and closing parentheses using <code>str.count</code>:</p><pre><code class=\"language-python\">if s.count('(') != s.count(')'):\n    raise Exception('Not matching parenthesis')</code></pre>",
+      "task": "<p>Write a function named <code>pre_parse(s)</code> that checks whether <code>s</code> has an equal number of <code>'('</code> and <code>')'</code> characters.</p><ul><li>If they do not match, raise <code>Exception('Not matching parenthesis')</code>.</li><li>If they match, return nothing (<code>None</code>).</li></ul>",
+      "hints": [
+        "Compare <code>s.count('(')</code> and <code>s.count(')')</code> inside <code>pre_parse(s)</code>.",
+        "Raise <code>Exception('Not matching parenthesis')</code> when the counts differ."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nFUNCTIONS_OPERATORS = ['^', 'pow']\ndef struct(lst):\n    if not isinstance(lst, list) or len(lst) <= 1:\n        raise Exception('Failed to structure \"' + str(lst) + '\"')\n\n    if len(lst) == 2:\n        return lst\n\n    lst_cpy = lst\n    operators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS]\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if lst[i] in operators_group:\n                if len(lst) - 1 == i:\n                    raise Exception('Failed to structure \"' + str(lst_cpy) + '\"')\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n\n    return lst\n\n\nNUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']\nPARENTHESIS = ['(', ')']\ndef get_next(s, i):\n    if i >= len(s):\n        raise Exception('End of string')\n    res = ''\n    if s[i] in NUMBERS or s[i] == '.':\n        is_float = False\n        while i < len(s) and (s[i] in NUMBERS or s[i] == '.'):\n            res += s[i]\n            if s[i] == '.':\n                is_float = True\n            i += 1\n\n        if is_float:\n            return float(res)\n        return int(res)\n    else:\n        while i < len(s) and not (s[i] in NUMBERS or s[i] == '.' or s[i] in PARENTHESIS):\n            res += s[i]\n            i += 1\n\n        return res\n\n\ndef parse(s):\n    s = s.replace(' ', '')\n    i = 0\n    res = []\n    while i < len(s):\n        if s[i] in PARENTHESIS:\n            if s[i] == ')':\n                return struct(res), i\n            elif s[i] == '(':\n                temp = parse(s[i + 1:])\n                i += temp[1] + 2\n                res.append(temp[0])\n        else:\n            temp = get_next(s, i)\n            res.append(temp)\n            i += len(str(temp))\n    return struct(res)\n\n\ndef pre_parse(s):\n    if s.count('(') != s.count(')'):\n        raise Exception('Not matching parenthesis')"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Not matching parenthesis",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(pre_parse('3+(1*2'))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises error on missing closing parenthesis '3+(1*2'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Not matching parenthesis",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(pre_parse('3+5)'))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises error on extra closing parenthesis '3+5)'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Not matching parenthesis",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(pre_parse('2*(3+(2-1))+1)'))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises error on unbalanced nested '2*(3+(2-1))+1)'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    assert pre_parse('2*(3+4)') is None\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Returns None without error for balanced '2*(3+4)'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    assert pre_parse('1 + 2') is None\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Returns None without error when no parentheses are present"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    assert pre_parse('((1+2)*(3+4))') is None\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Returns None without error for nested balanced '((1+2)*(3+4))'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Not matching parenthesis",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    print(pre_parse('((1+2)'))\nexcept Exception as e:\n    print(e)"
+          },
+          "description": "Raises error on double open '((1+2)'"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 24,
+      "projectTotalSteps": 29
+    },
+    "everything_together": {
+      "id": "everything_together",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Everything together",
+      "body": "<p>Every building block is ready: <code>calc</code>, <code>eval</code>, <code>struct</code>, <code>get_next</code>, <code>parse</code>, and <code>pre_parse</code>.</p><p>Now wire them into one coordinator function named <code>coordinate(s)</code>.</p><p><code>coordinate(s)</code> takes a raw math string, parses it into a tree with <code>parse(s)</code>, and evaluates that tree with <code>eval(...)</code>:</p><pre><code class=\"language-python\"># coordinate('3 * (2 + 3)'):\n# 1. parse('3 * (2 + 3)') -> ['*', 3, ['+', 2, 3]]\n# 2. eval(['*', 3, ['+', 2, 3]]) -> 15</code></pre><p>In the next step, you will add error catching and <code>pre_parse</code> to <code>coordinate</code>.</p>",
+      "task": "<p>Write a function named <code>coordinate(s)</code> that parses a calculation string and returns its evaluated numeric result.</p><blockquote><p>Assume the input expression has no errors for this step.</p></blockquote>",
+      "hints": [
+        "Call <code>parsed_s = parse(s)</code> and return <code>eval(parsed_s)</code>.",
+        "You will add <code>pre_parse(s)</code> and exception handling in the next step."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nFUNCTIONS_OPERATORS = ['^', 'pow']\ndef struct(lst):\n    if not isinstance(lst, list) or len(lst) <= 1:\n        raise Exception('Failed to structure \"' + str(lst) + '\"')\n\n    if len(lst) == 2:\n        return lst\n\n    lst_cpy = lst\n    operators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS]\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if lst[i] in operators_group:\n                if len(lst) - 1 == i:\n                    raise Exception('Failed to structure \"' + str(lst_cpy) + '\"')\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n\n    return lst\n\n\nNUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']\nPARENTHESIS = ['(', ')']\ndef get_next(s, i):\n    if i >= len(s):\n        raise Exception('End of string')\n    res = ''\n    if s[i] in NUMBERS or s[i] == '.':\n        is_float = False\n        while i < len(s) and (s[i] in NUMBERS or s[i] == '.'):\n            res += s[i]\n            if s[i] == '.':\n                is_float = True\n            i += 1\n\n        if is_float:\n            return float(res)\n        return int(res)\n    else:\n        while i < len(s) and not (s[i] in NUMBERS or s[i] == '.' or s[i] in PARENTHESIS):\n            res += s[i]\n            i += 1\n\n        return res\n\n\ndef parse(s):\n    s = s.replace(' ', '')\n    i = 0\n    res = []\n    while i < len(s):\n        if s[i] in PARENTHESIS:\n            if s[i] == ')':\n                return struct(res), i\n            elif s[i] == '(':\n                temp = parse(s[i + 1:])\n                i += temp[1] + 2\n                res.append(temp[0])\n        else:\n            temp = get_next(s, i)\n            res.append(temp)\n            i += len(str(temp))\n    return struct(res)\n\n\ndef pre_parse(s):\n    if s.count('(') != s.count(')'):\n        raise Exception('Not matching parenthesis')\n\n\ndef coordinate(s):\n    parsed_s = parse(s)\n    return eval(parsed_s)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "15",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(coordinate('3 * (2 + 3)'))"
+          },
+          "description": "coordinate('3 * (2 + 3)') returns 15"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(coordinate('(2 + 2) / 4'))"
+          },
+          "description": "coordinate('(2 + 2) / 4') returns 1.0"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2.1",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(coordinate('4.2 - 2.1'))"
+          },
+          "description": "coordinate('4.2 - 2.1') returns 2.1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(coordinate('2 ^ (1 + 3)'))"
+          },
+          "description": "coordinate('2 ^ (1 + 3)') returns 16"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.25",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(coordinate('1 / 4'))"
+          },
+          "description": "coordinate('1 / 4') returns 0.25"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(coordinate('10 % 3'))"
+          },
+          "description": "coordinate('10 % 3') returns 1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "25",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(coordinate('(2 + 3) pow 2'))"
+          },
+          "description": "coordinate('(2 + 3) pow 2') returns 25"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 25,
+      "projectTotalSteps": 29
+    },
+    "errors": {
+      "id": "errors",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Errors",
+      "body": "<p>Each layer raises a descriptive exception when something goes wrong: <code>pre_parse</code>, <code>get_next</code>, <code>struct</code>, <code>eval</code>, and <code>calc</code>.</p><p>Now catch those exceptions in one central place inside <code>coordinate(s)</code>.</p><p>Wrap <code>pre_parse(s)</code>, <code>parse(s)</code>, and <code>eval(parsed_s)</code> in a <code>try / except</code> block:</p><pre><code class=\"language-python\">try:\n    pre_parse(s)\n    parsed_s = parse(s)\n    return eval(parsed_s)\nexcept Exception as e:\n    return 'Error: ' + str(e)</code></pre><p>Now <code>coordinate('10 / 0')</code> cleanly returns <code>'Error: Division by zero'</code> instead of crashing.</p>",
+      "task": "<p>Update <code>coordinate(s)</code> to call <code>pre_parse(s)</code> first and catch any <code>Exception</code>, returning <code>'Error: ' + str(e)</code>.</p>",
+      "hints": [
+        "Place <code>pre_parse(s)</code>, <code>parse(s)</code>, and <code>eval(parsed_s)</code> inside a <code>try:</code> block.",
+        "In <code>except Exception as e:</code>, return <code>'Error: ' + str(e)</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nFUNCTIONS_OPERATORS = ['^', 'pow']\ndef struct(lst):\n    if not isinstance(lst, list) or len(lst) <= 1:\n        raise Exception('Failed to structure \"' + str(lst) + '\"')\n\n    if len(lst) == 2:\n        return lst\n\n    lst_cpy = lst\n    operators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS, 'all']\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if (not isinstance(lst[i], int) and not isinstance(lst[i], float) and not isinstance(lst[i], list)) if operators_group == 'all' else (lst[i] in operators_group):\n                if len(lst) - 1 == i:\n                    raise Exception('Failed to structure \"' + str(lst_cpy) + '\"')\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n\n    return lst\n\n\nNUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']\nPARENTHESIS = ['(', ')']\ndef get_next(s, i):\n    if i >= len(s):\n        raise Exception('End of string')\n    res = ''\n    if s[i] in NUMBERS or s[i] == '.':\n        is_float = False\n        while i < len(s) and (s[i] in NUMBERS or s[i] == '.'):\n            res += s[i]\n            if s[i] == '.':\n                is_float = True\n            i += 1\n\n        if is_float:\n            return float(res)\n        return int(res)\n    else:\n        while i < len(s) and not (s[i] in NUMBERS or s[i] == '.' or s[i] in PARENTHESIS):\n            res += s[i]\n            i += 1\n\n        return res\n\n\ndef parse(s):\n    s = s.replace(' ', '')\n    i = 0\n    res = []\n    while i < len(s):\n        if s[i] in PARENTHESIS:\n            if s[i] == ')':\n                return struct(res), i\n            elif s[i] == '(':\n                temp = parse(s[i + 1:])\n                i += temp[1] + 2\n                res.append(temp[0])\n        else:\n            temp = get_next(s, i)\n            res.append(temp)\n            i += len(str(temp))\n    return struct(res)\n\n\ndef pre_parse(s):\n    if s.count('(') != s.count(')'):\n        raise Exception('Not matching parenthesis')\n\n\ndef coordinate(s):\n    try:\n        pre_parse(s)\n        parsed_s = parse(s)\n        return eval(parsed_s)\n    except Exception as e:\n        return 'Error: ' + str(e)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Error: Not matching parenthesis",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(coordinate('3+(1*2'))"
+          },
+          "description": "Returns Error: Not matching parenthesis for '3+(1*2'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Error: Division by zero",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(coordinate('10 / 0'))"
+          },
+          "description": "Returns Error: Division by zero for '10 / 0'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "6.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(coordinate('12 / 2'))"
+          },
+          "description": "Returns 6.0 for valid expression '12 / 2'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Error: Invalid operator \"divv\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(coordinate('12 divv 2'))"
+          },
+          "description": "Returns Error: Invalid operator \"divv\" for \"12 divv 2\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Error: Invalid operator \"test+\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(coordinate('1 test+ 2'))"
+          },
+          "description": "Returns Error: Invalid operator \"test+\" for \"1 test+ 2\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Error: Invalid operator \"+@!\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(coordinate('1 +@! 2'))"
+          },
+          "description": "Returns Error: Invalid operator \"+@!\" for \"1 +@! 2\""
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 26,
+      "projectTotalSteps": 29
+    },
+    "main_function": {
+      "id": "main_function",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Main function",
+      "body": "<p>Your <code>coordinate(s)</code> function handles the entire calculation pipeline from text to answer.</p><p>Now connect it to user input inside Python's main guard: <code>if __name__ == '__main__':</code>.</p><p>Putting interactive input inside this guard lets tests import your functions without blocking on <code>input()</code>:</p><pre><code class=\"language-python\">if __name__ == '__main__':\n    inp = input()\n    res = coordinate(inp)\n    print(res)</code></pre>",
+      "task": "<p>Add an <code>if __name__ == '__main__':</code> block that reads one expression with <code>input()</code>, evaluates it with <code>coordinate</code>, and prints the result.</p>",
+      "hints": [
+        "Read a line with <code>inp = input()</code> inside <code>if __name__ == '__main__':</code>.",
+        "Pass <code>inp</code> to <code>coordinate(inp)</code> and pass the returned value to <code>print()</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nFUNCTIONS_OPERATORS = ['^', 'pow']\ndef struct(lst):\n    if not isinstance(lst, list) or len(lst) <= 1:\n        raise Exception('Failed to structure \"' + str(lst) + '\"')\n\n    if len(lst) == 2:\n        return lst\n\n    lst_cpy = lst\n    operators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS, 'all']\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if (not isinstance(lst[i], int) and not isinstance(lst[i], float) and not isinstance(lst[i], list)) if operators_group == 'all' else (lst[i] in operators_group):\n                if len(lst) - 1 == i:\n                    raise Exception('Failed to structure \"' + str(lst_cpy) + '\"')\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n\n    return lst\n\n\nNUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']\nPARENTHESIS = ['(', ')']\ndef get_next(s, i):\n    if i >= len(s):\n        raise Exception('End of string')\n    res = ''\n    if s[i] in NUMBERS or s[i] == '.':\n        is_float = False\n        while i < len(s) and (s[i] in NUMBERS or s[i] == '.'):\n            res += s[i]\n            if s[i] == '.':\n                is_float = True\n            i += 1\n\n        if is_float:\n            return float(res)\n        return int(res)\n    else:\n        while i < len(s) and not (s[i] in NUMBERS or s[i] == '.' or s[i] in PARENTHESIS):\n            res += s[i]\n            i += 1\n\n        return res\n\n\ndef parse(s):\n    s = s.replace(' ', '')\n    i = 0\n    res = []\n    while i < len(s):\n        if s[i] in PARENTHESIS:\n            if s[i] == ')':\n                return struct(res), i\n            elif s[i] == '(':\n                temp = parse(s[i + 1:])\n                i += temp[1] + 2\n                res.append(temp[0])\n        else:\n            temp = get_next(s, i)\n            res.append(temp)\n            i += len(str(temp))\n    return struct(res)\n\n\ndef pre_parse(s):\n    if s.count('(') != s.count(')'):\n        raise Exception('Not matching parenthesis')\n\n\ndef coordinate(s):\n    try:\n        pre_parse(s)\n        parsed_s = parse(s)\n        return eval(parsed_s)\n    except Exception as e:\n        return 'Error: ' + str(e)\n\n\n\nif __name__ == '__main__':\n    inp = input()\n    res = coordinate(inp)\n    print(res)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "4.9",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "2.4 + 2.5\n"
+          },
+          "description": "Evaluates '2.4 + 2.5' from user input to 4.9"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-9.0",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "(-18) / 2\n"
+          },
+          "description": "Evaluates '(-18) / 2' from user input to -9.0"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Error: Invalid operator \"?\"",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "2 ? 3\n"
+          },
+          "description": "Reports invalid operator \"?\" from user input"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "7",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1 + 2 * 3\n"
+          },
+          "description": "Evaluates '1 + 2 * 3' with operator precedence to 7"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "7 % 3\n"
+          },
+          "description": "Evaluates '7 % 3' from user input to 1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Error: Invalid operator \"test\"",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1 test 2\n"
+          },
+          "description": "Reports invalid operator \"test\" from user input"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Error: Not matching parenthesis",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "(1 + 2\n"
+          },
+          "description": "Reports unmatched parenthesis '(1 + 2'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-0.5",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1.5 - 2\n"
+          },
+          "description": "Evaluates '1.5 - 2' from user input to -0.5"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 27,
+      "projectTotalSteps": 29
+    },
+    "multiple_calculations": {
+      "id": "multiple_calculations",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Multiple calculations",
+      "body": "<p>A real console calculator should let users run as many calculations as they want in one session.</p><p>Use a <code>while</code> loop inside <code>if __name__ == '__main__':</code> to keep reading expressions until the user quits.</p><p>Read the first input before the loop. Process it inside the loop, then read the next input at the end of each pass.</p><pre><code class=\"language-python\">if __name__ == '__main__':\n    inp = input()\n    while inp != 'q' and inp != 'quit':\n        print(coordinate(inp))\n        inp = input()</code></pre><p>If the user enters <code>'q'</code> or <code>'quit'</code> immediately, the loop never runs and the program exits cleanly.</p>",
+      "task": "<p>Update your <code>if __name__ == '__main__':</code> block to evaluate expressions in a loop until the user enters <code>'q'</code> or <code>'quit'</code>.</p>",
+      "hints": [
+        "Loop with <code>while inp != 'q' and inp != 'quit':</code>.",
+        "Call <code>print(coordinate(inp))</code> and read the next line with <code>inp = input()</code> inside the loop."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calc(op, n1, n2=None):\n    if not isinstance(n1, int) and not isinstance(n1, float):\n        raise Exception('Invalid number \"' + str(n1) + '\"')\n\n    if n2 is None:\n        if op == '+' or op == 'add':\n            return n1\n        if op == '-' or op == 'sub':\n            return -n1\n\n        raise Exception('Invalid operator \"' + op + '\"')\n\n    if not isinstance(n2, int) and not isinstance(n2, float):\n        raise Exception('Invalid number \"' + str(n2) + '\"')\n\n    if op == '+' or op == 'add':\n        return n1 + n2\n    if op == '-' or op == 'sub':\n        return n1 - n2\n    if op == '*' or op == 'mul':\n        return n1 * n2\n    if op == '/' or op == 'div':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 / n2\n    if op == '%' or op == 'mod':\n        if n2 == 0:\n            raise Exception(\"Division by zero\")\n        return n1 % n2\n    if op == '^' or op == 'pow':\n        return n1 ** n2\n\n    raise Exception('Invalid operator \"' + op + '\"')\n\n\ndef eval(lst):\n    if not isinstance(lst, list):\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n    if len(lst) == 2:\n        op = lst[0]\n        n = lst[1]\n        if not isinstance(n, list):\n            return calc(op, n)\n\n        if isinstance(n, list):\n            n = eval(n)\n\n        return calc(op, n)\n    elif len(lst) == 3:\n        op = lst[0]\n        n1 = lst[1]\n        n2 = lst[2]\n        if not isinstance(n1, list) and not isinstance(n2, list):\n            return calc(op, n1, n2)\n        \n        if isinstance(n1, list):\n            n1 = eval(n1)\n        if isinstance(n2, list):\n            n2 = eval(n2)\n\n        return calc(op, n1, n2)\n    else:\n        raise Exception('Failed to evaluate \"' + str(lst) + '\"')\n\n\nLEVEL_TWO_OPERATORS = ['+', '-', 'add', 'sub']\nLEVEL_ONE_OPERATORS = ['*', '/', '%', 'mul', 'div', 'mod']\nFUNCTIONS_OPERATORS = ['^', 'pow']\ndef struct(lst):\n    if not isinstance(lst, list) or len(lst) <= 1:\n        raise Exception('Failed to structure \"' + str(lst) + '\"')\n\n    if len(lst) == 2:\n        return lst\n\n    lst_cpy = lst\n    operators_groups = [FUNCTIONS_OPERATORS, LEVEL_ONE_OPERATORS, LEVEL_TWO_OPERATORS, 'all']\n    for operators_group in operators_groups:\n        i = 0\n        while i < len(lst):\n            if (not isinstance(lst[i], int) and not isinstance(lst[i], float) and not isinstance(lst[i], list)) if operators_group == 'all' else (lst[i] in operators_group):\n                if len(lst) - 1 == i:\n                    raise Exception('Failed to structure \"' + str(lst_cpy) + '\"')\n                if len(lst) == 3:\n                    return [lst[i], lst[i - 1], lst[i + 1]]\n                temp = lst[:i - 1]\n                temp.append([lst[i], lst[i - 1], lst[i + 1]])\n                temp += lst[i + 2:]\n                lst = temp\n            else:\n                i += 1\n\n    return lst\n\n\nNUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']\nPARENTHESIS = ['(', ')']\ndef get_next(s, i):\n    if i >= len(s):\n        raise Exception('End of string')\n    res = ''\n    if s[i] in NUMBERS or s[i] == '.':\n        is_float = False\n        while i < len(s) and (s[i] in NUMBERS or s[i] == '.'):\n            res += s[i]\n            if s[i] == '.':\n                is_float = True\n            i += 1\n\n        if is_float:\n            return float(res)\n        return int(res)\n    else:\n        while i < len(s) and not (s[i] in NUMBERS or s[i] == '.' or s[i] in PARENTHESIS):\n            res += s[i]\n            i += 1\n\n        return res\n\n\ndef parse(s):\n    s = s.replace(' ', '')\n    i = 0\n    res = []\n    while i < len(s):\n        if s[i] in PARENTHESIS:\n            if s[i] == ')':\n                return struct(res), i\n            elif s[i] == '(':\n                temp = parse(s[i + 1:])\n                i += temp[1] + 2\n                res.append(temp[0])\n        else:\n            temp = get_next(s, i)\n            res.append(temp)\n            i += len(str(temp))\n    return struct(res)\n\n\ndef pre_parse(s):\n    if s.count('(') != s.count(')'):\n        raise Exception('Not matching parenthesis')\n\n\ndef coordinate(s):\n    try:\n        pre_parse(s)\n        parsed_s = parse(s)\n        return eval(parsed_s)\n    except Exception as e:\n        return 'Error: ' + str(e)\n\n\n\nif __name__ == '__main__':\n    inp = input()\n    while inp != 'q' and inp != 'quit':\n        res = coordinate(inp)\n        print(res)\n        inp = input()\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Mwo3",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1 + 2\n1 + 2 * 3\nq\n"
+          },
+          "description": "Evaluates two expressions then exits on 'q'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "quit\n"
+          },
+          "description": "Exits immediately without output when user enters 'quit'"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "MjAKNApFcnJvcjogSW52YWxpZCBvcGVyYXRvciAiPyI=",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "4 * 5\n10 - 6\n2 ? 3\nq\n"
+          },
+          "description": "Handles valid expressions and errors in a loop until 'q'"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "RXJyb3I6IE5vdCBtYXRjaGluZyBwYXJlbnRoZXNpcwpFcnJvcjogSW52YWxpZCBvcGVyYXRvciAiZGl2diIKNC4w",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "(1 + 2\n8 divv 2\n8 / 2\nquit\n"
+          },
+          "description": "Continues looping after errors until 'quit'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "21",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "(1 + 2) mul (3 + 4)\nq\n"
+          },
+          "description": "Evaluates '(1 + 2) mul (3 + 4)' then exits on 'q'"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 28,
+      "projectTotalSteps": 29
+    },
+    "next_steps": {
+      "id": "next_steps",
+      "sectionId": "proj_calculator",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Next steps",
+      "body": "<p><strong>Well done!</strong> You built a working console calculator with parsing, precedence, parentheses, unary numbers, and error handling.</p><hr><p>Ideas to extend your calculator:</p><ul><li>Add support for more operators and aliases (such as floor division <code>//</code> or square root).</li><li>Print a startup banner when the interactive session begins.</li><li>Refactor long functions into smaller helper functions with clear docstrings.</li><li>Store calculation history so the user can reuse the previous answer with <code>ans</code>.</li></ul><pre><code class=\"language-python\"># Example interactive session:\n# Input:  (1 + 2) mul (3 + 4)\n# Output: 21\n# Input:  quit</code></pre>",
+      "task": "",
+      "hints": [
+        "Try extending your calculator locally with a new operator or an answer-history feature.",
+        "Review how pre_parse, parse, struct, eval, and calc separate concerns cleanly."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "console_calculator",
+      "projectTitle": "Console Calculator",
+      "projectStep": 29,
+      "projectTotalSteps": 29
+    }
+  }
+}

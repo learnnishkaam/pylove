@@ -1,0 +1,443 @@
+{
+  "id": "py_http_apis",
+  "title": "HTTP APIs with requests",
+  "description": "Fetch and send data to HTTP APIs in Python using the requests library.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 3,
+      "lessonIds": [
+        "what_is_api",
+        "api_methods",
+        "json__api_response"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "requests_library_for_api",
+        "requests_method_to_retrieve",
+        "requests_method_to_send_data",
+        "manipulating_requests_response"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3: Weather API Client",
+      "lessonCount": 3,
+      "lessonIds": [
+        "api_connection_to_server",
+        "get_request_to_server",
+        "displaying_appropriate_results"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "weather_api_client",
+      "projectTitle": "Weather API Client"
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4: Capstone Project",
+      "lessonCount": 1,
+      "lessonIds": [
+        "capstone_api_response_processor"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "what_is_api": {
+      "id": "what_is_api",
+      "sectionId": "py_http_apis",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "What is API?",
+      "body": "<p><strong>API</strong> stands for <strong>A</strong>pplication <strong>P</strong>rogramming <strong>I</strong>nterface. An API lets your Python program request or send data to a server over HTTP.</p><p>PyLove includes a built-in local REST API sandbox at <code>https://haydermuhib.me/api/...</code> so you can practice real HTTP requests right inside the editor with zero setup or API keys.</p><p>Example:</p><pre><code class=\"language-python\">import requests\n\nresponse = requests.get(\"https://haydermuhib.me/api/items\")\nprint(response.status_code)\nprint(response.json())</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the What is API? task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "What HTTP status code range indicates a successful API response?",
+          "options": [
+            "100-199",
+            "200-299",
+            "300-399",
+            "400-499"
+          ],
+          "correctIndex": 1,
+          "explanation": "2xx status codes (such as 200 OK and 201 Created) indicate the server accepted and processed the request."
+        }
+      ]
+    },
+    "api_methods": {
+      "id": "api_methods",
+      "sectionId": "py_http_apis",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "API Methods",
+      "body": "<p>HTTP APIs commonly use four request methods:</p><ol><li><strong>GET</strong> reads data from the server.</li><li><strong>POST</strong> creates a new resource by sending data.</li><li><strong>PUT</strong> replaces or updates an existing resource.</li><li><strong>DELETE</strong> removes a resource.</li></ol><p>Try sending a <code>GET</code> request to the built-in sandbox endpoint:</p><pre><code class=\"language-python\">import requests\n\nresponse = requests.get(\"https://haydermuhib.me/api/items\")\nprint(response.status_code)\nprint(len(response.json()), \"items\")</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the API Methods task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "json__api_response": {
+      "id": "json__api_response",
+      "sectionId": "py_http_apis",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "JSON - API Response",
+      "body": "<p>API Responses are often in the format called JSON.</p><p><strong>JSON</strong> stands for <strong>J</strong>ava<strong>S</strong>cript <strong>O</strong>bject <strong>N</strong>otation. JSON is similar to Python's native dictionary data types.</p><p>Those API responses look like this:</p><pre><code class=\"language-python\">{\n\t\"errors\": [\n\t\t{\n\t\t\t\"status\": \"422\",\n\t\t\t\"source\": {\n\t\t\t\t\"pointer\": \"/data/attributes/firstName\"\n\t\t\t},\n\t\t\t\"title\": \"Invalid Attribute\",\n\t\t\t\"detail\": \"First name must contain at least two characters.\" \n    \t}\n    ] \n}</code></pre><p>You can manipulate JSON just like a dictionary in Python.</p>",
+      "task": "<p>Given the JSON Code below, try to <strong>print</strong> the <code>\"errors\"</code> key's value. <br>For this, you must have a better understanding of how <strong>dictionaries</strong> work.</p><p>This is covered in the dictionaries section of the Python Fundamentals course.</p>",
+      "hints": [
+        "Assign the required value to <code>json</code> and verify its type and exact spelling.",
+        "Run your code and check both normal inputs and edge cases before submitting."
+      ],
+      "starterCodes": {
+        "python": "json = { \"errors\": [ { \"status\": \"422\", \"source\": { \"pointer\": \"/data/attributes/firstName\" }, \"title\": \"Invalid Attribute\", \"detail\": \"First name must contain at least two characters.\" } ] }\n\n# Print the value of the \"errors\" key\n"
+      },
+      "solutionCodes": {
+        "python": "json = { \"errors\": [ { \"status\": \"422\", \"source\": { \"pointer\": \"/data/attributes/firstName\" }, \"title\": \"Invalid Attribute\", \"detail\": \"First name must contain at least two characters.\" } ] }\n\nprint(json[\"errors\"])"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{'status': '422', 'source': {'pointer': '/data/attributes/firstName'}, 'title': 'Invalid Attribute', 'detail': 'First name must contain at least two characters.'}]",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Prints the list stored under the \"errors\" key of the JSON dictionary."
+        }
+      ],
+      "questions": []
+    },
+    "requests_library_for_api": {
+      "id": "requests_library_for_api",
+      "sectionId": "py_http_apis",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "requests Library for API",
+      "body": "<p>In Python, we have to <code>import</code> an external library in order to be able to connect to an API. There are many libraries that support such connections.</p><p>For this course, we will be using, <code>requests</code> library.</p><p><strong>In order to import a library, at the top of the code we have to write the following command.</strong></p><pre><code class=\"language-python\">import LIBRARY_NAME</code></pre><p>Since we are using <code>requests</code>, you must replace <code>LIBRARY_NAME</code> with <code>requests</code>.</p>",
+      "task": "<p>Import the <code>requests</code> library.</p>",
+      "hints": [
+        "Start by importing <code>requests</code> at the top of your code.",
+        "Write clean Python statements matching every requirement in the requests Library for API task."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "import requests"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Imported",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(\"Imported\" if \"requests\" in globals() else \"Missing\")"
+          },
+          "description": "Imports the requests library into the module namespace."
+        }
+      ],
+      "questions": []
+    },
+    "requests_method_to_retrieve": {
+      "id": "requests_method_to_retrieve",
+      "sectionId": "py_http_apis",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "requests Method to Retrieve",
+      "body": "<p>To retrieve data from an API, call the <code>requests.get()</code> function.</p><p>Pass the target <strong>URL</strong> as the first argument. Some APIs also require an API key or extra parameters, while public endpoints work with just the URL.</p><p>Save the returned response object in a variable named <code>response</code> so you can inspect its status code and data:</p><pre><code class=\"language-python\">import requests\n\nresponse = requests.get(\"https://haydermuhib.me/api/status\")\nprint(response.status_code)</code></pre>",
+      "task": "<p>Send a GET request to <code>\"https://haydermuhib.me/api/status\"</code> and save the result to a variable named <code>response</code>.</p>",
+      "hints": [
+        "Start by importing <code>requests</code> at the top of your code.",
+        "Use <code>.get()</code> to transform or inspect the value as requested."
+      ],
+      "starterCodes": {
+        "python": "import requests\n# Send a GET request to \"https://haydermuhib.me/api/status\" and store it in response\n\n# Don't change below this line\nprint(response.status_code)\nprint(response.url)"
+      },
+      "solutionCodes": {
+        "python": "import requests\nresponse = requests.get(\"https://haydermuhib.me/api/status\")\n\n# Don't change below this line\nprint(response.status_code)\nprint(response.url)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "MjAwCmh0dHBzOi8vaGF5ZGVybXVoaWIubWUvYXBpL3N0YXR1cw==",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Sends a GET request to https://haydermuhib.me/api/status and prints status 200 and final URL."
+        }
+      ],
+      "questions": []
+    },
+    "requests_method_to_send_data": {
+      "id": "requests_method_to_send_data",
+      "sectionId": "py_http_apis",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "requests Method to Send Data",
+      "body": "<p>Just like retrieving data with GET requests, you can send data to an API server using <code>requests.post()</code>.</p><p>Pass the endpoint URL along with optional <code>headers</code> and a <code>json</code> dictionary payload:</p><pre><code class=\"language-python\">import requests\nresponse = requests.post(\n    \"https://haydermuhib.me/api/users\",\n    headers={\n        \"Content-Type\": \"application/json\"\n    },\n    json={\n        \"key1\": \"value1\",\n        \"key2\": \"value2\"\n    }\n)</code></pre><p>Key points:</p><ul><li><code>headers</code> carry request metadata such as content type.</li><li><code>json</code> converts your Python dictionary to JSON automatically.</li><li>Some servers also require an API key inside <code>headers</code>.</li></ul>",
+      "task": "<p>Send a POST request to create a new user on the PyLove API.</p><p><strong>Steps:</strong></p><ol><li>Send a POST request to <code>https://haydermuhib.me/api/users</code>.</li><li>Pass this header dictionary:</li></ol><pre><code class=\"language-python\">{\"Content-Type\": \"application/json\"}</code></pre><p>Send this user dictionary with the <code>json</code> parameter:</p><pre><code class=\"language-python\">{\n    \"name\": \"James Shelby\",\n    \"email\": \"jamesshelbys1987@example.com\",\n    \"username\": \"jshelby1987\"\n}</code></pre><p>Save the result in <code>response</code>. Then print <code>\"Status Code:\"</code> with <code>response.status_code</code>, and <code>\"Response:\"</code> with <code>response.json()</code>.</p><p><strong>Expected result:</strong> Status code 201 (Created) and the returned user dictionary with an assigned <code>id</code>.</p>",
+      "hints": [
+        "Start by importing <code>requests</code> at the top of your code.",
+        "Use <code>.post()</code> to transform or inspect the value as requested."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "import requests\n\nresponse = requests.post(\n    \"https://haydermuhib.me/api/users\",\n    headers={\n        \"Content-Type\": \"application/json\"\n    },\n    json={\n        \"name\": \"James Shelby\",\n        \"email\": \"jamesshelbys1987@example.com\",\n        \"username\": \"jshelby1987\"\n    }\n)\n\nprint(\"Status Code:\", response.status_code)\nprint(\"Response:\", response.json())"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Status Code: 201\nResponse: {'name': 'James Shelby', 'email': 'jamesshelbys1987@example.com', 'username': 'jshelby1987', 'id': 11}\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Sends a POST request to https://haydermuhib.me/api/users and prints status 201 and created user payload."
+        }
+      ],
+      "questions": []
+    },
+    "manipulating_requests_response": {
+      "id": "manipulating_requests_response",
+      "sectionId": "py_http_apis",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Manipulating requests Response",
+      "body": "<p>Once you either <code>get()</code> or <code>post()</code> into an API, you will receive a <code>response</code> object which we stored in the <code>response</code> variable in our last examples.</p><p>As we learned in the <strong>JSON</strong> lesson, these responses are in <strong>JSON</strong> format or in <strong>Python's native dictionary format.</strong></p><p>To receive the JSON format of your response. You have to say,</p><pre><code class=\"language-python\">data = response.json()</code></pre><p>You can then parse through the necessary values in the response, using the keying method of the dictionary.</p>",
+      "task": "<p><strong>Steps:</strong></p><ol><li>Send a GET request to <code>https://haydermuhib.me/api/users/1</code>.</li><li>Save the returned object to <code>response</code>.</li><li>Parse the JSON with <code>response.json()</code> and save it to <code>data</code>.</li><li>Extract <code>data[\"name\"]</code> into a variable called <code>result</code>.</li><li>Print <code>result</code> (it outputs <strong>Leanne Graham</strong>).</li></ol>",
+      "hints": [
+        "Start by importing <code>requests</code> at the top of your code.",
+        "Use <code>.get()</code> to transform or inspect the value as requested."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "import requests\n\n# Step 1: Send GET request\nresponse = requests.get(\"https://haydermuhib.me/api/users/1\")\n\n# Step 2: Parse JSON response\ndata = response.json()\n\n# Step 3: Get the name\nresult = data[\"name\"]\n\n# Step 4: Print the result\nprint(result)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Leanne Graham\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Fetches user 1 from https://haydermuhib.me/api/users/1, parses JSON, and prints 'Leanne Graham'."
+        }
+      ],
+      "questions": []
+    },
+    "api_connection_to_server": {
+      "id": "api_connection_to_server",
+      "sectionId": "py_http_apis",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Weather API Client",
+      "title": "API Connection to Server",
+      "body": "<p><strong>API Connection to Server</strong> sends a GET request with query parameters using the <code>params</code> argument of <code>requests.get()</code>.</p><p>Pass a dictionary to <code>params</code> so <code>requests</code> appends query parameters automatically, then call <code>.json()</code> to read the response:</p><pre><code class=\"language-python\">import requests\n\nresponse = requests.get(\n    \"https://haydermuhib.me/api/forecast\",\n    params={\"latitude\": 52.52, \"longitude\": 13.41}\n)\ndata = response.json()\nprint(response.status_code)</code></pre>",
+      "task": "<p>Connect to the PyLove forecast endpoint without needing an API key.</p><p>Send a GET request to <code>https://haydermuhib.me/api/forecast</code> with these <code>params</code>:</p><pre><code class=\"language-python\">{\n    \"latitude\": 52.52,\n    \"longitude\": 13.41,\n    \"current_weather\": \"true\"\n}</code></pre><p>Save the returned object in <code>response</code>. Parse it with <code>response.json()</code> into <code>data</code>.</p><p>Print <code>\"Current temperature:\"</code> followed by <code>data[\"current_weather\"][\"temperature\"]</code> and <code>\"°C\"</code>.</p>",
+      "hints": [
+        "Start by importing <code>requests</code> at the top of your code.",
+        "Use <code>.get()</code> to transform or inspect the value as requested."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "import requests\n\n# Step 1: Send GET request with parameters\nresponse = requests.get(\n    \"https://haydermuhib.me/api/forecast\",\n    params={\n        \"latitude\": 52.52,\n        \"longitude\": 13.41,\n        \"current_weather\": \"true\"\n    }\n)\n\n# Step 2: Parse JSON response\ndata = response.json()\n\n# Step 3: Print current temperature\nprint(\"Current temperature:\", data[\"current_weather\"][\"temperature\"], \"°C\")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Current temperature",
+            "inverse": false
+          },
+          "properties": {
+            "matchMode": "contains"
+          },
+          "description": "Fetches forecast data from https://haydermuhib.me/api/forecast and outputs a line containing 'Current temperature'."
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "weather_api_client",
+      "projectTitle": "Weather API Client",
+      "projectStep": 1,
+      "projectTotalSteps": 3
+    },
+    "get_request_to_server": {
+      "id": "get_request_to_server",
+      "sectionId": "py_http_apis",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Weather API Client",
+      "title": "GET Request to Server",
+      "body": "<p><strong>GET Request to Server</strong> fetches city weather data as JSON and extracts nested dictionary and list values.</p><p>Use bracket indexing to drill into nested JSON responses returned by <code>response.json()</code>:</p><pre><code class=\"language-python\">import requests\n\nresponse = requests.get(\"https://haydermuhib.me/api/weather/London?format=j1\")\ndata = response.json()\ncurrent = data[\"current_condition\"][0]\nprint(current[\"temp_C\"])</code></pre>",
+      "task": "<p>Fetch weather data for London and print its temperature and description.</p><ol><li>Send a GET request to <code>https://haydermuhib.me/api/weather/London?format=j1</code> (<code>?format=j1</code> requests JSON).</li><li>Save the returned object to <code>response</code>.</li><li>Parse the JSON with <code>response.json()</code> into <code>data</code>.</li><li>Read <code>data[\"current_condition\"][0]</code>. Print both <code>\"Temperature:\"</code> with <code>temp_C</code> and <code>\"Description:\"</code> with <code>weatherDesc[0][\"value\"]</code>.</li></ol>",
+      "hints": [
+        "Start by importing <code>requests</code> at the top of your code.",
+        "Use <code>.get()</code> to transform or inspect the value as requested."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "import requests\n\n# Step 1: Send GET request for London weather (j1 = JSON format)\nresponse = requests.get(\"https://haydermuhib.me/api/weather/London?format=j1\")\n\n# Step 2: Parse JSON response\ndata = response.json()\n\n# Step 3: Print weather information\ncurrent = data[\"current_condition\"][0]\nprint(\"Temperature:\", current[\"temp_C\"], \"°C\")\nprint(\"Description:\", current[\"weatherDesc\"][0][\"value\"])"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Temperature",
+            "inverse": false
+          },
+          "properties": {
+            "matchMode": "contains"
+          },
+          "description": "Fetches London weather JSON and outputs a line containing 'Temperature'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Description",
+            "inverse": false
+          },
+          "properties": {
+            "matchMode": "contains"
+          },
+          "description": "Fetches London weather JSON and outputs a line containing 'Description'."
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "weather_api_client",
+      "projectTitle": "Weather API Client",
+      "projectStep": 2,
+      "projectTotalSteps": 3
+    },
+    "displaying_appropriate_results": {
+      "id": "displaying_appropriate_results",
+      "sectionId": "py_http_apis",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Weather API Client",
+      "title": "Displaying Appropriate Results",
+      "body": "<p><strong>Displaying Appropriate Results</strong> formats multiple fields from a nested API response into a readable summary.</p><p>Extract each needed field into a clear variable before printing with f-strings:</p><pre><code class=\"language-python\">import requests\n\nresponse = requests.get(\"https://haydermuhib.me/api/weather/London?format=j1\")\ncurrent = response.json()[\"current_condition\"][0]\nprint(f\"Temp: {current['temp_C']} C\")</code></pre>",
+      "task": "<p>Display a formatted weather summary for London using nested JSON fields.</p><p><strong>Steps:</strong></p><ol><li>Send a GET request to <code>https://haydermuhib.me/api/weather/London?format=j1</code>.</li><li>Save the returned object to <code>response</code>.</li><li>Save <code>response.json()</code> to <code>data</code>.</li><li>Save <code>data[\"current_condition\"][0]</code> to <code>current</code>.</li><li>Save <code>current[\"temp_C\"]</code> to <code>temperature</code>.</li><li>Save <code>current[\"windspeedKmph\"]</code> to <code>wind</code>.</li><li>Set <code>city = \"London\"</code>.</li><li>Print labeled lines for <code>City</code>, <code>Temperature</code>, and <code>Wind</code>.</li></ol>",
+      "hints": [
+        "Start by importing <code>requests</code> at the top of your code.",
+        "Use <code>.get()</code> to transform or inspect the value as requested."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "import requests\n\n# Step 1: Send GET request\nresponse = requests.get(\"https://haydermuhib.me/api/weather/London?format=j1\")\n\n# Step 2: Parse JSON response\ndata = response.json()\n\n# Step 3: Access the nested current conditions\ncurrent = data[\"current_condition\"][0]\n\n# Step 4: Extract specific data\ntemperature = current[\"temp_C\"]\nwind = current[\"windspeedKmph\"]\ncity = \"London\"\n\n# Step 5: Display results\nprint(f\"City: {city}\")\nprint(f\"Temperature: {temperature}\")\nprint(f\"Wind: {wind}\")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "City",
+            "inverse": false
+          },
+          "properties": {
+            "matchMode": "contains"
+          },
+          "description": "Outputs the formatted weather summary containing 'City'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Temperature",
+            "inverse": false
+          },
+          "properties": {
+            "matchMode": "contains"
+          },
+          "description": "Outputs the formatted weather summary containing 'Temperature'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Wind",
+            "inverse": false
+          },
+          "properties": {
+            "matchMode": "contains"
+          },
+          "description": "Outputs the formatted weather summary containing 'Wind'."
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "weather_api_client",
+      "projectTitle": "Weather API Client",
+      "projectStep": 3,
+      "projectTotalSteps": 3
+    },
+    "capstone_api_response_processor": {
+      "id": "capstone_api_response_processor",
+      "sectionId": "py_http_apis",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4: Capstone Project",
+      "title": "API Response Handler",
+      "body": "<p>HTTP clients must handle status codes, JSON decoding errors, and missing keys without crashing. Build a deterministic response processor that validates responses from <code>https://haydermuhib.me/api/tracks</code>.</p><pre><code class=\"language-python\">import json\n\ndef handle_response(status_code, body):\n    if status_code != 200:\n        return f\"HTTP {status_code}\"\n    payload = json.loads(body)\n    return f\"{len(payload.get('tracks', []))} tracks\"</code></pre>",
+      "task": "<p>Write <code>process_api_response(status_code, body_text)</code>:</p><ol><li>If <code>status_code == 200</code>, parse <code>body_text</code> with <code>json.loads()</code>. If JSON decoding fails, return <code>\"ERR: invalid json\"</code>. Otherwise return <code>\"OK: &lt;count&gt; tracks (&lt;comma-separated names&gt;)\"</code>.</li><li>If <code>status_code == 404</code>, return <code>\"NOT FOUND: resource missing\"</code>.</li><li>For any other status code, return <code>\"HTTP &lt;status_code&gt;: retry later\"</code>.</li><li>Loop through <code>responses</code> and print each returned string.</li></ol>",
+      "hints": [
+        "Wrap <code>json.loads(body_text)</code> in <code>try/except json.JSONDecodeError</code>.",
+        "Join track names with <code>\", \".join(payload.get(\"tracks\", []))</code>."
+      ],
+      "starterCodes": {
+        "python": "import json\n\nresponses = [\n    (200, '{\"endpoint\": \"https://haydermuhib.me/api/tracks\", \"tracks\": [\"Fundamentals\", \"OOP\"]}'),\n    (200, 'not-valid-json'),\n    (404, '{}'),\n    (503, '{}'),\n]\n\n# Implement process_api_response(status_code, body_text) and print results.\n"
+      },
+      "solutionCodes": {
+        "python": "import json\n\ndef process_api_response(status_code, body_text):\n    if status_code == 200:\n        try:\n            payload = json.loads(body_text)\n        except json.JSONDecodeError:\n            return \"ERR: invalid json\"\n        tracks = payload.get(\"tracks\", [])\n        return f\"OK: {len(tracks)} tracks ({', '.join(tracks)})\"\n    if status_code == 404:\n        return \"NOT FOUND: resource missing\"\n    return f\"HTTP {status_code}: retry later\"\n\n\nresponses = [\n    (200, '{\"endpoint\": \"https://haydermuhib.me/api/tracks\", \"tracks\": [\"Fundamentals\", \"OOP\"]}'),\n    (200, 'not-valid-json'),\n    (404, '{}'),\n    (503, '{}'),\n]\n\nfor code, body in responses:\n    print(process_api_response(code, body))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "T0s6IDIgdHJhY2tzIChGdW5kYW1lbnRhbHMsIE9PUCkKRVJSOiBpbnZhbGlkIGpzb24KTk9UIEZPVU5EOiByZXNvdXJjZSBtaXNzaW5nCkhUVFAgNTAzOiByZXRyeSBsYXRlcgo=",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Handles 200 JSON payloads, invalid JSON bodies, 404 responses, and 5xx retries cleanly."
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "API Response Handler"
+    }
+  }
+}

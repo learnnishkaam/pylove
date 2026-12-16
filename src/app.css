@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Fiction Core Palette */
+  --color-primary: #222222;
+  --color-secondary: #ffe9ce;
+  --color-canvas: #ffe9ce;
+  --color-canvas-soft: #fff5e6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f9efe2;
+  --color-text: #111827;
+  --color-text-muted: #3f3f46;
+
+  /* Semantic Status */
+  --color-success: #16a34a;
+  --color-success-bg: #dcfce7;
+  --color-success-ink: #14532d;
+
+  --color-warning: #d97706;
+  --color-warning-bg: #fef3c7;
+  --color-warning-ink: #78350f;
+
+  --color-danger: #dc2626;
+  --color-danger-bg: #fee2e2;
+  --color-danger-ink: #7f1d1d;
+
+  /* Saturated Storybook Section & Branch Blocks */
+  --color-brand-mark: #2b6cb0;
+  --color-block-python-blue: #2b6cb0;
+  --color-block-python-gold: #ffd43b;
+  --color-block-mint: #34d399;
+  --color-block-tangerine: #fb923c;
+  --color-block-lavender: #c4b5fd;
+  --color-block-sky: #7dd3fc;
+  --color-block-coral: #fda4af;
+
+  /* Borders, Radii & Focus */
+  --border-ink: #222222;
+  --border-width-base: 2px;
+  --border-width-strong: 3px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+  --focus-ring-color: #2b6cb0;
+  --focus-ring-offset: 2px;
+
+  /* Custom Scrollbar Tokens */
+  --scrollbar-size: 10px;
+  --scrollbar-track: #f5dfc2;
+  --scrollbar-thumb: #222222;
+  --scrollbar-thumb-hover: #2b6cb0;
+  --scrollbar-thumb-border: 2px solid #f5dfc2;
+}
+
+[data-theme='dark'] {
+  --color-primary: #ffe9ce;
+  --color-secondary: #1e1b18;
+  --color-canvas: #171513;
+  --color-canvas-soft: #211e1b;
+  --color-surface: #26221e;
+  --color-surface-muted: #302b26;
+  --color-text: #faf5ee;
+  --color-text-muted: #d6cbbf;
+
+  --color-success-bg: #143622;
+  --color-success-ink: #86efac;
+  --color-warning-bg: #3d2808;
+  --color-warning-ink: #fde68a;
+  --color-danger-bg: #451515;
+  --color-danger-ink: #fca5a5;
+
+  --border-ink: #f5e6d3;
+  --color-brand-mark: #ffd43b;
+  --focus-ring-color: #ffd43b;
+
+  --scrollbar-track: #26221e;
+  --scrollbar-thumb: #ffe9ce;
+  --scrollbar-thumb-hover: #ffd43b;
+  --scrollbar-thumb-border: 2px solid #26221e;
+}
+
+/* Base document & zero default browser chrome */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Global Custom Fiction Scrollbar (zero raw OS scrollbars) */
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: var(--radius-pill);
+  border: var(--scrollbar-thumb-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Custom visible focus ring (never raw UA outline) */
+:focus-visible {
+  outline: 3px solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Flat Fiction Surfaces & Borders */
+.fiction-sheet {
+  background-color: var(--color-surface);
+  border: var(--border-width-base) solid var(--border-ink);
+  border-radius: var(--radius-lg);
+}
+
+.fiction-task-box {
+  background-color: var(--color-canvas-soft);
+  border: var(--border-width-strong) solid var(--border-ink);
+  border-radius: var(--radius-md);
+}
+
+.fiction-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Lesson HTML prose styling */
+.lesson-prose p {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-text);
+}
+
+.lesson-prose h2,
+.lesson-prose h3,
+.lesson-prose h4 {
+  margin: 16px 0 8px 0;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.lesson-prose ul,
+.lesson-prose ol {
+  margin: 0 0 12px 0;
+  padding-left: 20px;
+}
+
+.lesson-prose li {
+  margin-bottom: 6px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.lesson-prose code:not(pre code) {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--border-ink);
+}
+
+.lesson-prose pre {
+  margin: 12px 0 16px 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-ink);
+  background-color: #1c1a18;
+  color: #faf5ee;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.lesson-prose blockquote {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-left: 4px solid var(--color-block-python-blue);
+  background-color: var(--color-surface-muted);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* CodeMirror IntelliSense & Hover Tooltips (Fiction Flat-Outline Theme) */
+.cm-tooltip {
+  border: 2px solid var(--border-ink) !important;
+  border-radius: 12px !important;
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  overflow: hidden;
+}
+
+.cm-tooltip-autocomplete > ul > li[aria-selected] {
+  background-color: var(--color-block-python-gold) !important;
+  color: #111827 !important;
+}
+
+.pylove-hover-card {
+  padding: 8px 12px;
+  max-width: 340px;
+  font-family: 'Cossette Texte', system-ui, sans-serif;
+}
+
+.pylove-hover-sig {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.pylove-hover-desc {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

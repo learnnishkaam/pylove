@@ -1,0 +1,1721 @@
+{
+  "id": "py_iterators",
+  "title": "Iterators, Iterator Protocol & itertools",
+  "description": "Learn Python iterators, the iterator protocol, and itertools through hands-on exercises.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 3,
+      "lessonIds": [
+        "what_are_iterators",
+        "iter_and_next_functions",
+        "stopiteration_exception"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 3,
+      "lessonIds": [
+        "implementing___iter__",
+        "implementing___next__",
+        "infinite_iterators"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 3,
+      "lessonIds": [
+        "builtin_iterator_functions",
+        "itertools_module",
+        "generator_expressions"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4: Custom Iterator Projects",
+      "lessonCount": 4,
+      "lessonIds": [
+        "custom_range_iterator",
+        "fibonacci_iterator",
+        "cyclic_iterator",
+        "filtered_iterator"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "what_are_iterators": {
+      "id": "what_are_iterators",
+      "sectionId": "py_iterators",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "What are Iterators?",
+      "body": "<p>Iterators let you step through a collection of elements one at a time. They give sequential access to a container without exposing its internal structure.</p>\n\n<h3>What is an Iterator?</h3>\n\n<p>An iterator in Python is an object that implements two special methods:</p>\n\n<ul>\n <li><code>__iter__()</code>: Returns the iterator object itself.</li>\n <li><code>__next__()</code>: Returns the next value in the iteration.</li>\n</ul>\n\n<p>When you run a <code>for</code> loop in Python, Python uses an iterator behind the scenes.</p>\n\n<h3>Iterable vs Iterator</h3>\n\n<p>Know the difference between an iterable and an iterator:</p>\n\n<table>\n <tr>\n <th>Iterable</th>\n <th>Iterator</th>\n </tr>\n <tr>\n <td>An object capable of returning its elements one at a time.</td>\n <td>An object representing a stream of data.</td>\n </tr>\n <tr>\n <td>Implements the <code>__iter__()</code> method.</td>\n <td>Implements both <code>__iter__()</code> and <code>__next__()</code> methods.</td>\n </tr>\n <tr>\n <td>Examples: lists, tuples, and strings.</td>\n <td>Created from an iterable using the <code>iter()</code> function.</td>\n </tr>\n</table>\n\n<h3>Example of Using an Iterator</h3>\n\n<p>Here is a simple example of how to use an iterator in Python:</p>\n\n<pre><code class=\"language-python\">my_list = [1, 2, 3, 4, 5]\nmy_iterator = iter(my_list)\n\nprint(next(my_iterator))  # Output: 1\nprint(next(my_iterator))  # Output: 2\nprint(next(my_iterator))  # Output: 3\n</code></pre>\n\n<p>Here, <code>my_list</code> is an iterable, and <code>my_iterator</code> is the iterator created with <code>iter()</code>. Calling <code>next()</code> retrieves elements one by one.</p>\n\n<p>Iterators play an essential role in Python. They save memory on large datasets and support lazy evaluation.</p>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the What are Iterators? task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "Which exception signals that a Python iterator has no more items to produce?",
+          "options": [
+            "IndexError",
+            "EndOfLoopError",
+            "StopIteration",
+            "ValueError"
+          ],
+          "correctIndex": 2,
+          "explanation": "When __next__() has no more items, it raises StopIteration, which tells for loops to terminate cleanly."
+        }
+      ]
+    },
+    "iter_and_next_functions": {
+      "id": "iter_and_next_functions",
+      "sectionId": "py_iterators",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Iter() and Next() Functions",
+      "body": "<p>In Python, <code>iter()</code> and <code>next()</code> are the core functions for working with iterators. See how they create and step through sequences below.</p>\n\n<h3>The iter() Function</h3>\n\n<p>The <code>iter()</code> function creates an iterator object from an iterable. Its basic syntax is:</p>\n\n<pre><code class=\"language-python\">iter(iterable)</code></pre>\n\n<p>When called on an iterable, <code>iter()</code> returns an iterator that yields elements one by one.</p>\n\n<h3>The next() Function</h3>\n\n<p>The <code>next()</code> function retrieves the next item from an iterator. Its basic syntax is:</p>\n\n<pre><code class=\"language-python\">next(iterator)</code></pre>\n\n<p>Each call to <code>next()</code> returns the next element. If no elements remain, it raises a <code>StopIteration</code> exception.</p>\n\n<h3>Using iter() and next()</h3>\n\n<p>Here is how these two functions work together:</p>\n\n<pre><code class=\"language-python\"># Create a list (an iterable)\nfruits = ['apple', 'banana', 'cherry']\n\n# Create an iterator from the list\nfruit_iterator = iter(fruits)\n\n# Use next() to get elements from the iterator\nprint(next(fruit_iterator))  # Output: apple\nprint(next(fruit_iterator))  # Output: banana\nprint(next(fruit_iterator))  # Output: cherry\n# print(next(fruit_iterator))  # This would raise StopIteration\n</code></pre>\n\n<p>We create <code>fruit_iterator</code> from <code>fruits</code> with <code>iter()</code>, then call <code>next()</code> to retrieve each item.</p>\n\n<h3>Creating a Basic Custom Iterator</h3>\n\n<p>You can build a custom iterator by implementing <code>__iter__()</code> and <code>__next__()</code> in a class:</p>\n\n<pre><code class=\"language-python\">class CountUp:\n    def __init__(self, start, end):\n        self.current = start\n        self.end = end\n    \n    def __iter__(self):\n        return self\n    \n    def __next__(self):\n        if self.current > self.end:\n            raise StopIteration\n        else:\n            self.current += 1\n            return self.current - 1\n\n# Using the custom iterator\ncounter = CountUp(1, 3)\nprint(next(counter))  # Output: 1\nprint(next(counter))  # Output: 2\nprint(next(counter))  # Output: 3\n</code></pre>\n\n<p><code>CountUp</code> counts from a start number to an end number. <code>__iter__()</code> returns the iterator itself, and <code>__next__()</code> computes the next value.</p>\n\n<p>Knowing <code>iter()</code> and <code>next()</code> lets you control iteration cleanly across custom sequences.</p>",
+      "task": "<p>Create an iterator that generates even numbers up to a given limit. Use <code>iter()</code> and <code>next()</code> to drive it.</p>\n\n<p>Input:</p>\n<ul>\n <li>An integer <code>limit</code> provided as a string.</li>\n</ul>\n\n<p>Requirements:</p>\n<ul>\n <li>Generate even numbers starting from 2.</li>\n <li>Stop when the next even number exceeds <code>limit</code>.</li>\n</ul>\n\n<p>Print each generated even number on a new line.</p>",
+      "hints": [
+        "Define <code>class EvenNumberIterator</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>2</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Read input\nlimit = int(input())\n\n# TODO: Write your code here\n# Implement the even number iterator using iter() and next()\n\n# Example of how to print the result\n# print(next_even_number)"
+      },
+      "solutionCodes": {
+        "python": "# Read input\nlimit = int(input())\n\n# Implement the even number iterator using iter() and next()\nclass EvenNumberIterator:\n    def __init__(self, limit):\n        self.current = 0\n        self.limit = limit\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        self.current += 2\n        if self.current > self.limit:\n            raise StopIteration\n        return self.current\n\neven_iterator = iter(EvenNumberIterator(limit))\n\ntry:\n    while True:\n        print(next(even_iterator))\nexcept StopIteration:\n    pass"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n4\n6\n8\n10\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "10\n"
+          },
+          "description": "Generates even numbers up to limit=10."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n4\n6\n8\n10\n12\n14\n16\n18\n20\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "20\n"
+          },
+          "description": "Generates even numbers up to limit=20."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "0\n"
+          },
+          "description": "Generates even numbers up to limit=0."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "2\n"
+          },
+          "description": "Generates even numbers up to limit=2."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n4\n6\n8\n10\n12\n14\n16\n18\n20\n22\n24\n26\n28\n30\n32\n34\n36\n38\n40\n42\n44\n46\n48\n50\n52\n54\n56\n58\n60\n62\n64\n66\n68\n70\n72\n74\n76\n78\n80\n82\n84\n86\n88\n90\n92\n94\n96\n98\n100\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "100\n"
+          },
+          "description": "Generates even numbers up to limit=100."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1\n"
+          },
+          "description": "Generates even numbers up to limit=1."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "3\n"
+          },
+          "description": "Generates even numbers up to limit=3."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n4\n6\n8\n10\n12\n14\n16\n18\n20\n22\n24\n26\n28\n30\n32\n34\n36\n38\n40\n42\n44\n46\n48\n50\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "50\n"
+          },
+          "description": "Generates even numbers up to limit=50."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n4\n6\n8\n10\n12\n14\n16\n18\n20\n22\n24\n26\n28\n30\n32\n34\n36\n38\n40\n42\n44\n46\n48\n50\n52\n54\n56\n58\n60\n62\n64\n66\n68\n70\n72\n74\n76\n78\n80\n82\n84\n86\n88\n90\n92\n94\n96\n98\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "99\n"
+          },
+          "description": "Generates even numbers up to limit=99."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n4\n6\n8\n10\n12\n14\n16\n18\n20\n22\n24\n26\n28\n30\n32\n34\n36\n38\n40\n42\n44\n46\n48\n50\n52\n54\n56\n58\n60\n62\n64\n66\n68\n70\n72\n74\n76\n78\n80\n82\n84\n86\n88\n90\n92\n94\n96\n98\n100\n102\n104\n106\n108\n110\n112\n114\n116\n118\n120\n122\n124\n126\n128\n130\n132\n134\n136\n138\n140\n142\n144\n146\n148\n150\n152\n154\n156\n158\n160\n162\n164\n166\n168\n170\n172\n174\n176\n178\n180\n182\n184\n186\n188\n190\n192\n194\n196\n198\n200\n202\n204\n206\n208\n210\n212\n214\n216\n218\n220\n222\n224\n226\n228\n230\n232\n234\n236\n238\n240\n242\n244\n246\n248\n250\n252\n254\n256\n258\n260\n262\n264\n266\n268\n270\n272\n274\n276\n278\n280\n282\n284\n286\n288\n290\n292\n294\n296\n298\n300\n302\n304\n306\n308\n310\n312\n314\n316\n318\n320\n322\n324\n326\n328\n330\n332\n334\n336\n338\n340\n342\n344\n346\n348\n350\n352\n354\n356\n358\n360\n362\n364\n366\n368\n370\n372\n374\n376\n378\n380\n382\n384\n386\n388\n390\n392\n394\n396\n398\n400\n402\n404\n406\n408\n410\n412\n414\n416\n418\n420\n422\n424\n426\n428\n430\n432\n434\n436\n438\n440\n442\n444\n446\n448\n450\n452\n454\n456\n458\n460\n462\n464\n466\n468\n470\n472\n474\n476\n478\n480\n482\n484\n486\n488\n490\n492\n494\n496\n498\n500\n502\n504\n506\n508\n510\n512\n514\n516\n518\n520\n522\n524\n526\n528\n530\n532\n534\n536\n538\n540\n542\n544\n546\n548\n550\n552\n554\n556\n558\n560\n562\n564\n566\n568\n570\n572\n574\n576\n578\n580\n582\n584\n586\n588\n590\n592\n594\n596\n598\n600\n602\n604\n606\n608\n610\n612\n614\n616\n618\n620\n622\n624\n626\n628\n630\n632\n634\n636\n638\n640\n642\n644\n646\n648\n650\n652\n654\n656\n658\n660\n662\n664\n666\n668\n670\n672\n674\n676\n678\n680\n682\n684\n686\n688\n690\n692\n694\n696\n698\n700\n702\n704\n706\n708\n710\n712\n714\n716\n718\n720\n722\n724\n726\n728\n730\n732\n734\n736\n738\n740\n742\n744\n746\n748\n750\n752\n754\n756\n758\n760\n762\n764\n766\n768\n770\n772\n774\n776\n778\n780\n782\n784\n786\n788\n790\n792\n794\n796\n798\n800\n802\n804\n806\n808\n810\n812\n814\n816\n818\n820\n822\n824\n826\n828\n830\n832\n834\n836\n838\n840\n842\n844\n846\n848\n850\n852\n854\n856\n858\n860\n862\n864\n866\n868\n870\n872\n874\n876\n878\n880\n882\n884\n886\n888\n890\n892\n894\n896\n898\n900\n902\n904\n906\n908\n910\n912\n914\n916\n918\n920\n922\n924\n926\n928\n930\n932\n934\n936\n938\n940\n942\n944\n946\n948\n950\n952\n954\n956\n958\n960\n962\n964\n966\n968\n970\n972\n974\n976\n978\n980\n982\n984\n986\n988\n990\n992\n994\n996\n998\n1000\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1000\n"
+          },
+          "description": "Generates even numbers up to limit=1000."
+        }
+      ],
+      "questions": []
+    },
+    "stopiteration_exception": {
+      "id": "stopiteration_exception",
+      "sectionId": "py_iterators",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "StopIteration Exception",
+      "body": "<p>The <code>StopIteration</code> exception is an essential part of Python's iterator protocol. It signals the end of an iteration sequence and tells loops when to stop.</p>\n\n<h3>What is StopIteration?</h3>\n\n<p><code>StopIteration</code> is a built-in exception raised when an iterator is exhausted and has no more items to return.</p>\n\n<h3>When is StopIteration Raised?</h3>\n\n<p>Python raises <code>StopIteration</code> in two main cases:</p>\n\n<ol>\n <li>When <code>next()</code> is called on an iterator that has no more items.</li>\n <li>When a custom iterator's <code>__next__()</code> method raises <code>StopIteration</code> at the end of the sequence.</li>\n</ol>\n\n<h3>Example of StopIteration</h3>\n\n<p>Here is how <code>StopIteration</code> behaves on a list iterator:</p>\n\n<pre><code class=\"language-python\">my_list = [1, 2, 3]\nmy_iterator = iter(my_list)\n\nprint(next(my_iterator))  # Output: 1\nprint(next(my_iterator))  # Output: 2\nprint(next(my_iterator))  # Output: 3\nprint(next(my_iterator))  # Raises StopIteration\n</code></pre>\n\n<p>After all elements of <code>my_list</code> are consumed, the next call to <code>next()</code> raises <code>StopIteration</code>.</p>\n\n<h3>Why StopIteration Matters</h3>\n\n<p><code>StopIteration</code> is essential for three reasons:</p>\n\n<ol>\n <li><strong>Signaling the End:</strong> It clearly marks the end of a sequence.</li>\n <li><strong>For Loop Termination:</strong> Python's <code>for</code> loops catch <code>StopIteration</code> to stop cleanly.</li>\n <li><strong>Custom Iterator Control:</strong> Raising <code>StopIteration</code> lets your custom classes stop at the right moment.</li>\n</ol>\n\n<h3>Handling StopIteration</h3>\n\n<p><code>for</code> loops handle <code>StopIteration</code> automatically. When calling <code>next()</code> directly, catch the exception yourself:</p>\n\n<pre><code class=\"language-python\">my_iterator = iter([1, 2, 3])\n\ntry:\n    while True:\n        item = next(my_iterator)\n        print(item)\nexcept StopIteration:\n    print(\"Iteration finished\")\n</code></pre>\n\n<p>This code prints 1, 2, and 3, then prints \"Iteration finished\" when <code>StopIteration</code> is caught.</p>",
+      "task": "<p>Create a custom iterator that generates prime numbers up to a given limit. Raise <code>StopIteration</code> when the sequence finishes.</p>\n\n<p>Input:</p>\n<ul>\n <li>An integer <code>limit</code> provided as a string.</li>\n</ul>\n\n<p>Requirements:</p>\n<ul>\n <li>Generate prime numbers starting from 2.</li>\n <li>Raise <code>StopIteration</code> when the next prime number would exceed <code>limit</code>.</li>\n</ul>\n\n<p>Implement the iterator as a class with <code>__iter__()</code> and <code>__next__()</code> methods. Print each generated prime number on a new line.</p>",
+      "hints": [
+        "Define <code>class PrimeIterator</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>2</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Read input\nlimit = int(input())\n\nclass PrimeIterator:\n    def __init__(self, limit):\n        self.limit = limit\n        self.current = 2\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        # TODO: Implement the logic to generate the next prime number\n        # If the next prime number exceeds the limit, raise StopIteration\n        # Return the next prime number if it's within the limit\n        raise NotImplementedError(\"Implement __next__\")\n\n# Create an instance of PrimeIterator\nprime_iter = PrimeIterator(limit)\n\n# Iterate through the prime numbers and print each one\ntry:\n    for prime in prime_iter:\n        print(prime)\nexcept StopIteration:\n    pass  # End of iteration"
+      },
+      "solutionCodes": {
+        "python": "# Read input\nlimit = int(input())\n\nclass PrimeIterator:\n    def __init__(self, limit):\n        self.limit = limit\n        self.current = 2\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        def is_prime(n):\n            if n < 2:\n                return False\n            for i in range(2, int(n**0.5) + 1):\n                if n % i == 0:\n                    return False\n            return True\n\n        while self.current <= self.limit:\n            if is_prime(self.current):\n                prime = self.current\n                self.current += 1\n                return prime\n            self.current += 1\n        \n        raise StopIteration\n\n# Create an instance of PrimeIterator\nprime_iter = PrimeIterator(limit)\n\n# Iterate through the prime numbers and print each one\ntry:\n    for prime in prime_iter:\n        print(prime)\nexcept StopIteration:\n    pass  # End of iteration"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "7\n"
+          },
+          "description": "Generates all prime numbers up to limit=7 and stops cleanly."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n11\n13\n17\n19\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "19\n"
+          },
+          "description": "Generates all prime numbers up to limit=19 and stops cleanly."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n11\n13\n17\n19\n23\n29\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "29\n"
+          },
+          "description": "Generates all prime numbers up to limit=29 and stops cleanly."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n11\n13\n17\n19\n23\n29\n31\n37\n41\n43\n47\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "47\n"
+          },
+          "description": "Generates all prime numbers up to limit=47 and stops cleanly."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n11\n13\n17\n19\n23\n29\n31\n37\n41\n43\n47\n53\n59\n61\n67\n71\n73\n79\n83\n89\n97\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "97\n"
+          },
+          "description": "Generates all prime numbers up to limit=97 and stops cleanly."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n11\n13\n17\n19\n23\n29\n31\n37\n41\n43\n47\n53\n59\n61\n67\n71\n73\n79\n83\n89\n97\n101\n103\n107\n109\n113\n127\n131\n137\n139\n149\n151\n157\n163\n167\n173\n179\n181\n191\n193\n197\n199\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "199\n"
+          },
+          "description": "Generates all prime numbers up to limit=199 and stops cleanly."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n11\n13\n17\n19\n23\n29\n31\n37\n41\n43\n47\n53\n59\n61\n67\n71\n73\n79\n83\n89\n97\n101\n103\n107\n109\n113\n127\n131\n137\n139\n149\n151\n157\n163\n167\n173\n179\n181\n191\n193\n197\n199\n211\n223\n227\n229\n233\n239\n241\n251\n257\n263\n269\n271\n277\n281\n283\n293\n307\n311\n313\n317\n331\n337\n347\n349\n353\n359\n367\n373\n379\n383\n389\n397\n401\n409\n419\n421\n431\n433\n439\n443\n449\n457\n461\n463\n467\n479\n487\n491\n499\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "499\n"
+          },
+          "description": "Generates all prime numbers up to limit=499 and stops cleanly."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n11\n13\n17\n19\n23\n29\n31\n37\n41\n43\n47\n53\n59\n61\n67\n71\n73\n79\n83\n89\n97\n101\n103\n107\n109\n113\n127\n131\n137\n139\n149\n151\n157\n163\n167\n173\n179\n181\n191\n193\n197\n199\n211\n223\n227\n229\n233\n239\n241\n251\n257\n263\n269\n271\n277\n281\n283\n293\n307\n311\n313\n317\n331\n337\n347\n349\n353\n359\n367\n373\n379\n383\n389\n397\n401\n409\n419\n421\n431\n433\n439\n443\n449\n457\n461\n463\n467\n479\n487\n491\n499\n503\n509\n521\n523\n541\n547\n557\n563\n569\n571\n577\n587\n593\n599\n601\n607\n613\n617\n619\n631\n641\n643\n647\n653\n659\n661\n673\n677\n683\n691\n701\n709\n719\n727\n733\n739\n743\n751\n757\n761\n769\n773\n787\n797\n809\n811\n821\n823\n827\n829\n839\n853\n857\n859\n863\n877\n881\n883\n887\n907\n911\n919\n929\n937\n941\n947\n953\n967\n971\n977\n983\n991\n997\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "997\n"
+          },
+          "description": "Generates all prime numbers up to limit=997 and stops cleanly."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "2\n"
+          },
+          "description": "Generates all prime numbers up to limit=2 and stops cleanly."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "3\n"
+          },
+          "description": "Generates all prime numbers up to limit=3 and stops cleanly."
+        }
+      ],
+      "questions": []
+    },
+    "implementing___iter__": {
+      "id": "implementing___iter__",
+      "sectionId": "py_iterators",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Implementing __iter__()",
+      "body": "<p>Creating a custom iterator in Python involves implementing the <code>__iter__()</code> method in a class. This method is an essential part of the iterator protocol and allows you to define how your custom object behaves as an iterator.</p>\n\n<h3>The __iter__() Method</h3>\n\n<p>The <code>__iter__()</code> method has two main purposes:</p>\n\n<ol>\n <li>It makes an object iterable.</li>\n <li>It returns the iterator object itself.</li>\n</ol>\n\n<p>Here's the basic structure of a class with an <code>__iter__()</code> method:</p>\n\n<pre><code class=\"language-python\">class MyIterator:\n    def __init__(self, data):\n        self.data = data\n        self.index = 0\n\n    def __iter__(self):\n        return self\n</code></pre>\n\n<h3>Implementing __iter__()</h3>\n\n<p>To implement <code>__iter__()</code> in your custom class:</p>\n\n<ol>\n <li>Define the <code>__iter__()</code> method within your class.</li>\n <li>The method should return the iterator object itself (usually <code>self</code>).</li>\n</ol>\n\n<p>Here's an example of a simple custom iterator:</p>\n\n<pre><code class=\"language-python\">class CountDown:\n    def __init__(self, start):\n        self.start = start\n\n    def __iter__(self):\n        # Return the iterator object (self)\n        return self\n\n    def __next__(self):\n        if self.start <= 0:\n            raise StopIteration\n        self.start -= 1\n        return self.start + 1\n\n# Using the custom iterator\ncountdown = CountDown(5)\nfor num in countdown:\n    print(num)\n</code></pre>\n\n<p>In this example, the <code>__iter__()</code> method returns <code>self</code>, making the <code>CountDown</code> object both an iterable and its own iterator.</p>\n\n<h3>Key Points</h3>\n\n<ul>\n <li>The <code>__iter__()</code> method is called when you use the <code>iter()</code> function on an object or when you use it in a for loop.</li>\n <li>Returning <code>self</code> in <code>__iter__()</code> is common when the class implements both <code>__iter__()</code> and <code>__next__()</code>.</li>\n <li>If your class only implements <code>__iter__()</code>, it should return a separate iterator object that has a <code>__next__()</code> method.</li>\n</ul>\n\n<p>By implementing <code>__iter__()</code>, you make your custom objects iterable, allowing them to be used in for loops and with other iterator-based operations in Python.</p>",
+      "task": "<p>Create a custom iterator class called <code>AlphabetIterator</code> that generates uppercase English letters from <code>'A'</code> up to a target letter.</p>\n\n<p>Input:</p>\n<ul>\n <li>A single uppercase letter as a string (for example: <code>'E'</code>, <code>'K'</code>, or <code>'Z'</code>).</li>\n</ul>\n\n<p>Your <code>AlphabetIterator</code> class should:</p>\n<ul>\n <li>Implement <code>__iter__()</code> so the object is iterable.</li>\n <li>Generate uppercase letters starting from <code>'A'</code>.</li>\n <li>Stop after yielding the target letter (inclusive).</li>\n</ul>\n\n<p>Create an instance with the input letter and print each generated letter on a new line.</p>",
+      "hints": [
+        "Define <code>class AlphabetIterator</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>A</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Read input\nend_letter = input().strip()\n\nclass AlphabetIterator:\n    def __init__(self, end_letter):\n        self.end_letter = end_letter\n        self.current_letter = 'A'\n\n    def __iter__(self):\n        return self\n\n    # TODO: Implement the __next__() method\n\n# Create an instance of AlphabetIterator\nalphabet_iter = AlphabetIterator(end_letter)\n\n# TODO: Iterate through the AlphabetIterator and print each letter\n\n# Note: Make sure to print each letter on a new line"
+      },
+      "solutionCodes": {
+        "python": "# Read input\nend_letter = input().strip()\n\nclass AlphabetIterator:\n    def __init__(self, end_letter):\n        self.end_letter = end_letter\n        self.current_letter = 'A'\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.current_letter > self.end_letter:\n            raise StopIteration\n        result = self.current_letter\n        self.current_letter = chr(ord(self.current_letter) + 1)\n        return result\n\n# Create an instance of AlphabetIterator\nalphabet_iter = AlphabetIterator(end_letter)\n\n# Iterate through the AlphabetIterator and print each letter\nfor letter in alphabet_iter:\n    print(letter)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "A\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "A\n"
+          },
+          "description": "Iterates letters from A through A."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "A\nB\nC\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "C\n"
+          },
+          "description": "Iterates letters from A through C."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "A\nB\nC\nD\nE\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "E\n"
+          },
+          "description": "Iterates letters from A through E."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "A\nB\nC\nD\nE\nF\nG\nH\nI\nJ\nK\nL\nM\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "M\n"
+          },
+          "description": "Iterates letters from A through M."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "A\nB\nC\nD\nE\nF\nG\nH\nI\nJ\nK\nL\nM\nN\nO\nP\nQ\nR\nS\nT\nU\nV\nW\nX\nY\nZ\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Z\n"
+          },
+          "description": "Iterates letters from A through Z."
+        }
+      ],
+      "questions": []
+    },
+    "implementing___next__": {
+      "id": "implementing___next__",
+      "sectionId": "py_iterators",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Implementing __next__()",
+      "body": "<p>The <code>__next__()</code> method is an essential part of custom iterators in Python. It defines what value comes next and when iteration should stop.</p>\n\n<h3>Purpose of __next__()</h3>\n\n<p>The <code>__next__()</code> method serves two main purposes:</p>\n\n<ol>\n <li>Return the next item in the sequence.</li>\n <li>Raise <code>StopIteration</code> when no items remain.</li>\n</ol>\n\n<h3>Implementing __next__()</h3>\n\n<p>Here is the basic pattern for <code>__next__()</code>:</p>\n\n<pre><code class=\"language-python\">class MyIterator:\n    def __init__(self, data):\n        self.data = data\n        self.index = 0\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.index >= len(self.data):\n            raise StopIteration\n        result = self.data[self.index]\n        self.index += 1\n        return result\n</code></pre>\n\n<h3>Key Aspects of __next__()</h3>\n\n<ul>\n <li><strong>State Management:</strong> Track the current position (for example, with an index).</li>\n <li><strong>Return Next Item:</strong> Compute and return the next value.</li>\n <li><strong>StopIteration:</strong> Raise <code>StopIteration</code> when no items remain.</li>\n <li><strong>State Updates:</strong> Advance internal state before returning.</li>\n</ul>\n\n<h3>Example: Custom Range Iterator</h3>\n\n<p>This custom iterator mimics a simple version of Python's <code>range()</code> function:</p>\n\n<pre><code class=\"language-python\">class CustomRange:\n    def __init__(self, start, end):\n        self.current = start\n        self.end = end\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.current >= self.end:\n            raise StopIteration\n        result = self.current\n        self.current += 1\n        return result\n\n# Using the custom range iterator\nfor num in CustomRange(1, 5):\n    print(num)  # Outputs: 1, 2, 3, 4\n</code></pre>\n\n<p>Here, <code>__next__()</code> returns the current number, increments it, and raises <code>StopIteration</code> at <code>end</code>.</p>\n\n<p>Implementing <code>__next__()</code> lets your class work directly with <code>for</code> loops and <code>next()</code>.</p>",
+      "task": "<p>Create a custom iterator class called <code>FibonacciIterator</code> that generates Fibonacci numbers up to a given limit. The sequence starts with 0 and 1, and each next number is the sum of the two before it.</p>\n\n<p>Input:</p>\n<ul>\n <li>An integer <code>limit</code> provided as a string.</li>\n</ul>\n\n<p>Your <code>FibonacciIterator</code> class should:</p>\n<ul>\n <li>Implement <code>__next__()</code> to produce the next Fibonacci number.</li>\n <li>Stop when the next Fibonacci number exceeds <code>limit</code>.</li>\n <li>Raise <code>StopIteration</code> when the sequence ends.</li>\n</ul>\n\n<p>Create an instance using the input limit and print each Fibonacci number on a new line.</p>",
+      "hints": [
+        "Define <code>class FibonacciIterator</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>0</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Read input\nlimit = int(input())\n\nclass FibonacciIterator:\n    def __init__(self, limit):\n        self.limit = limit\n        self.a, self.b = 0, 1\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        # TODO: Implement the __next__() method\n        # Generate the next Fibonacci number\n        # Raise StopIteration when the sequence is exhausted\n        pass\n\n# Create an instance of FibonacciIterator\nfib_iterator = FibonacciIterator(limit)\n\n# TODO: Iterate through the Fibonacci sequence and print each number\n\n# Note: Make sure to print each Fibonacci number to pass the test cases"
+      },
+      "solutionCodes": {
+        "python": "# Read input\nlimit = int(input())\n\nclass FibonacciIterator:\n    def __init__(self, limit):\n        self.limit = limit\n        self.a, self.b = 0, 1\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.a > self.limit:\n            raise StopIteration\n        result = self.a\n        self.a, self.b = self.b, self.a + self.b\n        return result\n\n# Create an instance of FibonacciIterator\nfib_iterator = FibonacciIterator(limit)\n\n# Iterate through the Fibonacci sequence and print each number\nfor num in fib_iterator:\n    print(num)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "0\n"
+          },
+          "description": "Generates Fibonacci numbers up to limit=0."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1\n"
+          },
+          "description": "Generates Fibonacci numbers up to limit=1."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "2\n"
+          },
+          "description": "Generates Fibonacci numbers up to limit=2."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n3\n5\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "5\n"
+          },
+          "description": "Generates Fibonacci numbers up to limit=5."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n3\n5\n8\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "8\n"
+          },
+          "description": "Generates Fibonacci numbers up to limit=8."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n3\n5\n8\n13\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "13\n"
+          },
+          "description": "Generates Fibonacci numbers up to limit=13."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "34\n"
+          },
+          "description": "Generates Fibonacci numbers up to limit=34."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55\n89\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "89\n"
+          },
+          "description": "Generates Fibonacci numbers up to limit=89."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55\n89\n144\n233\n377\n610\n987\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "987\n"
+          },
+          "description": "Generates Fibonacci numbers up to limit=987."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55\n89\n144\n233\n377\n610\n987\n1597\n2584\n4181\n6765\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "6765\n"
+          },
+          "description": "Generates Fibonacci numbers up to limit=6765."
+        }
+      ],
+      "questions": []
+    },
+    "infinite_iterators": {
+      "id": "infinite_iterators",
+      "sectionId": "py_iterators",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Infinite Iterators",
+      "body": "<p>Infinite iterators generate an endless sequence of values. Unlike finite iterators, they never raise <code>StopIteration</code>.</p>\n\n<h3>Characteristics of Infinite Iterators</h3>\n\n<ul>\n <li>They never raise <code>StopIteration</code>.</li>\n <li>They work well for continuous sequences and endless data streams.</li>\n <li>You must add a stop condition in your loop to avoid hanging forever.</li>\n</ul>\n\n<h3>Creating an Infinite Iterator</h3>\n\n<p>This example generates an endless sequence of integers:</p>\n\n<pre><code class=\"language-python\">class InfiniteCounter:\n    def __init__(self, start=0):\n        self.count = start\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        current = self.count\n        self.count += 1\n        return current\n\n# Usage\ncounter = InfiniteCounter()\nfor i in counter:\n    print(i)\n    if i >= 5:\n        break  # Prevent infinite loop\n</code></pre>\n\n<p><code>InfiniteCounter</code> produces numbers forever, so the loop uses <code>break</code> to stop at 5.</p>\n\n<h3>Built-in Infinite Iterators</h3>\n\n<p>Python's <code>itertools</code> module includes three built-in infinite iterators:</p>\n\n<ul>\n <li><code>itertools.count(start, step)</code>: Counts up forever from a starting value.</li>\n <li><code>itertools.cycle(iterable)</code>: Repeats elements of an iterable forever.</li>\n <li><code>itertools.repeat(elem, [n])</code>: Repeats an element forever or <code>n</code> times.</li>\n</ul>\n\n<p>Example using <code>itertools.count()</code>:</p>\n\n<pre><code class=\"language-python\">from itertools import count\n\nfor i in count(10):\n    print(i)\n    if i >= 15:\n        break\n# Outputs: 10, 11, 12, 13, 14, 15\n</code></pre>\n\n<h3>Cautions and Best Practices</h3>\n\n<ul>\n <li>Always include a stop condition when looping over an infinite iterator.</li>\n <li>Use infinite iterators only when an unbounded stream makes sense.</li>\n <li>Consider generator functions for compact, memory-efficient infinite sequences.</li>\n</ul>",
+      "task": "<p>Create an infinite iterator class called <code>CyclicCounter</code> that loops through a range of integers forever.</p>\n\n<p>Input:</p>\n<ul>\n <li>Two space-separated integers: <code>start</code> and <code>end</code> (inclusive).</li>\n</ul>\n\n<p>Your <code>CyclicCounter</code> class should:</p>\n<ul>\n <li>Implement <code>__iter__()</code> and <code>__next__()</code>.</li>\n <li>Yield numbers from <code>start</code> through <code>end</code> (inclusive).</li>\n <li>Wrap back to <code>start</code> after yielding <code>end</code>.</li>\n</ul>\n\n<p>Create an instance with the input values and print the first 10 generated numbers, one per line.</p>",
+      "hints": [
+        "Define <code>class CyclicCounter</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>1</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Read input\nstart, end = map(int, input().split())\n\nclass CyclicCounter:\n    def __init__(self, start, end):\n        self.start = start\n        self.end = end\n        self.current = start\n\n    def __iter__(self):\n        return self\n\n    # TODO: Implement the __next__() method\n\n# Create an instance of CyclicCounter\ncounter = CyclicCounter(start, end)\n\n# TODO: Use a loop to print the first 10 numbers generated by the iterator\n\n# Remember to print each number on a new line"
+      },
+      "solutionCodes": {
+        "python": "start, end = map(int, input().split())\n\nclass CyclicCounter:\n    def __init__(self, start, end):\n        self.start = start\n        self.end = end\n        self.current = start\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        result = self.current\n        self.current += 1\n        if self.current > self.end:\n            self.current = self.start\n        return result\n\n# Create an instance of CyclicCounter\ncounter = CyclicCounter(start, end)\n\n# Use a loop to print the first 10 numbers generated by the iterator\nfor i, num in enumerate(counter):\n    if i == 10:\n        break\n    print(num)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "1\n2\n3\n4\n5\n1\n2\n3\n4\n5\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1 5\n"
+          },
+          "description": "Cycles infinitely between 1 and 5, printing the first 10 values."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "0 9\n"
+          },
+          "description": "Cycles infinitely between 0 and 9, printing the first 10 values."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3\n4\n5\n6\n7\n3\n4\n5\n6\n7\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "3 7\n"
+          },
+          "description": "Cycles infinitely between 3 and 7, printing the first 10 values."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10\n11\n12\n13\n14\n15\n10\n11\n12\n13\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "10 15\n"
+          },
+          "description": "Cycles infinitely between 10 and 15, printing the first 10 values."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "2 2\n"
+          },
+          "description": "Cycles infinitely between 2 and 2, printing the first 10 values."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "-3 3\n"
+          },
+          "description": "Cycles infinitely between -3 and 3, printing the first 10 values."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "100\n101\n102\n103\n104\n105\n100\n101\n102\n103\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "100 105\n"
+          },
+          "description": "Cycles infinitely between 100 and 105, printing the first 10 values."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-10\n-9\n-8\n-7\n-6\n-5\n-10\n-9\n-8\n-7\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "-10 -5\n"
+          },
+          "description": "Cycles infinitely between -10 and -5, printing the first 10 values."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "0 0\n"
+          },
+          "description": "Cycles infinitely between 0 and 0, printing the first 10 values."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "50 59\n"
+          },
+          "description": "Cycles infinitely between 50 and 59, printing the first 10 values."
+        }
+      ],
+      "questions": []
+    },
+    "builtin_iterator_functions": {
+      "id": "builtin_iterator_functions",
+      "sectionId": "py_iterators",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Built-in Iterator Functions",
+      "body": "<p>Python provides several built-in functions that work with iterators, making it easier to manipulate and process iterable data. Let's examine three commonly used functions: <code>enumerate()</code>, <code>zip()</code>, and <code>reversed()</code>.</p>\n\n<h3>1. enumerate()</h3>\n\n<p>The <code>enumerate()</code> function adds a counter to an iterable and returns it as an enumerate object. It's particularly useful when you need both the index and value of elements in an iterable.</p>\n\n<pre><code class=\"language-python\">fruits = ['apple', 'banana', 'cherry']\nfor index, fruit in enumerate(fruits):\n    print(f\"{index}: {fruit}\")\n\n# Output:\n# 0: apple\n# 1: banana\n# 2: cherry\n</code></pre>\n\n<h3>2. zip()</h3>\n\n<p>The <code>zip()</code> function creates an iterator of tuples where each tuple contains the i-th element from each of the input iterables. It's useful for combining multiple iterables.</p>\n\n<pre><code class=\"language-python\">names = ['Alice', 'Bob', 'Charlie']\nages = [25, 30, 35]\nfor name, age in zip(names, ages):\n    print(f\"{name} is {age} years old\")\n\n# Output:\n# Alice is 25 years old\n# Bob is 30 years old\n# Charlie is 35 years old\n</code></pre>\n\n<h3>3. reversed()</h3>\n\n<p>The <code>reversed()</code> function returns a reverse iterator. It creates an iterator that accesses the given sequence in the reverse order.</p>\n\n<pre><code class=\"language-python\">numbers = [1, 2, 3, 4, 5]\nfor num in reversed(numbers):\n    print(num)\n\n# Output:\n# 5\n# 4\n# 3\n# 2\n# 1\n</code></pre>\n\n<p>These built-in functions provide flexible tools for working with iterators, allowing you to easily add counters, combine iterables, or reverse sequences. They can significantly simplify your code and make it more readable when dealing with iterable data structures.</p>",
+      "task": "<p>Write a program that processes products and prices using <code>enumerate()</code>, <code>zip()</code>, and <code>reversed()</code>.</p>\n\n<p>Inputs:</p>\n<ul>\n <li>A comma-separated string of product names.</li>\n <li>A comma-separated string of matching prices.</li>\n</ul>\n\n<p>Steps:</p>\n<ol>\n <li>Split both input strings into lists of products and prices.</li>\n <li>Pair products with prices using <code>zip()</code>.</li>\n <li>Reverse the paired sequence using <code>reversed()</code>.</li>\n <li>Add a counter to each pair using <code>enumerate()</code>.</li>\n <li>Print each item on its own line in the format <code>#{counter}. {product}: ${price}</code>.</li>\n</ol>",
+      "hints": [
+        "Read the required input values with <code>input()</code> and convert numeric values with <code>int()</code> or <code>float()</code>.",
+        "Verify your output format matches the expected output (for example: <code>#1. orange: $1.25</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Read input\nproducts = input().split(',')\nprices = input().split(',')\n\n# Convert prices to floats\nprices = [float(price) for price in prices]\n\n# TODO: Write your code below\n# Hint: Use zip(), reversed(), and enumerate() to process the data\n\n# Print the formatted output\n# Remember to print each item on a new line"
+      },
+      "solutionCodes": {
+        "python": "# Read input\nproducts = input().split(',')\nprices = input().split(',')\n\n# Convert prices to floats\nprices = [float(price) for price in prices]\n\n# TODO: Write your code below\n# Hint: Use zip(), reversed(), and enumerate() to process the data\n\nfor counter, (product, price) in enumerate(reversed(list(zip(products, prices))), 1):\n    print(f\"#{counter}. {product}: ${price:.2f}\")\n\n# Print the formatted output\n# Remember to print each item on a new line"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "#1. orange: $1.25\n#2. banana: $0.75\n#3. apple: $1.50\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "apple,banana,orange\n1.50,0.75,1.25\n",
+            "constraints": {
+              "requireCalls": [
+                "enumerate"
+              ]
+            }
+          },
+          "description": "Zips, reverses, and enumerates 3 products with formatted prices."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "#1. monitor: $249.99\n#2. keyboard: $59.99\n#3. mouse: $29.99\n#4. laptop: $999.99\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "laptop,mouse,keyboard,monitor\n999.99,29.99,59.99,249.99\n",
+            "constraints": {
+              "requireCalls": [
+                "enumerate"
+              ]
+            }
+          },
+          "description": "Zips, reverses, and enumerates 4 products with formatted prices."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "#1. notebook: $5.99\n#2. eraser: $0.75\n#3. pencil: $1.00\n#4. pen: $2.50\n#5. book: $15.99\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "book,pen,pencil,eraser,notebook\n15.99,2.50,1.00,0.75,5.99\n",
+            "constraints": {
+              "requireCalls": [
+                "enumerate"
+              ]
+            }
+          },
+          "description": "Zips, reverses, and enumerates 5 products with formatted prices."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "#1. socks: $5.00\n#2. hat: $15.00\n#3. shoes: $60.00\n#4. pants: $45.00\n#5. shirt: $25.00\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "shirt,pants,shoes,hat,socks\n25.00,45.00,60.00,15.00,5.00\n",
+            "constraints": {
+              "requireCalls": [
+                "enumerate"
+              ]
+            }
+          },
+          "description": "Zips, reverses, and enumerates 5 products with formatted prices."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "#1. soda: $1.50\n#2. water: $1.00\n#3. juice: $2.25\n#4. tea: $2.75\n#5. coffee: $3.50\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "coffee,tea,juice,water,soda\n3.50,2.75,2.25,1.00,1.50\n",
+            "constraints": {
+              "requireCalls": [
+                "enumerate"
+              ]
+            }
+          },
+          "description": "Zips, reverses, and enumerates 5 products with formatted prices."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "#1. drink: $2.50\n#2. fries: $3.99\n#3. salad: $7.50\n#4. burger: $8.99\n#5. pizza: $12.99\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "pizza,burger,salad,fries,drink\n12.99,8.99,7.50,3.99,2.50\n",
+            "constraints": {
+              "requireCalls": [
+                "enumerate"
+              ]
+            }
+          },
+          "description": "Zips, reverses, and enumerates 5 products with formatted prices."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "#1. skateboard: $50.00\n#2. scooter: $300.00\n#3. bike: $500.00\n#4. car: $25000.00\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "car,bike,scooter,skateboard\n25000.00,500.00,300.00,50.00\n",
+            "constraints": {
+              "requireCalls": [
+                "enumerate"
+              ]
+            }
+          },
+          "description": "Zips, reverses, and enumerates 4 products with formatted prices."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "#1. earbuds: $129.99\n#2. smartwatch: $199.99\n#3. tablet: $399.99\n#4. phone: $799.99\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "phone,tablet,smartwatch,earbuds\n799.99,399.99,199.99,129.99\n",
+            "constraints": {
+              "requireCalls": [
+                "enumerate"
+              ]
+            }
+          },
+          "description": "Zips, reverses, and enumerates 4 products with formatted prices."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "#1. butter: $4.25\n#2. cheese: $5.99\n#3. eggs: $4.50\n#4. bread: $2.99\n#5. milk: $3.99\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "milk,bread,eggs,cheese,butter\n3.99,2.99,4.50,5.99,4.25\n",
+            "constraints": {
+              "requireCalls": [
+                "enumerate"
+              ]
+            }
+          },
+          "description": "Zips, reverses, and enumerates 5 products with formatted prices."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "#1. flute: $199.99\n#2. violin: $399.99\n#3. drums: $599.99\n#4. piano: $999.99\n#5. guitar: $299.99\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "guitar,piano,drums,violin,flute\n299.99,999.99,599.99,399.99,199.99\n",
+            "constraints": {
+              "requireCalls": [
+                "enumerate"
+              ]
+            }
+          },
+          "description": "Zips, reverses, and enumerates 5 products with formatted prices."
+        }
+      ],
+      "questions": []
+    },
+    "itertools_module": {
+      "id": "itertools_module",
+      "sectionId": "py_iterators",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Itertools Module",
+      "body": "<p>The <code>itertools</code> module provides fast, memory-efficient building blocks for iterators. Its functions help you loop, slice, combine, and chain data cleanly.</p>\n\n<h3>Importing itertools</h3>\n\n<pre><code class=\"language-python\">import itertools</code></pre>\n\n<h3>Infinite Iterators</h3>\n\n<p>These iterators run until you stop them:</p>\n\n<ul>\n <li><code>count(start, step)</code>: Counts up forever from a starting value.</li>\n <li><code>cycle(iterable)</code>: Cycles through an iterable forever.</li>\n <li><code>repeat(elem, [n])</code>: Repeats an element <code>n</code> times, or forever if <code>n</code> is omitted.</li>\n</ul>\n\n<h3>Iterators Terminating on the Shortest Input</h3>\n\n<ul>\n <li><code>chain(*iterables)</code>: Joins multiple iterables into one sequence.</li>\n <li><code>islice(iterable, start, stop[, step])</code>: Slices an iterator lazily.</li>\n <li><code>zip_longest(*iterables, fillvalue=None)</code>: Pairs items until the longest iterable finishes.</li>\n</ul>\n\n<h3>Combinatoric Iterators</h3>\n\n<ul>\n <li><code>product(*iterables, repeat=1)</code>: Computes the Cartesian product of iterables.</li>\n <li><code>permutations(iterable, r=None)</code>: Generates all <code>r</code>-length permutations.</li>\n <li><code>combinations(iterable, r)</code>: Generates sorted <code>r</code>-length combinations.</li>\n</ul>\n\n<h3>Example Usage</h3>\n\n<pre><code class=\"language-python\">import itertools\n\n# Using count\nfor i in itertools.count(10, 2):\n    if i > 20:\n        break\n    print(i)  # Prints 10, 12, 14, 16, 18, 20\n\n# Using cycle\ncolors = itertools.cycle(['red', 'green', 'blue'])\nfor _ in range(6):\n    print(next(colors))  # Prints red, green, blue, red, green, blue\n\n# Using chain\nnumbers = itertools.chain([1, 2, 3], [4, 5, 6])\nprint(list(numbers))  # Prints [1, 2, 3, 4, 5, 6]\n\n# Using combinations\nletters = 'ABCD'\nprint(list(itertools.combinations(letters, 2)))\n# Prints [('A', 'B'), ('A', 'C'), ('A', 'D'), ('B', 'C'), ('B', 'D'), ('C', 'D')]\n</code></pre>\n\n<p>Using <code>itertools</code> keeps your iteration code short, readable, and memory-friendly.</p>",
+      "task": "<p>Write a program that uses <code>itertools.product()</code> and <code>itertools.islice()</code> to generate and slice playing cards.</p>\n\n<p>Input lines:</p>\n<ul>\n <li>Line 1: Comma-separated card ranks.</li>\n <li>Line 2: Comma-separated card suits.</li>\n <li>Line 3: Two space-separated integers for <code>start</code> and <code>stop</code> slice positions.</li>\n</ul>\n\n<p>Steps:</p>\n<ol>\n <li>Use <code>itertools.product()</code> to generate all rank and suit combinations.</li>\n <li>Use <code>itertools.islice()</code> to select cards from <code>start</code> to <code>stop</code>.</li>\n <li>Format each card as <code>\"Rank of Suit\"</code> (for example: <code>\"Ace of Spades\"</code>).</li>\n <li>Print each formatted card on a new line.</li>\n</ol>",
+      "hints": [
+        "Read the required input values with <code>input()</code> and convert numeric values with <code>int()</code> or <code>float()</code>.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import itertools\n\n# Read input\nranks = input().split(',')\nsuits = input().split(',')\nstart, stop = map(int, input().split())\n\n# TODO: Write your code below\n# Use itertools.product() to generate all possible combinations of ranks and suits\n# Use itertools.islice() to select a portion of these combinations\n# Format each card as \"Rank of Suit\"\n\n# Print each formatted card on a new line\n# print(card)"
+      },
+      "solutionCodes": {
+        "python": "import itertools\n\n# Read input\nranks = input().split(',')\nsuits = input().split(',')\nstart, stop = map(int, input().split())\n\n# Use itertools.product() to generate all possible combinations of ranks and suits\ncards = itertools.product(ranks, suits)\n\n# Use itertools.islice() to select a portion of these combinations\nselected_cards = itertools.islice(cards, start, stop)\n\n# Format each card as \"Rank of Suit\" and print\nfor rank, suit in selected_cards:\n    print(f\"{rank} of {suit}\")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Ace of Hearts\nAce of Diamonds\nAce of Clubs\nAce of Spades\n2 of Hearts\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Ace,2\nHearts,Diamonds,Clubs,Spades\n0 5\n"
+          },
+          "description": "Slices first 5 cards from Ace/2 across 4 suits."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Jack of Hearts\nQueen of Spades\nQueen of Hearts\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Jack,Queen\nSpades,Hearts\n1 4\n"
+          },
+          "description": "Slices cards [1:4] from Jack/Queen across Spades and Hearts."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Jack of Diamonds\nQueen of Clubs\nQueen of Diamonds\nKing of Clubs\nKing of Diamonds\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Jack,Queen,King\nClubs,Diamonds\n1 6\n"
+          },
+          "description": "Slices cards [1:6] from face cards across Clubs and Diamonds."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4 of Clubs\n4 of Spades\n5 of Hearts\n5 of Diamonds\n5 of Clubs\n5 of Spades\n6 of Hearts\n6 of Diamonds\n6 of Clubs\n6 of Spades\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "4,5,6\nHearts,Diamonds,Clubs,Spades\n2 12\n"
+          },
+          "description": "Slices cards [2:12] from ranks 4, 5, 6 across all 4 suits."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Ace of Hearts\nAce of Diamonds\nAce of Clubs\nAce of Spades\n2 of Hearts\n2 of Diamonds\n2 of Clubs\n2 of Spades\n3 of Hearts\n3 of Diamonds\n3 of Clubs\n3 of Spades\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Ace,2,3\nHearts,Diamonds,Clubs,Spades\n0 12\n"
+          },
+          "description": "Generates all 12 combinations of Ace/2/3 across 4 suits."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8 of Clubs\n8 of Spades\n9 of Clubs\n9 of Spades\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "8,9\nClubs,Spades\n0 4\n"
+          },
+          "description": "Generates all 4 combinations of ranks 8, 9 with Clubs and Spades."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "King of Hearts\nKing of Diamonds\nKing of Clubs\nKing of Spades\nKing of Joker\nQueen of Hearts\nQueen of Diamonds\nQueen of Clubs\nQueen of Spades\nQueen of Joker\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "King,Queen\nHearts,Diamonds,Clubs,Spades,Joker\n0 10\n"
+          },
+          "description": "Generates 10 cards from King/Queen across 5 suits."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2 of Black\n4 of Red\n4 of Black\n6 of Red\n6 of Black\n8 of Red\n8 of Black\n10 of Red\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "2,4,6,8,10\nRed,Black\n1 9\n"
+          },
+          "description": "Slices cards [1:9] from even ranks across Red and Black."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Ace of Hearts\n2 of Hearts\n3 of Hearts\n4 of Hearts\n5 of Hearts\n6 of Hearts\n7 of Hearts\n8 of Hearts\n9 of Hearts\n10 of Hearts\nJack of Hearts\nQueen of Hearts\nKing of Hearts\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Ace,2,3,4,5,6,7,8,9,10,Jack,Queen,King\nHearts\n0 13\n"
+          },
+          "description": "Generates all 13 ranks of Hearts."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Joker of Red\nJoker of Black\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Joker\nRed,Black\n0 2\n"
+          },
+          "description": "Generates Red and Black Jokers."
+        }
+      ],
+      "questions": []
+    },
+    "generator_expressions": {
+      "id": "generator_expressions",
+      "sectionId": "py_iterators",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Generator Expressions",
+      "body": "<p>Generator expressions offer a concise way to build iterators in Python. They use less memory than list comprehensions on large datasets or streams.</p>\n\n<h3>Syntax of Generator Expressions</h3>\n\n<p>Generator expressions look like list comprehensions, but use parentheses instead of square brackets:</p>\n\n<pre><code class=\"language-python\">(expression for item in iterable if condition)</code></pre>\n\n<h3>Key Features</h3>\n\n<ul>\n <li><strong>Lazy Evaluation:</strong> Items are produced one at a time on demand, saving memory.</li>\n <li><strong>Single-Use Iterators:</strong> Once exhausted, create a new generator to iterate again.</li>\n <li><strong>Concise Syntax:</strong> Define simple iterators in a single line.</li>\n</ul>\n\n<h3>Example Usage</h3>\n\n<p>This generator expression yields square numbers.</p>\n\n<pre><code class=\"language-python\">squares = (x**2 for x in range(5))\nfor square in squares:\n    print(square)  # Outputs: 0, 1, 4, 9, 16\n</code></pre>\n\n<h3>Comparison with List Comprehensions</h3>\n\n<p>List comprehensions build the full list in memory, while generator expressions compute values lazily.</p>\n\n<pre><code class=\"language-python\"># List comprehension (creates a full list in memory)\nsquares_list = [x**2 for x in range(1000000)]\n\n# Generator expression (creates a generator object)\nsquares_gen = (x**2 for x in range(1000000))\n</code></pre>\n\n<h3>Common Use Cases</h3>\n\n<p>Generator expressions shine when:</p>\n\n<ul>\n <li>Working with large datasets.</li>\n <li>Processing streams of data.</li>\n <li>Building multi-step data pipelines.</li>\n</ul>",
+      "task": "<p>Write a generator expression that produces the squares of all even numbers in a range.</p>\n\n<p>Input:</p>\n<ul>\n <li>Two space-separated integers: <code>start</code> and <code>end</code> (inclusive).</li>\n</ul>\n\n<p>Steps:</p>\n<ol>\n <li>Write a generator expression over the inclusive range from <code>start</code> to <code>end</code>.</li>\n <li>Keep only even numbers and square each one.</li>\n <li>Loop over the generator and print each squared value on a new line.</li>\n</ol>",
+      "hints": [
+        "Read the required input values with <code>input()</code> and convert numeric values with <code>int()</code> or <code>float()</code>.",
+        "Verify your output format matches the expected output (for example: <code>4</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Read input\nstart, end = map(int, input().split())\n\n# TODO: Create your generator expression here\ngenerator_exp = None  # Replace None with your generator expression\n\n# Print the results\nfor value in generator_exp:\n    print(value)"
+      },
+      "solutionCodes": {
+        "python": "# Read input\nstart, end = map(int, input().split())\n\n# TODO: Create your generator expression here\ngenerator_exp = (x**2 for x in range(start, end+1) if x % 2 == 0)\n\n# Print the results\nfor value in generator_exp:\n    print(value)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n16\n36\n64\n100\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "2 10\n",
+            "constraints": {
+              "requireAst": [
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Squares even integers in range [2, 10] using a generator expression."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n4\n16\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "0 4\n",
+            "constraints": {
+              "requireAst": [
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Squares even integers in range [0, 4] using a generator expression."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "36\n64\n100\n144\n196\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "6 14\n",
+            "constraints": {
+              "requireAst": [
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Squares even integers in range [6, 14] using a generator expression."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "100\n144\n196\n256\n324\n400\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "10 20\n",
+            "constraints": {
+              "requireAst": [
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Squares even integers in range [10, 20] using a generator expression."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n16\n36\n64\n100\n144\n196\n256\n324\n400\n484\n576\n676\n784\n900\n1024\n1156\n1296\n1444\n1600\n1764\n1936\n2116\n2304\n2500\n2704\n2916\n3136\n3364\n3600\n3844\n4096\n4356\n4624\n4900\n5184\n5476\n5776\n6084\n6400\n6724\n7056\n7396\n7744\n8100\n8464\n8836\n9216\n9604\n10000\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "2 100\n",
+            "constraints": {
+              "requireAst": [
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Squares even integers in range [2, 100] using a generator expression."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2500\n2704\n2916\n3136\n3364\n3600\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "50 60\n",
+            "constraints": {
+              "requireAst": [
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Squares even integers in range [50, 60] using a generator expression."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10000\n10404\n10816\n11236\n11664\n12100\n12544\n12996\n13456\n13924\n14400\n14884\n15376\n15876\n16384\n16900\n17424\n17956\n18496\n19044\n19600\n20164\n20736\n21316\n21904\n22500\n23104\n23716\n24336\n24964\n25600\n26244\n26896\n27556\n28224\n28900\n29584\n30276\n30976\n31684\n32400\n33124\n33856\n34596\n35344\n36100\n36864\n37636\n38416\n39204\n40000\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "100 200\n",
+            "constraints": {
+              "requireAst": [
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Squares even integers in range [100, 200] using a generator expression."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1000000\n1004004\n1008016\n1012036\n1016064\n1020100\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1000 1010\n",
+            "constraints": {
+              "requireAst": [
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Squares even integers in range [1000, 1010] using a generator expression."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "0 0\n",
+            "constraints": {
+              "requireAst": [
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Squares even integers in range [0, 0] using a generator expression."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1 1\n",
+            "constraints": {
+              "requireAst": [
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Squares even integers in range [1, 1] using a generator expression."
+        }
+      ],
+      "questions": []
+    },
+    "custom_range_iterator": {
+      "id": "custom_range_iterator",
+      "sectionId": "py_iterators",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4: Custom Iterator Projects",
+      "title": "Custom Range Iterator",
+      "body": "<p><strong>Custom Range Iterator</strong> combines class design (<code>StepRange</code>), <code>for</code> iteration and conditional branching to solve a focused Python task.</p><p>Read input values in the exact order specified, convert numeric strings before arithmetic, and print the formatted result.</p><pre><code class=\"language-python\">class StepRange:\n    def __init__(self, value):\n        self.value = value\n\n    def describe(self):\n        return f\"{self.__class__.__name__}()\"\n\nobj = StepRange(\"sample\")</code></pre>",
+      "task": "<p>Create a custom iterator class called <code>StepRange</code> that mimics Python's <code>range()</code> with positive or negative steps.</p>\n\n<p>Your <code>StepRange</code> class should:</p>\n<ul>\n <li>Accept <code>start</code>, <code>stop</code>, and <code>step</code> in <code>__init__</code>.</li>\n <li>Implement <code>__iter__()</code> to return <code>self</code>.</li>\n <li>Implement <code>__next__()</code> to yield each value in order.</li>\n <li>Support both positive and negative steps.</li>\n <li>Raise <code>StopIteration</code> when the range ends.</li>\n</ul>\n\n<p>Input:</p>\n<ul>\n <li>Three space-separated integers representing <code>start</code>, <code>stop</code>, and <code>step</code>.</li>\n</ul>\n\n<p>Create a <code>StepRange</code> instance from the input and print each generated number on a new line.</p>",
+      "hints": [
+        "Define <code>class StepRange</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>0</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Read input\nstart, stop, step = map(int, input().split())\n\nclass StepRange:\n    def __init__(self, start, stop, step):\n        self.start = start\n        self.stop = stop\n        self.step = step\n        self.current = start\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        # TODO: Implement the __next__() method\n        pass\n\n# Create an instance of StepRange\nstep_range = StepRange(start, stop, step)\n\n# TODO: Iterate through the StepRange and print each value\n# Remember to print each value on a new line"
+      },
+      "solutionCodes": {
+        "python": "start, stop, step = map(int, input().split())\n\nclass StepRange:\n    def __init__(self, start, stop, step):\n        self.start = start\n        self.stop = stop\n        self.step = step\n        self.current = start\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if (self.step > 0 and self.current >= self.stop) or \\\n           (self.step < 0 and self.current <= self.stop):\n            raise StopIteration\n        result = self.current\n        self.current += self.step\n        return result\n\n# Create an instance of StepRange\nstep_range = StepRange(start, stop, step)\n\n# Iterate through the StepRange and print each value\nfor value in step_range:\n    print(value)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "0 10 1\n"
+          },
+          "description": "Iterates StepRange(0, 10, 1)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1\n3\n5\n7\n9\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1 10 2\n"
+          },
+          "description": "Iterates StepRange(1, 10, 2)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-5\n-4\n-3\n-2\n-1\n0\n1\n2\n3\n4\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "-5 5 1\n"
+          },
+          "description": "Iterates StepRange(-5, 5, 1)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10\n9\n8\n7\n6\n5\n4\n3\n2\n1\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "10 0 -1\n"
+          },
+          "description": "Iterates StepRange(10, 0, -1)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n-2\n-4\n-6\n-8\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "0 -9 -2\n"
+          },
+          "description": "Iterates StepRange(0, -9, -2)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "100\n110\n120\n130\n140\n150\n160\n170\n180\n190\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "100 191 10\n"
+          },
+          "description": "Iterates StepRange(100, 191, 10)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-100\n-75\n-50\n-25\n0\n25\n50\n75\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "-100 76 25\n"
+          },
+          "description": "Iterates StepRange(-100, 76, 25)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "5 5 1\n"
+          },
+          "description": "Iterates StepRange(5, 5, 1)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n100000\n200000\n300000\n400000\n500000\n600000\n700000\n800000\n900000\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "0 900001 100000\n"
+          },
+          "description": "Iterates StepRange(0, 900001, 100000)."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-1000000\n-500000\n0\n500000\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "-1000000 500001 500000\n"
+          },
+          "description": "Iterates StepRange(-1000000, 500001, 500000)."
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Custom Range Iterator"
+    },
+    "fibonacci_iterator": {
+      "id": "fibonacci_iterator",
+      "sectionId": "py_iterators",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4: Custom Iterator Projects",
+      "title": "Fibonacci Iterator",
+      "body": "<p><strong>Fibonacci Iterator</strong> combines class design (<code>FibonacciIterator</code>), <code>for</code> iteration and conditional branching to solve a focused Python task.</p><p>Read input values in the exact order specified, convert numeric strings before arithmetic, and print the formatted result.</p><pre><code class=\"language-python\">class FibonacciIterator:\n    def __init__(self, value):\n        self.value = value\n\n    def describe(self):\n        return f\"{self.__class__.__name__}()\"\n\nobj = FibonacciIterator(\"sample\")</code></pre>",
+      "task": "<p>Create a <code>FibonacciIterator</code> class that generates Fibonacci numbers up to a specified limit. The class should implement the iterator protocol and have the following methods:</p>\n\n<ul>\n <li><code>__init__(self, limit)</code>: Initialize the iterator with a limit.</li>\n <li><code>__iter__(self)</code>: Return the iterator object itself.</li>\n <li><code>__next__(self)</code>: Generate the next Fibonacci number or raise StopIteration when the limit is reached.</li>\n</ul>\n\n<p>After implementing the <code>FibonacciIterator</code> class, create an instance of it using the input value as the limit. Then, iterate through the Fibonacci numbers and print each number on a new line until the StopIteration exception is raised.</p>\n\n<p>The following input will be provided:</p>\n<ul>\n <li>An integer representing the upper limit for the Fibonacci sequence</li>\n</ul>",
+      "hints": [
+        "Define <code>class FibonacciIterator</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>0</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Read input\nlimit = int(input())\n\nclass FibonacciIterator:\n    def __init__(self, limit):\n        self.limit = limit\n        # TODO: Initialize other necessary attributes\n\n    def __iter__(self):\n        # TODO: Implement __iter__ method\n\n    def __next__(self):\n        # TODO: Implement __next__ method\n\n# Create an instance of FibonacciIterator\nfib_iterator = FibonacciIterator(limit)\n\n# TODO: Iterate through the Fibonacci numbers and print each number\n# Hint: Use a for loop or while loop with try-except to handle StopIteration\n\n# Example of how to print a Fibonacci number:\n# print(fib_number)"
+      },
+      "solutionCodes": {
+        "python": "# Read input\nlimit = int(input())\n\nclass FibonacciIterator:\n    def __init__(self, limit):\n        self.limit = limit\n        self.previous = 0\n        self.current = 1\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.previous > self.limit:\n            raise StopIteration\n        result = self.previous\n        self.previous, self.current = self.current, self.previous + self.current\n        return result\n\n# Create an instance of FibonacciIterator\nfib_iterator = FibonacciIterator(limit)\n\n# Iterate through the Fibonacci numbers and print each number\nfor fib_number in fib_iterator:\n    print(fib_number)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n3\n5\n8\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "8\n"
+          },
+          "description": "Iterates Fibonacci numbers up to limit=8."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "0\n"
+          },
+          "description": "Iterates Fibonacci numbers up to limit=0."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1\n"
+          },
+          "description": "Iterates Fibonacci numbers up to limit=1."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55\n89\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "89\n"
+          },
+          "description": "Iterates Fibonacci numbers up to limit=89."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55\n89\n144\n233\n377\n610\n987\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "987\n"
+          },
+          "description": "Iterates Fibonacci numbers up to limit=987."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n3\n5\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "5\n"
+          },
+          "description": "Iterates Fibonacci numbers up to limit=5."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "34\n"
+          },
+          "description": "Iterates Fibonacci numbers up to limit=34."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55\n89\n144\n233\n377\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "377\n"
+          },
+          "description": "Iterates Fibonacci numbers up to limit=377."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "2\n"
+          },
+          "description": "Iterates Fibonacci numbers up to limit=2."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n1\n1\n2\n3\n5\n8\n13\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "13\n"
+          },
+          "description": "Iterates Fibonacci numbers up to limit=13."
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Fibonacci Iterator"
+    },
+    "cyclic_iterator": {
+      "id": "cyclic_iterator",
+      "sectionId": "py_iterators",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4: Custom Iterator Projects",
+      "title": "Cyclic Iterator",
+      "body": "<p><strong>Cyclic Iterator</strong> combines class design (<code>ColorCycler</code>), <code>for</code> iteration and conditional branching to solve a focused Python task.</p><p>Read input values in the exact order specified, convert numeric strings before arithmetic, and print the formatted result.</p><pre><code class=\"language-python\">class ColorCycler:\n    def __init__(self, value):\n        self.value = value\n\n    def describe(self):\n        return f\"{self.__class__.__name__}()\"\n\nobj = ColorCycler(\"sample\")</code></pre>",
+      "task": "<p>Create a <code>ColorCycler</code> class that implements a cyclic iterator for a list of colors. The class should have the following methods:</p>\n\n<ul>\n <li><code>__init__(self, colors)</code>: Initialize the iterator with a list of colors.</li>\n <li><code>__iter__(self)</code>: Return the iterator object itself.</li>\n <li><code>__next__(self)</code>: Return the next color in the cycle.</li>\n</ul>\n\n<p>After implementing the <code>ColorCycler</code> class, use it to generate a sequence of colors based on the input. The program should:</p>\n\n<ol>\n <li>Create a <code>ColorCycler</code> instance with the input colors.</li>\n <li>Generate and print a specified number of colors from the cycler.</li>\n</ol>\n\n<p>The following input will be provided:</p>\n<ul>\n <li>A string of comma-separated colors</li>\n <li>An integer representing the number of colors to generate</li>\n</ul>\n\n<p>Print each generated color on a new line.</p>",
+      "hints": [
+        "Define <code>class ColorCycler</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>red</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Read input\ncolors = input().split(',')\nnum_colors = int(input())\n\nclass ColorCycler:\n    def __init__(self, colors):\n        # TODO: Initialize the ColorCycler\n\n    def __iter__(self):\n        # TODO: Implement __iter__ method\n\n    def __next__(self):\n        # TODO: Implement __next__ method\n\n# TODO: Create a ColorCycler instance with the input colors\n\n# TODO: Generate and print the specified number of colors\n\n# Note: Remember to print each color on a new line"
+      },
+      "solutionCodes": {
+        "python": "colors = input().split(',')\nnum_colors = int(input())\n\nclass ColorCycler:\n    def __init__(self, colors):\n        self.colors = colors\n        self.index = 0\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.index >= len(self.colors):\n            self.index = 0\n        color = self.colors[self.index]\n        self.index += 1\n        return color\n\n# Create a ColorCycler instance with the input colors\ncycler = ColorCycler(colors)\n\n# Generate and print the specified number of colors\nfor _ in range(num_colors):\n    print(next(cycler))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "red\ngreen\nblue\nred\ngreen\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "red,green,blue\n5\n"
+          },
+          "description": "Cycles through 3 color(s) to yield 5 items."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "yellow\npurple\norange\npink\nyellow\npurple\norange\npink\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "yellow,purple,orange,pink\n8\n"
+          },
+          "description": "Cycles through 4 color(s) to yield 8 items."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "black\nwhite\nblack\nwhite\nblack\nwhite\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "black,white\n6\n"
+          },
+          "description": "Cycles through 2 color(s) to yield 6 items."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "cyan\nmagenta\nyellow\nkey\ncyan\nmagenta\nyellow\nkey\ncyan\nmagenta\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "cyan,magenta,yellow,key\n10\n"
+          },
+          "description": "Cycles through 4 color(s) to yield 10 items."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "red\nred\nred\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "red\n3\n"
+          },
+          "description": "Cycles through 1 color(s) to yield 3 items."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "aqua\nteal\nnavy\nindigo\nviolet\naqua\nteal\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "aqua,teal,navy,indigo,violet\n7\n"
+          },
+          "description": "Cycles through 5 color(s) to yield 7 items."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "maroon\nolive\nlime\nforest\nsky\nmaroon\nolive\nlime\nforest\nsky\nmaroon\nolive\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "maroon,olive,lime,forest,sky\n12\n"
+          },
+          "description": "Cycles through 5 color(s) to yield 12 items."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "gold\nsilver\nbronze\ncopper\nplatinum\ngold\nsilver\nbronze\ncopper\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "gold,silver,bronze,copper,platinum\n9\n"
+          },
+          "description": "Cycles through 5 color(s) to yield 9 items."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "crimson\nscarlet\nruby\ncherry\nwine\ncrimson\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "crimson,scarlet,ruby,cherry,wine\n6\n"
+          },
+          "description": "Cycles through 5 color(s) to yield 6 items."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "beige\nivory\ncream\nkhaki\ntan\nbeige\nivory\ncream\nkhaki\ntan\nbeige\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "beige,ivory,cream,khaki,tan\n11\n"
+          },
+          "description": "Cycles through 5 color(s) to yield 11 items."
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Cyclic Iterator"
+    },
+    "filtered_iterator": {
+      "id": "filtered_iterator",
+      "sectionId": "py_iterators",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4: Custom Iterator Projects",
+      "title": "Filtered Iterator",
+      "body": "<p><strong>Filtered Iterator</strong> combines class design (<code>PrimeNumberFilter</code>), defining <code>is_prime(n)</code> and <code>try</code>/<code>except</code> error handling to solve a focused Python task.</p><p>Keep <code>is_prime(n)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">class PrimeNumberFilter:\n    def __init__(self, value):\n        self.value = value\n\n    def is_prime(self):\n        return self.value\n\nobj = PrimeNumberFilter(\"sample\")</code></pre>",
+      "task": "<p>Create a <code>PrimeNumberFilter</code> class that implements a filtered iterator to generate prime numbers up to a specified limit. The class should have the following methods:</p>\n\n<ul>\n <li><code>__init__(self, limit)</code>: Initialize the iterator with an upper limit.</li>\n <li><code>__iter__(self)</code>: Return the iterator object itself.</li>\n <li><code>__next__(self)</code>: Generate the next prime number or raise StopIteration when the limit is reached.</li>\n</ul>\n\n<p>Implement a method <code>is_prime(self, n)</code> within the class to check if a number is prime.</p>\n\n<p>After implementing the <code>PrimeNumberFilter</code> class, create an instance of it using the input value as the upper limit. Then, iterate through the prime numbers and print each number on a new line until the StopIteration exception is raised.</p>\n\n<p>The following input will be provided:</p>\n<ul>\n <li>An integer representing the upper limit for generating prime numbers</li>\n</ul>",
+      "hints": [
+        "Define <code>class PrimeNumberFilter</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>2</code>)."
+      ],
+      "starterCodes": {
+        "python": "# Read input\nlimit = int(input())\n\nclass PrimeNumberFilter:\n    def __init__(self, limit):\n        self.limit = limit\n        self.current = 2\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        # TODO: Implement the __next__ method to generate the next prime number\n        pass\n\n    def is_prime(self, n):\n        # TODO: Implement the is_prime method to check if a number is prime\n        pass\n\n# Create an instance of PrimeNumberFilter\nprime_filter = PrimeNumberFilter(limit)\n\n# TODO: Iterate through the prime numbers and print each one\n# Remember to handle the StopIteration exception\n\n# Note: Make sure to print each prime number on a new line"
+      },
+      "solutionCodes": {
+        "python": "# Read input\nlimit = int(input())\n\nclass PrimeNumberFilter:\n    def __init__(self, limit):\n        self.limit = limit\n        self.current = 2\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        while self.current <= self.limit:\n            if self.is_prime(self.current):\n                prime = self.current\n                self.current += 1\n                return prime\n            self.current += 1\n        raise StopIteration\n\n    def is_prime(self, n):\n        if n < 2:\n            return False\n        for i in range(2, int(n**0.5) + 1):\n            if n % i == 0:\n                return False\n        return True\n\n# Create an instance of PrimeNumberFilter\nprime_filter = PrimeNumberFilter(limit)\n\n# Iterate through the prime numbers and print each one\ntry:\n    for prime in prime_filter:\n        print(prime)\nexcept StopIteration:\n    pass"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "7\n"
+          },
+          "description": "Filters prime numbers up to limit=7."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n11\n13\n17\n19\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "19\n"
+          },
+          "description": "Filters prime numbers up to limit=19."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n11\n13\n17\n19\n23\n29\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "29\n"
+          },
+          "description": "Filters prime numbers up to limit=29."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n11\n13\n17\n19\n23\n29\n31\n37\n41\n43\n47\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "47\n"
+          },
+          "description": "Filters prime numbers up to limit=47."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n11\n13\n17\n19\n23\n29\n31\n37\n41\n43\n47\n53\n59\n61\n67\n71\n73\n79\n83\n89\n97\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "97\n"
+          },
+          "description": "Filters prime numbers up to limit=97."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n11\n13\n17\n19\n23\n29\n31\n37\n41\n43\n47\n53\n59\n61\n67\n71\n73\n79\n83\n89\n97\n101\n103\n107\n109\n113\n127\n131\n137\n139\n149\n151\n157\n163\n167\n173\n179\n181\n191\n193\n197\n199\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "199\n"
+          },
+          "description": "Filters prime numbers up to limit=199."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n11\n13\n17\n19\n23\n29\n31\n37\n41\n43\n47\n53\n59\n61\n67\n71\n73\n79\n83\n89\n97\n101\n103\n107\n109\n113\n127\n131\n137\n139\n149\n151\n157\n163\n167\n173\n179\n181\n191\n193\n197\n199\n211\n223\n227\n229\n233\n239\n241\n251\n257\n263\n269\n271\n277\n281\n283\n293\n307\n311\n313\n317\n331\n337\n347\n349\n353\n359\n367\n373\n379\n383\n389\n397\n401\n409\n419\n421\n431\n433\n439\n443\n449\n457\n461\n463\n467\n479\n487\n491\n499\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "499\n"
+          },
+          "description": "Filters prime numbers up to limit=499."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n3\n5\n7\n11\n13\n17\n19\n23\n29\n31\n37\n41\n43\n47\n53\n59\n61\n67\n71\n73\n79\n83\n89\n97\n101\n103\n107\n109\n113\n127\n131\n137\n139\n149\n151\n157\n163\n167\n173\n179\n181\n191\n193\n197\n199\n211\n223\n227\n229\n233\n239\n241\n251\n257\n263\n269\n271\n277\n281\n283\n293\n307\n311\n313\n317\n331\n337\n347\n349\n353\n359\n367\n373\n379\n383\n389\n397\n401\n409\n419\n421\n431\n433\n439\n443\n449\n457\n461\n463\n467\n479\n487\n491\n499\n503\n509\n521\n523\n541\n547\n557\n563\n569\n571\n577\n587\n593\n599\n601\n607\n613\n617\n619\n631\n641\n643\n647\n653\n659\n661\n673\n677\n683\n691\n701\n709\n719\n727\n733\n739\n743\n751\n757\n761\n769\n773\n787\n797\n809\n811\n821\n823\n827\n829\n839\n853\n857\n859\n863\n877\n881\n883\n887\n907\n911\n919\n929\n937\n941\n947\n953\n967\n971\n977\n983\n991\n997\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "997\n"
+          },
+          "description": "Filters prime numbers up to limit=997."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "2\n"
+          },
+          "description": "Filters prime numbers up to limit=2."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1\n"
+          },
+          "description": "Filters prime numbers up to limit=1."
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "Filtered Iterator"
+    }
+  }
+}

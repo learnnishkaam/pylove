@@ -1,0 +1,280 @@
+{
+  "id": "py_generators_context",
+  "title": "Generators, Context Managers & pathlib",
+  "description": "Write lazy generators with yield, manage resources safely with contextlib, and handle paths with pathlib.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1: Generators",
+      "lessonCount": 3,
+      "lessonIds": [
+        "generator_functions_yield",
+        "generator_expressions",
+        "yield_from_delegation"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2: Context Managers & pathlib",
+      "lessonCount": 2,
+      "lessonIds": [
+        "context_managers_with",
+        "pathlib_modern_paths"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3: Capstone Project",
+      "lessonCount": 1,
+      "lessonIds": [
+        "capstone_streaming_log_pipeline"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "generator_functions_yield": {
+      "id": "generator_functions_yield",
+      "sectionId": "py_generators_context",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1: Generators",
+      "title": "Generator Functions with yield",
+      "body": "<p>A <strong>generator function</strong> uses <code>yield</code> instead of <code>return</code> to produce values one at a time.</p><p>Unlike a list, a generator computes each value only when requested, which keeps memory usage low for large sequences.</p><pre><code class=\"language-python\">def count_up_to(limit):\n    n = 1\n    while n &lt;= limit:\n        yield n\n        n += 1\n\nfor num in count_up_to(3):\n    print(num)  # 1, 2, 3</code></pre>",
+      "task": "<p>Write a generator function <code>even_numbers(limit)</code> that yields every even integer from <code>0</code> up to and including <code>limit</code>. Print <code>list(even_numbers(10))</code>.</p>",
+      "hints": [
+        "Use a <code>for</code> loop over <code>range(0, limit + 1, 2)</code> and call <code>yield n</code> inside the loop.",
+        "Call <code>print(list(even_numbers(10)))</code> to collect and print the yielded values."
+      ],
+      "starterCodes": {
+        "python": "def even_numbers(limit):\n    # Yield even numbers from 0 to limit\n    pass\n\nprint(list(even_numbers(10)))\n"
+      },
+      "solutionCodes": {
+        "python": "def even_numbers(limit):\n    for n in range(0, limit + 1, 2):\n        yield n\n\nprint(list(even_numbers(10)))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[0, 2, 4, 6, 8, 10]\n",
+            "inverse": false
+          },
+          "properties": {
+            "constraints": {
+              "requireAst": [
+                "Yield"
+              ]
+            }
+          },
+          "description": "Yields even integers from 0 to 10 inclusive"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What does calling a generator function return?",
+          "options": [
+            "A list containing all yielded values.",
+            "A generator iterator object that computes values lazily on demand.",
+            "Only the first yielded value.",
+            "None until the loop finishes."
+          ],
+          "correctIndex": 1,
+          "explanation": "Calling a generator function returns a generator iterator without executing the body until next() or iteration begins."
+        }
+      ]
+    },
+    "generator_expressions": {
+      "id": "generator_expressions",
+      "sectionId": "py_generators_context",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1: Generators",
+      "title": "Generator Expressions",
+      "body": "<p>A <strong>generator expression</strong> uses parentheses <code>(...)</code> instead of square brackets <code>[...]</code> to build a lazy iterator inline.</p><p>Pass generator expressions directly to functions like <code>sum()</code>, <code>any()</code>, or <code>all()</code> to avoid allocating temporary lists.</p><pre><code class=\"language-python\">squares = (n * n for n in range(1, 5))\nprint(sum(squares))  # 30</code></pre>",
+      "task": "<p>Use a generator expression inside <code>sum()</code> to compute the sum of squares of all odd numbers from <code>1</code> to <code>9</code> (inclusive), and print the result.</p>",
+      "hints": [
+        "Filter odd numbers with <code>if n % 2 != 0</code> inside the generator expression.",
+        "Pass <code>(n * n for n in range(1, 10) if n % 2 != 0)</code> directly to <code>sum()</code>."
+      ],
+      "starterCodes": {
+        "python": "# Compute the sum of squares of odd numbers from 1 to 9\ntotal = 0\nprint(total)\n"
+      },
+      "solutionCodes": {
+        "python": "total = sum(n * n for n in range(1, 10) if n % 2 != 0)\nprint(total)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "165\n",
+            "inverse": false
+          },
+          "properties": {
+            "constraints": {
+              "requireAst": [
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Sums squares of odd integers 1, 3, 5, 7, 9 to produce 165"
+        }
+      ],
+      "questions": []
+    },
+    "yield_from_delegation": {
+      "id": "yield_from_delegation",
+      "sectionId": "py_generators_context",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1: Generators",
+      "title": "Delegating with yield from",
+      "body": "<p>Use <code>yield from iterable</code> to forward every item from a sub-iterable or nested generator directly to the caller. It replaces a manual inner <code>for</code> loop with a single readable line.</p><pre><code class=\"language-python\">def flatten_pairs(pairs):\n    for pair in pairs:\n        yield from pair\n\nprint(list(flatten_pairs([(1, 2), (3, 4)])))  # [1, 2, 3, 4]</code></pre><p><code>yield from</code> works with any iterable, including lists, tuples, ranges, and other generator functions. Each item streams out lazily without building an intermediate list in memory.</p>",
+      "task": "<p>Write a generator function <code>chain_all(groups)</code> that uses <code>yield from</code> to yield every element from each sub-list in <code>groups</code>. Print <code>list(chain_all([[1, 2], [3], [4, 5]]))</code>.</p>",
+      "hints": [
+        "Loop over each sub-list <code>group</code> in <code>groups</code>.",
+        "Write <code>yield from group</code> inside the loop."
+      ],
+      "starterCodes": {
+        "python": "def chain_all(groups):\n    pass\n\nprint(list(chain_all([[1, 2], [3], [4, 5]])))\n"
+      },
+      "solutionCodes": {
+        "python": "def chain_all(groups):\n    for group in groups:\n        yield from group\n\nprint(list(chain_all([[1, 2], [3], [4, 5]])))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[1, 2, 3, 4, 5]\n",
+            "inverse": false
+          },
+          "properties": {
+            "constraints": {
+              "requireAst": [
+                "YieldFrom"
+              ]
+            }
+          },
+          "description": "Flattens nested lists using yield from"
+        }
+      ],
+      "questions": []
+    },
+    "context_managers_with": {
+      "id": "context_managers_with",
+      "sectionId": "py_generators_context",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: Context Managers & pathlib",
+      "title": "Custom Context Managers with @contextmanager",
+      "body": "<p>The <code>with</code> statement guarantees setup and cleanup even when an exception occurs.</p><p>Use <code>@contextlib.contextmanager</code> with a single <code>yield</code> inside a <code>try/finally</code> block to write concise context managers.</p><pre><code class=\"language-python\">from contextlib import contextmanager\n\n@contextmanager\ndef section(name):\n    print(f\"START {name}\")\n    try:\n        yield\n    finally:\n        print(f\"END {name}\")\n\nwith section(\"build\"):\n    print(\"running\")</code></pre>",
+      "task": "<p>Create a context manager <code>managed_resource(name)</code> using <code>@contextmanager</code> that prints <code>Open &lt;name&gt;</code> on enter, yields <code>name</code>, and prints <code>Close &lt;name&gt;</code> in a <code>finally</code> block. Use it with <code>\"db\"</code> and print <code>Using db</code> inside the block.</p>",
+      "hints": [
+        "Import <code>contextmanager</code> from <code>contextlib</code> and decorate <code>managed_resource(name)</code>.",
+        "Put <code>yield name</code> in a <code>try</code> block and <code>print(f\"Close {name}\")</code> in <code>finally</code>."
+      ],
+      "starterCodes": {
+        "python": "from contextlib import contextmanager\n\n# Define managed_resource here\n"
+      },
+      "solutionCodes": {
+        "python": "from contextlib import contextmanager\n\n@contextmanager\ndef managed_resource(name):\n    print(f\"Open {name}\")\n    try:\n        yield name\n    finally:\n        print(f\"Close {name}\")\n\nwith managed_resource(\"db\") as res:\n    print(f\"Using {res}\")\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Open db\nUsing db\nClose db\n",
+            "inverse": false
+          },
+          "properties": {
+            "constraints": {
+              "requireAst": [
+                "Yield"
+              ],
+              "requireDecorator": true
+            }
+          },
+          "description": "Prints Open, body output, and Close in order"
+        }
+      ],
+      "questions": []
+    },
+    "pathlib_modern_paths": {
+      "id": "pathlib_modern_paths",
+      "sectionId": "py_generators_context",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: Context Managers & pathlib",
+      "title": "Modern File Paths with pathlib.Path",
+      "body": "<p><code>pathlib.Path</code> represents filesystem paths as objects instead of raw strings.</p><p>Join path segments with the <code>/</code> operator, inspect parts using <code>.name</code>, <code>.stem</code>, <code>.suffix</code>, and <code>.parent</code>, and derive a new path with <code>.with_suffix()</code>.</p><pre><code class=\"language-python\">from pathlib import Path\n\nreport = Path(\"data\") / \"2026\" / \"summary.csv\"\nprint(report.name)                  # summary.csv\nprint(report.stem)                  # summary\nprint(report.suffix)                # .csv\nprint(report.with_suffix(\".json\"))  # data/2026/summary.json</code></pre>",
+      "task": "<p>Using <code>pathlib.Path</code>, construct the path <code>Path(\"projects\") / \"pylove\" / \"app.py\"</code>, then print its <code>.stem</code>, its <code>.suffix</code>, and the new path returned by <code>.with_suffix(\".json\")</code> on separate lines.</p>",
+      "hints": [
+        "Import <code>Path</code> from <code>pathlib</code> and join parts with <code>/</code>.",
+        "Call <code>p.stem</code>, <code>p.suffix</code>, and <code>p.with_suffix(\".json\").as_posix()</code>."
+      ],
+      "starterCodes": {
+        "python": "from pathlib import Path\n\n# Build the path and print stem, suffix, and updated suffix\n"
+      },
+      "solutionCodes": {
+        "python": "from pathlib import Path\n\np = Path(\"projects\") / \"pylove\" / \"app.py\"\nprint(p.stem)\nprint(p.suffix)\nprint(p.with_suffix(\".json\").as_posix())\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "app\n.py\nprojects/pylove/app.json\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Prints stem, suffix, and path with .json suffix"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is pathlib.Path preferred over string concatenation for file paths?",
+          "options": [
+            "It runs faster than C code.",
+            "It handles OS path separators safely and exposes structured attributes like .stem and .suffix.",
+            "It automatically compresses every file.",
+            "It replaces the need for file permissions."
+          ],
+          "correctIndex": 1,
+          "explanation": "pathlib.Path joins segments safely across Windows, macOS, and Linux and provides clear properties and methods for path manipulation."
+        }
+      ]
+    },
+    "capstone_streaming_log_pipeline": {
+      "id": "capstone_streaming_log_pipeline",
+      "sectionId": "py_generators_context",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Capstone Project",
+      "title": "Streaming Log Filter Pipeline",
+      "body": "<p>Generators process streams lazily without allocating intermediate lists, <code>@contextmanager</code> guarantees clean setup and teardown, and <code>pathlib.PurePosixPath</code> extracts filenames safely across platforms.</p><pre><code class=\"language-python\">from contextlib import contextmanager\nfrom pathlib import PurePosixPath\n\n@contextmanager\ndef section(name):\n    print(f\"START {name}\")\n    try:\n        yield\n    finally:\n        print(f\"END {name}\")</code></pre>",
+      "task": "<p>Build a lazy log filter pipeline:</p><ol><li>Write a generator <code>error_messages(lines)</code> that yields the trimmed text after <code>\"ERROR:\"</code> for lines starting with <code>\"ERROR:\"</code>.</li><li>Write a <code>@contextmanager</code> named <code>audit_run(path_str)</code> that prints <code>Scanning &lt;filename&gt;</code> on entry (using <code>PurePosixPath(path_str).name</code>) and <code>Finished &lt;filename&gt;</code> in <code>finally</code>.</li><li>Inside <code>with audit_run(\"/var/log/pylove/app.log\"):</code>, iterate over <code>error_messages(log_lines)</code> and print each message numbered as <code>1. &lt;msg&gt;</code>, <code>2. &lt;msg&gt;</code>.</li></ol>",
+      "hints": [
+        "Use <code>line.split(\"ERROR:\", 1)[1].strip()</code> inside your generator and <code>yield</code> it.",
+        "Use <code>enumerate(error_messages(log_lines), start=1)</code> for 1-based numbering."
+      ],
+      "starterCodes": {
+        "python": "from contextlib import contextmanager\nfrom pathlib import PurePosixPath\n\nlog_lines = [\n    \"INFO: Server started\",\n    \"ERROR: Timeout reading cache\",\n    \"WARN: Slow query\",\n    \"ERROR: Disk quota reached\",\n]\n\n# Build error_messages generator and audit_run context manager, then run the pipeline.\n"
+      },
+      "solutionCodes": {
+        "python": "from contextlib import contextmanager\nfrom pathlib import PurePosixPath\n\n\ndef error_messages(lines):\n    for line in lines:\n        if line.startswith(\"ERROR:\"):\n            yield line.split(\"ERROR:\", 1)[1].strip()\n\n\n@contextmanager\ndef audit_run(path_str):\n    name = PurePosixPath(path_str).name\n    print(f\"Scanning {name}\")\n    try:\n        yield\n    finally:\n        print(f\"Finished {name}\")\n\n\nlog_lines = [\n    \"INFO: Server started\",\n    \"ERROR: Timeout reading cache\",\n    \"WARN: Slow query\",\n    \"ERROR: Disk quota reached\",\n]\n\nwith audit_run(\"/var/log/pylove/app.log\"):\n    for idx, msg in enumerate(error_messages(log_lines), start=1):\n        print(f\"{idx}. {msg}\")\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "U2Nhbm5pbmcgYXBwLmxvZwoxLiBUaW1lb3V0IHJlYWRpbmcgY2FjaGUKMi4gRGlzayBxdW90YSByZWFjaGVkCkZpbmlzaGVkIGFwcC5sb2cK",
+            "inverse": false
+          },
+          "properties": {
+            "constraints": {
+              "requireAst": [
+                "Yield"
+              ]
+            }
+          },
+          "description": "Streams ERROR entries via a generator inside a context manager and prints entry, numbered messages, and exit lines."
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "Streaming Log Filter Pipeline"
+    }
+  }
+}

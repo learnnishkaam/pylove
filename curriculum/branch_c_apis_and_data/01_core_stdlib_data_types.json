@@ -1,0 +1,308 @@
+{
+  "id": "py_stdlib_types",
+  "title": "Core Stdlib Data Types (bytes, Decimal, collections, datetime)",
+  "description": "Work with Python's essential built-in and standard-library data types: bytes, bytearray, Decimal, Counter, defaultdict, deque, namedtuple, and datetime.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1: Binary & Numeric Types",
+      "lessonCount": 2,
+      "lessonIds": [
+        "bytes_and_bytearray",
+        "float_precision_and_decimal"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2: collections Module",
+      "lessonCount": 4,
+      "lessonIds": [
+        "collections_counter",
+        "collections_defaultdict",
+        "collections_deque",
+        "collections_namedtuple"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3: Dates & Time",
+      "lessonCount": 1,
+      "lessonIds": [
+        "datetime_and_timedelta"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4: Capstone Project",
+      "lessonCount": 1,
+      "lessonIds": [
+        "capstone_invoice_summary_engine"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "bytes_and_bytearray": {
+      "id": "bytes_and_bytearray",
+      "sectionId": "py_stdlib_types",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1: Binary & Numeric Types",
+      "title": "Binary Data: bytes & bytearray",
+      "body": "<p><code>bytes</code> is an immutable sequence of integers in <code>0..255</code> used for files, networking, and cryptography. <code>bytearray</code> is its mutable counterpart.</p><p>Convert text to bytes with <code>str.encode(\"utf-8\")</code>, bytes back to text with <code>bytes.decode(\"utf-8\")</code>, and hex strings with <code>bytes.hex()</code> and <code>bytes.fromhex()</code>.</p><pre><code class=\"language-python\">raw = \"Py\".encode(\"utf-8\")\nprint(raw.hex())                        # 5079\nprint(bytes.fromhex(\"5079\").decode())   # Py\nbuf = bytearray(b\"cat\")\nbuf[0] = ord(\"b\")\nprint(buf.decode())                     # bat</code></pre>",
+      "task": "<p>Encode <code>\"OK\"</code> to UTF-8 bytes, print its lowercase hex string with <code>.hex()</code>, then create <code>buf = bytearray(b\"py\")</code>, append <code>ord(\"3\")</code> with <code>buf.append(...)</code>, and print <code>buf.decode(\"utf-8\")</code>.</p>",
+      "hints": [
+        "Call <code>\"OK\".encode(\"utf-8\").hex()</code> to get the hexadecimal representation.",
+        "Mutate <code>bytearray(b\"py\")</code> with <code>buf.append(ord(\"3\"))</code> and decode back to <code>str</code>."
+      ],
+      "starterCodes": {
+        "python": "# Encode \"OK\" to hex and append byte \"3\" to bytearray(b\"py\")\n"
+      },
+      "solutionCodes": {
+        "python": "print(\"OK\".encode(\"utf-8\").hex())\nbuf = bytearray(b\"py\")\nbuf.append(ord(\"3\"))\nprint(buf.decode(\"utf-8\"))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "4f4b\npy3\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Encodes str to bytes hex and mutates bytearray before decoding"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What is the main difference between bytes and bytearray in Python?",
+          "options": [
+            "bytes stores text; bytearray stores floats.",
+            "bytes is immutable, while bytearray can be modified in place.",
+            "bytearray cannot be decoded to UTF-8.",
+            "bytes can only hold ASCII characters."
+          ],
+          "correctIndex": 1,
+          "explanation": "bytes is immutable (and hashable), whereas bytearray supports in-place mutations like item assignment and append()."
+        }
+      ]
+    },
+    "float_precision_and_decimal": {
+      "id": "float_precision_and_decimal",
+      "sectionId": "py_stdlib_types",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1: Binary & Numeric Types",
+      "title": "float Methods, math.isclose() & decimal.Decimal",
+      "body": "<p>Binary floats cannot represent some base-10 fractions exactly (<code>0.1 + 0.2 == 0.30000000000000004</code>). Use <code>math.isclose(a, b, rel_tol=1e-9, abs_tol=0.0)</code> for float comparisons, <code>float.is_integer()</code> to check whole values, <code>int.bit_length()</code> for bit width, and <code>decimal.Decimal</code> (initialized from strings) for exact financial math.</p><pre><code class=\"language-python\">import math\nfrom decimal import Decimal\n\nprint(math.isclose(0.1 + 0.2, 0.3))              # True\nprint(Decimal(\"0.1\") + Decimal(\"0.2\"))           # 0.3\nprint((4.0).is_integer(), (255).bit_length())    # True 8</code></pre>",
+      "task": "<p>Print on separate lines: (1) <code>math.isclose(0.1 + 0.2, 0.3)</code>, (2) <code>Decimal(\"19.99\") * 3</code>, (3) <code>(10.0).is_integer()</code>, and (4) <code>(16).bit_length()</code>.</p>",
+      "hints": [
+        "Import <code>math</code> and <code>from decimal import Decimal</code>.",
+        "Always pass strings (such as <code>Decimal(\"19.99\")</code>) to <code>Decimal()</code> to avoid binary float inaccuracy."
+      ],
+      "starterCodes": {
+        "python": "import math\nfrom decimal import Decimal\n\n# Print math.isclose, Decimal product, is_integer(), and bit_length()\n"
+      },
+      "solutionCodes": {
+        "python": "import math\nfrom decimal import Decimal\n\nprint(math.isclose(0.1 + 0.2, 0.3))\nprint(Decimal(\"19.99\") * 3)\nprint((10.0).is_integer())\nprint((16).bit_length())\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "True\n59.97\nTrue\n5\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Uses math.isclose(), exact Decimal math, float.is_integer(), and int.bit_length()"
+        }
+      ],
+      "questions": []
+    },
+    "collections_counter": {
+      "id": "collections_counter",
+      "sectionId": "py_stdlib_types",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: collections Module",
+      "title": "Frequency Counting with collections.Counter",
+      "body": "<p><code>collections.Counter</code> is a dictionary subclass for counting hashable items. It returns <code>0</code> for missing keys, exposes <code>most_common(n)</code> for top-N rankings, and supports <code>update()</code> and <code>+</code> / <code>-</code> arithmetic.</p><pre><code class=\"language-python\">from collections import Counter\n\ncounts = Counter([\"a\", \"b\", \"a\", \"c\", \"a\", \"b\"])\nprint(counts.most_common(2))   # [('a', 3), ('b', 2)]\nprint(counts[\"missing\"])       # 0</code></pre>",
+      "task": "<p>Count word frequencies in <code>words = [\"py\", \"go\", \"py\", \"rs\", \"py\", \"go\"]</code> using <code>Counter(words)</code>. Print <code>counts.most_common(2)</code> and <code>counts[\"js\"]</code> on separate lines.</p>",
+      "hints": [
+        "Import <code>Counter</code> from <code>collections</code> and call <code>counts = Counter(words)</code>.",
+        "Call <code>counts.most_common(2)</code> and access <code>counts[\"js\"]</code> (returns <code>0</code> without raising <code>KeyError</code>)."
+      ],
+      "starterCodes": {
+        "python": "from collections import Counter\n\nwords = [\"py\", \"go\", \"py\", \"rs\", \"py\", \"go\"]\n# Count with Counter and print most_common(2) and counts[\"js\"]\n"
+      },
+      "solutionCodes": {
+        "python": "from collections import Counter\n\nwords = [\"py\", \"go\", \"py\", \"rs\", \"py\", \"go\"]\ncounts = Counter(words)\nprint(counts.most_common(2))\nprint(counts[\"js\"])\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[('py', 3), ('go', 2)]\n0\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Computes top-2 frequencies with Counter.most_common(2) and safe missing lookup"
+        }
+      ],
+      "questions": []
+    },
+    "collections_defaultdict": {
+      "id": "collections_defaultdict",
+      "sectionId": "py_stdlib_types",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: collections Module",
+      "title": "Auto-Initialized Dicts with collections.defaultdict",
+      "body": "<p><code>collections.defaultdict(default_factory)</code> calls <code>default_factory()</code> automatically whenever a missing key is accessed (for example <code>defaultdict(list)</code> for grouping or <code>defaultdict(int)</code> for counters).</p><pre><code class=\"language-python\">from collections import defaultdict\n\nby_len = defaultdict(list)\nfor w in [\"hi\", \"cat\", \"go\"]:\n    by_len[len(w)].append(w)\nprint(dict(by_len))  # {2: ['hi', 'go'], 3: ['cat']}</code></pre>",
+      "task": "<p>Group <code>pairs = [(\"dev\", \"Ada\"), (\"ops\", \"Bob\"), (\"dev\", \"Lin\")]</code> into a <code>defaultdict(list)</code> keyed by team name and print <code>dict(teams)</code>.</p>",
+      "hints": [
+        "Create <code>teams = defaultdict(list)</code> so each new team starts with an empty list.",
+        "Append each member with <code>teams[team].append(member)</code> and print <code>dict(teams)</code>."
+      ],
+      "starterCodes": {
+        "python": "from collections import defaultdict\n\npairs = [(\"dev\", \"Ada\"), (\"ops\", \"Bob\"), (\"dev\", \"Lin\")]\n# Group pairs into defaultdict(list) and print dict(teams)\n"
+      },
+      "solutionCodes": {
+        "python": "from collections import defaultdict\n\npairs = [(\"dev\", \"Ada\"), (\"ops\", \"Bob\"), (\"dev\", \"Lin\")]\nteams = defaultdict(list)\nfor team, member in pairs:\n    teams[team].append(member)\nprint(dict(teams))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'dev': ['Ada', 'Lin'], 'ops': ['Bob']}\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Groups pairs by key using defaultdict(list)"
+        }
+      ],
+      "questions": []
+    },
+    "collections_deque": {
+      "id": "collections_deque",
+      "sectionId": "py_stdlib_types",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: collections Module",
+      "title": "Fast Queues & Ring Buffers with collections.deque",
+      "body": "<p><code>collections.deque(iterable, maxlen=None)</code> is a double-ended queue with O(1) <code>append()</code>, <code>appendleft()</code>, <code>pop()</code>, <code>popleft()</code>, and <code>rotate(n)</code>. Setting <code>maxlen</code> creates a bounded sliding window that automatically discards the oldest items.</p><pre><code class=\"language-python\">from collections import deque\n\nq = deque([1, 2, 3], maxlen=3)\nq.append(4)            # drops 1 -> deque([2, 3, 4], maxlen=3)\nq.rotate(1)            # deque([4, 2, 3], maxlen=3)\nprint(list(q))         # [4, 2, 3]</code></pre>",
+      "task": "<p>Create <code>window = deque([10, 20, 30], maxlen=3)</code>, append <code>40</code>, pop the leftmost item with <code>popleft()</code> and print it, then appendleft <code>5</code> and print <code>list(window)</code>.</p>",
+      "hints": [
+        "Appending <code>40</code> to a <code>maxlen=3</code> deque automatically evicts <code>10</code>.",
+        "Call <code>window.popleft()</code> (returns <code>20</code>) and <code>window.appendleft(5)</code>."
+      ],
+      "starterCodes": {
+        "python": "from collections import deque\n\n# Create bounded deque(maxlen=3), append 40, popleft, appendleft 5\n"
+      },
+      "solutionCodes": {
+        "python": "from collections import deque\n\nwindow = deque([10, 20, 30], maxlen=3)\nwindow.append(40)\nprint(window.popleft())\nwindow.appendleft(5)\nprint(list(window))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "20\n[5, 30, 40]\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Uses bounded deque(maxlen=3) with append(), popleft(), and appendleft()"
+        }
+      ],
+      "questions": []
+    },
+    "collections_namedtuple": {
+      "id": "collections_namedtuple",
+      "sectionId": "py_stdlib_types",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: collections Module",
+      "title": "Named Tuples with collections.namedtuple",
+      "body": "<p><code>collections.namedtuple(typename, field_names)</code> creates a lightweight, immutable tuple subclass whose elements can be accessed by attribute name as well as index. It provides <code>_asdict()</code> and <code>_replace(**kwargs)</code>.</p><pre><code class=\"language-python\">from collections import namedtuple\n\nPoint = namedtuple(\"Point\", [\"x\", \"y\"])\np = Point(3, 4)\np2 = p._replace(y=10)\nprint(p2.x, p2.y, p2._asdict())  # 3 10 {'x': 3, 'y': 10}</code></pre>",
+      "task": "<p>Define <code>User = namedtuple(\"User\", [\"name\", \"role\"])</code>, create <code>u = User(\"Ada\", \"user\")</code>, produce an updated copy <code>admin = u._replace(role=\"admin\")</code>, and print <code>admin._asdict()</code>.</p>",
+      "hints": [
+        "Define <code>User = namedtuple(\"User\", [\"name\", \"role\"])</code>.",
+        "Call <code>u._replace(role=\"admin\")</code> to return a new tuple without mutating <code>u</code>, then call <code>._asdict()</code>."
+      ],
+      "starterCodes": {
+        "python": "from collections import namedtuple\n\n# Define User namedtuple, replace role with \"admin\", and print _asdict()\n"
+      },
+      "solutionCodes": {
+        "python": "from collections import namedtuple\n\nUser = namedtuple(\"User\", [\"name\", \"role\"])\nu = User(\"Ada\", \"user\")\nadmin = u._replace(role=\"admin\")\nprint(admin._asdict())\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{'name': 'Ada', 'role': 'admin'}\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Creates namedtuple, updates immutably with _replace(), and converts with _asdict()"
+        }
+      ],
+      "questions": []
+    },
+    "datetime_and_timedelta": {
+      "id": "datetime_and_timedelta",
+      "sectionId": "py_stdlib_types",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Dates & Time",
+      "title": "Dates, Times & Durations with datetime & timedelta",
+      "body": "<p>The <code>datetime</code> module provides <code>date</code>, <code>datetime</code>, <code>timedelta</code>, and <code>timezone.utc</code>. Parse ISO strings with <code>fromisoformat()</code>, parse custom formats with <code>strptime(s, fmt)</code>, format output with <code>strftime(fmt)</code>, and shift timestamps with <code>timedelta(days=..., hours=...)</code>.</p><pre><code class=\"language-python\">from datetime import datetime, timedelta, timezone\n\ndt = datetime.fromisoformat(\"2026-12-08T10:30:00+00:00\")\nlater = dt + timedelta(days=2, hours=3)\nprint(later.strftime(\"%Y-%m-%d %H:%M\"))  # 2026-12-10 13:30</code></pre>",
+      "task": "<p>Parse <code>\"2026-01-15\"</code> using <code>datetime.strptime(\"2026-01-15\", \"%Y-%m-%d\")</code>, add <code>timedelta(days=10)</code>, and print the result formatted with <code>strftime(\"%Y-%m-%d\")</code>.</p>",
+      "hints": [
+        "Import <code>datetime</code> and <code>timedelta</code> from <code>datetime</code>.",
+        "Add <code>timedelta(days=10)</code> to the parsed datetime and format with <code>.strftime(\"%Y-%m-%d\")</code>."
+      ],
+      "starterCodes": {
+        "python": "from datetime import datetime, timedelta\n\n# Parse \"2026-01-15\", add 10 days, and print as YYYY-MM-DD\n"
+      },
+      "solutionCodes": {
+        "python": "from datetime import datetime, timedelta\n\nstart = datetime.strptime(\"2026-01-15\", \"%Y-%m-%d\")\nend = start + timedelta(days=10)\nprint(end.strftime(\"%Y-%m-%d\"))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "2026-01-25\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Parses date with strptime(), adds timedelta(days=10), and formats with strftime()"
+        }
+      ],
+      "questions": []
+    },
+    "capstone_invoice_summary_engine": {
+      "id": "capstone_invoice_summary_engine",
+      "sectionId": "py_stdlib_types",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4: Capstone Project",
+      "title": "Invoice Summary Engine",
+      "body": "<p>Financial and scheduling code needs exact decimal arithmetic and structured counters. Combine <code>Decimal</code>, <code>collections.Counter</code>, and <code>datetime.date</code> + <code>timedelta</code> to compute an accurate invoice summary.</p><pre><code class=\"language-python\">from decimal import Decimal\nfrom datetime import date, timedelta\n\ntotal = Decimal(\"19.99\") + Decimal(\"5.01\")\ndue = date(2026, 3, 1) + timedelta(days=14)</code></pre>",
+      "task": "<p>Summarize the <code>items</code> list:</p><ol><li>Sum prices using <code>Decimal</code> (never <code>float</code>) and format to 2 decimal places.</li><li>Count items per category with <code>Counter</code> and find the most common category.</li><li>Compute the due date as <code>invoice_date + timedelta(days=14)</code> in ISO format (<code>YYYY-MM-DD</code>).</li><li>Print <code>Total: $&lt;total&gt;</code>, <code>Top category: &lt;cat&gt; (&lt;count&gt;)</code>, and <code>Due: &lt;due_date&gt;</code>.</li></ol>",
+      "hints": [
+        "Pass strings into <code>Decimal(price_str)</code> and sum with <code>sum(..., Decimal(\"0.00\"))</code>.",
+        "Use <code>Counter(cat for _, cat in items).most_common(1)[0]</code>."
+      ],
+      "starterCodes": {
+        "python": "from collections import Counter\nfrom datetime import date, timedelta\nfrom decimal import Decimal\n\ninvoice_date = date(2026, 4, 1)\nitems = [\n    (\"19.95\", \"books\"),\n    (\"4.50\", \"tools\"),\n    (\"12.05\", \"books\"),\n]\n\n# Compute exact Decimal total, top category, and due date.\n"
+      },
+      "solutionCodes": {
+        "python": "from collections import Counter\nfrom datetime import date, timedelta\nfrom decimal import Decimal\n\ninvoice_date = date(2026, 4, 1)\nitems = [\n    (\"19.95\", \"books\"),\n    (\"4.50\", \"tools\"),\n    (\"12.05\", \"books\"),\n]\n\ntotal = sum((Decimal(price) for price, _ in items), Decimal(\"0.00\"))\ntop_cat, top_count = Counter(cat for _, cat in items).most_common(1)[0]\ndue = invoice_date + timedelta(days=14)\nprint(f\"Total: ${total:.2f}\")\nprint(f\"Top category: {top_cat} ({top_count})\")\nprint(f\"Due: {due.isoformat()}\")\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "VG90YWw6ICQzNi41MApUb3AgY2F0ZWdvcnk6IGJvb2tzICgyKQpEdWU6IDIwMjYtMDQtMTUK",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Computes exact Decimal invoice total, top Counter category, and ISO due date."
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "Invoice Summary Engine"
+    }
+  }
+}

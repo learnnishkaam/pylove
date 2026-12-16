@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report a bug in PyLove (web app, Linux Flatpak, Python runtime, or lesson tests)
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / Environment
+      options:
+        - Web (Browser)
+        - Linux (Flatpak)
+    validations:
+      required: true
+
+  - type: input
+    id: lesson
+    attributes:
+      label: Level / Track / Lesson (if applicable)
+      placeholder: "e.g. Level 1: Python Core Fundamentals, Lesson 12"
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: code
+    attributes:
+      label: Python Code or Steps to Reproduce
+      description: Paste the code that triggered the issue or step-by-step instructions.
+      render: python
+    validations:
+      required: false

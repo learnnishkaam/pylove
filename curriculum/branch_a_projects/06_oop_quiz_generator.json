@@ -1,0 +1,623 @@
+{
+  "id": "proj_oop_quiz",
+  "title": "Project: OOP Quiz Generator",
+  "description": "Build an interactive Python quiz generator using object-oriented programming.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 2,
+      "lessonIds": [
+        "prerequisites",
+        "the_project"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "oop_quiz_generator",
+      "projectTitle": "OOP Quiz Generator"
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "question",
+        "yesno_question",
+        "open_question",
+        "multiple_options_question"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "oop_quiz_generator",
+      "projectTitle": "OOP Quiz Generator"
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 3,
+      "lessonIds": [
+        "quiz",
+        "start",
+        "print_results"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "oop_quiz_generator",
+      "projectTitle": "OOP Quiz Generator"
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 2,
+      "lessonIds": [
+        "final_touch",
+        "final_words"
+      ],
+      "chapterKind": "project_series",
+      "projectGroupId": "oop_quiz_generator",
+      "projectTitle": "OOP Quiz Generator"
+    }
+  ],
+  "lessons": {
+    "prerequisites": {
+      "id": "prerequisites",
+      "sectionId": "proj_oop_quiz",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Prerequisites",
+      "body": "<p>Build an interactive <strong>Quiz Generator</strong> using Python and Object-Oriented Programming (OOP).</p><p>This project builds on core Python skills: classes, constructors (<code>__init__</code>), inheritance, and methods.</p><p>Each step introduces one piece of the class hierarchy and explains how it fits before you write the code:</p><pre><code class=\"language-python\"># Class hierarchy you will build:\n# Question (abstract base class)\n#   |-- YesNoQuestion\n#   |-- OpenQuestion\n#   |-- MultiOptionsQuestion\n# Quiz (holds and runs a list of Question objects)</code></pre>",
+      "task": "",
+      "hints": [
+        "Review how Python classes inherit methods from a parent class before moving on.",
+        "Continue to the next step to see the full project architecture."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "Why is an abstract Question base class useful in a quiz generator?",
+          "options": [
+            "It prevents creating any subclasses.",
+            "It enforces a common interface (such as checking answers) across Yes/No, Open, and Multiple-Choice questions.",
+            "It automatically saves scores to a database.",
+            "It removes the need for __init__ methods."
+          ],
+          "correctIndex": 1,
+          "explanation": "A shared base class lets the quiz runner treat every question subtype polymorphically through the same methods."
+        }
+      ],
+      "projectType": "series",
+      "projectGroupId": "oop_quiz_generator",
+      "projectTitle": "OOP Quiz Generator",
+      "projectStep": 1,
+      "projectTotalSteps": 11
+    },
+    "the_project": {
+      "id": "the_project",
+      "sectionId": "proj_oop_quiz",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "The Project",
+      "body": "<p>Here is how the pieces of your <strong>Quiz Generator</strong> work together:</p><ul><li>An abstract <code>Question</code> base class defines the shared interface: <code>print()</code> and <code>check(answer)</code>.</li><li>Three concrete subclasses implement different question types: <code>YesNoQuestion</code>, <code>OpenQuestion</code>, and <code>MultiOptionsQuestion</code>.</li><li>A <code>Quiz</code> class stores a list of questions, displays each one, collects user answers, and prints the final score.</li></ul><pre><code class=\"language-python\"># Preview of running your finished quiz:\nquiz = Quiz([\n    YesNoQuestion('Is Python interpreted?', True),\n    OpenQuestion('Name a Python loop keyword:', ['for', 'while']),\n])\nquiz.start()</code></pre>",
+      "task": "",
+      "hints": [
+        "Notice how Quiz can run any Question subclass because every subclass defines print() and check().",
+        "Move to Chapter 2 to define the abstract Question base class."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "oop_quiz_generator",
+      "projectTitle": "OOP Quiz Generator",
+      "projectStep": 2,
+      "projectTotalSteps": 11
+    },
+    "question": {
+      "id": "question",
+      "sectionId": "proj_oop_quiz",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Question",
+      "body": "<p>Start by defining a shared contract for all question types using an <strong>abstract base class</strong>.</p><p>An abstract class inherits from <code>ABC</code> and marks required methods with <code>@abstractmethod</code>.</p><p>Python stops anyone from creating an instance of an abstract class directly, and forces every subclass to implement its abstract methods.</p><p>Here is the syntax for defining an abstract class with two abstract methods:</p><pre><code class=\"language-python\">from abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def draw(self):\n        pass\n\n    @abstractmethod\n    def contains(self, point):\n        pass</code></pre>",
+      "task": "<p>Create an abstract class named <code>Question</code> that inherits from <code>ABC</code> and defines two abstract methods:</p><ul><li><code>print(self)</code>: an abstract method that takes no extra arguments.</li><li><code>check(self, answer)</code>: an abstract method that takes a string answer.</li></ul>",
+      "hints": [
+        "Import <code>ABC</code> and <code>abstractmethod</code> from <code>abc</code> and inherit with <code>class Question(ABC):</code>.",
+        "Decorate both <code>def print(self):</code> and <code>def check(self, answer):</code> with <code>@abstractmethod</code> and use <code>pass</code> as their body."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "from abc import ABC, abstractmethod\n\n\nclass Question(ABC):\n    @abstractmethod\n    def print(self):\n        pass\n\n    @abstractmethod\n    def check(self, answer):\n        pass\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "True",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "from abc import ABC\nprint(issubclass(Question, ABC))"
+          },
+          "description": "Question inherits from abc.ABC"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "True",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    Question()\n    print(False)\nexcept TypeError:\n    print(True)"
+          },
+          "description": "Question cannot be instantiated directly because it is abstract"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "True",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print('print' in Question.__abstractmethods__)"
+          },
+          "description": "Question defines abstract method 'print'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "True",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print('check' in Question.__abstractmethods__)"
+          },
+          "description": "Question defines abstract method 'check'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "True",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "class _SampleQ(Question):\n    def print(self):\n        pass\n    def check(self, answer):\n        return answer == 'ok'\nq = _SampleQ()\nprint(isinstance(q, Question) and q.check('ok') is True)"
+          },
+          "description": "Concrete subclass implementing print() and check(answer) works"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "oop_quiz_generator",
+      "projectTitle": "OOP Quiz Generator",
+      "projectStep": 3,
+      "projectTotalSteps": 11
+    },
+    "yesno_question": {
+      "id": "yesno_question",
+      "sectionId": "proj_oop_quiz",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Yes/No Question",
+      "body": "<p>Now build your first concrete question subclass: <code>YesNoQuestion</code>.</p><p>Inherit from <code>Question</code> so Python enforces that you implement both <code>print(self)</code> and <code>check(self, answer)</code>.</p><p>Store the question text (a string) and the expected boolean (<code>True</code> or <code>False</code>) inside <code>__init__</code>.</p><p>When checking the user's string answer, match <code>'yes'</code> with <code>True</code> and <code>'no'</code> with <code>False</code>:</p><pre><code class=\"language-python\"># Example logic inside check(self, answer):\n# self.answer is True  -> 'yes' returns True, 'no' returns False\n# self.answer is False -> 'no' returns True, 'yes' returns False\nis_correct = (answer == 'yes' and self.answer) or (answer == 'no' and not self.answer)</code></pre>",
+      "task": "<p>Create a class named <code>YesNoQuestion</code> that inherits from <code>Question</code> and implements three methods:</p><ul><li><strong>Constructor</strong> <code>__init__(self, question, answer)</code>: store the string in <code>self.question</code> and the boolean in <code>self.answer</code>.</li><li><strong><code>print(self)</code></strong>: print <code>[?] {question} (yes/no)</code>. Example: <code>[?] Are you experienced programmer? (yes/no)</code>.</li><li><strong><code>check(self, answer)</code></strong>: return <code>True</code> if <code>answer == 'yes'</code> and <code>self.answer</code> is <code>True</code>, or if <code>answer == 'no'</code> and <code>self.answer</code> is <code>False</code>. Otherwise return <code>False</code>.</li></ul>",
+      "hints": [
+        "Inherit with <code>class YesNoQuestion(Question):</code> and save <code>self.question</code> and <code>self.answer</code> in <code>__init__</code>.",
+        "Print <code>'[?] ' + self.question + ' (yes/no)'</code> in <code>print()</code> and check both matching cases in <code>check()</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "from abc import ABC, abstractmethod\n\n\nclass Question(ABC):\n    @abstractmethod\n    def print(self):\n        pass\n\n    @abstractmethod\n    def check(self, answer):\n        pass\n\n\nclass YesNoQuestion(Question):\n    def __init__(self, question, answer):\n        self.question = question\n        self.answer = answer\n\n    def print(self):\n        print('[?] ' + self.question + ' (yes/no)')\n    \n    def check(self, answer):\n        return (answer == 'yes' and self.answer) or \\\n            (answer == 'no' and not self.answer)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QXJlIHlvdSBleHBlcmllbmNlZCBwcm9ncmFtbWVyPwpUcnVl",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "q = YesNoQuestion('Are you experienced programmer?', True)\nassert isinstance(q, Question)\nprint(q.question)\nprint(q.answer)"
+          },
+          "description": "Stores question and answer attributes on YesNoQuestion"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[?] Are you experienced programmer? (yes/no)",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "q = YesNoQuestion('Are you experienced programmer?', True)\nq.print()"
+          },
+          "description": "Prints the question in '[?] {question} (yes/no)' format"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "RmFsc2UKVHJ1ZQpGYWxzZQ==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "q1 = YesNoQuestion('Experienced?', True)\nq2 = YesNoQuestion('Beginner?', False)\nprint(q1.check('no'))\nprint(q2.check('no'))\nprint(q2.check('yes'))"
+          },
+          "description": "Checks 'yes' and 'no' answers against both True and False expected answers"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "oop_quiz_generator",
+      "projectTitle": "OOP Quiz Generator",
+      "projectStep": 4,
+      "projectTotalSteps": 11
+    },
+    "open_question": {
+      "id": "open_question",
+      "sectionId": "proj_oop_quiz",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Open Question",
+      "body": "<p>Next, build <code>OpenQuestion</code> for free-text questions that can have several acceptable answers.</p><p>For example, the question <code>'Are you happy today?'</code> might accept <code>['Yes', 'ye', 'Y', 'yes!']</code>.</p><p>Store the list of valid answers in <code>self.answers</code>, then use Python's <code>in</code> operator inside <code>check(self, answer)</code>:</p><pre><code class=\"language-python\">valid_answers = ['yes', 'maybe']\nprint('yes' in valid_answers)   # True\nprint('nope' in valid_answers)  # False</code></pre><p>Keep your <code>Question</code> and <code>YesNoQuestion</code> classes in your code alongside <code>OpenQuestion</code>.</p>",
+      "task": "<p>Create a class named <code>OpenQuestion</code> that inherits from <code>Question</code> and implements three methods:</p><ul><li><strong>Constructor</strong> <code>__init__(self, question, answers)</code>: store the string in <code>self.question</code> and the list of strings in <code>self.answers</code>.</li><li><strong><code>print(self)</code></strong>: print <code>[?] {question}</code>. Example: <code>[?] Are you experienced programmer?</code>.</li><li><strong><code>check(self, answer)</code></strong>: return <code>True</code> if <code>answer</code> is in <code>self.answers</code>, otherwise return <code>False</code>.</li></ul>",
+      "hints": [
+        "Inherit with <code>class OpenQuestion(Question):</code> and save <code>self.question</code> and <code>self.answers</code> in <code>__init__</code>.",
+        "Print <code>'[?] ' + self.question</code> in <code>print()</code> and return <code>answer in self.answers</code> in <code>check()</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "from abc import ABC, abstractmethod\n\n\nclass Question(ABC):\n    @abstractmethod\n    def print(self):\n        pass\n\n    @abstractmethod\n    def check(self, answer):\n        pass\n\n\nclass YesNoQuestion(Question):\n    def __init__(self, question, answer):\n        self.question = question\n        self.answer = answer\n\n    def print(self):\n        print('[?] ' + self.question + ' (yes/no)')\n    \n    def check(self, answer):\n        return (answer == 'yes' and self.answer) or \\\n            (answer == 'no' and not self.answer)\n\n\nclass OpenQuestion(Question):\n    def __init__(self, question, answers):\n        self.question = question\n        self.answers = answers\n\n    def print(self):\n        print('[?] ' + self.question)\n    \n    def check(self, answer):\n        return answer in self.answers\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QXJlIHlvdSBoYXBweSB0b2RheT8KWWVzLHllLFkseWVzIQ==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "q = OpenQuestion('Are you happy today?', ['Yes', 'ye', 'Y', 'yes!'])\nassert isinstance(q, Question)\nprint(q.question)\nprint(','.join(q.answers))"
+          },
+          "description": "Stores question and answers list on OpenQuestion"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Wz9dIEFyZSB5b3UgaGFwcHkgdG9kYXk/ClRydWUKRmFsc2U=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "q = OpenQuestion('Are you happy today?', ['Yes', 'ye', 'Y', 'yes!'])\nq.print()\nprint(q.check('Yes'))\nprint(q.check('No'))"
+          },
+          "description": "Prints '[?] {question}' and validates matching vs non-matching answers"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "VHJ1ZQpUcnVl",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "q = OpenQuestion('Are you happy today?', ['Yes', 'ye', 'Y', 'yes!'])\nprint(q.check('ye'))\nprint(q.check('yes!'))"
+          },
+          "description": "Accepts any answer listed in self.answers"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "oop_quiz_generator",
+      "projectTitle": "OOP Quiz Generator",
+      "projectStep": 5,
+      "projectTotalSteps": 11
+    },
+    "multiple_options_question": {
+      "id": "multiple_options_question",
+      "sectionId": "proj_oop_quiz",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Multiple Options Question",
+      "body": "<p>Now build <code>MultiOptionsQuestion</code> for numbered multiple-choice questions.</p><p>Python lists are 0-indexed (<code>0, 1, 2, ...</code>), but people prefer 1-based choices (<code>[1], [2], [3], ...</code>).</p><p>Display each option using <code>i + 1</code>, and convert the user's string answer to an integer before comparing it with <code>self.answer_index</code>:</p><pre><code class=\"language-python\">options = ['49', '50', '51', '32']\nfor i in range(len(options)):\n    print(f'[{i + 1}] {options[i]}')\n\n# If answer_index is 1 (option '50'), the user types '2':\n# int('2') - 1 == 1  -> True</code></pre>",
+      "task": "<p>Create a class named <code>MultiOptionsQuestion</code> that inherits from <code>Question</code> and implements three methods:</p><ul><li><strong>Constructor</strong> <code>__init__(self, question, options, answer_index)</code>: store the string in <code>self.question</code>, the list of strings in <code>self.options</code>, and the 0-based integer index in <code>self.answer_index</code>.</li><li><strong><code>print(self)</code></strong>: print <code>[?] {question}</code>, then a blank line, then each option numbered from <code>[1]</code> onward.</li><li><strong><code>check(self, answer)</code></strong>: cast the string <code>answer</code> to an <code>int</code> and return <code>True</code> if it equals <code>self.answer_index + 1</code>, otherwise <code>False</code>.</li></ul><p>Example output of <code>print()</code>:</p><pre><code class=\"language-python\">[?] How many states are in the USA?\n\n[1] 49\n[2] 50\n[3] 51\n[4] 32</code></pre>",
+      "hints": [
+        "Save <code>self.question</code>, <code>self.options</code>, and <code>self.answer_index</code> in <code>MultiOptionsQuestion.__init__</code>.",
+        "Print <code>'[?] ' + self.question</code>, then <code>print()</code>, then loop over <code>self.options</code> printing <code>f'[{i + 1}] {self.options[i]}'</code>, and check <code>int(answer) - 1 == self.answer_index</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "from abc import ABC, abstractmethod\n\n\nclass Question(ABC):\n    @abstractmethod\n    def print(self):\n        pass\n\n    @abstractmethod\n    def check(self, answer):\n        pass\n\n\nclass YesNoQuestion(Question):\n    def __init__(self, question, answer):\n        self.question = question\n        self.answer = answer\n\n    def print(self):\n        print('[?] ' + self.question + ' (yes/no)')\n    \n    def check(self, answer):\n        return (answer == 'yes' and self.answer) or \\\n            (answer == 'no' and not self.answer)\n\n\nclass OpenQuestion(Question):\n    def __init__(self, question, answers):\n        self.question = question\n        self.answers = answers\n\n    def print(self):\n        print('[?] ' + self.question)\n    \n    def check(self, answer):\n        return answer in self.answers\n\n\nclass MultiOptionsQuestion(Question):\n    def __init__(self, question, options, answer_index):\n        self.question = question\n        self.options = options\n        self.answer_index = answer_index\n\n    def print(self):\n        print('[?] ' + self.question)\n        print()\n        for i in range(len(self.options)):\n            print('[' + str(i + 1) + '] ' + self.options[i])\n    \n    def check(self, answer):\n        return self.answer_index == int(answer) - 1\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SG93IG1hbnkgc3RhdGVzIGFyZSBpbiB0aGUgVVNBPwo0OSw1MCw1MSwzMgox",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "q = MultiOptionsQuestion('How many states are in the USA?', ['49', '50', '51', '32'], 1)\nassert isinstance(q, Question)\nprint(q.question)\nprint(','.join(q.options))\nprint(q.answer_index)"
+          },
+          "description": "Stores question, options, and answer_index on MultiOptionsQuestion"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Wz9dIEhvdyBtYW55IHN0YXRlcyBhcmUgaW4gdGhlIFVTQT8KClsxXSA0OQpbMl0gNTAKWzNdIDUxCls0XSAzMgpUcnVlCkZhbHNl",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "q = MultiOptionsQuestion('How many states are in the USA?', ['49', '50', '51', '32'], 1)\nq.print()\nprint(q.check('2'))\nprint(q.check('1'))"
+          },
+          "description": "Prints numbered options and checks 1-based string answers"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "RmFsc2UKRmFsc2UKRmFsc2UKVHJ1ZQ==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "q = MultiOptionsQuestion('Pick one', ['a', 'b', 'c', 'd'], 3)\nprint(q.check('1'))\nprint(q.check('2'))\nprint(q.check('3'))\nprint(q.check('4'))"
+          },
+          "description": "Returns True only for the option matching answer_index + 1"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "oop_quiz_generator",
+      "projectTitle": "OOP Quiz Generator",
+      "projectStep": 6,
+      "projectTotalSteps": 11
+    },
+    "quiz": {
+      "id": "quiz",
+      "sectionId": "proj_oop_quiz",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Quiz",
+      "body": "<p>With all three question types complete, start building the <code>Quiz</code> coordinator class.</p><p>Notice the OOP design: <code>Quiz</code> does <strong>not</strong> inherit from <code>Question</code>. Instead, it uses <strong>composition</strong> by holding a list of <code>Question</code> objects.</p><p>Because every question subtype implements the same <code>Question</code> interface, one list can mix <code>YesNoQuestion</code>, <code>OpenQuestion</code>, and <code>MultiOptionsQuestion</code> instances freely:</p><pre><code class=\"language-python\">class Quiz:\n    def __init__(self, questions):\n        self.questions = questions</code></pre>",
+      "task": "<p>Create a class named <code>Quiz</code> with a constructor <code>__init__(self, questions)</code> that stores the list of <code>Question</code> objects in <code>self.questions</code>.</p>",
+      "hints": [
+        "Keep <code>Question</code> and all three subclasses in your code.",
+        "Define <code>class Quiz:</code> with <code>def __init__(self, questions): self.questions = questions</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "from abc import ABC, abstractmethod\n\n\nclass Question(ABC):\n    @abstractmethod\n    def print(self):\n        pass\n\n    @abstractmethod\n    def check(self, answer):\n        pass\n\n\nclass YesNoQuestion(Question):\n    def __init__(self, question, answer):\n        self.question = question\n        self.answer = answer\n\n    def print(self):\n        print('[?] ' + self.question + ' (yes/no)')\n    \n    def check(self, answer):\n        return (answer == 'yes' and self.answer) or \\\n            (answer == 'no' and not self.answer)\n\n\nclass OpenQuestion(Question):\n    def __init__(self, question, answers):\n        self.question = question\n        self.answers = answers\n\n    def print(self):\n        print('[?] ' + self.question)\n    \n    def check(self, answer):\n        return answer in self.answers\n\n\nclass MultiOptionsQuestion(Question):\n    def __init__(self, question, options, answer_index):\n        self.question = question\n        self.options = options\n        self.answer_index = answer_index\n\n    def print(self):\n        print('[?] ' + self.question)\n        print()\n        for i in range(len(self.options)):\n            print('[' + str(i + 1) + '] ' + self.options[i])\n    \n    def check(self, answer):\n        return self.answer_index == int(answer) - 1\n\n\nclass Quiz:\n    def __init__(self, questions):\n        self.questions = questions\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "T3BlblF1ZXN0aW9uKCdIb3cgYXJlIHlvdT8nLCBbJ0dyZWF0IScsICdBbWF6aW5nJ10pClllc05vUXVlc3Rpb24oJ0FyZSB5b3UgaGFwcHk/JywgVHJ1ZSk=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "quiz = Quiz([\n    OpenQuestion('How are you?', ['Great!', 'Amazing']),\n    YesNoQuestion('Are you happy?', True),\n])\nfor item in quiz.questions:\n    if isinstance(item, OpenQuestion):\n        print(f'OpenQuestion({item.question!r}, {item.answers!r})')\n    elif isinstance(item, YesNoQuestion):\n        print(f'YesNoQuestion({item.question!r}, {item.answer!r})')\n    elif isinstance(item, MultiOptionsQuestion):\n        print(f'MultiOptionsQuestion({item.question!r}, {item.options!r}, {item.answer_index!r})')"
+          },
+          "description": "Stores OpenQuestion and YesNoQuestion instances in quiz.questions"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "MultiOptionsQuestion('???', ['this', 'that', 'or else'], 2)",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "quiz = Quiz([\n    MultiOptionsQuestion('???', ['this', 'that', 'or else'], 2),\n])\nfor item in quiz.questions:\n    if isinstance(item, OpenQuestion):\n        print(f'OpenQuestion({item.question!r}, {item.answers!r})')\n    elif isinstance(item, YesNoQuestion):\n        print(f'YesNoQuestion({item.question!r}, {item.answer!r})')\n    elif isinstance(item, MultiOptionsQuestion):\n        print(f'MultiOptionsQuestion({item.question!r}, {item.options!r}, {item.answer_index!r})')"
+          },
+          "description": "Stores MultiOptionsQuestion instance in quiz.questions"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "oop_quiz_generator",
+      "projectTitle": "OOP Quiz Generator",
+      "projectStep": 7,
+      "projectTotalSteps": 11
+    },
+    "start": {
+      "id": "start",
+      "sectionId": "proj_oop_quiz",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Start",
+      "body": "<p>Now add a <code>start(self)</code> method to <code>Quiz</code> that walks the user through every question.</p><p>Because every item in <code>self.questions</code> inherits from <code>Question</code>, the loop does not need to check which subclass each question belongs to. That is <strong>polymorphism</strong> in action.</p><p>For each question, follow this exact spacing layout:</p><ol><li>Call <code>question.print()</code>.</li><li>Print one blank line with <code>print()</code>.</li><li>Read the user's answer with <code>input('[+] ')</code> and pass it to <code>question.check(...)</code>.</li><li>Print two blank lines (<code>print()</code> twice) to separate it from the next question.</li></ol><pre><code class=\"language-python\"># Example output for one question:\n[?] Are you happy? (yes/no)\n\n[+] </code></pre>",
+      "task": "<p>Add a <code>start(self)</code> method to <code>Quiz</code> that loops through <code>self.questions</code>, displays each question with <code>question.print()</code>, prints a blank line, prompts with <code>input('[+] ')</code>, checks the answer, and prints two blank lines.</p>",
+      "hints": [
+        "Use <code>answer = input('[+] ')</code> to show the exact <code>'[+] '</code> prompt prefix.",
+        "Call <code>print()</code> once before <code>input('[+] ')</code> and twice after <code>question.check(...)</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "from abc import ABC, abstractmethod\n\n\nclass Question(ABC):\n    @abstractmethod\n    def print(self):\n        pass\n\n    @abstractmethod\n    def check(self, answer):\n        pass\n\n\nclass YesNoQuestion(Question):\n    def __init__(self, question, answer):\n        self.question = question\n        self.answer = answer\n\n    def print(self):\n        print('[?] ' + self.question + ' (yes/no)')\n    \n    def check(self, answer):\n        return (answer == 'yes' and self.answer) or \\\n            (answer == 'no' and not self.answer)\n\n\nclass OpenQuestion(Question):\n    def __init__(self, question, answers):\n        self.question = question\n        self.answers = answers\n\n    def print(self):\n        print('[?] ' + self.question)\n    \n    def check(self, answer):\n        return answer in self.answers\n\n\nclass MultiOptionsQuestion(Question):\n    def __init__(self, question, options, answer_index):\n        self.question = question\n        self.options = options\n        self.answer_index = answer_index\n\n    def print(self):\n        print('[?] ' + self.question)\n        print()\n        for i in range(len(self.options)):\n            print('[' + str(i + 1) + '] ' + self.options[i])\n    \n    def check(self, answer):\n        return self.answer_index == int(answer) - 1\n\n\nclass Quiz:\n    def __init__(self, questions):\n        self.questions = questions\n    \n    def start(self):\n        for question in self.questions:\n            question.print()\n            print()\n            res = question.check(input('[+] '))\n            print()\n            print()\n\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Wz9dIEhvdyBhcmUgeW91PwoKWytdIAoKWz9dIEFyZSB5b3UgaGFwcHk/ICh5ZXMvbm8pCgpbK10=",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Great!\nyes\n",
+            "callCode": "quiz = Quiz([\n    OpenQuestion('How are you?', ['Great!', 'Amazing']),\n    YesNoQuestion('Are you happy?', True),\n])\nquiz.start()"
+          },
+          "description": "Displays each question and prompts with '[+] ' in Quiz.start()"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Wz9dID8/PwoKWzFdIHRoaXMKWzJdIHRoYXQKWzNdIG9yIGVsc2UKClsrXQ==",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "3\n",
+            "callCode": "quiz = Quiz([\n    MultiOptionsQuestion('???', ['this', 'that', 'or else'], 2),\n])\nquiz.start()"
+          },
+          "description": "Displays MultiOptionsQuestion and reads user input with '[+] '"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "oop_quiz_generator",
+      "projectTitle": "OOP Quiz Generator",
+      "projectStep": 8,
+      "projectTotalSteps": 11
+    },
+    "print_results": {
+      "id": "print_results",
+      "sectionId": "proj_oop_quiz",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Print Results",
+      "body": "<p>After the user finishes answering, the quiz should display their score and a per-question breakdown.</p><p>Add a <code>print_results(self, results)</code> method to <code>Quiz</code> that accepts a list of booleans, where <code>True</code> means Pass and <code>False</code> means Fail.</p><p>Count how many items in <code>results</code> are <code>True</code>, print the score line, print a blank line, then print each numbered status:</p><pre><code class=\"language-python\"># Example: Quiz([]).print_results([True, False, True])\nYour score is 2/3\n\n[1] Pass\n[2] Fail\n[3] Pass</code></pre>",
+      "task": "<p>Add a method <code>print_results(self, results)</code> to <code>Quiz</code>.</p><ul><li>Print <code>Your score is {correct}/{total}</code> on the first line.</li><li>Print one blank line.</li><li>For each item at 0-based index <code>i</code>, print <code>[{i + 1}] Pass</code> if <code>True</code> or <code>[{i + 1}] Fail</code> if <code>False</code>.</li></ul>",
+      "hints": [
+        "Define <code>def print_results(self, results):</code> inside <code>Quiz</code>.",
+        "Count correct answers with <code>sum(1 for x in results if x)</code> (or <code>results.count(True)</code>) and loop over <code>range(len(results))</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "from abc import ABC, abstractmethod\n\n\nclass Question(ABC):\n    @abstractmethod\n    def print(self):\n        pass\n\n    @abstractmethod\n    def check(self, answer):\n        pass\n\n\nclass YesNoQuestion(Question):\n    def __init__(self, question, answer):\n        self.question = question\n        self.answer = answer\n\n    def print(self):\n        print('[?] ' + self.question + ' (yes/no)')\n    \n    def check(self, answer):\n        return (answer == 'yes' and self.answer) or \\\n            (answer == 'no' and not self.answer)\n\n\nclass OpenQuestion(Question):\n    def __init__(self, question, answers):\n        self.question = question\n        self.answers = answers\n\n    def print(self):\n        print('[?] ' + self.question)\n    \n    def check(self, answer):\n        return answer in self.answers\n\n\nclass MultiOptionsQuestion(Question):\n    def __init__(self, question, options, answer_index):\n        self.question = question\n        self.options = options\n        self.answer_index = answer_index\n\n    def print(self):\n        print('[?] ' + self.question)\n        print()\n        for i in range(len(self.options)):\n            print('[' + str(i + 1) + '] ' + self.options[i])\n    \n    def check(self, answer):\n        return self.answer_index == int(answer) - 1\n\n\nclass Quiz:\n    def __init__(self, questions):\n        self.questions = questions\n    \n    def start(self):\n        for question in self.questions:\n            question.print()\n            print()\n            res = question.check(input('[+] '))\n            print()\n            print()\n\n    def print_results(self, results):\n        correct_answers = len([x for x in results if x])\n        print(\"Your score is \" + str(correct_answers) + '/' + str(len(results)))\n        print()\n        for i in range(len(results)):\n            print('[' + str(i + 1) + '] ' + ('Pass' if results[i] else 'Fail'))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "WW91ciBzY29yZSBpcyAyLzMKClsxXSBQYXNzClsyXSBGYWlsClszXSBQYXNz",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "Quiz([]).print_results([True, False, True])"
+          },
+          "description": "Prints score 2/3 with Pass/Fail breakdown for [True, False, True]"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "WW91ciBzY29yZSBpcyA1LzUKClsxXSBQYXNzClsyXSBQYXNzClszXSBQYXNzCls0XSBQYXNzCls1XSBQYXNz",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "Quiz([]).print_results([True, True, True, True, True])"
+          },
+          "description": "Prints score 5/5 when all answers pass"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "WW91ciBzY29yZSBpcyAzLzUKClsxXSBQYXNzClsyXSBGYWlsClszXSBGYWlsCls0XSBQYXNzCls1XSBQYXNz",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "Quiz([]).print_results([True, False, False, True, True])"
+          },
+          "description": "Prints score 3/5 with per-question Pass/Fail status"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "oop_quiz_generator",
+      "projectTitle": "OOP Quiz Generator",
+      "projectStep": 9,
+      "projectTotalSteps": 11
+    },
+    "final_touch": {
+      "id": "final_touch",
+      "sectionId": "proj_oop_quiz",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Final Touch",
+      "body": "<p>Now connect <code>start(self)</code> and <code>print_results(self, results)</code> so running a quiz displays the final scorecard automatically.</p><p>Before the loop in <code>start</code>, create an empty list <code>results = []</code>.</p><p>Inside the loop, append each boolean returned by <code>question.check(input('[+] '))</code> to <code>results</code>.</p><p>After the loop ends, call <code>self.print_results(results)</code>:</p><pre><code class=\"language-python\">results = []\nfor question in self.questions:\n    question.print()\n    print()\n    results.append(question.check(input('[+] ')))\n    print()\n    print()\nself.print_results(results)</code></pre>",
+      "task": "<p>Update <code>Quiz.start(self)</code> to collect every boolean from <code>question.check(...)</code> in a list and call <code>self.print_results(results)</code> after the last question.</p>",
+      "hints": [
+        "Create <code>results = []</code> at the start of <code>start(self)</code> and append each <code>question.check(input('[+] '))</code> return value.",
+        "Call <code>self.print_results(results)</code> right after the <code>for</code> loop finishes."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "from abc import ABC, abstractmethod\n\n\nclass Question(ABC):\n    @abstractmethod\n    def print(self):\n        pass\n\n    @abstractmethod\n    def check(self, answer):\n        pass\n\n\nclass YesNoQuestion(Question):\n    def __init__(self, question, answer):\n        self.question = question\n        self.answer = answer\n\n    def print(self):\n        print('[?] ' + self.question + ' (yes/no)')\n    \n    def check(self, answer):\n        return (answer == 'yes' and self.answer) or \\\n            (answer == 'no' and not self.answer)\n\n\nclass OpenQuestion(Question):\n    def __init__(self, question, answers):\n        self.question = question\n        self.answers = answers\n\n    def print(self):\n        print('[?] ' + self.question)\n    \n    def check(self, answer):\n        return answer in self.answers\n\n\nclass MultiOptionsQuestion(Question):\n    def __init__(self, question, options, answer_index):\n        self.question = question\n        self.options = options\n        self.answer_index = answer_index\n\n    def print(self):\n        print('[?] ' + self.question)\n        print()\n        for i in range(len(self.options)):\n            print('[' + str(i + 1) + '] ' + self.options[i])\n    \n    def check(self, answer):\n        return self.answer_index == int(answer) - 1\n\n\nclass Quiz:\n    def __init__(self, questions):\n        self.questions = questions\n    \n    def start(self):\n        results = []\n        for question in self.questions:\n            question.print()\n            print()\n            res = question.check(input('[+] '))\n            results.append(res)\n            print()\n            print()\n        self.print_results(results)\n\n    def print_results(self, results):\n        correct_answers = len([x for x in results if x])\n        print(\"Your score is \" + str(correct_answers) + '/' + str(len(results)))\n        print()\n        for i in range(len(results)):\n            print('[' + str(i + 1) + '] ' + ('Pass' if results[i] else 'Fail'))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Wz9dIEhvdyBhcmUgeW91PwoKWytdIAoKWz9dIEFyZSB5b3UgaGFwcHk/ICh5ZXMvbm8pCgpbK10gCgpZb3VyIHNjb3JlIGlzIDIvMgoKWzFdIFBhc3MKWzJdIFBhc3M=",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Great!\nyes\n",
+            "callCode": "quiz = Quiz([\n    OpenQuestion('How are you?', ['Great!', 'Amazing']),\n    YesNoQuestion('Are you happy?', True),\n])\nquiz.start()"
+          },
+          "description": "Runs full quiz and prints 2/2 score for two correct answers"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Wz9dID8/PwoKWzFdIHRoaXMKWzJdIHRoYXQKWzNdIG9yIGVsc2UKClsrXSAKCllvdXIgc2NvcmUgaXMgMC8xCgpbMV0gRmFpbA==",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1\n",
+            "callCode": "quiz = Quiz([\n    MultiOptionsQuestion('???', ['this', 'that', 'or else'], 2),\n])\nquiz.start()"
+          },
+          "description": "Runs full quiz and prints 0/1 score for an incorrect option"
+        }
+      ],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "oop_quiz_generator",
+      "projectTitle": "OOP Quiz Generator",
+      "projectStep": 10,
+      "projectTotalSteps": 11
+    },
+    "final_words": {
+      "id": "final_words",
+      "sectionId": "proj_oop_quiz",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Final Words",
+      "body": "<p><strong>Congratulations!</strong> You built a working object-oriented <strong>Quiz Generator</strong> in Python.</p><p>Because every question follows the <code>Question</code> abstract interface, you can add new question types without changing <code>Quiz</code> at all.</p><p>Ideas to expand your project:</p><ul><li>Add a <code>NumericQuestion</code> subclass that accepts answers within a numeric tolerance.</li><li>Make answer checking case-insensitive by comparing <code>.strip().lower()</code>.</li><li>Load quiz questions from a JSON file and shuffle their order before starting.</li></ul><pre><code class=\"language-python\">quiz = Quiz([\n    YesNoQuestion('Are you enjoying Python?', True),\n    MultiOptionsQuestion('2 + 2 = ?', ['3', '4', '5'], 1),\n])\nquiz.start()</code></pre>",
+      "task": "",
+      "hints": [
+        "Try adding a new Question subclass without modifying a single line inside Quiz.",
+        "Experiment with loading questions from a JSON file to build reusable quizzes."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [],
+      "projectType": "series",
+      "projectGroupId": "oop_quiz_generator",
+      "projectTitle": "OOP Quiz Generator",
+      "projectStep": 11,
+      "projectTotalSteps": 11
+    }
+  }
+}

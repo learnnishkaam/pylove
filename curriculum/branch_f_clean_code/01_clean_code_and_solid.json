@@ -1,0 +1,1228 @@
+{
+  "id": "py_clean_code",
+  "title": "Clean Code & SOLID in Python",
+  "description": "Write readable, maintainable Python code using PEP 8, naming conventions, and SOLID principles.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 2,
+      "lessonIds": [
+        "what_is_clean_code",
+        "what_will_you_learn"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 3,
+      "lessonIds": [
+        "naming_conventions",
+        "violations_challenge",
+        "the_right_name"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 3,
+      "lessonIds": [
+        "block_comments",
+        "inline_comments",
+        "documentation_strings"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 6,
+      "lessonIds": [
+        "the_zen",
+        "variable_tricks",
+        "dealing_with_lists",
+        "with_a_file",
+        "access_a_dictionary_element",
+        "equals_operations"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5",
+      "lessonCount": 6,
+      "lessonIds": [
+        "introduction",
+        "naming_convention",
+        "code_layout",
+        "blank_lines",
+        "whitespace",
+        "comments"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Chapter 6",
+      "lessonCount": 6,
+      "lessonIds": [
+        "introduction1",
+        "single_responsibility",
+        "open_closed",
+        "liskov_substitution",
+        "interface_segregation",
+        "dependency_inversion"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "Chapter 7",
+      "lessonCount": 2,
+      "lessonIds": [
+        "final_words",
+        "whats_next"
+      ]
+    },
+    {
+      "index": 8,
+      "title": "Chapter 8: Capstone Project",
+      "lessonCount": 1,
+      "lessonIds": [
+        "capstone_solid_notification_service"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "what_is_clean_code": {
+      "id": "what_is_clean_code",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "What is clean code?",
+      "body": "<p><strong>Clean code</strong> is a set of rules that help to keep our code <i>readable</i>, <i>maintainable</i>, and <i>extendable</i>.</p><p>It's one of the most important aspects of writing good quality code.</p><blockquote><p>Writing code is easy, but writing good, clean code is hard.</p></blockquote><hr><p>Clean code is:</p><ul><li>Easy to understand</li><li>More efficient</li><li>easier to maintain, scale, refactor and debug</li></ul><p>Example:</p><pre><code class=\"language-python\">result = \"Python\"\nprint(result)</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the What is clean code? task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "What does the Single Responsibility Principle (SRP) recommend for a class or function?",
+          "options": [
+            "Each function should contain only one line of code.",
+            "Each module, class, or function should have one clear responsibility and reason to change.",
+            "A program should use only one class.",
+            "All error handling should live in global variables."
+          ],
+          "correctIndex": 1,
+          "explanation": "Keeping each unit focused on a single responsibility makes code easier to test, read, and modify safely."
+        }
+      ]
+    },
+    "what_will_you_learn": {
+      "id": "what_will_you_learn",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "What will you learn?",
+      "body": "<p>In this course you will learn the concepts of <strong>Clean Code</strong> when coding with <strong>Python </strong>.</p><p>Main topics are:</p><ul><li>Styles conventions</li><li>Pythonic code</li><li>PEP 8</li></ul><p>As always the key to success is <strong>practice</strong> so we will practice a lot.</p><p>Let's start from a simple challenge!</p><p>Example:</p><pre><code class=\"language-python\">def greet(data):\n    # Process input and return the expected result\n    return data\n\nprint(greet(\"example\"))</code></pre>",
+      "task": "<p>Refactor the starter <code>init(name, age)</code> function into smaller helper functions.</p><p>Right now, <code>init</code> prints a greeting and computes an ID in one block. Split those two jobs into separate helpers:</p><ul><li><code>greet(name, age)</code> prints the greeting.</li><li><code>calc_id(name, age)</code> computes and returns the ID.</li></ul><p>Call both helpers inside <code>init(name, age)</code>:</p><pre><code class=\"language-python\">def init(name, age):\n    greet(name, age)\n    res = calc_id(name, age)\n    return res</code></pre><blockquote><p><code>ord(ch)</code> converts a character to its integer Unicode code point.</p></blockquote>",
+      "hints": [
+        "Create 2 functions, <code>greet</code> and <code>calc_id</code> and call the from <code>init</code> function, <pre><code class=\"language-python\">def greet(name, age):\n\t...\n\ndef calc_id(name, age):\n\t...\n\ndef init(name, age):\n\tgreet(name, age)\n\tres = calc_id(name, age)\n\treturn res</code></pre>"
+      ],
+      "starterCodes": {
+        "python": "def init(name, age):\n    print('Hello,', name)\n    if age >= 18:\n        print('Above 18')\n    else:\n        print('Below 18')\n    res = 0\n    for c in name:\n        res += ord(c) * age\n    return res\n"
+      },
+      "solutionCodes": {
+        "python": "def greet(name, age):\n    print('Hello,', name)\n    if age >= 18:\n        print('Above 18')\n    else:\n        print('Below 18')\n\ndef calc_id(name, age):\n    res = 0\n    for c in name:\n        res += ord(c) * age\n    return res\n\ndef init(name, age):\n    greet(name, age)\n    res = calc_id(name, age)\n    return res\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SGVsbG8sIEJvYgpBYm92ZSAxOAo1NTAw",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "helpers = [k for k, v in globals().items() if callable(v) and getattr(v, \"__module__\", None) == \"__main__\" and k != \"init\" and not k.startswith(\"_\")]\nassert len(helpers) >= 2, \"Split init() into at least two helper functions (such as greet and calc_id)\"\nprint(init(\"Bob\", 20))"
+          },
+          "description": "Calls refactored init('Bob', 20) using greet() and calc_id() helpers."
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SGVsbG8sIEplbm55CkJlbG93IDE4CjYxOTI=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "helpers = [k for k, v in globals().items() if callable(v) and getattr(v, \"__module__\", None) == \"__main__\" and k != \"init\" and not k.startswith(\"_\")]\nassert len(helpers) >= 2, \"Split init() into at least two helper functions (such as greet and calc_id)\"\nprint(init(\"Jenny\", 12))"
+          },
+          "description": "Calls refactored init('Jenny', 12) for an under-18 user."
+        }
+      ],
+      "questions": []
+    },
+    "naming_conventions": {
+      "id": "naming_conventions",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Naming Conventions",
+      "body": "<p>Clear names make Python code easy to read. Every variable, function, class, and constant follows a standard style.</p><p>Python uses these naming rules:</p><ul><li><strong>Variable:</strong> <code>snake_case</code> (for example <code>x</code>, <code>index</code>, <code>max_number</code>).</li><li><strong>Function:</strong> <code>snake_case</code> (for example <code>calculate</code>, <code>convert_to_int</code>).</li><li><strong>Class:</strong> <code>PascalCase</code> (for example <code>Person</code>, <code>TextParser</code>).</li><li><strong>Method:</strong> <code>snake_case</code> (for example <code>print_info</code>, <code>make_sound</code>).</li><li><strong>Constant:</strong> <code>UPPER_SNAKE_CASE</code> (for example <code>PI</code>, <code>MAX_TIMEOUT</code>, <code>MIN_AGE</code>).</li><li><strong>Module:</strong> <code>snake_case</code> (for example <code>script.py</code>, <code>my_app.py</code>).</li><li><strong>Package:</strong> lowercase (for example <code>package</code>, <code>mypackage</code>).</li></ul><p>Here is a complete example using these styles together:</p><pre><code class=\"language-python\">class ReportBuilder:\n    DEFAULT_LIMIT = 100\n\n    def format_value(self, raw_value):\n        return str(raw_value).strip()\n\n    def get_limit(self):\n        return self.DEFAULT_LIMIT\n\n\nif __name__ == \"__main__\":\n    builder = ReportBuilder()\n    print(builder.format_value(\"  hello  \"))\n    print(builder.get_limit())</code></pre><blockquote><p>A method is a function defined inside a class.</p></blockquote>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Naming Conventions task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "violations_challenge": {
+      "id": "violations_challenge",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Naming Convention Refactor",
+      "body": "<p>Consistent naming makes classes, methods, constants, and variables easy to scan at a glance.</p><p>Use <code>PascalCase</code> for classes, <code>UPPER_SNAKE_CASE</code> for constants, and <code>snake_case</code> for methods, parameters, and local variables.</p><pre><code class=\"language-python\">DEFAULT_SOUND = \"Roar\"\n\n\nclass Animal:\n    def __init__(self, sound):\n        self.sound = sound\n\n    def make_voice(self):\n        print(self.sound)\n\n\npet = Animal(DEFAULT_SOUND)\npet.make_voice()</code></pre>",
+      "task": "<p>Fix every Python naming convention violation in the starter code.</p><ul><li>Rename classes to <code>PascalCase</code> (<code>Animal</code>, <code>RedTiger</code>).</li><li>Rename the constant to <code>UPPER_SNAKE_CASE</code> (<code>DEFAULT_VOICE</code>).</li><li>Rename methods, attributes, and variables to <code>snake_case</code> (<code>make_voice</code>, <code>voice</code>, <code>default_tiger</code>, <code>real_tiger</code>).</li></ul><p>Keep the printed output identical.</p>",
+      "hints": [
+        "Are you missing anything? check the last lesson for full conventions table!"
+      ],
+      "starterCodes": {
+        "python": "from abc import ABC, abstractmethod\n\nclass animal(ABC):\n    @abstractmethod\n    def MakeVoice(self):\n        pass\n\nclass red_tiger(animal):\n    def __init__(self, VOICE):\n        self.VOICE = VOICE\n\n    def MakeVoice(self):\n        print(self.VOICE)\n\ndefault_voice = \"Woof\"\n\nif __name__ == \"__main__\":\n    DefaultTiger = red_tiger(default_voice)\n    RealTiger = red_tiger(\"Arrgh!\")\n    DefaultTiger.MakeVoice()\n    RealTiger.MakeVoice()\n"
+      },
+      "solutionCodes": {
+        "python": "from abc import ABC, abstractmethod\n\nclass Animal(ABC):\n    @abstractmethod\n    def make_voice(self):\n        pass\n\nclass RedTiger(Animal):\n    def __init__(self, voice):\n        self.voice = voice\n    \n    def make_voice(self):\n        print(self.voice)\n\nDEFAULT_VOICE = \"Woof\"\n\nif __name__ == \"__main__\":\n    default_tiger = RedTiger(DEFAULT_VOICE)\n    real_tiger = RedTiger(\"Arrgh!\")\n    default_tiger.make_voice()\n    real_tiger.make_voice()\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V29vZgpBcnJnaCE=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert \"Animal\" in globals() and \"RedTiger\" in globals(), \"Use PascalCase class names Animal and RedTiger\"\nassert \"DEFAULT_VOICE\" in globals(), \"Use ALL_CAPS for constant DEFAULT_VOICE\"\nassert hasattr(RedTiger, \"make_voice\"), \"Use snake_case for method make_voice\""
+          },
+          "description": "Verifies PEP 8 class, constant, and method names and outputs both tiger voices."
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Naming Convention Refactor"
+    },
+    "the_right_name": {
+      "id": "the_right_name",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "The Right Name",
+      "body": "<p>When choosing names you should always choose descriptive names that will make your code much more <strong>readable</strong>.</p><pre><code class=\"language-python\">def foo(x):\n\treturn x * 2</code></pre><p>The following example is unclear and not so readable.</p><p>The right way,</p><pre><code class=\"language-python\">def multiply_by_2(num):\n\treturn num * 2</code></pre><p>Now the code is clear even without reading it's body.</p><blockquote><p>If it's possible and not necessary you should avoid one letter names like a, x, i and etc...</p></blockquote>",
+      "task": "<p>Read the starter code and figure out what the class and its methods do.</p><p>Replace the unclear names (such as class <code>X</code>) with descriptive names that match their purpose. Keep the program output unchanged.</p>",
+      "hints": [
+        "The class describes something with age and name - change the class name to <code>Person</code> or <code>Animal</code> or <code>User</code>",
+        "update method to update the class properties (<code>update_info</code>, <code>update</code>). print method to print info about the class instance (<code>print_info</code>, <code>print</code>).",
+        "Outside of the class, in your main code you should also use meaningful names, <pre><code class=\"language-python\">if __name__ == '__main__':\n\tname = 'Bob'\n\tage = 32\n\tbob = Person(name, age)\n\tbob.update(name, 33)\n\tbob.print()</code></pre><blockquote><p>bob is optional you can name you instance in the way you want...</p></blockquote>"
+      ],
+      "starterCodes": {
+        "python": "class X:\n    def __init__(self, a, b):\n        self.a = a\n        self.b = b\n\n    def f1(self, a, b):\n        self.a = a\n        self.b = b\n\n    def f2(self):\n        print(f\"My name is {self.a} and I'm {self.b} years old\")\n\nif __name__ == '__main__':\n    a = 'Bob'\n    b = 32\n    x = X(a, b)\n    x.f1(a, 33)\n    x.f2()\n"
+      },
+      "solutionCodes": {
+        "python": "class Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n    \n    def update(self, name, age):\n        self.name = name\n        self.age = age\n    \n    def print_info(self):\n        print(f'My name is {self.name} and I\\'m {self.age} years old')\n\nif __name__ == '__main__':\n    name = 'Bob'\n    age = 32\n    person = Person(name, age)\n    person.update(name, 33)\n    person.print_info()"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "My name is Bob and I'm 33 years old",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "user_classes = [v for k, v in globals().items() if isinstance(v, type) and v.__module__ == \"__main__\" and len(k) >= 3 and k != \"X\"]\nassert \"X\" not in globals(), \"Replace the unclear class name X with a descriptive name\"\nassert len(user_classes) >= 1, \"Define a descriptively named class (for example Person)\""
+          },
+          "description": "Verifies descriptive class naming and prints Bob's updated age."
+        }
+      ],
+      "questions": []
+    },
+    "block_comments": {
+      "id": "block_comments",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Block Comments",
+      "body": "<blockquote><p>\"If the implementation is hard to explain, it's a bad idea.\"</p><p>- The Zen of Python</p></blockquote><p>Comments are important so that anyone who will read your code can understand it.</p><p>Comments in Python divide into 3 kinds:</p><ul><li>Block Comments</li><li>Inline Comments</li><li>Documentation Strings</li></ul><p>Let's start from the <strong>Block Comments</strong> -</p><ul><li>Starts from the same indent block as the code they describe.</li><li>Start each line with a <code>#</code> followed by a single space.</li></ul><p>For example,</p><pre><code class=\"language-python\">while i &lt; 10:\n    # Loop over i until i &lt; 10\n    # print i with new line and increment it by 1\n    print(i, '\\n')\n    i += 1</code></pre>",
+      "task": "<p>Add a clear <strong>block comment</strong> above the <code>greet(name)</code> function explaining what it does.</p><p>Inside <code>greet(name)</code>, print <code>\"Hello\"</code> followed by <code>name</code>. Follow standard block comment indentation and spacing.</p>",
+      "hints": [
+        "Implement <code>greet()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>Hello Bob</code>)."
+      ],
+      "starterCodes": {
+        "python": "def greet(name):\n    # Write a block comment describing this function\n    pass\n"
+      },
+      "solutionCodes": {
+        "python": "def greet(name):\n\t# Greets the user\n\tprint('Hello', name)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Hello Bob",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "greet(\"Bob\")"
+          },
+          "description": "Calls greet('Bob') and outputs 'Hello Bob'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Hello Unknown name",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "greet(\"Unknown name\")"
+          },
+          "description": "Calls greet('Unknown name') and outputs 'Hello Unknown name'."
+        }
+      ],
+      "questions": []
+    },
+    "inline_comments": {
+      "id": "inline_comments",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Inline Comments",
+      "body": "<p>Inline comments explain a single statement in a piece of code.</p><ul><li>Write inline comments on the same line as the statement they refer to.</li><li>Separate inline comments by <strong>two or more spaces</strong> from the statement.</li><li>Starts with a <code>#</code> and a single space.</li><li>Don't use them to explain the obvious.</li></ul><p>For example,</p><pre><code class=\"language-python\">result = check(name)  # Check if name is good</code></pre><blockquote><p>Most of the times you will prefer using Comments Blocks instead of Inline Blocks.</p></blockquote>",
+      "task": "<p>Add a short <strong>inline comment</strong> on the salary calculation line to explain what it does.</p><p>Leave at least two spaces before <code>#</code> and one space after <code>#</code>.</p>",
+      "hints": [
+        "Assign the required value to <code>salary</code> and verify its type and exact spelling.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": "salary = 1000\nsalary = salary * 1.05\n"
+      },
+      "solutionCodes": {
+        "python": "salary = 1000\nsalary = salary * 1.05  # Increase salary by 5%\n"
+      },
+      "tests": [],
+      "questions": []
+    },
+    "documentation_strings": {
+      "id": "documentation_strings",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Documentation Strings",
+      "body": "<p>Document String or Docstring it mostly occurs as the <strong>first statement</strong> in a module, function, class, or method definition.</p><p>Declare docstring by wrapping string with <code>\"\"\"</code> or <code>'''</code> for example,</p><pre><code class=\"language-python\">def complex(real=0.0, imag=0.0):\n\t\"\"\"\n\tForm a complex number.\n\t\n\t\tParameters:\n\t\t\treal (float) -- the real part (default 0.0)\n\t\t\timag (float) -- the imaginary part (default 0.0)\n\t\"\"\"\n    if imag == 0.0 and real == 0.0:\n        return complex_zero\n    ...</code></pre><p>take a look at how it documents the <code>complex(real, imag)</code> function.</p><blockquote><p>Notice the indentation of the doc body and the <code>\"\"\"</code></p></blockquote><p>After using docstring like this you can use <code>__doc__</code> property to get the documentation,</p><pre><code class=\"language-python\">complex.__doc__</code></pre><p>Will output the following,</p><pre><code class=\"language-python\">Form a complex number.\n\t\n\tParameters:\n\t\treal (float) -- the real part (default 0.0)\n\t\timag (float) -- the imaginary part (default 0.0)</code></pre>",
+      "task": "<p>Replace the block comment in <code>sum_binary(a, b)</code> with a valid triple-quoted <strong>docstring</strong>.</p><p>Include the summary line, a <code>Parameters:</code> section, and a <code>Returns:</code> section so <code>sum_binary.__doc__</code> contains the full documentation.</p>",
+      "hints": [
+        "Replace the <code>#</code> comments at the top of <code>sum_binary</code> with a triple-quoted docstring containing summary, <code>Parameters:</code>, and <code>Returns:</code> sections: <pre><code class=\"language-python\">def sum_binary(a, b):\n    \"\"\"\n    Calculate sum of two integers in binary formatted string\n\n    Parameters:\n        a (int) -- Integer number\n        b (int) -- Another integer number\n\n    Returns:\n        binary_sum (str) -- The sum of a and b in binary format\n    \"\"\"</code></pre>"
+      ],
+      "starterCodes": {
+        "python": "def sum_binary(a, b):\n    # Calculate sum of two integers in binary formatted string\n    #\n    # Parameters:\n    #     a (int) -- Integer number\n    #     b (int) -- Another integer number\n    #\n    # Returns:\n    #     binary_sum (str) -- The sum of a and b in binary format\n    total = a + b\n    binary_sum = bin(total)\n    return str(binary_sum)[2:]\n"
+      },
+      "solutionCodes": {
+        "python": "def sum_binary(a, b):\n    \"\"\"\n    Calculate sum of two integers in binary formatted string\n\n    Parameters:\n        a (int) -- Integer number\n        b (int) -- Another integer number\n\n    Returns:\n        binary_sum (str) -- The sum of a and b in binary format\n    \"\"\"\n    total = a + b\n    binary_sum = bin(total)\n    return str(binary_sum)[2:]\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Calculate sum of two integers in binary formatted string",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "import inspect\nassert sum_binary.__doc__ is not None, \"Add a docstring to sum_binary\"\nprint(inspect.cleandoc(sum_binary.__doc__))",
+            "matchMode": "contains"
+          },
+          "description": "Attaches a docstring to sum_binary containing the summary line."
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "import inspect\ndoc = inspect.cleandoc(sum_binary.__doc__ or \"\")\nprint(\"Parameters:\" in doc and \"Returns:\" in doc)"
+          },
+          "description": "Includes both Parameters and Returns sections in sum_binary.__doc__."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1000",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(sum_binary(3, 5))"
+          },
+          "description": "Preserves sum_binary(3, 5) behavior returning '1000'."
+        }
+      ],
+      "questions": []
+    },
+    "the_zen": {
+      "id": "the_zen",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "The Zen",
+      "body": "<p><strong>The Zen of Python</strong> is a collection of 19 \"guiding principles\" for writing code in Python.</p><blockquote><p>Beautiful is better than ugly.</p><p>Explicit is better than implicit.</p><p>Simple is better than complex.</p><p>Complex is better than complicated.</p><p>Flat is better than nested.</p><p>Sparse is better than dense.</p><p>Readability counts.</p><p>Special cases aren't special enough to break the rules.</p><p>Although practicality beats purity.</p><p>Errors should never pass silently.</p><p>Unless explicitly silenced.</p><p>In the face of ambiguity, refuse the temptation to guess.</p><p>There should be one-- and preferably only one --obvious way to do it.</p><p>Although that way may not be obvious at first unless you're Dutch.</p><p>Now is better than never.</p><p>Although never is often better than *right* now.</p><p>If the implementation is hard to explain, it's a bad idea.</p><p>If the implementation is easy to explain, it may be a good idea.</p><p>Namespaces are one honking great idea: let's do more of those!</p></blockquote><p>Hopefully after this course you will <strong>understand </strong>and <strong>follow </strong>some of this guidelines!</p><p>You can print the following with, (in the interpreter)</p><pre><code class=\"language-python\">&gt;&gt;&gt; import this</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the The Zen task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "variable_tricks": {
+      "id": "variable_tricks",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Variable Tricks",
+      "body": "<p>Python offers various option for dealing with variables one of the strongest one is <strong>variable unpacking</strong>.</p><p>When it comes to swapping between values, You can do it in this way,</p><pre><code class=\"language-python\">temp = a\na = b\nb = temp</code></pre><p>Now the values of <code>a</code> and <code>b</code> have been swapped.</p><p>In a pythonic way using variable unpacking you can do it easily,</p><pre><code class=\"language-python\">a, b = b, a</code></pre><p>Or to unpack tuples,</p><pre><code class=\"language-python\">x, y = (10, 20)  # x = 10, y = 20</code></pre><p>Using <code>*</code> we can deal with multiple values at ones!</p><pre><code class=\"language-python\">a, *b, c = [1, 2, 3, 4]  # a = 1, b = [2, 3], c = 4</code></pre><blockquote><p>In case there is no enough variables to unpack to python will throw error!</p><pre><code class=\"language-python\">a, b = [1, 2, 3]  # Error</code></pre><pre><code class=\"language-python\">a, *b = [1, 2, 3]  # a = 1, b = [2, 3]</code></pre></blockquote>",
+      "task": "<p>Complete the starter code that reads a list into <code>arr</code> and prints its head and tail.</p><p>Use starred tuple unpacking (<code>head, *tail = arr</code>) to set <code>head</code> to the first element and <code>tail</code> to the remaining elements.</p><p>Example: for <code>[1, 2, 3]</code>, <code>head</code> is <code>1</code> and <code>tail</code> is <code>[2, 3]</code>.</p>",
+      "hints": [
+        "Use <code>*tail</code> in order to unpack multiple values as seen in the examples",
+        "The last example, <pre><code class=\"language-python\">a, *b = [1, 2, 3]  # a = 1, b = [2, 3]</code></pre><p>Is exactly the solution! just change the variables to the needed ones...</p>"
+      ],
+      "starterCodes": {
+        "python": "arr = eval(input())\n# Do not change above\n\n# Unpack head and tail from arr\n\n\n# Do not change below\nprint(head, tail)\n"
+      },
+      "solutionCodes": {
+        "python": "arr = eval(input())\n# Do not change above\n\nhead, *tail = arr\n\n# Do not change below\nprint(head, tail)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "1 [2, 3]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[1, 2, 3]\n"
+          },
+          "description": "Unpacks head=1 and tail=[2, 3] from [1, 2, 3]."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "a ['b', [1, 2, 3]]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "['a', 'b', [1, 2, 3]]\n"
+          },
+          "description": "Unpacks mixed-type list with nested list in tail."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1 [2]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[1, 2]\n"
+          },
+          "description": "Unpacks two-element list into head=1 and tail=[2]."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1 [2, 3, 4, 5]",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[1, 2, 3, 4, 5]\n"
+          },
+          "description": "Unpacks five-element list into head=1 and tail=[2, 3, 4, 5]."
+        }
+      ],
+      "questions": []
+    },
+    "dealing_with_lists": {
+      "id": "dealing_with_lists",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Dealing With Lists",
+      "body": "<p>Lists are a big part of Python, so various list techniques make your code more Pythonic.</p><p>You can initiate or create a list in a simple way using the <code>*</code> operator.</p><pre><code class=\"language-python\">arr = [1] * 3  # arr = [1, 1, 1]</code></pre><p>Using <code>for</code> loop you can filter or map and create list in a more pythonic way,</p><pre><code class=\"language-python\">numbers = [1, 2, -3, -2, 5]\n\n# filter numbers list to hold only positive numbers\n# filtered_list = [1, 2, 5]\nfiltered_list = [num for num in numbers if num &gt; 0]\n\n# map numbers to array of their power of 2\n# mapped_list = [1, 4, 9, 4, 25]\nmapped_list = [num * num for num in numbers]</code></pre><p>You can map and filter in same time!</p><pre><code class=\"language-python\">positive_and_power = [num * num for num in numbers if num &gt; 0]</code></pre><blockquote><p>When using () instead of [] python will create generator instead of list</p><pre><code class=\"language-python\">filtered_gen = (num for num in numbers if num &gt; 0)\nprint(next(filtered_gen))  # 1\nprint(next(filtered_gen))  # 2\nprint(next(filtered_gen))  # 5</code></pre></blockquote>",
+      "task": "<p>Create a function <code>firsts</code> which gets list of full names (first and last) as input and returns list of only first names that starts with <code>'A'</code>.</p><p>Do it in <strong>one line</strong>! use the pythonic way...</p><p>For example:</p><p>Input - <code>['Anna Max', 'Axe Don', 'Michel Lion']</code></p><p>Expected output - <code>['Anna', 'Axe']</code></p>",
+      "hints": [
+        "use <code>split()</code> function to separate the full name into first and last, <pre><code class=\"language-python\">name = 'Anna Max'\nfirst = name.split()[0]  # first = 'Anna'\nlast = name.split()[1]  # last = 'Max'</code></pre>",
+        "Complete the missing, <pre><code class=\"language-python\">return [_.split()[0] for _ in names if _[0] == _]</code></pre>"
+      ],
+      "starterCodes": {
+        "python": "def firsts(names):\n    # Return first names starting with 'A' using a list comprehension\n    pass\n"
+      },
+      "solutionCodes": {
+        "python": "def firsts(names):\n\treturn [name.split()[0] for name in names if name[0] == 'A']"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['Anna', 'Axe']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(firsts(['Anna Max', 'Axe Don', 'Michel Lion']))"
+          },
+          "description": "Extracts ['Anna', 'Axe'] from full names starting with 'A'."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['Axel']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(firsts(['Bob Lee', 'Axel Rose', 'Sara Kim']))"
+          },
+          "description": "Extracts ['Axel'] when only one name starts with 'A'."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(firsts(['Bob Lee', 'Michel Lion']))"
+          },
+          "description": "Returns [] when no names start with 'A'."
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "['Amir']",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(firsts(['Amir Cohen', 'Dan Park']))"
+          },
+          "description": "Extracts ['Amir'] from two full names."
+        }
+      ],
+      "questions": []
+    },
+    "with_a_file": {
+      "id": "with_a_file",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "With a File",
+      "body": "<p>Python use special reserved word when dealing with files: <code><strong>with</strong></code>.</p><p>When using - <code>with open</code> syntax the file you open will <strong>automatically</strong> close for you when you exit the <code>with</code> block.</p><pre><code class=\"language-python\">with open('file.txt') as f:\n    content = f.read()\n    ...</code></pre><blockquote><p>The <code>with</code> statement is better because it will ensure you always close the file, even if an exception is raised inside the <code>with</code> block</p></blockquote>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the With a File task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "access_a_dictionary_element": {
+      "id": "access_a_dictionary_element",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Access a Dictionary Element",
+      "body": "<p>Reading a missing dictionary key with brackets raises a <code>KeyError</code>.</p><p>Use the <code>in</code> keyword to check whether a key exists first:</p><pre><code class=\"language-python\">if \"name\" in person_dict:\n    print(person_dict[\"name\"])</code></pre><p>When you want a fallback value, use <code>dict.get(key, default)</code>:</p><pre><code class=\"language-python\">print(person_dict.get(\"name\", \"Anonymous\"))</code></pre><p>This prints <code>\"Anonymous\"</code> if <code>\"name\"</code> is missing, or the stored value if it exists.</p>",
+      "task": "<p>Create a function <code>area(sizes)</code>.</p><p><code>sizes</code> is a dictionary with 2 keys - <code>width</code> and <code>height</code> if the keys not exists the default value should be <code>1</code>.</p><p>The expected output should be the <strong>area size</strong> - <code>width * height</code>.</p><blockquote><p>Write Pythonic Code!</p></blockquote>",
+      "hints": [
+        "To get the <code>width</code> you can use, <pre><code class=\"language-python\">width = sizes.get('width', 1)</code></pre><p>In the same way you get the <code>height</code> and then return...</p>"
+      ],
+      "starterCodes": {
+        "python": "def area(sizes):\n    # Use dict.get() with default 1 for width and height\n    pass\n"
+      },
+      "solutionCodes": {
+        "python": "def area(sizes):\n    width = sizes.get('width', 1)\n    height = sizes.get('height', 1)\n    return width * height"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 20,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(area({'width': 5, 'height': 4}))"
+          },
+          "description": "Computes area 20 when both width and height are present."
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 5,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(area({'width': 5}))"
+          },
+          "description": "Defaults missing height to 1 and returns 5."
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 7,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(area({'height': 7}))"
+          },
+          "description": "Defaults missing width to 1 and returns 7."
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 1,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(area({}))"
+          },
+          "description": "Defaults both missing keys to 1 and returns 1."
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": 10.0,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(area({'width': 2.5, 'height': 4.0}))"
+          },
+          "description": "Handles floating-point dimensions and returns 10.0."
+        }
+      ],
+      "questions": []
+    },
+    "equals_operations": {
+      "id": "equals_operations",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Equals Operations",
+      "body": "<p>In Python, write truthiness checks directly with <code>if value:</code> and <code>if not value:</code> instead of comparing against <code>True</code> or <code>False</code> with <code>==</code>.</p><p>Always check for <code>None</code> using identity operators (<code>is None</code> and <code>is not None</code>), because <code>None</code> is a single object.</p><pre><code class=\"language-python\">if value1:\n    print(\"value1 is truthy\")\n\nif not value2:\n    print(\"value2 is falsy\")\n\nif value3 is None:\n    print(\"value3 is None\")\n\nif value4 is not None:\n    print(\"value4 is not None\")</code></pre><p>Avoid <code>== True</code>, <code>== False</code>, and <code>== None</code> in clean Python code.</p>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Equals Operations task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "introduction": {
+      "id": "introduction",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Introduction",
+      "body": "<p><a href=\"https://www.python.org/dev/peps/pep-0008/\">PEP 8</a> is a style guide that describes the coding standards for Python.</p><p>It's the most popular guide within the Python community.</p><p>We will go over some of the guidelines and get familiar with them.</p><blockquote><p>PEP 8 is <strong>not required</strong> when coding in Python although it's a very good practice to use it!</p></blockquote><p>Example:</p><pre><code class=\"language-python\">result = \"Python\"\nprint(result)</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Introduction task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "naming_convention": {
+      "id": "naming_convention",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Naming convention",
+      "body": "<p>PEP 8 defines standard naming rules for Python code:</p><figure class=\"table\"><table><thead><tr><th>Type</th><th>Style</th><th>Example</th></tr></thead><tbody><tr><td>Variable</td><td>snake_case</td><td><code>generated_result</code></td></tr><tr><td>Function</td><td>snake_case</td><td><code>print_info()</code></td></tr><tr><td>Constant</td><td>UPPER_SNAKE_CASE</td><td><code>PI = 3.14</code></td></tr><tr><td>Class</td><td>PascalCase</td><td><code>MyClass</code></td></tr><tr><td>Module</td><td>snake_case</td><td><code>helpers</code></td></tr></tbody></table></figure><p>Example:</p><pre><code class=\"language-python\">class Soul:\n    FREE_STRING = \"Free\"\n\n    def __init__(self, value):\n        self.value = value\n\n    def get_value(self):\n        return self.value</code></pre>",
+      "task": "<p>Fix all <strong>PEP 8 naming violations</strong> in the starter code.</p><p>Rename the class to <code>Soul</code>, the constant to <code>FREE_STRING</code>, and the method/variable names to <code>snake_case</code>.</p>",
+      "hints": [
+        "Define <code>class Soul</code> with the required attributes and methods from the task.",
+        "Verify your output format matches the expected output (for example: <code>Soul freed - John Doe</code>)."
+      ],
+      "starterCodes": {
+        "python": "class soul:\n    free_string = 'Soul freed'  # const string\n    def __init__(self, NAME):\n        self.NAME = NAME\n\n    def Free(self):\n        print(self.free_string + ' - ' + self.NAME)\n\nif __name__ == '__main__':\n    Instance = soul('John Doe')\n    Instance.Free()\n"
+      },
+      "solutionCodes": {
+        "python": "class Soul:\n\tFREE_STRING = 'Soul freed'  # const string\n\tdef __init__(self, name):\n\t\tself.name = name\n\t\n\tdef free(self):\n\t\tprint(self.FREE_STRING + ' - ' + self.name)\n\nif __name__ == '__main__':\n\tinstance = Soul('John Doe')\n\tinstance.free()"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Soul freed - John Doe",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert \"Soul\" in globals(), \"Rename class soul to PascalCase Soul\"\nassert hasattr(Soul, \"FREE_STRING\"), \"Rename constant to ALL_CAPS FREE_STRING\"\nassert hasattr(Soul, \"free\"), \"Rename method Free to snake_case free\""
+          },
+          "description": "Verifies PEP 8 naming on Soul, FREE_STRING, and free() and prints output."
+        }
+      ],
+      "questions": []
+    },
+    "code_layout": {
+      "id": "code_layout",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Code Lay-out",
+      "body": "<p>PEP 8 defines clear rules for code layout:</p><ul><li>Indent each block with 4 spaces.</li><li>Keep lines at or under 79 characters by wrapping long argument lists across lines.</li><li>Put each statement on its own line instead of using semicolons.</li><li>Place each <code>import</code> on a separate line.</li></ul><pre><code class=\"language-python\"># Wrapped long function signature\ndef compute_total(\n    base_price,\n    tax_amount,\n    shipping_fee,\n    discount,\n):\n    return base_price + tax_amount + shipping_fee - discount\n\n# Separate imports and statements\nimport math\nimport sys\nx = 3</code></pre>",
+      "task": "<p>Fix the PEP 8 layout violations in the starter code.</p><p>Place imports on separate lines, wrap long lines cleanly, and keep 4-space indentation.</p>",
+      "hints": [
+        "Format the function call <code>calc_something_big_and_important</code> as in the example for the function <code>some_very_long_function_name</code>",
+        "Remove all the <code>;</code>, you don't need them in python!"
+      ],
+      "starterCodes": {
+        "python": "import math, json\n\ndef calc_something_big_and_important(arg1, arg2, arg3):\n    return f\"{arg1}-{arg2}-{arg3}\"\n\nsome_very_important_argument = 0; another_very_important_argument = 3; very_big_and_important_argument = \"Hello?\"\nresult = calc_something_big_and_important(some_very_important_argument, another_very_important_argument, very_big_and_important_argument)\nprint(result)\n"
+      },
+      "solutionCodes": {
+        "python": "import math\nimport json\n\n\ndef calc_something_big_and_important(arg1, arg2, arg3):\n    return f\"{arg1}-{arg2}-{arg3}\"\n\n\nsome_very_important_argument = 0\nanother_very_important_argument = 3\nvery_big_and_important_argument = \"Hello?\"\n\nresult = calc_something_big_and_important(\n    some_very_important_argument,\n    another_very_important_argument,\n    very_big_and_important_argument,\n)\nprint(result)\n"
+      },
+      "tests": [],
+      "questions": []
+    },
+    "blank_lines": {
+      "id": "blank_lines",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Blank Lines",
+      "body": "<p>PEP 8 rules related to blank lines:</p><ul><li>Surround top-level function and class definitions with two blank lines</li></ul><pre><code class=\"language-python\">import some_module\n\n\nclass ClassA:\n\tpass\n\n\nclass ClassB:\n\tpass</code></pre><p>or</p><pre><code class=\"language-python\">def top_function1():\n\tpass\n\n\ndef top_function2():\n\tpass</code></pre><ul><li>Method definitions inside a class are surrounded by a single blank line.</li></ul><pre><code class=\"language-python\">class MyClass:\n\tdef __init__(self):\n\t\tpass\n\n\tdef func1(self):\n\t\tpass\n\n\tdef func2(self):\n\t\tpass</code></pre><ul><li>Extra blank lines may be used (sparingly) to separate groups of related functions.</li><li>Use blank lines in functions, sparingly, to indicate logical sections.</li></ul>",
+      "task": "<p>Fix the PEP 8 blank line spacing in the starter code and finish <code>Plus.eval()</code>.</p><ul><li>Separate top-level classes with two blank lines and methods with one blank line.</li><li>Implement <code>Plus.eval()</code> to return <code>self.num1 + self.num2</code>.</li></ul>",
+      "hints": [
+        "Keep the new lines clean, After you create new line remove the tabs/spaces."
+      ],
+      "starterCodes": {
+        "python": "import math\nclass Operator:\n    def __init__(self, num1, num2):\n        self.num1 = num1\n        self.num2 = num2\n    def eval(self):\n        pass\nclass Plus(Operator):\n    def __init__(self, num1, num2):\n        super().__init__(num1, num2)\n    def eval(self):\n        pass  # Return self.num1 + self.num2\nif __name__ == \"__main__\":\n    num1 = int(input())\n    num2 = int(input())\n    op = Plus(num1, num2)\n    print(op.eval())\n"
+      },
+      "solutionCodes": {
+        "python": "import math\n\n\nclass Operator:\n\tdef __init__(self, num1, num2):\n\t\tself.num1 = num1\n\t\tself.num2 = num2\n\n\tdef eval(self):\n\t\tpass\n\n\nclass Plus(Operator):\n\tdef __init__(self, num1, num2):\n\t\tsuper().__init__(num1, num2)\n\n\tdef eval(self):\n\t\treturn self.num1 + self.num2\n\n\nif __name__ == \"__main__\":\n\tnum1 = int(input())\n\tnum2 = int(input())\n\top = Plus(num1, num2)\n\tprint(op.eval())"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "5",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "2\n3\n"
+          },
+          "description": "Adds 2 and 3 via Plus.eval() to print 5."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "4\n6\n"
+          },
+          "description": "Adds 4 and 6 via Plus.eval() to print 10."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "32",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "12\n20\n"
+          },
+          "description": "Adds 12 and 20 via Plus.eval() to print 32."
+        }
+      ],
+      "questions": []
+    },
+    "whitespace": {
+      "id": "whitespace",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Whitespace",
+      "body": "<p>PEP 8 sets four main whitespace rules:</p><ul><li>Avoid extra spaces inside parentheses, brackets, or braces.</li><li>Remove trailing spaces at the end of lines.</li><li>Put one space on each side of binary operators like <code>+</code> and <code>=</code>.</li><li>Do not put spaces around <code>=</code> for default values or keyword arguments.</li></ul><pre><code class=\"language-python\">items = [1, \"abc\"]\ntotal = 3 + 5\n\ndef calc(num=0.0):\n    return num + total</code></pre>",
+      "task": "<p>Fix the given <code>secret(n, k=0)</code> function to follow PEP 8 whitespace guidelines and return <code>z</code>.</p>",
+      "hints": [
+        "Implement <code>secret()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def secret( n , k = 0 ):\n    z=n+k\n    a = [ 1 , 2 , 3 , 4 ]\n    for i in a:\n        z+=i\n    # Return z after fixing the whitespace violations\n"
+      },
+      "solutionCodes": {
+        "python": "def secret(n, k=0):\n\tz = n + k\n\ta = [1, 2, 3, 4]\n\tfor i in a:\n\t\tz += i\n\treturn z"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 15,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(secret(5))"
+          },
+          "description": "Calls secret(5) using default k=0 and returns 15."
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 18,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(secret(5, 3))"
+          },
+          "description": "Calls secret(5, 3) and returns 18."
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 20,
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(secret(0, k=10))"
+          },
+          "description": "Calls secret(0, k=10) with keyword argument and returns 20."
+        }
+      ],
+      "questions": []
+    },
+    "comments": {
+      "id": "comments",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Comments",
+      "body": "<p>PEP 8 guidelines on comments:</p><ul><li>comments should not contradict the code</li><li>comments should be complete sentences. The first word should be capitalized</li><li>comments should have a space after the <code>#</code> char.</li><li>multi-line comments used in functions (docstrings) should have a short single-line description followed by more text</li></ul><p>Again, If you want to learn more read the <a href=\"https://www.python.org/dev/peps/pep-0008/\">official PEP 8 reference</a>.</p><p>Example:</p><pre><code class=\"language-python\">result = \"Python\"\nprint(result)</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Comments task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "introduction1": {
+      "id": "introduction1",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Introduction",
+      "body": "<p><strong>SOLID</strong> principles are basic rules to follow when programming:</p><p><strong>S</strong>ingle-responsibility principle -</p><blockquote><p>\"There should never be more than one reason for a class to change.\"</p></blockquote><p><strong>O</strong>pen-closed principle -</p><blockquote><p>\"Software entities should be open for extension, but closed for modification.\"</p></blockquote><p><strong>L</strong>iskov substitution principle -</p><blockquote><p>\"Functions that use pointers or references to base classes must be able to use objects of derived classes without knowing it.\"</p></blockquote><p><strong>I</strong>nterface segregation principle -</p><blockquote><p>\"Many client-specific interfaces are better than one general-purpose interface.\"</p></blockquote><p><strong>D</strong>ependency inversion principle -</p><blockquote><p>\"Depend upon abstractions, [not] concretions.\"</p></blockquote><p>SOLID principals can fit inside whole course, in this course the basics will be shown with examples and challenges.</p><p>Read more</p><p>Example:</p><pre><code class=\"language-python\">result = \"Python\"\nprint(result)</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Introduction task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "single_responsibility": {
+      "id": "single_responsibility",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Single responsibility",
+      "body": "<blockquote><p><i>\"There should never be more than one reason for a class to change.\"</i></p></blockquote><p>Single responsibility principle (SRP) states that every class and function should have only one job or one reason to change.</p><p>Goals -</p><ul><li>Create high cohesive and reliable classes and functions.</li><li>Promote class composition</li><li>Avoid code duplication</li></ul><p>Example:</p><pre><code class=\"language-python\">class Person:\n    def __init__(self, value):\n        self.value = value\n\n    def save(self):\n        return self.value\n\nobj = Person(\"sample\")</code></pre>",
+      "task": "<p>Refactor the starter <code>Person</code> class so it has only <strong>one</strong> responsibility.</p><p>Right now, <code>Person</code> both stores person data and saves to the database. Split those responsibilities:</p><ul><li>Create a <code>Database</code> class with a <code>save(self, person)</code> method.</li><li>Connect <code>Person</code> to a <code>Database</code> instance and delegate saving to it.</li></ul><p>Keeping database logic in its own class makes changes easier later.</p>",
+      "hints": [
+        "Initialize Database instance on __init__ function like so, <pre><code class=\"language-python\">class Person:\n\tdef __init__(self, name):\n\t\t...\n\t\tself.db = Database()\n\t\t...\n\t.\n\t.\n\t.</code></pre>",
+        "Use the instance on the <code>save</code> method of <code>Person</code>, <pre><code class=\"language-python\">class Person:\n\t.\n\t.\n\t.\n\tdef save(self, name):\n\t\tself.db.save(name)</code></pre>"
+      ],
+      "starterCodes": {
+        "python": "class Person:\n    def __init__(self, name):\n        self.name = name\n\n    def save(self):\n        print('Saving person with name \"%s\"' % self.name)\n"
+      },
+      "solutionCodes": {
+        "python": "class Person:\n    def __init__(self, name):\n        self.db = Database()\n        self.name = name\n\n    def save(self):\n        self.db.save(self.name)\n\n\nclass Database:\n    def save(self, name):\n        print('Saving person with name \"%s\"' % name)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Saving person with name \"Sarah\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert \"Database\" in globals(), \"Create a separate Database class\"\np = Person(\"Sarah\")\nassert any(isinstance(v, Database) for v in vars(p).values()) or any(isinstance(v, Database) for v in vars(Person).values()), \"Connect Person to a Database instance\"\np.save()"
+          },
+          "description": "Verifies Person delegates saving \"Sarah\" to a Database class."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Saving person with name \"David\"",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert \"Database\" in globals(), \"Create a separate Database class\"\np = Person(\"David\")\nassert hasattr(p, \"db\") and isinstance(p.db, Database)\np.save()"
+          },
+          "description": "Verifies Person delegates saving \"David\" to a Database class."
+        }
+      ],
+      "questions": []
+    },
+    "open_closed": {
+      "id": "open_closed",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Open closed",
+      "body": "<blockquote><p>\"Software entities should be open for extension, but closed for modification.\"</p></blockquote><p>The principle states that any function, module or class should allow extension of its behaviour without modifying the code itself.</p><p>Let's say we have class <code>TxtConvertor</code> which convert txt file to json or xml,</p><pre><code class=\"language-python\">class TxtConvertor:\n\tdef convert_to_json(self, file):\n\t\tprint(\"converts file to json\")\n\t\n\tdef convert_to_xml(self, file):\n\t\tprint(\"converts file to xml\")</code></pre><p>This structure violates the Open-Closed principle.</p><p><strong>Why?</strong></p><p>For example if we want to add support for convertion from txt file to html we will have to modify the existing class (violates close principle)</p><p><strong>So what should we do?</strong></p><p>In this example one solution whould be to create abstract class which will hold the main function,</p><pre><code class=\"language-python\">from abc import ABC, abstractmethod\n\nclass TxtConvertor(ABC):\n\t@abstractmethod\n\tdef convert(self, file):\n\t\tpass\n\nclass TxtConvertorToJson(TxtConvertor):\n\t...\n\n.\n.\n.</code></pre><blockquote><p><code>abc</code> library supports abstract base classes for python you can read more <a href=\"https://docs.python.org/3/library/abc.html\">here</a></p></blockquote>",
+      "task": "<p>Apply the <strong>Open-Closed Principle</strong> to the starter converter code and add HTML support.</p><ol><li>Create an abstract base class <code>TxtConvertor</code> with an abstract <code>convert(self, file)</code> method.</li><li>Create subclasses <code>TxtConvertorToJson</code>, <code>TxtConvertorToXML</code>, and <code>TxtConvertorToHTML</code> that inherit from <code>TxtConvertor</code> and implement <code>convert</code>.</li></ol>",
+      "hints": [
+        "To create <code>TxtConvertor</code>abstract class just copy from the second example...",
+        "The expected <code>TxtConvertorToHTML</code> class, <pre><code class=\"language-python\">class TxtConvertorToHTML(TxtConvertor):\n\tdef convert(self, file):\n\t\tprint(\"converts file to html\")</code></pre><p><code>TxtConvertorToJson</code> and <code>TxtConvertorToXML</code> is almost the same...</p>"
+      ],
+      "starterCodes": {
+        "python": "class TxtConvertor:\n    def convert_to_json(self, file):\n        print(\"converts file to json\")\n\n    def convert_to_xml(self, file):\n        print(\"converts file to xml\")\n"
+      },
+      "solutionCodes": {
+        "python": "from abc import ABC, abstractmethod\n\nclass TxtConvertor(ABC):\n    @abstractmethod\n    def convert(self, file):\n        pass\n\nclass TxtConvertorToXML(TxtConvertor):\n    def convert(self, file):\n        print(\"converts file to xml\")\n\nclass TxtConvertorToJson(TxtConvertor):\n    def convert(self, file):\n        print(\"converts file to json\")\n\nclass TxtConvertorToHTML(TxtConvertor):\n    def convert(self, file):\n        print(\"converts file to html\")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "converts file to html",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert issubclass(TxtConvertorToHTML, TxtConvertor)\nTxtConvertorToHTML().convert(\"sample.txt\")"
+          },
+          "description": "Extends TxtConvertor with TxtConvertorToHTML.convert()."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "converts file to json",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert issubclass(TxtConvertorToJson, TxtConvertor)\nTxtConvertorToJson().convert(\"sample.txt\")"
+          },
+          "description": "Extends TxtConvertor with TxtConvertorToJson.convert()."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "converts file to xml",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "assert issubclass(TxtConvertorToXML, TxtConvertor)\nTxtConvertorToXML().convert(\"sample.txt\")"
+          },
+          "description": "Extends TxtConvertor with TxtConvertorToXML.convert()."
+        }
+      ],
+      "questions": []
+    },
+    "liskov_substitution": {
+      "id": "liskov_substitution",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Liskov substitution",
+      "body": "<blockquote><p>\"Functions that use pointers or references to base classes must be able to use objects of derived classes without knowing it.\"</p></blockquote><p>This principle states that a child class must be substitutable from its parent class.</p><p>For example,</p><pre><code class=\"language-python\">class Notification(ABC):\n\t@abstractmethod\n\tdef notify(self, message, email):\n\t\tpass\n\n\nclass Email(Notification):\n\tdef notify(self, message, email):\n\t\tprint(f'Send {message} to {email}')\n\n\nclass SMS(Notification):\n\tdef notify(self, message, phone):\n\t\tprint(f'Send {message} to {phone}')</code></pre><p>As you can see both <code>SMS</code> and <code>Email</code> inherit from Notification but one is sending to <code>email</code> and one to <code>phone</code>, the <code>SMS</code> class is not substitutable from it's parent <code>Notification</code>!</p>",
+      "task": "<p>Fix the given code to apply Liskov substitution princple -</p><p>- <code>notify</code> function should only get <code>message</code> as argument.</p><p>- <code>Email</code> and <code>SMS</code> should each have constructor which will initiate <code>email</code> and <code>phone</code> accordingly.</p><p>- edit the code to apply the changes</p><blockquote><p>This is only one suggested solution to apply Liskov principle there are more that will work!</p></blockquote>",
+      "hints": [
+        "Your <code>Email</code> class should look like this, <pre><code class=\"language-python\">class Email(Notification):\n\tdef __init__(self, email):\n\t\tself.email = email\n\n\tdef notify(self, message):\n\t\tprint(f'Send {message} to {self.email}')</code></pre><p>Now change accordingly for <code>SMS</code> and the main code!</p>",
+        "Don't forget to change the main function, <pre><code class=\"language-python\">if __name__ == '__main__':\n    email = input()\n    phone = input()\n    message = input()\n    notification1 = Email(email)\n    notification2 = SMS(phone)\n    notification1.notify(message)\n    notification2.notify(message)</code></pre>"
+      ],
+      "starterCodes": {
+        "python": "from abc import ABC, abstractmethod\n\n\nclass Notification(ABC):\n    @abstractmethod\n    def notify(self, message, email):\n        pass\n\n\nclass Email(Notification):\n    def notify(self, message, email):\n        print(f'Send {message} to {email}')\n\n\nclass SMS(Notification):\n    def notify(self, message, phone):\n        print(f'Send {message} to {phone}')\n"
+      },
+      "solutionCodes": {
+        "python": "from abc import ABC, abstractmethod\n\n\nclass Notification(ABC):\n    @abstractmethod\n    def notify(self, message):\n        pass\n\n\nclass Email(Notification):\n    def __init__(self, email):\n        self.email = email\n\n    def notify(self, message):\n        print(f'Send {message} to {self.email}')\n\n\nclass SMS(Notification):\n    def __init__(self, phone):\n        self.phone = phone\n\n    def notify(self, message):\n        print(f'Send {message} to {self.phone}')\n\n\nif __name__ == '__main__':\n    email = input()\n    phone = input()\n    message = input()\n    notification1 = Email(email)\n    notification2 = SMS(phone)\n    notification1.notify(message)\n    notification2.notify(message)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "U2VuZCBtZXNzYWdlIHRvIHRlc3RAdGVzdC5jb20KU2VuZCBtZXNzYWdlIHRvICsxIDEyMyA0NTYgNzg5",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "test@test.com\n+1 123 456 789\nmessage\n"
+          },
+          "description": "Sends 'message' via both Email and SMS using uniform notify(message)."
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "U2VuZCBtc2cgdG8gdEB0LmNvbQpTZW5kIG1zZyB0byAxMjM0NTY=",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "t@t.com\n123456\nmsg\n"
+          },
+          "description": "Sends 'msg' via both Email and SMS with alternate recipients."
+        }
+      ],
+      "questions": []
+    },
+    "interface_segregation": {
+      "id": "interface_segregation",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Interface segregation",
+      "body": "<blockquote><p>\"Many client-specific interfaces are better than one general-purpose interface.\"</p></blockquote><p>An interface is a description of behaviors that an object can do.</p><p><strong>The interface segregation</strong> principle states that an interface should be as small a possible in terms of cohesion. In other words, it should only do <strong>ONE</strong> thing.</p><p>Let's see a bad example and we will fix it,</p><pre><code class=\"language-python\">from abc import ABC, abstractmethod\n\n\nclass Animal(ABC):\n\t@abstractmethod\n\tdef walk(self):\n\t\tpass\n\n\t@abstractmethod\n\tdef swim(self):\n\t\tpass</code></pre><p>This is interface with multiple responsibilities!</p><p>And we will have problem when implementing this,</p><pre><code class=\"language-python\">class Frog(Animal):\n\tdef walk(self):\n\t\tprint(\"Walking\")\n\t\n\tdef swim(self):\n\t\tprint(\"Swimming\")\n\n\nclass Giraffe(Animal):\n\tdef walk(self):\n\t\tprint(\"Walking\")\n\t\n\tdef swim(self):\n\t\traise Exception(\"Girrafe cannot swim!\")</code></pre><p>As you see this interface is not compatible with animals which cannot walk and swim!</p>",
+      "task": "<p>Split the fat interface into two focused abstract classes: <code>Walkable</code> and <code>Swimable</code>.</p><ul><li>Create abstract class <code>Walkable</code> with one abstract method <code>walk(self)</code>.</li><li>Create abstract class <code>Swimable</code> with one abstract method <code>swim(self)</code>.</li></ul><p>Keep the starter <code>Frog</code> and <code>Giraffe</code> classes unchanged.</p>",
+      "hints": [
+        "Define abstract classes <code>Walkable</code> (with <code>walk</code>) and <code>Swimable</code> (with <code>swim</code>).",
+        "Make both inherit from <code>ABC</code> and mark their single method with <code>@abstractmethod</code>."
+      ],
+      "starterCodes": {
+        "python": "from abc import ABC, abstractmethod\n\n# Create abstract classes Walkable and Swimable here\n\n\nclass Frog(Walkable, Swimable):\n    def walk(self):\n        print(\"Walking\")\n\n    def swim(self):\n        print(\"Swimming\")\n\n\nclass Giraffe(Walkable):\n    def walk(self):\n        print(\"Walking\")\n\n\nif __name__ == \"__main__\":\n    animal_type = input()\n    if animal_type == \"frog\":\n        animal = Frog()\n        animal.walk()\n        animal.swim()\n    elif animal_type == \"giraffe\":\n        animal = Giraffe()\n        animal.walk()\n        print(\"not Swimming\")\n"
+      },
+      "solutionCodes": {
+        "python": "from abc import ABC, abstractmethod\n\n\nclass Walkable(ABC):\n    @abstractmethod\n    def walk(self):\n        pass\n\n\nclass Swimable(ABC):\n    @abstractmethod\n    def swim(self):\n        pass\n\n\nclass Frog(Walkable, Swimable):\n    def walk(self):\n        print(\"Walking\")\n\n    def swim(self):\n        print(\"Swimming\")\n\n\nclass Giraffe(Walkable):\n    def walk(self):\n        print(\"Walking\")\n\n\nif __name__ == \"__main__\":\n    animal_type = input()\n    if animal_type == \"frog\":\n        animal = Frog()\n        animal.walk()\n        animal.swim()\n    elif animal_type == \"giraffe\":\n        animal = Giraffe()\n        animal.walk()\n        print(\"not Swimming\")\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2Fsa2luZwpub3QgU3dpbW1pbmc=",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "giraffe\n"
+          },
+          "description": "Giraffe implements Walkable only and outputs 'Walking' then 'not Swimming'."
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2Fsa2luZwpTd2ltbWluZw==",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "frog\n"
+          },
+          "description": "Frog implements both Walkable and Swimable and outputs 'Walking' then 'Swimming'."
+        }
+      ],
+      "questions": []
+    },
+    "dependency_inversion": {
+      "id": "dependency_inversion",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Dependency inversion",
+      "body": "<blockquote><p>\"Depend upon abstractions, [not] concretions.\"</p></blockquote><p>Let's show example which violates the principle,</p><pre><code class=\"language-python\">class LocalStorage:\n\tdef save(self, key, value):\n\t\tprint(\"Saved, \" + key + \":\" + value)</code></pre><p><code>LocalStorage</code> class saves key and value pair.</p><p>Now we have another main class which uses the LocalStorage,</p><pre><code class=\"language-python\">class App:\n\tdef start(self, key, value):\n\t\tstorage = LocalStorage()\n\t\tstorage.save(key, value)</code></pre><p><code>LocalStorage</code> is a <strong>concrete</strong> implementation and <code>App</code> depends on it!</p><p>The better way would be to create interface (abstract class),</p><pre><code class=\"language-python\">from abc import ABC, abstractmethod\n\n\nclass Storage(ABC):\n\t@abstractmethod\n\tdef save(self):\n\t\tpass</code></pre><p>And then use instance of the interface instead of the concrete implementation.</p>",
+      "task": "<p>Add an abstract <code>Storage</code> base class to the starter code so high-level logic depends on an abstraction.</p><p>Make concrete storage classes inherit from <code>Storage</code> so you can swap implementations without changing callers.</p>",
+      "hints": [
+        "Use the last example!"
+      ],
+      "starterCodes": {
+        "python": "from abc import ABC, abstractmethod\n\n# Add abstract class Storage here\n\n\nclass LocalStorage(Storage):\n    def save(self, key, value):\n        print(\"Saved, \" + key + \":\" + value)\n\n\nclass App:\n    def __init__(self, storage):\n        self.storage = storage\n\n    def start(self, key, value):\n        self.storage.save(key, value)\n\n\nif __name__ == \"__main__\":\n    storage = LocalStorage()\n    app = App(storage)\n    key = input()\n    value = input()\n    app.start(key, value)\n"
+      },
+      "solutionCodes": {
+        "python": "from abc import ABC, abstractmethod\n\n\nclass Storage(ABC):\n    @abstractmethod\n    def save(self, key, value):\n        pass\n\n\nclass LocalStorage(Storage):\n    def save(self, key, value):\n        print(\"Saved, \" + key + \":\" + value)\n\n\nclass App:\n    def __init__(self, storage):\n        self.storage = storage\n\n    def start(self, key, value):\n        self.storage.save(key, value)\n\n\nif __name__ == \"__main__\":\n    storage = LocalStorage()\n    app = App(storage)\n    key = input()\n    value = input()\n    app.start(key, value)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Saved, key:value",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "key\nvalue\n"
+          },
+          "description": "Saves 'key:value' through the Storage abstraction."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Saved, name:Bob",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "name\nBob\n"
+          },
+          "description": "Saves 'name:Bob' through the Storage abstraction."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Saved, k:v",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "k\nv\n"
+          },
+          "description": "Saves 'k:v' through the Storage abstraction."
+        }
+      ],
+      "questions": []
+    },
+    "final_words": {
+      "id": "final_words",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Final Words",
+      "body": "<p><strong>Clean Code</strong> is an integral part of coding.</p><p>Hopefully now you have an overview of what clean code is, and how you can implement it in Python.</p><p>Your task now is to integrate the principles you have learned with your day to day coding to enjoy all the benefits of clean code!</p><p>Example:</p><pre><code class=\"language-python\">class Convertor:\n    def __init__(self, value):\n        self.value = value\n\n    def convert(self):\n        return self.value\n\nobj = Convertor(\"sample\")</code></pre>",
+      "task": "<p>Refactor the starter code to fix its clean-code and PEP 8 violations.</p><p>Fix the imports, class names (<code>Convertor</code>, <code>BinaryConvertor</code>), method name (<code>convert</code>), spacing, and variable names while keeping the binary conversion output unchanged.</p>",
+      "hints": [
+        "The imports should be declared in one line as they use the same module! <pre><code class=\"language-python\">from abc import ABC, abstractmethod</code></pre>",
+        "Space with <strong>clean new lines</strong>! Omit the trailing spaces, tabs and etc..."
+      ],
+      "starterCodes": {
+        "python": "from abc import ABC\nfrom abc import abstractmethod\nclass convertor(ABC):\n    @abstractmethod\n    def Convert(self):\n        pass\nclass binary_convertor(convertor):\n    def __init__(self, x):\n        self.x = x\n    def Convert(self):\n        return bin(self.x)[2:]\nif __name__ == '__main__':\n    n = int(input())\n    c = binary_convertor(n)\n    print(c.Convert())\n"
+      },
+      "solutionCodes": {
+        "python": "from abc import ABC, abstractmethod\n\n\nclass Convertor(ABC):\n    @abstractmethod\n    def convert(self):\n        pass\n\n\nclass BinaryConvertor(Convertor):\n    def __init__(self, number):\n        self.number = number\n\n    def convert(self):\n        return bin(self.number)[2:]\n\n\nif __name__ == '__main__':\n    number = int(input())\n    convertor = BinaryConvertor(number)\n    print(convertor.convert())\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "101",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "5\n",
+            "callCode": "assert \"Convertor\" in globals() and \"BinaryConvertor\" in globals() and hasattr(BinaryConvertor, \"convert\")"
+          },
+          "description": "Refactors Convertor and BinaryConvertor and converts 5 to '101'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1010",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "10\n"
+          },
+          "description": "Converts 10 to binary '1010'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "2\n"
+          },
+          "description": "Converts 2 to binary '10'."
+        }
+      ],
+      "questions": []
+    },
+    "whats_next": {
+      "id": "whats_next",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "What's next?",
+      "body": "<p>You now know the core habits of clean Python: clear names, helpful docstrings, PEP 8 formatting, and the five SOLID design principles.</p><p>Read the official Python style guides to go deeper:</p><ul><li><a href=\"https://peps.python.org/pep-0008/\">PEP 8: Style Guide for Python Code</a></li><li><a href=\"https://peps.python.org/pep-0020/\">PEP 20: The Zen of Python</a></li></ul><p>Next topics to practice: Design Patterns, Automated Testing, and Code Reviews.</p><pre><code class=\"language-python\">def format_score(name: str, score: int) -> str:\n    \"\"\"Return a formatted scoreboard entry.\"\"\"\n    return f\"{name}: {score}\"\n\nprint(format_score(\"Ada\", 98))</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the What's next? task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "capstone_solid_notification_service": {
+      "id": "capstone_solid_notification_service",
+      "sectionId": "py_clean_code",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8: Capstone Project",
+      "title": "SOLID Notification Service",
+      "body": "<p>Apply the Single Responsibility, Open/Closed, and Dependency Inversion principles by separating message delivery channels from the service that coordinates them. Adding a new channel should require zero edits to <code>NotificationService</code>.</p><pre><code class=\"language-python\">class EmailChannel:\n    def send(self, message: str) -> str:\n        return f\"[EMAIL] {message}\"</code></pre>",
+      "task": "<p>Build a SOLID notification dispatcher:</p><ol><li>Create <code>EmailChannel</code> and <code>SmsChannel</code>, each implementing <code>send(self, message: str) -&gt; str</code> returning <code>\"[EMAIL] &lt;message&gt;\"</code> and <code>\"[SMS] &lt;message&gt;\"</code>.</li><li>Create <code>NotificationService(channels)</code> accepting any iterable of channel objects (dependency injection) with a <code>broadcast(self, message: str) -&gt; list[str]</code> method.</li><li>Broadcast <code>\"Build passed\"</code> through <code>[EmailChannel(), SmsChannel()]</code> and print each returned delivery line.</li></ol>",
+      "hints": [
+        "Store <code>self._channels = list(channels)</code> in <code>NotificationService.__init__</code>.",
+        "In <code>broadcast</code>, return <code>[ch.send(message) for ch in self._channels]</code>."
+      ],
+      "starterCodes": {
+        "python": "# Build EmailChannel, SmsChannel, and NotificationService using dependency injection.\n# Broadcast 'Build passed' and print each delivery confirmation.\n"
+      },
+      "solutionCodes": {
+        "python": "class EmailChannel:\n    def send(self, message: str) -> str:\n        return f\"[EMAIL] {message}\"\n\n\nclass SmsChannel:\n    def send(self, message: str) -> str:\n        return f\"[SMS] {message}\"\n\n\nclass NotificationService:\n    def __init__(self, channels) -> None:\n        self._channels = list(channels)\n\n    def broadcast(self, message: str) -> list[str]:\n        return [channel.send(message) for channel in self._channels]\n\n\nservice = NotificationService([EmailChannel(), SmsChannel()])\nfor line in service.broadcast(\"Build passed\"):\n    print(line)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "W0VNQUlMXSBCdWlsZCBwYXNzZWQKW1NNU10gQnVpbGQgcGFzc2VkCg==",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Separates EmailChannel and SmsChannel behind a shared send() contract and dispatches via NotificationService."
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "SOLID Notification Service"
+    }
+  }
+}

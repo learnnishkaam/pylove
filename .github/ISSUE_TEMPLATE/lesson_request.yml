@@ -1,0 +1,78 @@
+name: Lesson / Curriculum Request
+description: Request a new lesson, track, or project, or suggest a change to an existing lesson
+title: "lesson: "
+labels: ["curriculum"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Want to propose a new Python lesson or suggest an improvement to an existing one in PyLove? Share the details below.
+
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: Request Type
+      options:
+        - New Lesson / Exercise
+        - New Track / Topic
+        - Improve or Clarify an Existing Lesson
+        - Fix Lesson Prompt, Hint, Constraint, or Test Assertion
+        - New Project / Capstone
+        - Mind Map / Reference Topic
+    validations:
+      required: true
+
+  - type: input
+    id: existing_ref
+    attributes:
+      label: Level, Track, or Lesson (if changing an existing lesson)
+      description: Leave blank if you are proposing a brand-new lesson or track.
+      placeholder: "e.g. Level 2: Collections & Control Flow, Dictionaries Lesson 5"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: target_area
+    attributes:
+      label: Target Level / Branch
+      options:
+        - "Level 1: Python Core Fundamentals"
+        - "Level 2: Collections, Logic & Control Flow"
+        - "Level 3: Object-Oriented Programming Foundations"
+        - "Level 4: Everyday Python Essentials (Errors, Files, Stdlib, JSON & Regex)"
+        - "Optional Branch A: Hands-On Console & OOP Projects"
+        - "Optional Branch B: Functional Python, Iterators & Recursion"
+        - "Optional Branch C: HTTP APIs, Binary/Time Types & Search"
+        - "Optional Branch D: Advanced OOP & Design Patterns"
+        - "Optional Branch E: Modern Production Python Engineering"
+        - "Optional Branch F: Clean Code & Engineering Craft"
+        - "Optional Capstone G: Practical Python Interview Prep"
+        - Not sure
+    validations:
+      required: false
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What should be added or changed?
+      description: Describe the Python concept, learning goal, or what feels unclear or needs updating in the current lesson.
+      placeholder: Explain the skill learners should practice, or describe the exact change you want to see...
+    validations:
+      required: true
+
+  - type: textarea
+    id: example_code
+    attributes:
+      label: Sample Python Code or Expected Behavior (optional)
+      description: Paste example Python starter code, solution, or test expectations if you have something specific in mind.
+      render: python
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Additional Context or References
+      description: Add links to Python documentation, PEPs, or related lessons.
+    validations:
+      required: false

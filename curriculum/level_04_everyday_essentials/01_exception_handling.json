@@ -1,0 +1,1243 @@
+{
+  "id": "py_exceptions",
+  "title": "Exception Handling",
+  "description": "Handle runtime errors in Python using try, except, else, finally, and custom exceptions.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 2,
+      "lessonIds": [
+        "what_is_exception_",
+        "exception_vs_error"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 7,
+      "lessonIds": [
+        "tryexcept",
+        "else",
+        "finally",
+        "printing_exception_message",
+        "printing_exception_name",
+        "handling_multiple_exceptions",
+        "sys_module_for_information"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 6,
+      "lessonIds": [
+        "types_of_exceptions",
+        "raising_an_exception",
+        "user_defined_exception",
+        "exception_handling_exercise_1",
+        "exception_handling_example2",
+        "exception_handling_example3"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 1,
+      "lessonIds": [
+        "customize_tracebacks"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5: Capstone Project",
+      "lessonCount": 1,
+      "lessonIds": [
+        "capstone_safe_config_parser"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "what_is_exception_": {
+      "id": "what_is_exception_",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "What is Exception?",
+      "body": "<p>When Python runs syntactically valid code and hits an unexpected runtime problem, it raises an <strong>exception</strong> and stops execution.</p><h3>Example 1: TypeError</h3><pre><code class=\"language-python\">a = 10\nb = \"Hi\"\nprint(a + b)  # Raises TypeError\nprint(\"Rest of code\")  # Never runs</code></pre><p>Adding an integer and a string is not allowed in Python, so Python raises <code>TypeError</code> and skips the remaining lines.</p><h3>Example 2: NameError</h3><pre><code class=\"language-python\">MY_NAME = \"Mike\"\nprint(my_name)  # Raises NameError</code></pre><p>Python variable names are case-sensitive, so <code>my_name</code> does not exist and raises <code>NameError</code>.</p>",
+      "task": "<p>Complete <code>Division(num1, num2)</code> by printing <code>num1 / num2</code> between the two existing <code>print</code> statements. When <code>num2</code> is <code>0</code>, observe how an unhandled <code>ZeroDivisionError</code> halts execution before the final line runs.</p>",
+      "hints": [
+        "Implement <code>Division()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def Division(num1, num2):\n    print(\"Hello World\")\n    # Print num1 / num2 here (dividing by 0 raises ZeroDivisionError)\n    print(\"This Code must be executed \")\n"
+      },
+      "solutionCodes": {
+        "python": "def Division(num1, num2):\n    print(\"Hello World\")\n    #divide by 0 will cause ZeroDivision Exception\n    print(num1/num2)\n    #Below statement won't be executed\n    print(\"This Code must be executed \")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SGVsbG8gV29ybGQKWmVyb0RpdmlzaW9uRXJyb3I6IGRpdmlzaW9uIGJ5IHplcm8=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    Division(10, 0)\n    print(\"Division Successful!\")\nexcept ZeroDivisionError as e:\n    print(f\"{type(e).__name__}: {e}\")"
+          },
+          "description": "Raises ZeroDivisionError and stops before final print when dividing by 0"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SGVsbG8gV29ybGQKMi4wClRoaXMgQ29kZSBtdXN0IGJlIGV4ZWN1dGVkIApEaXZpc2lvbiBTdWNjZXNzZnVsIQ==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "try:\n    Division(10, 5)\n    print(\"Division Successful!\")\nexcept ZeroDivisionError as e:\n    print(f\"{type(e).__name__}: {e}\")"
+          },
+          "description": "Completes division and prints all lines for valid divisor"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When does the finally block execute in a try/except/finally statement?",
+          "options": [
+            "Only when an exception is raised.",
+            "Only when no exception is raised.",
+            "Always, whether an exception occurred or not.",
+            "Only if the else block runs."
+          ],
+          "correctIndex": 2,
+          "explanation": "finally always runs when leaving the try block, making it reliable for cleanup actions."
+        }
+      ]
+    },
+    "exception_vs_error": {
+      "id": "exception_vs_error",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Exception vs Error",
+      "body": "<p>Python errors fall into two main categories:</p><ul><li><strong>Syntax errors</strong> occur before the program runs because the code breaks Python grammar rules.</li><li><strong>Exceptions</strong> occur while a syntactically valid program is running.</li></ul><h3>Syntax Error</h3><pre><code class=\"language-python\">print(\"Hello World\"))  # SyntaxError: unmatched ')'</code></pre><p>You cannot catch a syntax error with <code>try</code> and <code>except</code>. Fix the code syntax first.</p><h3>Exception</h3><p>Exceptions come from runtime problems such as invalid input, dividing by zero, or missing files. You can handle them with <code>try</code> and <code>except</code> so your program does not crash.</p>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Exception vs Error task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "tryexcept": {
+      "id": "tryexcept",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "try-except",
+      "body": "<p>Use a <code>try</code> and <code>except</code> block to catch exceptions and handle them gracefully.</p><pre><code class=\"language-python\">try:\n    # Code that might raise an exception\n    risky_operation()\nexcept ExceptionName:\n    # Code that handles the exception\n    handle_error()</code></pre><ul><li>Python runs the statements inside the <code>try</code> block first.</li><li>If an exception happens, Python skips the rest of the <code>try</code> block and jumps to the matching <code>except</code> block.</li><li>If no exception happens, Python skips the <code>except</code> block.</li></ul><h3>Example</h3><pre><code class=\"language-python\">try:\n    a = int(input())\n    b = int(input())\n    div = a / b\n    print(\"Division is:\", div)\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero\")\n\nprint(\"Rest of code\")</code></pre><p>If the user enters <code>0</code> for <code>b</code>, Python catches <code>ZeroDivisionError</code>, prints the message, and continues running.</p>",
+      "task": "<p>Wrap the starter code in a <code>try</code> and <code>except ValueError</code> block.</p><p>If either input is not a valid integer, catch <code>ValueError</code> and print <code>Not a Number</code>.</p>",
+      "hints": [
+        "Use the same code as above and do required changes and print messages as given in challenge statement."
+      ],
+      "starterCodes": {
+        "python": "a = int(input())\nb = int(input())\ndiv = a/b\nprint(\"Division is:\",div)\n#Handle exception here"
+      },
+      "solutionCodes": {
+        "python": "try:\n    a = int(input())\n    b = int(input())\n    div = a/b\n    print(\"Division is:\",div)\nexcept ValueError:\n    print(\"Not a Number\")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Not a Number",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "abc\n5\n"
+          },
+          "description": "Catches ValueError for non-numeric first input"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Division is: 2.0",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "10\n5\n"
+          },
+          "description": "Divides valid integers 10 and 5"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Not a Number",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "10\nxyz\n"
+          },
+          "description": "Catches ValueError for non-numeric second input"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Not a Number",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "3.14\n2\n"
+          },
+          "description": "Catches ValueError for non-integer float string"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Division is: 78.0",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "156\n2\n"
+          },
+          "description": "Divides valid integers 156 and 2"
+        }
+      ],
+      "questions": []
+    },
+    "else": {
+      "id": "else",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "else",
+      "body": "<p>A <code>try</code> statement can include an optional <code>else</code> block.</p><p>Python runs the <code>else</code> block only when the <code>try</code> block succeeds with no exception.</p><pre><code class=\"language-python\">try:\n    a = 10\n    b = \"hello\"\n    result = a + b\nexcept TypeError:\n    print(\"Cannot add these types\")\nelse:\n    print(\"Result:\", result)</code></pre><p>When <code>b = \"hello\"</code>, Python raises <code>TypeError</code> and runs <code>except</code>. When <code>b = 20</code>, no exception happens and Python runs <code>else</code>.</p><p>Note: Exactly one of <code>except</code> or <code>else</code> runs.</p>",
+      "task": "<p>Complete <code>fetch(idx)</code> to look up <code>data[idx]</code> inside a <code>try</code> block.</p><p>Catch <code>IndexError</code> and print <code>Incorrect Index Number</code>. Otherwise, print the fetched element inside an <code>else</code> block.</p>",
+      "hints": [
+        "Same structure as above code. Use this syntax for fetching element from list:- listname[index]"
+      ],
+      "starterCodes": {
+        "python": "data = [\"John\",\"United States\",22,True,98.5]\ndef fetch(idx):\n    #try block here (fetch)\n    \n    #except block here (Handle IndexError)\n    \n    #else block here (print fetched element)\n\n\n\n\n"
+      },
+      "solutionCodes": {
+        "python": "data = [\"John\",\"United States\",22,True,98.5]\ndef fetch(idx):\n    try:\n        ele = data[idx]\n    except IndexError:\n        print(\"Incorrect Index Number\")\n    else:\n        print(ele)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "22",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "fetch(2)"
+          },
+          "description": "Fetches element at valid index 2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "98.5",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "fetch(4)"
+          },
+          "description": "Fetches element at valid index 4"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Incorrect Index Number",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "fetch(5)"
+          },
+          "description": "Handles out-of-range index 5 with IndexError"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Incorrect Index Number",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "fetch(-10)"
+          },
+          "description": "Handles negative out-of-range index -10 with IndexError"
+        }
+      ],
+      "questions": []
+    },
+    "finally": {
+      "id": "finally",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Finally",
+      "body": "<p>The optional <code>finally</code> block always runs when leaving a <code>try</code> statement, whether an exception occurred or not.</p><pre><code class=\"language-python\">try:\n    f = open(\"data.txt\", encoding=\"utf-8\")\nexcept FileNotFoundError:\n    print(\"File does not exist\")\nelse:\n    print(f.read())\nfinally:\n    print(\"Cleanup finished\")</code></pre><p>Use <code>finally</code> for mandatory cleanup steps such as closing files, releasing resources, or logging final state.</p>",
+      "task": "<p>Complete <code>insert_data(key, value)</code> to assign <code>data[key] = value</code> inside a <code>try</code> block.</p><p>Catch <code>TypeError</code> (for unhashable keys like lists or dicts) and print <code>Cannot give mutable keys</code>. If insertion succeeds, print the added value in <code>else</code>. Always print <code>data</code> in <code>finally</code>.</p>",
+      "hints": [
+        "Implement <code>insert_data()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "data = {\n    'John' : 89,\n    'Mike' : 91,\n    'Angela':85,\n}\ndef insert_data(key,value):\n    #add key-value in data\n    #Handle TypeError if mutable key i.e list\n    #print updated dictionary after operation is done\n\n"
+      },
+      "solutionCodes": {
+        "python": "data = {\n    'John' : 89,\n    'Mike' : 91,\n    'Angela':85,\n}\ndef insert_data(key,value):\n    try:\n        data[key] = value\n    except TypeError:\n        print(\"Cannot give mutable keys\")\n    else:\n        print(data[key])\n    finally:\n        print(data)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Q2Fubm90IGdpdmUgbXV0YWJsZSBrZXlzCnsnSm9obic6IDg5LCAnTWlrZSc6IDkxLCAnQW5nZWxhJzogODV9",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "insert_data([1, 2], 50)"
+          },
+          "description": "Catches TypeError for list key and still prints dictionary in finally"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "NTIKeydKb2huJzogODksICdNaWtlJzogOTEsICdBbmdlbGEnOiA4NSwgJ1Jhaic6IDUyfQ==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "insert_data(\"Raj\", 52)"
+          },
+          "description": "Inserts key 'Raj' and prints added value plus updated dictionary"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Q2Fubm90IGdpdmUgbXV0YWJsZSBrZXlzCnsnSm9obic6IDg5LCAnTWlrZSc6IDkxLCAnQW5nZWxhJzogODV9",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "insert_data({\"a\": 1}, 10)"
+          },
+          "description": "Catches TypeError for dict key and still prints dictionary in finally"
+        }
+      ],
+      "questions": []
+    },
+    "printing_exception_message": {
+      "id": "printing_exception_message",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Printing Exception message",
+      "body": "<p>When an unhandled exception stops a program, Python prints a traceback showing the exception name and message.</p><pre><code class=\"language-python\">f = open(\"data.txt\", encoding=\"utf-8\")\nprint(f.read())</code></pre><pre><code class=\"language-text\">Traceback (most recent call last):\n  File \"example.py\", line 1, in &lt;module&gt;\n    f = open(\"data.txt\", encoding=\"utf-8\")\nFileNotFoundError: [Errno 2] No such file or directory: 'data.txt'</code></pre><p>Use <code>as</code> in an <code>except</code> clause to bind the exception object to a variable and print its message.</p><pre><code class=\"language-python\">try:\n    f = open(\"data.txt\", encoding=\"utf-8\")\n    print(f.read())\nexcept FileNotFoundError as obj:\n    print(obj)</code></pre><p>Printing <code>obj</code> outputs the standard error message without crashing the program.</p>",
+      "task": "<p>Complete <code>summation(my_list)</code> to add all elements in <code>my_list</code> using a <code>for</code> loop inside a <code>try</code> block (do not use <code>sum()</code>).</p><p>Catch <code>TypeError as obj</code> and print <code>obj</code>. If no exception occurs, print the total in an <code>else</code> block.</p>",
+      "hints": [
+        "Implement <code>summation()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>60</code>)."
+      ],
+      "starterCodes": {
+        "python": "def summation(my_list):\n    #your code here"
+      },
+      "solutionCodes": {
+        "python": "def summation(my_list):\n    try:\n        sum1 = 0\n        for ele in my_list:\n            sum1 = sum1 + ele\n    except TypeError as obj:\n        print(obj)\n    else:\n        print(sum1)\n    "
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "60",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "summation([10, 20, 30])",
+            "constraints": {
+              "requireAst": [
+                "For",
+                "Try"
+              ]
+            }
+          },
+          "description": "Sums a list of integers"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "unsupported operand type(s)",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "summation([10, \"20\", 30])",
+            "matchMode": "contains",
+            "constraints": {
+              "requireAst": [
+                "For",
+                "Try"
+              ]
+            }
+          },
+          "description": "Prints TypeError message when summing int and str"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50.2",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "summation([10.5, 20.2, 19.5])",
+            "constraints": {
+              "requireAst": [
+                "For",
+                "Try"
+              ]
+            }
+          },
+          "description": "Sums a list of floats"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "795.87654",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "summation([100.5, 295.37654, 400])",
+            "constraints": {
+              "requireAst": [
+                "For",
+                "Try"
+              ]
+            }
+          },
+          "description": "Sums mixed int and float values"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "unsupported operand type(s)",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "summation([1.5, [2], 3])",
+            "matchMode": "contains",
+            "constraints": {
+              "requireAst": [
+                "For",
+                "Try"
+              ]
+            }
+          },
+          "description": "Prints TypeError message when summing float and list"
+        }
+      ],
+      "questions": []
+    },
+    "printing_exception_name": {
+      "id": "printing_exception_name",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Printing Exception Name",
+      "body": "<p>Sometimes you want to display both the exception class and its error message.</p><p>Every exception object has a <code>__class__</code> attribute that returns its exception class (for example, <code>&lt;class 'TypeError'&gt;</code>).</p><pre><code class=\"language-python\">try:\n    result = 10 + \"20\"\nexcept TypeError as obj:\n    print(obj.__class__)\n    print(f\"{obj.__class__}:{obj}\")</code></pre><p>Output:</p><pre><code class=\"language-text\">&lt;class 'TypeError'&gt;\n&lt;class 'TypeError'&gt;:unsupported operand type(s) for +: 'int' and 'str'</code></pre><p>Combining <code>obj.__class__</code> and <code>obj</code> in an f-string gives you the exact exception type alongside its message.</p>",
+      "task": "<p>Complete <code>summation(my_list)</code> to sum all elements in <code>my_list</code> inside a <code>try</code> block.</p><p>Catch <code>TypeError as obj</code> and print <code>f\"{obj.__class__}:{obj}\"</code>. If no exception occurs, print the sum in an <code>else</code> block.</p>",
+      "hints": [
+        "Use f-string for printing \"<strong>Exception name:Standard message</strong>\""
+      ],
+      "starterCodes": {
+        "python": "def summation(my_list):\n    #your code here"
+      },
+      "solutionCodes": {
+        "python": "def summation(my_list):\n    try:\n        sum1=0\n        for ele in my_list:\n            sum1 = sum1+ele\n    except TypeError as obj:\n        print(f\"{obj.__class__}:{obj}\")\n    else:\n        print(sum1)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "60",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "summation([10, 20, 30])"
+          },
+          "description": "Sums a list of integers"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "PGNsYXNzICdUeXBlRXJyb3InPjp1bnN1cHBvcnRlZCBvcGVyYW5kIHR5cGUocykgZm9yICs6ICdpbnQnIGFuZCAnc3RyJw==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "summation([10, \"a\", 30])"
+          },
+          "description": "Prints TypeError class and message for int + str"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50.2",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "summation([10.5, 20.2, 19.5])"
+          },
+          "description": "Sums a list of floats"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "795.87654",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "summation([100.5, 295.37654, 400])"
+          },
+          "description": "Sums mixed int and float values"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "<class 'TypeError'>:unsupported operand type(s) for +: 'float' and 'str'",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "summation([1.5, \"b\"])"
+          },
+          "description": "Prints TypeError class and message for float + str"
+        }
+      ],
+      "questions": []
+    },
+    "handling_multiple_exceptions": {
+      "id": "handling_multiple_exceptions",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Handling Multiple Exceptions",
+      "body": "<p>A single <code>try</code> block can raise different exception types. Catch several types together by listing them in a tuple:</p><pre><code class=\"language-python\">try:\n    result = int(\"abc\") / 0\nexcept (TypeError, ValueError, ZeroDivisionError) as obj:\n    print(obj)</code></pre><p>If any exception in the tuple occurs, Python runs the <code>except</code> block and the program does not crash.</p><h3>Catching General Exceptions</h3><p>Catch <code>Exception as obj</code> to handle any standard runtime exception while keeping access to the error message:</p><pre><code class=\"language-python\">try:\n    result = 10 / \"5\"\nexcept Exception as obj:\n    print(obj)</code></pre><p>Prefer <code>except Exception as obj:</code> over a bare <code>except:</code> so you can inspect the error message.</p>",
+      "task": "<p>Complete <code>calculator(n1, n2)</code> to divide <code>n1 / n2</code> inside a <code>try</code> block.</p><p>Catch any exception with <code>except Exception as obj:</code> and print <code>obj</code>. If no exception occurs, print the quotient in an <code>else</code> block.</p>",
+      "hints": [
+        "Implement <code>calculator()</code> with the exact parameter names and return type requested.",
+        "Verify your output format matches the expected output (for example: <code>2.0</code>)."
+      ],
+      "starterCodes": {
+        "python": "def calculator(n1,n2):\n    #your code goes here"
+      },
+      "solutionCodes": {
+        "python": "def calculator(n1,n2):\n    try:\n        div = n1/n2\n    except Exception as obj:\n        print(obj)\n    else:\n        print(div)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "2.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "calculator(10, 5)"
+          },
+          "description": "Divides 10 by 5"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "division by zero",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "calculator(10, 0)"
+          },
+          "description": "Catches ZeroDivisionError and prints standard message"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dW5zdXBwb3J0ZWQgb3BlcmFuZCB0eXBlKHMpIGZvciAvOiAnaW50JyBhbmQgJ3N0cic=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "calculator(10, \"5\")"
+          },
+          "description": "Catches TypeError for int / str"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dW5zdXBwb3J0ZWQgb3BlcmFuZCB0eXBlKHMpIGZvciAvOiAnaW50JyBhbmQgJ3N0cic=",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "calculator(0, \"abc\")"
+          },
+          "description": "Catches TypeError when dividing zero by string"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "unsupported operand type(s) for /: 'str' and 'str'",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "calculator(\"10\", \"5\")"
+          },
+          "description": "Catches TypeError for str / str"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.7554526408644834",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "calculator(34256, 45345)"
+          },
+          "description": "Divides 34256 by 45345"
+        }
+      ],
+      "questions": []
+    },
+    "sys_module_for_information": {
+      "id": "sys_module_for_information",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "sys module for information",
+      "body": "<p>The <code>sys.exc_info()</code> function returns details about the exception currently being handled inside an <code>except</code> block.</p><pre><code class=\"language-python\">import sys\n\ntry:\n    x = 1 / 0\nexcept Exception:\n    info = sys.exc_info()\n    print(info[0:2])  # (&lt;class 'ZeroDivisionError'&gt;, ZeroDivisionError('division by zero'))</code></pre><p><code>sys.exc_info()</code> returns a 3-item tuple: <code>(exception_class, exception_instance, traceback_object)</code>.</p><p>Slice with <code>sys.exc_info()[0:2]</code> when you only want the class and exception object without the traceback object.</p>",
+      "task": "<p>Complete <code>fetch(key)</code> to look up <code>age[key]</code> inside a <code>try</code> block.</p><p>If <code>KeyError</code> occurs, print <code>sys.exc_info()[0:2]</code> in the <code>except</code> block. Otherwise, print the value in the <code>else</code> block.</p>",
+      "hints": [
+        "Use Slicing to get class name and standard message"
+      ],
+      "starterCodes": {
+        "python": "age={\n    'Peter':23,\n    'Lopez':24,\n    'Glenn':27,\n    'Jay':29\n}\ndef fetch(key):\n    #your code goes here"
+      },
+      "solutionCodes": {
+        "python": "import sys\nage={\n    'Peter':23,\n    'Lopez':24,\n    'Glenn':27,\n    'Jay':29\n}\ndef fetch(key):\n    try:\n        value = age[key]\n    except:\n        print(sys.exc_info()[0:2])\n    else:\n        print(value)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "23",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "fetch(\"Peter\")"
+          },
+          "description": "Fetches existing key 'Peter'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "27",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "fetch(\"Glenn\")"
+          },
+          "description": "Fetches existing key 'Glenn'"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "KDxjbGFzcyAnS2V5RXJyb3InPiwgS2V5RXJyb3IoJ1Rob21hcycpKQ==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "fetch(\"Thomas\")"
+          },
+          "description": "Prints sys.exc_info()[0:2] for missing key 'Thomas'"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "KDxjbGFzcyAnS2V5RXJyb3InPiwgS2V5RXJyb3IoJ0FsYmllJykp",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "fetch(\"Albie\")"
+          },
+          "description": "Prints sys.exc_info()[0:2] for missing key 'Albie'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "24",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "fetch(\"Lopez\")"
+          },
+          "description": "Fetches existing key 'Lopez'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "29",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "fetch(\"Jay\")"
+          },
+          "description": "Fetches existing key 'Jay'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "(<class 'KeyError'>, KeyError('rigfuhdbsijov sfdkaoih'))",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "fetch(\"rigfuhdbsijov sfdkaoih\")"
+          },
+          "description": "Prints sys.exc_info()[0:2] for arbitrary missing key"
+        }
+      ],
+      "questions": []
+    },
+    "types_of_exceptions": {
+      "id": "types_of_exceptions",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Types of Exceptions",
+      "body": "<p>Python has two categories of exceptions:</p><ul><li><strong>Built-in exceptions</strong> are included with Python, such as <code>IndexError</code>, <code>TypeError</code>, and <code>ValueError</code>.</li><li><strong>User-defined exceptions</strong> are custom classes you create for your own application rules.</li></ul><p>Every exception is a class inheriting from <code>BaseException</code>. You can inspect its class with <code>type(e)</code> and its full inheritance chain with <code>.mro()</code>:</p><pre><code class=\"language-python\">try:\n    nums = [1, 2]\n    print(nums[5])\nexcept Exception as e:\n    print(type(e))           # &lt;class 'IndexError'&gt;\n    print(IndexError.mro())  # Full inheritance hierarchy</code></pre>",
+      "task": "<p>Complete the <code>except</code> block in <code>observe(idx)</code> to print <code>type(e)</code> on the first line and <code>IndexError.mro()</code> on the second line so you can inspect the <code>IndexError</code> inheritance hierarchy.</p>",
+      "hints": [
+        "Implement <code>observe()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "def observe(idx):\n    try:\n        data = [10, 20, 30, 40]\n        print(data[idx])\n    except Exception as e:\n        # Print type(e) and IndexError.mro()\n        pass\n"
+      },
+      "solutionCodes": {
+        "python": "#Click on RUN CODE and observe\ndef observe(idx):\n    try:\n        data = [10,20,30,40]\n        print(data[idx])  #IndexError\n    except Exception as e:\n        print(type(e)) #Shows Exception is class\n        print(IndexError.mro()) #Shows all parent classes"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "PGNsYXNzICdJbmRleEVycm9yJz4KWzxjbGFzcyAnSW5kZXhFcnJvcic+LCA8Y2xhc3MgJ0xvb2t1cEVycm9yJz4sIDxjbGFzcyAnRXhjZXB0aW9uJz4sIDxjbGFzcyAnQmFzZUV4Y2VwdGlvbic+LCA8Y2xhc3MgJ29iamVjdCc+XQ==",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "observe(10)"
+          },
+          "description": "Prints IndexError class and MRO for out-of-range index"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "30",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "observe(2)"
+          },
+          "description": "Prints element at valid index 2"
+        }
+      ],
+      "questions": []
+    },
+    "raising_an_exception": {
+      "id": "raising_an_exception",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Raising an Exception",
+      "body": "<p>Use the <code>raise</code> keyword to trigger an exception manually when your code detects invalid data or an illegal state.</p><p>Syntax: <code>raise ExceptionName(\"optional message\")</code></p><pre><code class=\"language-python\">try:\n    n = -3\n    if n &lt; 0:\n        raise ValueError(\"Number cannot be negative\")\nexcept ValueError as obj:\n    print(obj)  # Number cannot be negative</code></pre><p>When <code>n &lt; 0</code>, Python raises <code>ValueError</code> with your message and transfers control to the matching <code>except</code> block.</p>",
+      "task": "<p>Complete <code>contact_details(mobile)</code> to validate a 12-digit string.</p><p>Raise <code>ValueError(\"Invalid\")</code> if <code>mobile</code> is not all digits or its length is not 12. Catch it to print <code>Invalid</code>; otherwise print <code>valid</code> in an <code>else</code> block.</p>",
+      "hints": [
+        "Use isdigit() method of class <strong>str</strong>."
+      ],
+      "starterCodes": {
+        "python": "def contact_details(mobile):\n    #your code goes here"
+      },
+      "solutionCodes": {
+        "python": "def contact_details(mobile):\n    try:\n        if not (mobile.isdigit() and len(mobile)==12):\n            raise ValueError(\"Invalid\")\n    except ValueError as obj:\n        print(obj)\n    else:\n        print(\"valid\")\n    "
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "valid",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "contact_details(\"919876543210\")"
+          },
+          "description": "Accepts valid 12-digit mobile number"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "contact_details(\"12345\")"
+          },
+          "description": "Rejects number shorter than 12 digits"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "contact_details(\"91987654321a\")"
+          },
+          "description": "Rejects 12-char string with non-digit character"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "contact_details(\"91987654321099\")"
+          },
+          "description": "Rejects number longer than 12 digits"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "valid",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "contact_details(\"000011112222\")"
+          },
+          "description": "Accepts another valid 12-digit mobile number"
+        }
+      ],
+      "questions": []
+    },
+    "user_defined_exception": {
+      "id": "user_defined_exception",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "User Defined Exception",
+      "body": "<p>Create a custom exception in three steps:</p><ol><li>Define a class that inherits from <code>Exception</code>.</li><li>Raise your custom exception when a specific condition fails.</li><li>Catch and handle it in an <code>except</code> block.</li></ol><pre><code class=\"language-python\">class FiveDivisionError(Exception):\n    pass\n\ntry:\n    a, b = 10, 5\n    if b == 5:\n        raise FiveDivisionError(\"Cannot divide by five\")\n    print(a / b)\nexcept FiveDivisionError as obj:\n    print(obj)</code></pre><p>Custom exception names make errors immediately clear to anyone reading your code.</p>",
+      "task": "<p>Create a custom exception class <code>AccessError(Exception)</code> and complete <code>access(age)</code>.</p><p>If <code>age &lt; 18</code>, raise <code>AccessError(\"Access Denied!\")</code> and print the caught message. Otherwise, print <code>Session Created!</code> in an <code>else</code> block.</p>",
+      "hints": [
+        "Print messages as given in challenge section."
+      ],
+      "starterCodes": {
+        "python": "def access(age):\n    pass"
+      },
+      "solutionCodes": {
+        "python": "class AccessError(Exception):\n    pass\n\ndef access(age):\n    try:\n        if age<18:\n            raise AccessError(\"Access Denied!\")\n    except Exception as e:\n        print(e)\n    else:\n        print(\"Session Created!\")\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Session Created!",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "access(21)"
+          },
+          "description": "Grants access for age 21"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Access Denied!",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "access(17)"
+          },
+          "description": "Denies access for age 17"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Access Denied!",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "access(0)"
+          },
+          "description": "Denies access for age 0"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Access Denied!",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "access(12)"
+          },
+          "description": "Denies access for age 12"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Access Denied!",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "access(-5)"
+          },
+          "description": "Denies access for negative age"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Session Created!",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "access(18)"
+          },
+          "description": "Grants access at boundary age 18"
+        }
+      ],
+      "questions": []
+    },
+    "exception_handling_exercise_1": {
+      "id": "exception_handling_exercise_1",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Custom Invalid Password Exception",
+      "body": "<p>Custom exceptions inherit from <code>Exception</code> and let you signal domain-specific errors such as invalid credentials.</p><pre><code class=\"language-python\">class InvalidPassword(Exception):\n    pass\n\nraise InvalidPassword(\"Invalid password, try again\")</code></pre>",
+      "task": "<p>The stored password for user <code>\"admin\"</code> is <code>\"12345\"</code>. Define a custom exception <code>Invalid_Password(Exception)</code> and write <code>login()</code> to read a password with <code>input()</code>.</p><p>If the entered password does not match <code>stored_password</code>, raise <code>Invalid_Password(\"Invalid password, try again\")</code>, catch it, print the message, and prompt again until the password matches, then print <code>session created</code>.</p>",
+      "hints": [
+        "Use recursion to continue again"
+      ],
+      "starterCodes": {
+        "python": "stored_password = \"12345\" #fetched from database (Imagine)\n\ndef login():\n    try:\n        password = input()\n    #your code goes here\n    \n"
+      },
+      "solutionCodes": {
+        "python": "stored_password = \"12345\" #fetched from database (Imagine)\nclass Invalid_Password(Exception):\n    pass\ndef login():\n    try:\n        password = input()\n        if password!=stored_password:\n            raise Invalid_Password(\"Invalid password, try again\")\n    except Exception as e:\n        print(e)\n        login()\n    else:\n        print(\"session created\")\n    "
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "session created",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "12345\n",
+            "callCode": "login()"
+          },
+          "description": "Creates session immediately on valid password"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SW52YWxpZCBwYXNzd29yZCwgdHJ5IGFnYWluCnNlc3Npb24gY3JlYXRlZA==",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "wrong\n12345\n",
+            "callCode": "login()"
+          },
+          "description": "Prompts again after one invalid password"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SW52YWxpZCBwYXNzd29yZCwgdHJ5IGFnYWluCkludmFsaWQgcGFzc3dvcmQsIHRyeSBhZ2FpbgpJbnZhbGlkIHBhc3N3b3JkLCB0cnkgYWdhaW4Kc2Vzc2lvbiBjcmVhdGVk",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "aaa\nbbb\nccc\n12345\n",
+            "callCode": "login()"
+          },
+          "description": "Prompts again after three invalid passwords until valid"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SW52YWxpZCBwYXNzd29yZCwgdHJ5IGFnYWluCnNlc3Npb24gY3JlYXRlZA==",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "00000\n12345\n",
+            "callCode": "login()"
+          },
+          "description": "Prompts again after wrong numeric password"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Custom Invalid Password Exception"
+    },
+    "exception_handling_example2": {
+      "id": "exception_handling_example2",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Multi-Case Exception Guard",
+      "body": "<p>You can define multiple custom exceptions to enforce separate business rules inside one workflow.</p><p>Consider a bank withdrawal with two rules:</p><ol><li>The remaining balance must stay at least 100. Otherwise raise <code>BalanceException(\"Insufficient balance\")</code>.</li><li>Allow at most 3 attempts. On the third failed attempt, raise <code>AttemptException(\"No more attempts allowed!\")</code>.</li></ol><pre><code class=\"language-python\">class BalanceException(Exception):\n    pass\n\nclass AttemptException(Exception):\n    pass\n\nbalance = 1000\ntry:\n    amt = 950\n    if balance - amt &lt; 100:\n        raise BalanceException(\"Insufficient balance\")\nexcept BalanceException as obj:\n    print(obj)\nelse:\n    balance -= amt\n    print(\"Transaction is success, Remaining balance is:\", balance)</code></pre>",
+      "task": "<p>Add <code>class AttemptException(Exception): pass</code> and track attempts starting at <code>attempt = 1</code> in <code>transaction()</code>.</p><p>When <code>BalanceException</code> is caught, print it. If <code>attempt == 3</code>, raise and catch <code>AttemptException(\"No more attempts allowed!\")</code> and print it. Otherwise increment <code>attempt</code> and call <code>transaction()</code> again. On success, update <code>balance</code> and print <code>Transaction is success, Remaining balance is:</code> followed by <code>balance</code>.</p>",
+      "hints": [
+        "Use recursion for next attempt and use 'global' keyword for using global data into the function."
+      ],
+      "starterCodes": {
+        "python": "balance = 10000   #Imagine it is fetched from database.\nclass BalanceException(Exception):\n    pass\n\ndef transaction():\n    global balance\n    try:\n        amt = float(input())\n        #check remaining amount after transaction\n        temp = balance - amt\n        if temp < 100:\n            raise BalanceException(\"Insufficient balance\")\n    except Exception as obj:\n        print(obj)\n    else:\n        balance = balance - amt\n    finally:\n        print(\"Remaining balance is:\",balance)"
+      },
+      "solutionCodes": {
+        "python": "balance = 10000   #Imagine it is fetched from database.\nclass BalanceException(Exception):\n    pass\n\nclass AttemptException(Exception):\n    pass\nattempt = 1   \ndef transaction():\n    global balance,attempt\n    try:\n        amt = float(input())\n        #check remaining amount after transaction\n        temp = balance - amt\n        if temp < 100:\n            raise BalanceException(\"Insufficient balance\")\n\n    except Exception as obj:\n        print(obj)\n        try:\n            if attempt == 3:\n                raise AttemptException(\"No more attempts allowed!\")\n            attempt+=1\n            transaction()\n        except Exception as e:\n            print(e)\n    else:\n        balance = balance - amt\n        print(\"Transaction is success, Remaining balance is:\",balance)\n        "
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SW5zdWZmaWNpZW50IGJhbGFuY2UKSW5zdWZmaWNpZW50IGJhbGFuY2UKSW5zdWZmaWNpZW50IGJhbGFuY2UKTm8gbW9yZSBhdHRlbXB0cyBhbGxvd2VkIQ==",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "9950\n9999\n10000\n",
+            "callCode": "transaction()"
+          },
+          "description": "Locks out after 3 failed withdrawal attempts"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SW5zdWZmaWNpZW50IGJhbGFuY2UKSW5zdWZmaWNpZW50IGJhbGFuY2UKVHJhbnNhY3Rpb24gaXMgc3VjY2VzcywgUmVtYWluaW5nIGJhbGFuY2UgaXM6IDk4OTkuODY1NDM3Nw==",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "9950\n12000\n100.1345623\n",
+            "callCode": "transaction()"
+          },
+          "description": "Succeeds on third attempt with decimal withdrawal"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "VHJhbnNhY3Rpb24gaXMgc3VjY2VzcywgUmVtYWluaW5nIGJhbGFuY2UgaXM6IDIwMDAuMA==",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "8000\n",
+            "callCode": "transaction()"
+          },
+          "description": "Succeeds on first attempt leaving 2000.0"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SW5zdWZmaWNpZW50IGJhbGFuY2UKVHJhbnNhY3Rpb24gaXMgc3VjY2VzcywgUmVtYWluaW5nIGJhbGFuY2UgaXM6IDE5MDAuMA==",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "9950\n8100\n",
+            "callCode": "transaction()"
+          },
+          "description": "Succeeds on second attempt after one insufficient balance error"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "VHJhbnNhY3Rpb24gaXMgc3VjY2VzcywgUmVtYWluaW5nIGJhbGFuY2UgaXM6IDIwMC4w",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "9800\n",
+            "callCode": "transaction()"
+          },
+          "description": "Succeeds on first attempt leaving 200.0"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "VHJhbnNhY3Rpb24gaXMgc3VjY2VzcywgUmVtYWluaW5nIGJhbGFuY2UgaXM6IDM4MDAuMA==",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "6200\n",
+            "callCode": "transaction()"
+          },
+          "description": "Succeeds on first attempt leaving 3800.0"
+        }
+      ],
+      "questions": []
+    },
+    "exception_handling_example3": {
+      "id": "exception_handling_example3",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Safe Expression Evaluator",
+      "body": "<p>Combine custom and built-in exceptions to validate a math expression string such as <code>\"6 * 2\"</code>:</p><ol><li>Raise <code>InvalidOperation</code> if splitting by spaces does not produce 3 parts.</li><li>Raise <code>InvalidOperator</code> if the operator is not one of <code>+</code>, <code>-</code>, <code>*</code>, or <code>/</code>.</li><li>Convert both operands to <code>float</code> and handle <code>ZeroDivisionError</code> or conversion errors.</li></ol><pre><code class=\"language-python\">class InvalidOperation(Exception):\n    pass\n\nclass InvalidOperator(Exception):\n    pass\n\ndef check_op(op):\n    if op not in (\"+\", \"-\", \"*\", \"/\"):\n        raise InvalidOperator(\"Invalid operator\")</code></pre>",
+      "task": "<p>Complete <code>calculator(exp)</code> using custom exceptions <code>InvalidOperation</code> and <code>InvalidOperator</code>.</p><p>Print <code>Please enter two operands and operator separated by space</code> for <code>InvalidOperation</code>, <code>Invalid operator</code> for <code>InvalidOperator</code>, the standard error message for built-in exceptions, or the float result when valid.</p>",
+      "hints": [
+        "Create user-defined Exceptions"
+      ],
+      "starterCodes": {
+        "python": "def calculator(exp):\n    #your code goes here"
+      },
+      "solutionCodes": {
+        "python": "class InvalidOperation(Exception):\n    pass\nclass InvalidOperator(Exception):\n    pass\n\ndef calculator(exp):\n    try:\n        operators = ('+','-','*','/')\n        elements = exp.split()\n        if len(elements) != 3:\n            raise InvalidOperation(\"Please enter two operands and operator separated by space\")\n        op = elements[1]\n        if op not in operators:\n            raise InvalidOperator(\"Invalid operator\")\n        num1 = float(elements[0])\n        num2 = float(elements[2])\n        num1/num2\n    except Exception as e:\n        print(e)\n    else:\n        if op == '+':\n            result = num1 + num2\n        elif op == '-':\n            result = num1 - num2\n        elif op == '*':\n            result = num1 * num2\n        elif op == '/':\n            result = num1/num2\n        print(result)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "12.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "calculator(\"6 * 2\")"
+          },
+          "description": "Evaluates valid multiplication '6 * 2'"
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "UGxlYXNlIGVudGVyIHR3byBvcGVyYW5kcyBhbmQgb3BlcmF0b3Igc2VwYXJhdGVkIGJ5IHNwYWNl",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "calculator(\"6+2\")"
+          },
+          "description": "Raises InvalidOperation for malformed expression without spaces"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid operator",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "calculator(\"6 ^ 2\")"
+          },
+          "description": "Raises InvalidOperator for unsupported operator '^'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "division by zero",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "calculator(\"10 / 0\")",
+            "matchMode": "contains"
+          },
+          "description": "Handles ZeroDivisionError for division by zero"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-6.0",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "calculator(\"4 - 10\")"
+          },
+          "description": "Evaluates valid subtraction '4 - 10'"
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Safe Expression Evaluator"
+    },
+    "customize_tracebacks": {
+      "id": "customize_tracebacks",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Customize Tracebacks",
+      "body": "<p>When an unhandled exception occurs, Python calls <code>sys.excepthook(exc_type, exc_value, exc_traceback)</code> to print the traceback.</p><pre><code class=\"language-python\">print(100 + \"hello\")</code></pre><p>Default output:</p><pre><code class=\"language-text\">Traceback (most recent call last):\n  File \"example.py\", line 1, in &lt;module&gt;\n    print(100 + \"hello\")\nTypeError: unsupported operand type(s) for +: 'int' and 'str'</code></pre><p>The hook receives three arguments:</p><ul><li><code>exc_type</code>: the exception class.</li><li><code>exc_value</code>: the exception instance and message.</li><li><code>exc_traceback</code>: the traceback object.</li></ul><p>Assign your own function to <code>sys.excepthook</code> to customize how uncaught errors are displayed.</p>",
+      "task": "<p>Complete <code>my_exception(exc_type, exc_value, exc_traceback)</code> to print <code>Something Went Wrong!</code> on the first line and <code>exc_value</code> on the second line.</p><p>Assign <code>sys.excepthook = my_exception</code> to activate your custom handler.</p>",
+      "hints": [
+        "Create your own function like sys.excepthook. Assign this function to <strong>sys.excepthook</strong>. Hence, When Exception occurs, call will go to your function instead of sys.excepthook."
+      ],
+      "starterCodes": {
+        "python": "import sys\n\ndef my_exception(exc_type, exc_value, exc_traceback):\n    #your code goes here\n\n#override using assignment\n\ndef add(val1, val2):\n    print(val1+val2)"
+      },
+      "solutionCodes": {
+        "python": "import sys\n\ndef my_exception(exc_type, exc_value, exc_traceback):\n    print(\"Something Went Wrong!\")\n    print(exc_value)\n\nsys.excepthook = my_exception\n\ndef add(val1, val2):\n    print(val1+val2)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "U29tZXRoaW5nIFdlbnQgV3JvbmchCnVuc3VwcG9ydGVkIG9wZXJhbmQgdHlwZShzKSBmb3IgKzogJ2ludCcgYW5kICdzdHIn",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "import sys as _sys\ntry:\n    try:\n        add(100, \"hello\")\n    except Exception:\n        _sys.excepthook(*_sys.exc_info())\nfinally:\n    _sys.excepthook = _sys.__excepthook__"
+          },
+          "description": "Invokes custom sys.excepthook on TypeError in add(100, 'hello')"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "300",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "import sys as _sys\ntry:\n    try:\n        add(100, 200)\n    except Exception:\n        _sys.excepthook(*_sys.exc_info())\nfinally:\n    _sys.excepthook = _sys.__excepthook__"
+          },
+          "description": "Adds two integers normally without triggering excepthook"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "abdddfngh",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "import sys as _sys\ntry:\n    try:\n        add(\"abddd\", \"fngh\")\n    except Exception:\n        _sys.excepthook(*_sys.exc_info())\nfinally:\n    _sys.excepthook = _sys.__excepthook__"
+          },
+          "description": "Concatenates two strings normally without triggering excepthook"
+        }
+      ],
+      "questions": []
+    },
+    "capstone_safe_config_parser": {
+      "id": "capstone_safe_config_parser",
+      "sectionId": "py_exceptions",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5: Capstone Project",
+      "title": "Safe Config Parser",
+      "body": "<p>Configuration files often contain malformed lines or invalid numbers. Combine custom exceptions with <code>try</code>, <code>except</code>, and <code>finally</code> to parse valid entries while reporting errors without crashing.</p><pre><code class=\"language-python\">class ConfigError(ValueError):\n    pass\n\ndef parse_port(raw):\n    try:\n        port = int(raw)\n    except ValueError as err:\n        raise ConfigError(\"port must be an integer\") from err\n    if not 1 &lt;= port &lt;= 65535:\n        raise ConfigError(\"port out of range\")\n    return port</code></pre>",
+      "task": "<p>Build a safe config parser:</p><ol><li>Define <code>class ConfigError(ValueError): pass</code>.</li><li>Write <code>parse_config_line(line)</code> to split on <code>\"=\"</code>, strip whitespace, and raise <code>ConfigError(\"missing equals\")</code> if <code>\"=\"</code> is absent or the key is empty.</li><li>When the key is <code>\"port\"</code>, convert the value to <code>int</code> and raise <code>ConfigError(\"invalid port\")</code> if conversion fails or the number is outside <code>1..65535</code>.</li><li>Loop through <code>lines</code>, print <code>OK: key=value</code> for valid lines and <code>ERR: &lt;message&gt;</code> for <code>ConfigError</code>, then print <code>Parsed 2 valid entries</code>.</li></ol>",
+      "hints": [
+        "Check <code>\"=\" not in line</code> before calling <code>line.split(\"=\", 1)</code>.",
+        "Wrap <code>int(value)</code> inside a <code>try/except ValueError</code> block and raise <code>ConfigError(\"invalid port\")</code>."
+      ],
+      "starterCodes": {
+        "python": "lines = [\n    \"host=haydermuhib.me\",\n    \"bad_line\",\n    \"port=8080\",\n    \"port=notanumber\",\n    \"port=70000\",\n]\n\n# Define ConfigError and parse_config_line(line), then process lines.\n"
+      },
+      "solutionCodes": {
+        "python": "class ConfigError(ValueError):\n    pass\n\n\ndef parse_config_line(line):\n    if \"=\" not in line:\n        raise ConfigError(\"missing equals\")\n    key, value = (part.strip() for part in line.split(\"=\", 1))\n    if not key:\n        raise ConfigError(\"missing equals\")\n    if key == \"port\":\n        try:\n            port = int(value)\n        except ValueError as err:\n            raise ConfigError(\"invalid port\") from err\n        if not 1 <= port <= 65535:\n            raise ConfigError(\"invalid port\")\n        return key, port\n    return key, value\n\n\nlines = [\n    \"host=haydermuhib.me\",\n    \"bad_line\",\n    \"port=8080\",\n    \"port=notanumber\",\n    \"port=70000\",\n]\n\nvalid = 0\nfor raw in lines:\n    try:\n        k, v = parse_config_line(raw)\n        valid += 1\n        print(f\"OK: {k}={v}\")\n    except ConfigError as err:\n        print(f\"ERR: {err}\")\nprint(f\"Parsed {valid} valid entries\")\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "T0s6IGhvc3Q9aGF5ZGVybXVoaWIubWUKRVJSOiBtaXNzaW5nIGVxdWFscwpPSzogcG9ydD04MDgwCkVSUjogaW52YWxpZCBwb3J0CkVSUjogaW52YWxpZCBwb3J0ClBhcnNlZCAyIHZhbGlkIGVudHJpZXMK",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Parses valid host and port lines, catches malformed and out-of-range ports with ConfigError, and prints the summary count."
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "Safe Config Parser"
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "id": "py_testing_logging_async",
+  "title": "Testing, Logging, Async & Packaging",
+  "description": "Write automated unit tests, structure logs, run async coroutines with asyncio, and isolate dependencies with venv and pyproject.toml.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1: Testing & Logging",
+      "lessonCount": 2,
+      "lessonIds": [
+        "unit_testing_with_unittest",
+        "structured_logging"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2: Async Python & Packaging",
+      "lessonCount": 2,
+      "lessonIds": [
+        "async_await_basics",
+        "venv_and_pyproject"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3: Capstone Project",
+      "lessonCount": 1,
+      "lessonIds": [
+        "capstone_async_health_checker"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "unit_testing_with_unittest": {
+      "id": "unit_testing_with_unittest",
+      "sectionId": "py_testing_logging_async",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1: Testing & Logging",
+      "title": "Writing Unit Tests with unittest",
+      "body": "<p>Automated tests verify that functions behave correctly across normal inputs and edge cases.</p><p>Python's built-in <code>unittest</code> module groups checks into <code>TestCase</code> subclasses with methods like <code>assertEqual</code> and <code>assertRaises</code>.</p><pre><code class=\"language-python\">import unittest\n\ndef add(a: int, b: int) -&gt; int:\n    return a + b\n\nclass TestMath(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n        self.assertEqual(add(-1, 1), 0)</code></pre>",
+      "task": "<p>Write a function <code>clamp(value: int, low: int, high: int) -&gt; int</code> that returns <code>low</code> if <code>value &lt; low</code>, <code>high</code> if <code>value &gt; high</code>, and <code>value</code> otherwise. Verify it with <code>assert</code> statements for below-range, in-range, and above-range inputs, then print <code>All tests passed</code>.</p>",
+      "hints": [
+        "Use <code>max(low, min(value, high))</code> inside <code>clamp</code>.",
+        "Add three <code>assert</code> checks covering values below <code>low</code>, between <code>low</code> and <code>high</code>, and above <code>high</code>."
+      ],
+      "starterCodes": {
+        "python": "def clamp(value: int, low: int, high: int) -> int:\n    pass\n\n# Add assert tests and print \"All tests passed\"\n"
+      },
+      "solutionCodes": {
+        "python": "def clamp(value: int, low: int, high: int) -> int:\n    return max(low, min(value, high))\n\nassert clamp(-5, 0, 10) == 0\nassert clamp(5, 0, 10) == 5\nassert clamp(25, 0, 10) == 10\nprint(\"All tests passed\")\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "All tests passed\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Clamps below-range, in-range, and above-range values correctly"
+        }
+      ],
+      "questions": []
+    },
+    "structured_logging": {
+      "id": "structured_logging",
+      "sectionId": "py_testing_logging_async",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1: Testing & Logging",
+      "title": "Structured Logging with logging",
+      "body": "<p>In production Python code, use the <code>logging</code> module instead of <code>print()</code> so messages carry severity levels (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>) and can be filtered or routed to files.</p><pre><code class=\"language-python\">import logging\n\nlogging.basicConfig(level=logging.INFO, format=\"%(levelname)s:%(message)s\")\nlogging.debug(\"Hidden at INFO level\")\nlogging.info(\"Server started\")\nlogging.warning(\"Disk space low\")</code></pre>",
+      "task": "<p>Write a function <code>format_log(level: str, message: str) -&gt; str</code> that formats log entries as <code>[LEVEL] message</code> with <code>level</code> uppercased. Print <code>format_log(\"info\", \"ready\")</code> and <code>format_log(\"error\", \"timeout\")</code>.</p>",
+      "hints": [
+        "Convert <code>level</code> to uppercase using <code>level.upper()</code>.",
+        "Return <code>f\"[{level.upper()}] {message}\"</code>."
+      ],
+      "starterCodes": {
+        "python": "def format_log(level: str, message: str) -> str:\n    pass\n\nprint(format_log(\"info\", \"ready\"))\nprint(format_log(\"error\", \"timeout\"))\n"
+      },
+      "solutionCodes": {
+        "python": "def format_log(level: str, message: str) -> str:\n    return f\"[{level.upper()}] {message}\"\n\nprint(format_log(\"info\", \"ready\"))\nprint(format_log(\"error\", \"timeout\"))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[INFO] ready\n[ERROR] timeout\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Formats log level in uppercase brackets followed by message"
+        }
+      ],
+      "questions": []
+    },
+    "async_await_basics": {
+      "id": "async_await_basics",
+      "sectionId": "py_testing_logging_async",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: Async Python & Packaging",
+      "title": "Async Coroutines with async and await",
+      "body": "<p><code>async def</code> defines a coroutine function. Inside it, <code>await</code> pauses the coroutine while waiting for an async operation so the event loop can run other tasks.</p><p>Run top-level coroutines with <code>asyncio.run(...)</code> and run multiple coroutines concurrently with <code>asyncio.gather(...)</code>.</p><pre><code class=\"language-python\">import asyncio\n\nasync def fetch_value(n: int) -&gt; int:\n    await asyncio.sleep(0)\n    return n * 2\n\nasync def main() -&gt; None:\n    results = await asyncio.gather(fetch_value(2), fetch_value(5))\n    print(results)  # [4, 10]\n\nasyncio.run(main())</code></pre>",
+      "task": "<p>Write an async function <code>double_async(n: int) -&gt; int</code> that awaits <code>asyncio.sleep(0)</code> and returns <code>n * 2</code>. Inside <code>main()</code>, run <code>asyncio.gather(double_async(3), double_async(7))</code> and print the resulting list using <code>asyncio.run(main())</code>.</p>",
+      "hints": [
+        "Define both <code>double_async</code> and <code>main</code> with <code>async def</code>.",
+        "Await <code>asyncio.gather(double_async(3), double_async(7))</code> inside <code>main()</code> and pass <code>main()</code> to <code>asyncio.run()</code>."
+      ],
+      "starterCodes": {
+        "python": "import asyncio\n\n# Define double_async and main, then run with asyncio.run(main())\n"
+      },
+      "solutionCodes": {
+        "python": "import asyncio\n\nasync def double_async(n: int) -> int:\n    await asyncio.sleep(0)\n    return n * 2\n\nasync def main() -> None:\n    results = await asyncio.gather(double_async(3), double_async(7))\n    print(results)\n\nasyncio.run(main())\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[6, 14]\n",
+            "inverse": false
+          },
+          "properties": {
+            "constraints": {
+              "requireAst": [
+                "AsyncFunctionDef",
+                "Await"
+              ]
+            }
+          },
+          "description": "Runs two coroutines concurrently with asyncio.gather and prints [6, 14]"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What is the role of asyncio.gather()?",
+          "options": [
+            "It spawns a separate OS process for each function.",
+            "It runs multiple awaitables concurrently on the event loop and collects their results in order.",
+            "It converts synchronous functions into threads automatically.",
+            "It disables exception handling inside coroutines."
+          ],
+          "correctIndex": 1,
+          "explanation": "asyncio.gather() schedules multiple coroutines concurrently on the event loop and returns a list of their results matching the input order."
+        }
+      ]
+    },
+    "venv_and_pyproject": {
+      "id": "venv_and_pyproject",
+      "sectionId": "py_testing_logging_async",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: Async Python & Packaging",
+      "title": "Virtual Environments & pyproject.toml",
+      "body": "<p>A <strong>virtual environment</strong> isolates a project's Python interpreter and installed packages from the system Python so projects never conflict on dependency versions.</p><pre><code class=\"language-python\"># Create and activate a virtual environment (shell commands):\n# python -m venv .venv\n# source .venv/bin/activate  (macOS/Linux)\n# .venv\\Scripts\\activate    (Windows)\n\n# Modern project metadata lives in pyproject.toml:\n# [project]\n# name = \"pylove-app\"\n# requires-python = \">=3.11\"</code></pre><p>Store dependencies in <code>pyproject.toml</code> (or lockfiles) rather than installing packages globally.</p>",
+      "task": "<p>Write a function <code>parse_requirement(spec: str) -&gt; tuple[str, str]</code> that splits a pinned package string like <code>\"requests==2.32.3\"</code> into <code>(name, version)</code>. Print <code>parse_requirement(\"pytest==8.3.0\")</code>.</p>",
+      "hints": [
+        "Split <code>spec</code> on <code>\"==\"</code> using <code>spec.split(\"==\", 1)</code>.",
+        "Return <code>(name.strip(), version.strip())</code> as a tuple."
+      ],
+      "starterCodes": {
+        "python": "def parse_requirement(spec: str) -> tuple[str, str]:\n    pass\n\nprint(parse_requirement(\"pytest==8.3.0\"))\n"
+      },
+      "solutionCodes": {
+        "python": "def parse_requirement(spec: str) -> tuple[str, str]:\n    name, version = spec.split(\"==\", 1)\n    return (name.strip(), version.strip())\n\nprint(parse_requirement(\"pytest==8.3.0\"))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "('pytest', '8.3.0')\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Splits pinned package specification into (name, version) tuple"
+        }
+      ],
+      "questions": []
+    },
+    "capstone_async_health_checker": {
+      "id": "capstone_async_health_checker",
+      "sectionId": "py_testing_logging_async",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: Capstone Project",
+      "title": "Async Health Checker",
+      "body": "<p>Combine <code>asyncio.gather()</code> with <code>unittest.TestCase</code> assertions to run concurrent checks and verify their results deterministically.</p><pre><code class=\"language-python\">import asyncio\n\nasync def probe(name: str, ok: bool) -&gt; tuple[str, str]:\n    await asyncio.sleep(0)\n    return (name, \"UP\" if ok else \"DOWN\")</code></pre><p>When each coroutine returns a <code>(name, status)</code> pair, pass the result of <code>await asyncio.gather(...)</code> directly to <code>dict()</code> to build a status lookup dictionary.</p>",
+      "task": "<p>Build and verify an async health checker:</p><ol><li>Write <code>async def check_service(name: str, ok: bool) -&gt; tuple[str, str]</code> that awaits <code>asyncio.sleep(0)</code> and returns <code>(name, \"UP\")</code> or <code>(name, \"DOWN\")</code>.</li><li>Write <code>async def run_checks(services)</code> that uses <code>asyncio.gather()</code> to check all services concurrently and returns a <code>dict</code> mapping service name to status.</li><li>Run <code>run_checks</code> on <code>[(\"web\", True), (\"db\", True), (\"cache\", False)]</code>, verify the result with <code>unittest.TestCase().assertEqual(...)</code>, and print each line as <code>&lt;name&gt;: &lt;status&gt;</code> followed by <code>Checks verified: 2/3 UP</code>.</li></ol>",
+      "hints": [
+        "Convert the list of tuples from <code>await asyncio.gather(...)</code> into a dict with <code>dict(results)</code>.",
+        "Instantiate <code>tc = unittest.TestCase()</code> to call <code>tc.assertEqual(report[\"web\"], \"UP\")</code> directly."
+      ],
+      "starterCodes": {
+        "python": "import asyncio\nimport unittest\n\nservices = [(\"web\", True), (\"db\", True), (\"cache\", False)]\n\n# Implement check_service, run_checks, verify with unittest, and print the report.\n"
+      },
+      "solutionCodes": {
+        "python": "import asyncio\nimport unittest\n\n\nasync def check_service(name: str, ok: bool) -> tuple[str, str]:\n    await asyncio.sleep(0)\n    return (name, \"UP\" if ok else \"DOWN\")\n\n\nasync def run_checks(services: list[tuple[str, bool]]) -> dict[str, str]:\n    results = await asyncio.gather(*(check_service(name, ok) for name, ok in services))\n    return dict(results)\n\n\nservices = [(\"web\", True), (\"db\", True), (\"cache\", False)]\nreport = asyncio.run(run_checks(services))\n\ntc = unittest.TestCase()\ntc.assertEqual(report, {\"web\": \"UP\", \"db\": \"UP\", \"cache\": \"DOWN\"})\n\nfor name, status in report.items():\n    print(f\"{name}: {status}\")\nup_count = sum(1 for status in report.values() if status == \"UP\")\nprint(f\"Checks verified: {up_count}/{len(report)} UP\")\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "d2ViOiBVUApkYjogVVAKY2FjaGU6IERPV04KQ2hlY2tzIHZlcmlmaWVkOiAyLzMgVVAK",
+            "inverse": false
+          },
+          "properties": {
+            "constraints": {
+              "requireAst": [
+                "AsyncFunctionDef",
+                "Await"
+              ]
+            }
+          },
+          "description": "Runs concurrent async health checks with asyncio.gather, validates output with unittest, and prints the summary."
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "Async Health Checker"
+    }
+  }
+}

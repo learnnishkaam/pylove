@@ -1,0 +1,546 @@
+{
+  "id": "py_stdlib_essentials",
+  "title": "Python Standard Library Essentials",
+  "description": "Use Python's built-in standard library modules: os, sys, time, math, random, copy, csv, sqlite3, argparse, subprocess, tempfile, shutil, hashlib, secrets, functools, and urllib.parse.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1: os, sys & time",
+      "lessonCount": 3,
+      "lessonIds": [
+        "os_environment_and_paths",
+        "sys_runtime_and_argv",
+        "time_monotonic_and_perf_counter"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2: math, random & copy",
+      "lessonCount": 3,
+      "lessonIds": [
+        "math_and_statistics_essentials",
+        "random_seeding_and_sampling",
+        "copy_shallow_vs_deepcopy"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3: csv & sqlite3",
+      "lessonCount": 2,
+      "lessonIds": [
+        "csv_dictreader_and_writer",
+        "sqlite3_embedded_database"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4: argparse, subprocess & tempfile",
+      "lessonCount": 3,
+      "lessonIds": [
+        "argparse_cli_arguments",
+        "subprocess_run_safely",
+        "tempfile_and_shutil_workspace"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5: hashlib, secrets, functools & urllib.parse",
+      "lessonCount": 3,
+      "lessonIds": [
+        "hashlib_and_secrets_security",
+        "functools_lru_cache_partial_wraps",
+        "urllib_parse_urls_and_queries"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Chapter 6: Capstone Project",
+      "lessonCount": 1,
+      "lessonIds": [
+        "capstone_stdlib_task_ledger"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "os_environment_and_paths": {
+      "id": "os_environment_and_paths",
+      "sectionId": "py_stdlib_essentials",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1: os, sys & time",
+      "title": "os Module: Environment Variables & Paths",
+      "body": "<p>The <code>os</code> module interacts with the operating system: reading environment variables with <code>os.environ.get(key, default)</code>, inspecting working directories with <code>os.getcwd()</code>, listing files with <code>os.listdir()</code>, and manipulating paths with <code>os.path.join()</code>, <code>os.path.basename()</code>, and <code>os.path.splitext()</code>.</p><pre><code class=\"language-python\">import os\n\nmode = os.environ.get(\"APP_ENV\", \"production\")\nfull = os.path.join(\"logs\", \"server.log\")\nstem, ext = os.path.splitext(os.path.basename(full))\nprint(mode, stem, ext)  # production server .log</code></pre>",
+      "task": "<p>Using <code>os</code>, read <code>os.environ.get(\"PYLOVE_MODE\", \"offline\")</code> and extract the stem and extension of <code>\"data/reports/summary.csv\"</code> with <code>os.path.splitext(os.path.basename(...))</code>. Print <code>mode</code>, <code>stem</code>, and <code>ext</code> on separate lines.</p>",
+      "hints": [
+        "Use <code>os.environ.get(\"PYLOVE_MODE\", \"offline\")</code> so a missing env var returns <code>\"offline\"</code>.",
+        "Call <code>os.path.basename(\"data/reports/summary.csv\")</code> then <code>os.path.splitext(...)</code>."
+      ],
+      "starterCodes": {
+        "python": "import os\n\n# Read env var with default and split basename into stem and ext\n"
+      },
+      "solutionCodes": {
+        "python": "import os\n\nmode = os.environ.get(\"PYLOVE_MODE\", \"offline\")\nstem, ext = os.path.splitext(os.path.basename(\"data/reports/summary.csv\"))\nprint(mode)\nprint(stem)\nprint(ext)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "offline\nsummary\n.csv\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Reads default environment variable and splits filename with os.path"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is os.environ.get('API_KEY', '') safer than os.environ['API_KEY']?",
+          "options": [
+            "os.environ.get() encrypts the key automatically.",
+            "os.environ['API_KEY'] raises KeyError when the variable is unset, while .get() returns the default.",
+            "os.environ['API_KEY'] only works on Linux.",
+            "os.environ.get() converts the value to an integer."
+          ],
+          "correctIndex": 1,
+          "explanation": "os.environ behaves like a mapping: bracket lookup raises KeyError if missing, whereas .get(key, default) returns a fallback."
+        }
+      ]
+    },
+    "sys_runtime_and_argv": {
+      "id": "sys_runtime_and_argv",
+      "sectionId": "py_stdlib_essentials",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1: os, sys & time",
+      "title": "sys Module: Runtime Info, argv & Streams",
+      "body": "<p>The <code>sys</code> module exposes interpreter state: command-line arguments in <code>sys.argv</code>, Python version in <code>sys.version_info</code>, module search paths in <code>sys.path</code>, standard streams (<code>sys.stdin</code>, <code>sys.stdout</code>, <code>sys.stderr</code>), and clean exits via <code>sys.exit(code)</code>.</p><pre><code class=\"language-python\">import sys\n\nmajor = sys.version_info.major\nprint(f\"Python {major}.x\")\nprint(sys.getsizeof(\"hello\") &gt; 0)</code></pre>",
+      "task": "<p>Using <code>sys</code>, print on separate lines: (1) <code>sys.version_info.major</code>, (2) <code>isinstance(sys.argv, list)</code>, and (3) <code>isinstance(sys.path, list)</code>.</p>",
+      "hints": [
+        "Access <code>sys.version_info.major</code> (returns <code>3</code> on Python 3).",
+        "Check <code>isinstance(sys.argv, list)</code> and <code>isinstance(sys.path, list)</code>."
+      ],
+      "starterCodes": {
+        "python": "import sys\n\n# Print major Python version and verify sys.argv and sys.path types\n"
+      },
+      "solutionCodes": {
+        "python": "import sys\n\nprint(sys.version_info.major)\nprint(isinstance(sys.argv, list))\nprint(isinstance(sys.path, list))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "3\nTrue\nTrue\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Inspects sys.version_info.major, sys.argv, and sys.path"
+        }
+      ],
+      "questions": []
+    },
+    "time_monotonic_and_perf_counter": {
+      "id": "time_monotonic_and_perf_counter",
+      "sectionId": "py_stdlib_essentials",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1: os, sys & time",
+      "title": "time Module: perf_counter(), monotonic() & sleep()",
+      "body": "<p>Use <code>time.perf_counter()</code> (not <code>time.time()</code>) to measure elapsed execution duration because wall clocks can jump when system time adjusts. <code>time.sleep(seconds)</code> pauses execution, and <code>time.strftime()</code> formats UTC/local structs.</p><pre><code class=\"language-python\">import time\n\nstart = time.perf_counter()\ntotal = sum(range(1000))\nelapsed = time.perf_counter() - start\nprint(elapsed &gt;= 0)  # True</code></pre>",
+      "task": "<p>Measure a <code>sum(range(100))</code> call with <code>time.perf_counter()</code> before and after, then print the sum and <code>elapsed &gt;= 0</code> on separate lines.</p>",
+      "hints": [
+        "Record <code>start = time.perf_counter()</code> before computing <code>total = sum(range(100))</code>.",
+        "Compute <code>elapsed = time.perf_counter() - start</code> and print <code>total</code> and <code>elapsed &gt;= 0</code>."
+      ],
+      "starterCodes": {
+        "python": "import time\n\n# Benchmark sum(range(100)) using time.perf_counter()\n"
+      },
+      "solutionCodes": {
+        "python": "import time\n\nstart = time.perf_counter()\ntotal = sum(range(100))\nelapsed = time.perf_counter() - start\nprint(total)\nprint(elapsed >= 0)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "4950\nTrue\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Measures elapsed execution safely with time.perf_counter()"
+        }
+      ],
+      "questions": []
+    },
+    "math_and_statistics_essentials": {
+      "id": "math_and_statistics_essentials",
+      "sectionId": "py_stdlib_essentials",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: math, random & copy",
+      "title": "math & statistics Modules",
+      "body": "<p>The <code>math</code> module provides fast C-backed math functions: <code>math.floor()</code>, <code>math.ceil()</code>, <code>math.sqrt()</code>, <code>math.gcd()</code>, <code>math.lcm()</code>, and constants like <code>math.pi</code>. The <code>statistics</code> module provides <code>mean()</code>, <code>median()</code>, and <code>mode()</code>.</p><pre><code class=\"language-python\">import math\nimport statistics\n\nprint(math.floor(3.9), math.ceil(3.1), math.gcd(24, 36))  # 3 4 12\nprint(statistics.median([10, 2, 8, 4]))                   # 6.0</code></pre>",
+      "task": "<p>Print on separate lines: (1) <code>math.ceil(4.2)</code>, (2) <code>math.gcd(48, 18)</code>, (3) <code>int(math.sqrt(81))</code>, and (4) <code>statistics.median([10, 40, 20, 30])</code>.</p>",
+      "hints": [
+        "Import both <code>math</code> and <code>statistics</code>.",
+        "Call <code>math.ceil(4.2)</code>, <code>math.gcd(48, 18)</code>, <code>int(math.sqrt(81))</code>, and <code>statistics.median(...)</code>."
+      ],
+      "starterCodes": {
+        "python": "import math\nimport statistics\n\n# Print ceil, gcd, sqrt, and median\n"
+      },
+      "solutionCodes": {
+        "python": "import math\nimport statistics\n\nprint(math.ceil(4.2))\nprint(math.gcd(48, 18))\nprint(int(math.sqrt(81)))\nprint(statistics.median([10, 40, 20, 30]))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "5\n6\n9\n25.0\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Computes ceil, gcd, sqrt, and median using math and statistics"
+        }
+      ],
+      "questions": []
+    },
+    "random_seeding_and_sampling": {
+      "id": "random_seeding_and_sampling",
+      "sectionId": "py_stdlib_essentials",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: math, random & copy",
+      "title": "random Module: seed(), choice(), sample() & shuffle()",
+      "body": "<p>The <code>random</code> module generates pseudo-random numbers for simulations and games. Call <code>random.seed(n)</code> for reproducible runs, <code>random.randint(a, b)</code> for an inclusive integer, <code>random.choice(seq)</code> for one item, and <code>random.sample(seq, k)</code> for <code>k</code> unique items without replacement.</p><pre><code class=\"language-python\">import random\n\nrandom.seed(42)\nprint(random.randint(1, 6))\nprint(random.choice([\"red\", \"green\", \"blue\"]))\nprint(random.sample([1, 2, 3, 4, 5], k=3))</code></pre>",
+      "task": "<p>Set <code>random.seed(7)</code>, then print on separate lines: (1) <code>random.randint(1, 10)</code>, (2) <code>random.choice([\"a\", \"b\", \"c\", \"d\"])</code>, and (3) <code>random.sample([10, 20, 30, 40, 50], k=2)</code>.</p>",
+      "hints": [
+        "Call <code>random.seed(7)</code> first so output is deterministic.",
+        "Call <code>randint(1, 10)</code>, <code>choice(...)</code>, and <code>sample(..., k=2)</code> in that exact order."
+      ],
+      "starterCodes": {
+        "python": "import random\n\n# Seed with 7, then print randint, choice, and sample\n"
+      },
+      "solutionCodes": {
+        "python": "import random\n\nrandom.seed(7)\nprint(random.randint(1, 10))\nprint(random.choice([\"a\", \"b\", \"c\", \"d\"]))\nprint(random.sample([10, 20, 30, 40, 50], k=2))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "6\nb\n[40, 10]\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Produces reproducible randint, choice, and sample values after random.seed(7)"
+        }
+      ],
+      "questions": []
+    },
+    "copy_shallow_vs_deepcopy": {
+      "id": "copy_shallow_vs_deepcopy",
+      "sectionId": "py_stdlib_essentials",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2: math, random & copy",
+      "title": "copy Module: copy() vs deepcopy()",
+      "body": "<p>A shallow copy (<code>list.copy()</code> or <code>copy.copy()</code>) duplicates only the outer container; nested lists or dicts are still shared. Use <code>copy.deepcopy()</code> to clone nested structures recursively.</p><pre><code class=\"language-python\">import copy\n\ngrid = [[1, 2], [3, 4]]\nclone = copy.deepcopy(grid)\nclone[0].append(99)\nprint(grid[0], clone[0])  # [1, 2] [1, 2, 99]</code></pre>",
+      "task": "<p>Create <code>orig = {\"nums\": [1, 2]}</code>, make a deep copy <code>cloned = copy.deepcopy(orig)</code>, append <code>3</code> to <code>cloned[\"nums\"]</code>, and print <code>orig[\"nums\"]</code> and <code>cloned[\"nums\"]</code> on separate lines.</p>",
+      "hints": [
+        "Import <code>copy</code> and call <code>cloned = copy.deepcopy(orig)</code>.",
+        "Append <code>3</code> to <code>cloned[\"nums\"]</code> and verify <code>orig[\"nums\"]</code> stays <code>[1, 2]</code>."
+      ],
+      "starterCodes": {
+        "python": "import copy\n\norig = {\"nums\": [1, 2]}\n# Deep-copy orig, append 3 to cloned[\"nums\"], and print both\n"
+      },
+      "solutionCodes": {
+        "python": "import copy\n\norig = {\"nums\": [1, 2]}\ncloned = copy.deepcopy(orig)\ncloned[\"nums\"].append(3)\nprint(orig[\"nums\"])\nprint(cloned[\"nums\"])\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[1, 2]\n[1, 2, 3]\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Isolates nested list mutations with copy.deepcopy()"
+        }
+      ],
+      "questions": []
+    },
+    "csv_dictreader_and_writer": {
+      "id": "csv_dictreader_and_writer",
+      "sectionId": "py_stdlib_essentials",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: csv & sqlite3",
+      "title": "csv Module: DictReader & DictWriter",
+      "body": "<p>Never parse CSV files with manual <code>line.split(\",\")</code> because quoted fields can contain commas. Use <code>csv.DictReader</code> and <code>csv.DictWriter</code> to read and write rows as dictionaries cleanly.</p><pre><code class=\"language-python\">import csv, io\n\nraw = \"name,score\\nAda,95\\nBob,88\\n\"\nrows = list(csv.DictReader(io.StringIO(raw)))\nprint(rows[0][\"name\"], rows[0][\"score\"])  # Ada 95</code></pre>",
+      "task": "<p>Parse <code>raw = 'item,price\\n\"pen, blue\",2\\nbook,15\\n'</code> using <code>csv.DictReader(io.StringIO(raw))</code>. Print each row as <code>item: $price</code>.</p>",
+      "hints": [
+        "Wrap <code>raw</code> in <code>io.StringIO(raw)</code> and pass it to <code>csv.DictReader(...)</code>.",
+        "Loop over rows and print <code>f\"{row['item']}: ${row['price']}\"</code>."
+      ],
+      "starterCodes": {
+        "python": "import csv\nimport io\n\nraw = 'item,price\\n\"pen, blue\",2\\nbook,15\\n'\n# Parse with csv.DictReader and print each item and price\n"
+      },
+      "solutionCodes": {
+        "python": "import csv\nimport io\n\nraw = 'item,price\\n\"pen, blue\",2\\nbook,15\\n'\nfor row in csv.DictReader(io.StringIO(raw)):\n    print(f\"{row['item']}: ${row['price']}\")\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "pen, blue: $2\nbook: $15\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Parses quoted CSV fields safely using csv.DictReader"
+        }
+      ],
+      "questions": []
+    },
+    "sqlite3_embedded_database": {
+      "id": "sqlite3_embedded_database",
+      "sectionId": "py_stdlib_essentials",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3: csv & sqlite3",
+      "title": "sqlite3 Module: In-Memory SQL Databases & Parameterized Queries",
+      "body": "<p>Python includes <code>sqlite3</code> for relational SQL databases without external servers. Pass values with <code>?</code> placeholders in <code>execute()</code> or <code>executemany()</code> instead of string formatting to prevent SQL injection.</p><pre><code class=\"language-python\">import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\nconn.execute(\"CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT)\")\nconn.executemany(\"INSERT INTO users (name) VALUES (?)\", [(\"Ada\",), (\"Bob\",)])\nprint(conn.execute(\"SELECT name FROM users\").fetchall())\nconn.close()</code></pre>",
+      "task": "<p>Connect to <code>sqlite3.connect(\":memory:\")</code>, create table <code>tasks (title TEXT, done INTEGER)</code>, insert <code>(\"Write tests\", 1)</code> and <code>(\"Ship v1\", 0)</code> with parameterized <code>?</code> queries, query titles where <code>done = 1</code>, and print the list of rows.</p>",
+      "hints": [
+        "Use <code>conn.executemany(\"INSERT INTO tasks VALUES (?, ?)\", [...])</code> or two <code>execute()</code> calls.",
+        "Run <code>conn.execute(\"SELECT title FROM tasks WHERE done = ?\", (1,)).fetchall()</code>."
+      ],
+      "starterCodes": {
+        "python": "import sqlite3\n\n# Create in-memory tasks table, insert two rows, query done=1\n"
+      },
+      "solutionCodes": {
+        "python": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\nconn.execute(\"CREATE TABLE tasks (title TEXT, done INTEGER)\")\nconn.executemany(\"INSERT INTO tasks VALUES (?, ?)\", [(\"Write tests\", 1), (\"Ship v1\", 0)])\nrows = conn.execute(\"SELECT title FROM tasks WHERE done = ?\", (1,)).fetchall()\nprint(rows)\nconn.close()\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[('Write tests',)]\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Creates in-memory SQLite table and executes parameterized INSERT and SELECT"
+        }
+      ],
+      "questions": []
+    },
+    "argparse_cli_arguments": {
+      "id": "argparse_cli_arguments",
+      "sectionId": "py_stdlib_essentials",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4: argparse, subprocess & tempfile",
+      "title": "argparse Module: Building CLI Tools",
+      "body": "<p><code>argparse.ArgumentParser</code> parses command-line flags, positional arguments, types, defaults, and generates <code>--help</code> documentation automatically. Passing a list to <code>parse_args([...])</code> also makes CLIs easy to unit-test.</p><pre><code class=\"language-python\">import argparse\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--port\", type=int, default=8000)\nparser.add_argument(\"--debug\", action=\"store_true\")\nargs = parser.parse_args([\"--port\", \"9000\", \"--debug\"])\nprint(args.port, args.debug)  # 9000 True</code></pre>",
+      "task": "<p>Build an <code>ArgumentParser</code> with positional <code>target</code>, optional <code>--retries</code> (<code>type=int, default=3</code>), and boolean flag <code>--verbose</code> (<code>action=\"store_true\"</code>). Parse <code>[\"api\", \"--retries\", \"5\", \"--verbose\"]</code> and print <code>args.target</code>, <code>args.retries</code>, and <code>args.verbose</code> separated by spaces.</p>",
+      "hints": [
+        "Register <code>parser.add_argument(\"target\")</code>, <code>--retries</code> with <code>type=int, default=3</code>, and <code>--verbose</code> with <code>action=\"store_true\"</code>.",
+        "Call <code>parser.parse_args([\"api\", \"--retries\", \"5\", \"--verbose\"])</code>."
+      ],
+      "starterCodes": {
+        "python": "import argparse\n\n# Define CLI parser and parse ['api', '--retries', '5', '--verbose']\n"
+      },
+      "solutionCodes": {
+        "python": "import argparse\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"target\")\nparser.add_argument(\"--retries\", type=int, default=3)\nparser.add_argument(\"--verbose\", action=\"store_true\")\nargs = parser.parse_args([\"api\", \"--retries\", \"5\", \"--verbose\"])\nprint(args.target, args.retries, args.verbose)\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "api 5 True\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Parses positional, typed integer, and boolean flag arguments with argparse"
+        }
+      ],
+      "questions": []
+    },
+    "subprocess_run_safely": {
+      "id": "subprocess_run_safely",
+      "sectionId": "py_stdlib_essentials",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4: argparse, subprocess & tempfile",
+      "title": "subprocess Module: Running External Commands Safely",
+      "body": "<p><code>subprocess.run(args, capture_output=True, text=True, check=True)</code> executes an external command without invoking a shell (avoiding shell injection). Pass command arguments as a list of strings and inspect <code>result.stdout</code> and <code>result.returncode</code>.</p><pre><code class=\"language-python\">import subprocess, sys\n\nres = subprocess.run([sys.executable, \"-c\", \"print(2 + 2)\"], capture_output=True, text=True, check=True)\nprint(res.returncode, res.stdout.strip())  # 0 4</code></pre>",
+      "task": "<p>Run <code>[sys.executable, \"-c\", \"print('hello from child')\"]</code> with <code>subprocess.run(..., capture_output=True, text=True, check=True)</code> and print <code>res.stdout.strip()</code>.</p>",
+      "hints": [
+        "Pass the command as a list starting with <code>sys.executable</code> instead of <code>shell=True</code>.",
+        "Set <code>capture_output=True, text=True, check=True</code> and print <code>res.stdout.strip()</code>."
+      ],
+      "starterCodes": {
+        "python": "import subprocess\nimport sys\n\n# Run Python child process safely and print captured stdout\n"
+      },
+      "solutionCodes": {
+        "python": "import subprocess\nimport sys\n\nres = subprocess.run([sys.executable, \"-c\", \"print('hello from child')\"], capture_output=True, text=True, check=True)\nprint(res.stdout.strip())\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "hello from child\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Runs a child command safely with subprocess.run() and captures stdout"
+        }
+      ],
+      "questions": []
+    },
+    "tempfile_and_shutil_workspace": {
+      "id": "tempfile_and_shutil_workspace",
+      "sectionId": "py_stdlib_essentials",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4: argparse, subprocess & tempfile",
+      "title": "tempfile & shutil Modules: Safe Temporary Workspaces",
+      "body": "<p><code>tempfile.TemporaryDirectory()</code> creates an isolated temporary folder and deletes it automatically when the <code>with</code> block exits. <code>shutil</code> handles high-level file operations such as <code>shutil.copy2()</code>, <code>shutil.move()</code>, and <code>shutil.rmtree()</code>.</p><pre><code class=\"language-python\">import shutil, tempfile\nfrom pathlib import Path\n\nwith tempfile.TemporaryDirectory() as tmp:\n    src = Path(tmp) / \"a.txt\"\n    dst = Path(tmp) / \"b.txt\"\n    src.write_text(\"ok\", encoding=\"utf-8\")\n    shutil.copy2(src, dst)\n    print(dst.read_text(encoding=\"utf-8\"))  # ok</code></pre>",
+      "task": "<p>Inside <code>with tempfile.TemporaryDirectory() as tmp:</code>, write <code>\"pylove\"</code> to <code>Path(tmp) / \"src.txt\"</code>, copy it to <code>Path(tmp) / \"dst.txt\"</code> using <code>shutil.copy2</code>, and print the contents of <code>dst.txt</code>.</p>",
+      "hints": [
+        "Use <code>Path(tmp) / \"src.txt\"</code> and <code>.write_text(\"pylove\", encoding=\"utf-8\")</code>.",
+        "Copy with <code>shutil.copy2(src, dst)</code> and print <code>dst.read_text(encoding=\"utf-8\")</code>."
+      ],
+      "starterCodes": {
+        "python": "import shutil\nimport tempfile\nfrom pathlib import Path\n\n# Create a TemporaryDirectory, write src.txt, copy to dst.txt, and print dst.txt\n"
+      },
+      "solutionCodes": {
+        "python": "import shutil\nimport tempfile\nfrom pathlib import Path\n\nwith tempfile.TemporaryDirectory() as tmp:\n    src = Path(tmp) / \"src.txt\"\n    dst = Path(tmp) / \"dst.txt\"\n    src.write_text(\"pylove\", encoding=\"utf-8\")\n    shutil.copy2(src, dst)\n    print(dst.read_text(encoding=\"utf-8\"))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "pylove\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Writes and copies a file inside an auto-cleaned tempfile.TemporaryDirectory"
+        }
+      ],
+      "questions": []
+    },
+    "hashlib_and_secrets_security": {
+      "id": "hashlib_and_secrets_security",
+      "sectionId": "py_stdlib_essentials",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5: hashlib, secrets, functools & urllib.parse",
+      "title": "hashlib, secrets & uuid: Hashing, Secure Tokens & IDs",
+      "body": "<p>Use <code>hashlib.sha256(data).hexdigest()</code> for deterministic cryptographic digests, <code>secrets.token_hex(n)</code> (never <code>random</code>!) for passwords and API tokens, and <code>uuid.uuid4()</code> for globally unique identifiers.</p><pre><code class=\"language-python\">import hashlib, secrets, uuid\n\ndigest = hashlib.sha256(b\"pylove\").hexdigest()\ntoken = secrets.token_hex(16)   # 32 hex chars\nuid = str(uuid.uuid4())\nprint(len(digest), len(token), len(uid))  # 64 32 36</code></pre>",
+      "task": "<p>Print on separate lines: (1) <code>hashlib.sha256(b\"python\").hexdigest()[:12]</code>, (2) <code>len(secrets.token_hex(16))</code>, and (3) <code>len(str(uuid.uuid4()))</code>.</p>",
+      "hints": [
+        "Encode input as bytes (<code>b\"python\"</code>) when calling <code>hashlib.sha256(...)</code>.",
+        "<code>secrets.token_hex(16)</code> returns 32 hex characters and <code>str(uuid.uuid4())</code> has length 36."
+      ],
+      "starterCodes": {
+        "python": "import hashlib\nimport secrets\nimport uuid\n\n# Print first 12 chars of sha256(b'python'), len(token_hex(16)), len(str(uuid4()))\n"
+      },
+      "solutionCodes": {
+        "python": "import hashlib\nimport secrets\nimport uuid\n\nprint(hashlib.sha256(b\"python\").hexdigest()[:12])\nprint(len(secrets.token_hex(16)))\nprint(len(str(uuid.uuid4())))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "11a4a60b518b\n32\n36\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Computes SHA-256 digest prefix, 32-char secure token length, and 36-char UUIDv4 length"
+        }
+      ],
+      "questions": []
+    },
+    "functools_lru_cache_partial_wraps": {
+      "id": "functools_lru_cache_partial_wraps",
+      "sectionId": "py_stdlib_essentials",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5: hashlib, secrets, functools & urllib.parse",
+      "title": "functools Module: @lru_cache, partial() & @wraps",
+      "body": "<p>The <code>functools</code> module provides higher-order function utilities:</p><ul><li><code>@lru_cache(maxsize=128)</code> memoizes expensive pure function calls automatically.</li><li><code>partial(func, *args, **kwargs)</code> pre-fills arguments to produce a specialized function.</li><li><code>@wraps(func)</code> preserves <code>__name__</code> and <code>__doc__</code> inside custom decorators.</li></ul><pre><code class=\"language-python\">from functools import lru_cache, partial\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    return n if n &lt; 2 else fib(n - 1) + fib(n - 2)\n\nbase2 = partial(int, base=2)\nprint(fib(30), base2(\"1010\"))  # 832040 10</code></pre>",
+      "task": "<p>Use <code>@lru_cache(maxsize=None)</code> on recursive <code>fib(n)</code>, and create <code>hex_to_int = partial(int, base=16)</code>. Print <code>fib(20)</code> and <code>hex_to_int(\"ff\")</code> on separate lines.</p>",
+      "hints": [
+        "Import <code>lru_cache</code> and <code>partial</code> from <code>functools</code>.",
+        "Decorate <code>fib</code> with <code>@lru_cache(maxsize=None)</code> and call <code>partial(int, base=16)</code>."
+      ],
+      "starterCodes": {
+        "python": "from functools import lru_cache, partial\n\n# Memoize fib(n) with @lru_cache and create hex_to_int with partial\n"
+      },
+      "solutionCodes": {
+        "python": "from functools import lru_cache, partial\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nhex_to_int = partial(int, base=16)\nprint(fib(20))\nprint(hex_to_int(\"ff\"))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "6765\n255\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Memoizes Fibonacci with @lru_cache and pre-binds base=16 with partial()"
+        }
+      ],
+      "questions": []
+    },
+    "urllib_parse_urls_and_queries": {
+      "id": "urllib_parse_urls_and_queries",
+      "sectionId": "py_stdlib_essentials",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5: hashlib, secrets, functools & urllib.parse",
+      "title": "urllib.parse Module: Parsing & Building URLs Safely",
+      "body": "<p><code>urllib.parse</code> safely parses URLs and encodes query strings without manual string concatenation. Use <code>urlparse()</code> to inspect host/path/query, <code>parse_qs()</code> to decode query parameters, and <code>urlencode()</code> to build encoded query strings.</p><pre><code class=\"language-python\">from urllib.parse import urlparse, parse_qs, urlencode\n\nparsed = urlparse(\"https://haydermuhib.me/search?lang=python&amp;page=2\")\nprint(parsed.netloc, parsed.path)        # haydermuhib.me /search\nprint(parse_qs(parsed.query))            # {'lang': ['python'], 'page': ['2']}\nprint(urlencode({\"q\": \"py love\", \"p\": 1}))  # q=py+love&amp;p=1</code></pre>",
+      "task": "<p>Parse <code>\"https://haydermuhib.me/docs?topic=stdlib&amp;level=4\"</code> with <code>urlparse</code>, print <code>parsed.netloc</code>, <code>parse_qs(parsed.query)[\"topic\"][0]</code>, and <code>urlencode({\"tag\": \"python 3\", \"sort\": \"asc\"})</code> on separate lines.</p>",
+      "hints": [
+        "Import <code>urlparse</code>, <code>parse_qs</code>, and <code>urlencode</code> from <code>urllib.parse</code>.",
+        "Index <code>parse_qs(parsed.query)[\"topic\"][0]</code> because <code>parse_qs</code> maps each key to a list of values."
+      ],
+      "starterCodes": {
+        "python": "from urllib.parse import urlparse, parse_qs, urlencode\n\nurl = \"https://haydermuhib.me/docs?topic=stdlib&level=4\"\n# Print netloc, topic query param, and encoded query string\n"
+      },
+      "solutionCodes": {
+        "python": "from urllib.parse import urlparse, parse_qs, urlencode\n\nurl = \"https://haydermuhib.me/docs?topic=stdlib&level=4\"\nparsed = urlparse(url)\nprint(parsed.netloc)\nprint(parse_qs(parsed.query)[\"topic\"][0])\nprint(urlencode({\"tag\": \"python 3\", \"sort\": \"asc\"}))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "haydermuhib.me\nstdlib\ntag=python+3&sort=asc\n",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Parses URL host/query and encodes query parameters with urllib.parse"
+        }
+      ],
+      "questions": []
+    },
+    "capstone_stdlib_task_ledger": {
+      "id": "capstone_stdlib_task_ledger",
+      "sectionId": "py_stdlib_essentials",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6: Capstone Project",
+      "title": "In-Memory Task Ledger",
+      "body": "<p>Combine standard library modules to build a small data pipeline with zero external packages: <code>csv.DictReader</code> reads rows, <code>sqlite3</code> queries them with parameterized SQL, <code>hashlib</code> creates deterministic IDs, and <code>urllib.parse.urlencode</code> builds query links.</p><pre><code class=\"language-python\">import csv, io, sqlite3, hashlib\nfrom urllib.parse import urlencode\n\nshort_id = hashlib.sha256(b\"ship-release\").hexdigest()[:8]\nurl = f\"https://haydermuhib.me/tasks?{urlencode({'status': 'open'})}\"</code></pre>",
+      "task": "<p>Build an in-memory task ledger using <code>csv</code>, <code>sqlite3</code>, <code>hashlib</code>, and <code>urllib.parse</code>:</p><ol><li>Read <code>csv_text</code> with <code>csv.DictReader(io.StringIO(csv_text))</code>.</li><li>Insert each row into an in-memory SQLite table <code>tasks(title TEXT, status TEXT)</code> using parameterized queries.</li><li>Query all rows where <code>status = 'open'</code> ordered alphabetically by <code>title</code>.</li><li>Print each open task as <code>&lt;sha256_prefix_8&gt; | &lt;title&gt;</code>, then print the filter link <code>https://haydermuhib.me/tasks?status=open&amp;count=2</code> built with <code>urlencode</code>.</li></ol>",
+      "hints": [
+        "Use <code>sqlite3.connect(\":memory:\")</code> and <code>cur.execute(\"INSERT INTO tasks VALUES (?, ?)\", (row[\"title\"], row[\"status\"]))</code>.",
+        "Compute the 8-char hash with <code>hashlib.sha256(title.encode(\"utf-8\")).hexdigest()[:8]</code>."
+      ],
+      "starterCodes": {
+        "python": "import csv\nimport hashlib\nimport io\nimport sqlite3\nfrom urllib.parse import urlencode\n\ncsv_text = \"title,status\\nWrite tests,open\\nDeploy docs,done\\nAudit API,open\\n\"\n\n# Load CSV into SQLite, query open tasks sorted by title, and print summary.\n"
+      },
+      "solutionCodes": {
+        "python": "import csv\nimport hashlib\nimport io\nimport sqlite3\nfrom urllib.parse import urlencode\n\ncsv_text = \"title,status\\nWrite tests,open\\nDeploy docs,done\\nAudit API,open\\n\"\n\nconn = sqlite3.connect(\":memory:\")\ncur = conn.cursor()\ncur.execute(\"CREATE TABLE tasks (title TEXT, status TEXT)\")\nfor row in csv.DictReader(io.StringIO(csv_text)):\n    cur.execute(\"INSERT INTO tasks (title, status) VALUES (?, ?)\", (row[\"title\"], row[\"status\"]))\n\nrows = cur.execute(\"SELECT title FROM tasks WHERE status = ? ORDER BY title ASC\", (\"open\",)).fetchall()\nfor (title,) in rows:\n    digest = hashlib.sha256(title.encode(\"utf-8\")).hexdigest()[:8]\n    print(f\"{digest} | {title}\")\n\nquery = urlencode({\"status\": \"open\", \"count\": len(rows)})\nprint(f\"https://haydermuhib.me/tasks?{query}\")\nconn.close()\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "ZDllMTIxM2QgfCBBdWRpdCBBUEkKODZlODVkZDEgfCBXcml0ZSB0ZXN0cwpodHRwczovL2hheWRlcm11aGliLm1lL3Rhc2tzP3N0YXR1cz1vcGVuJmNvdW50PTIK",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Loads CSV tasks into SQLite, prints SHA-256 prefixes for open tasks in sorted order, and builds the encoded URL."
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "In-Memory Task Ledger"
+    }
+  }
+}

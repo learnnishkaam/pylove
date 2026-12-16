@@ -1,0 +1,1717 @@
+{
+  "id": "py_interview_drills",
+  "title": "Practical Python Coding Interview Drills",
+  "description": "Practice Python coding interview questions covering strings, collections, functions, and classes.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 2,
+      "lessonIds": [
+        "course_introduction",
+        "recommended_software_windows"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 22,
+      "lessonIds": [
+        "dictionary_generation",
+        "listtuple_generation",
+        "list_exercise",
+        "function_exercise",
+        "function_exercise_1",
+        "recursion_function_exercise",
+        "list_comprehension_exercise",
+        "while_loop_exercise",
+        "dictionaryfunction_exercise",
+        "class_exercise",
+        "class_exercise_1",
+        "for_loop_string_exercise",
+        "while_loop_fibonacci_sequence",
+        "inheritance_exercise",
+        "class_exercise_2",
+        "even_number_generation",
+        "for_loop_assertion_exercise",
+        "compressdecompress_strings",
+        "filter_function_exercise",
+        "map_function_exercise",
+        "reduce_function_exercise",
+        "filter_and_lambda_exercise"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 9,
+      "lessonIds": [
+        "nth_sum_function_exercise",
+        "duplicate_removal_exercise",
+        "string_adverb_removal_exercise",
+        "regular_expression_exercise",
+        "longest_word_in_a_text_file",
+        "number_of_lines_in_a_text_file",
+        "matrix_multiplication",
+        "ascii_shape_printing",
+        "simple_number_guessing_game"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 6,
+      "lessonIds": [
+        "linearsequential_search",
+        "bubble_sort",
+        "selection_sort",
+        "insertion_sort",
+        "merge_sort",
+        "counting_sort"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5: Capstone Project",
+      "lessonCount": 1,
+      "lessonIds": [
+        "capstone_lru_cache"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "course_introduction": {
+      "id": "course_introduction",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Course Introduction",
+      "body": "<p>This course focuses on practical Python coding interview questions and reference solutions.</p><p>Read each prompt carefully, write and test your solution first, and then compare your approach against the reference solution. Every problem targets core Python logic, built-in types, functions, and classes commonly tested in technical interviews.</p><p>Example:</p><pre><code class=\"language-python\">result = \"Python\"\nprint(result)</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Course Introduction task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "What is the average time complexity of merge sort on a list of n elements?",
+          "options": [
+            "O(n)",
+            "O(n log n)",
+            "O(n^2)",
+            "O(log n)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Merge sort splits the list log(n) times and merges O(n) elements at each level, giving O(n log n) time."
+        }
+      ]
+    },
+    "recommended_software_windows": {
+      "id": "recommended_software_windows",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Local Python Setup",
+      "body": "<p>Run every drill directly in the built-in Python editor here, or use a local Python 3 installation with any code editor.</p><p>All standard library modules used in these drills work out of the box in the browser runner.</p><pre><code class=\"language-python\">a = {1, 2, 3}\nb = {3, 4, 5}\nprint(a | b)  # union\nprint(a &amp; b)  # intersection</code></pre>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Local Python Setup task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "dictionary_generation": {
+      "id": "dictionary_generation",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Dictionary Generation",
+      "body": "<p><strong>Dictionary Generation</strong> combines <code>for</code> iteration to solve a focused Python task.</p><p>Read input values in the exact order specified, convert numeric strings before arithmetic, and print the formatted result.</p><pre><code class=\"language-python\">scores = {\"alice\": 95, \"bob\": 88}\nfor name, score in scores.items():\n    print(name, score)</code></pre>",
+      "task": "<p>1. Given the number <code><strong>n</strong></code> (which is taken as input from the user), create a program that generates a dictionary containing <code><strong>key:value</strong></code> pairs in the form <code><strong>(i, i*i)</strong></code>, where <code><strong>i</strong></code> is a number between <code><strong>1</strong></code> and <code><strong>n</strong></code> (both included). The dictionary should then be printed to the screen by the program.</p><p>Examples of program input and output are as follows:</p><hr><pre><code class=\"language-python\">Please Enter A Number: 2\n{1: 1, 2: 4}</code></pre><pre><code class=\"language-python\">Please Enter A Number: 10\n{1: 1, 2: 4, 3: 9, 4: 16, 5: 25, 6: 36, 7: 49, 8: 64, 9: 81, 10: 100}</code></pre>",
+      "hints": [
+        "A potential solution to the dictionary generation coding question is as follows: <pre><code class=\"language-python\">n = int(input(\"Please Enter A Number: \"))\nd = dict()\nfor i in range(1, n+1):\n   d[i] = i * i\nprint(d)</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "n = int(input(\"Please Enter A Number: \"))\nd = dict()\nfor i in range(1, n+1):\n   d[i] = i * i\nprint(d)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A Number: {1: 1, 2: 4}",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "2\n"
+          },
+          "description": "Generates squares dictionary for n=2."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A Number: {1: 1, 2: 4, 3: 9, 4: 16, 5: 25, 6: 36, 7: 49, 8: 64, 9: 81, 10: 100}",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "10\n"
+          },
+          "description": "Generates squares dictionary for n=10."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A Number: {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "5\n"
+          },
+          "description": "Generates squares dictionary for n=5."
+        }
+      ],
+      "questions": []
+    },
+    "listtuple_generation": {
+      "id": "listtuple_generation",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "List/Tuple Generation",
+      "body": "<p><strong>List/Tuple Generation</strong> combines methods such as <code>.split()</code> to solve a focused Python task.</p><p>Read input values in the exact order specified, convert numeric strings before arithmetic, and print the formatted result.</p><pre><code class=\"language-python\">nums = [1, 2, 3, 4]\nevens = [n for n in nums if n % 2 == 0]\nprint(evens)  # [2, 4]</code></pre>",
+      "task": "<p>Develop a Python program that accepts a sequence (string) of CSVs (Comma-Separated-Values) from the user, and thereafter generates a <code><strong>list</strong></code> and a <code><strong>tuple</strong></code> which contains every value that has been entered.</p><p>Examples of program input and output may be as follows:</p><pre><code class=\"language-python\">Please Enter A Sequence Of Comma Separated Values: 1, 2, 3, a, b, c\n['1', ' 2', ' 3', ' a', ' b', ' c']\n('1', ' 2', ' 3', ' a', ' b', ' c')</code></pre><pre><code class=\"language-python\">Please Enter A Sequence Of Comma Separated Values: Coding, Is, Fun, With, haydermuhib.me\n['Coding', ' Is', ' Fun', ' With', ' haydermuhib.me']\n('Coding', ' Is', ' Fun', ' With', ' haydermuhib.me')</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question is as follows: <pre><code class=\"language-python\">csv_input = input(\"Please Enter A Sequence Of Comma Separated Values: \")\n\ncsv_list = csv_input.split(\",\")\ncsv_tuple = tuple(csv_list)\n\nprint(csv_list)\nprint(csv_tuple)</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "csv_input = input(\"Please Enter A Sequence Of Comma Separated Values: \")\n\ncsv_list = csv_input.split(\",\")\ncsv_tuple = tuple(csv_list)\n\nprint(csv_list)\nprint(csv_tuple)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A Sequence Of Comma Separated Values: ['1', ' 2', ' 3', ' a', ' b', ' c']\n('1', ' 2', ' 3', ' a', ' b', ' c')",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1, 2, 3, a, b, c\n"
+          },
+          "description": "Splits comma-separated alphanumeric values into list and tuple."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A Sequence Of Comma Separated Values: ['Coding', ' Is', ' Fun', ' With', ' haydermuhib.me']\n('Coding', ' Is', ' Fun', ' With', ' haydermuhib.me')",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Coding, Is, Fun, With, haydermuhib.me\n"
+          },
+          "description": "Splits comma-separated words into list and tuple."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A Sequence Of Comma Separated Values: ['x', 'y', 'z']\n('x', 'y', 'z')",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "x,y,z\n"
+          },
+          "description": "Splits tight CSV string 'x,y,z' into list and tuple."
+        }
+      ],
+      "questions": []
+    },
+    "list_exercise": {
+      "id": "list_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "List Exercise",
+      "body": "<p><strong>List Exercise</strong> combines <code>for</code> iteration, conditional branching and methods such as <code>.join()</code> to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">nums = [1, 2, 3, 4]\nevens = [n for n in nums if n % 2 == 0]\nprint(evens)  # [2, 4]</code></pre>",
+      "task": "<p>Develop a Python program that will find all the numbers which are divisible by <code><strong>7</strong></code> but are not a multiple of <code><strong>5</strong></code>, between the <code><strong>range</strong></code> <code><strong>1000</strong></code> and <code><strong>1500</strong></code> (both numbers included). The numbers that meet the conditions should be stored in a <code><strong>list</strong></code>, and thereafter each element should be joined at the comma, in order to form a single comma-separated sequence (string). Finally, <code><strong>print</strong></code> this string to the screen.</p><p>Example of program input and output is as follows:</p><hr><pre><code class=\"language-python\">1001, 1008, 1022, 1029, 1036, 1043, 1057, 1064, 1071, 1078, 1092, 1099, 1106, 1113, 1127, 1134, 1141, 1148, 1162, 1169, 1176, 1183, 1197, 1204, 1211, 1218, 1232, 1239, 1246, 1253, 1267, 1274, 1281, 1288, 1302, 1309, 1316, 1323, 1337, 1344, 1351, 1358, 1372, 1379, 1386, 1393, 1407, 1414, 1421, 1428, 1442, 1449, 1456, 1463, 1477, 1484, 1491, 1498</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question is as follows: <pre><code class=\"language-python\">numList = []\n\nfor i in range(1000, 1501):\n    if ((i % 7 == 0) and (i % 5 != 00)):\n        numList.append(str(i))\n\nseq = \", \".join(numList)\n\nprint(seq)\n</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "numList = []\n\nfor i in range(1000, 1501):\n    if ((i % 7 == 0) and (i % 5 != 00)):\n        numList.append(str(i))\n\nseq = \", \".join(numList)\n\nprint(seq)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "1001, 1008, 1022, 1029, 1036, 1043, 1057, 1064, 1071, 1078, 1092, 1099, 1106, 1113, 1127, 1134, 1141, 1148, 1162, 1169, 1176, 1183, 1197, 1204, 1211, 1218, 1232, 1239, 1246, 1253, 1267, 1274, 1281, 1288, 1302, 1309, 1316, 1323, 1337, 1344, 1351, 1358, 1372, 1379, 1386, 1393, 1407, 1414, 1421, 1428, 1442, 1449, 1456, 1463, 1477, 1484, 1491, 1498",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"1001, 1008, 1022, 1029, 1036, 1043, 1057, 1064, 1071...\""
+        }
+      ],
+      "questions": []
+    },
+    "function_exercise": {
+      "id": "function_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Two-Value Sum Function",
+      "body": "<p>Functions group reusable calculations under a clear name. Parameters receive input values, and <code>return</code> sends the computed result back to the caller.</p><p>Here is a simple function that adds two numbers and returns the sum:</p><pre><code class=\"language-python\">def add_pair(x, y):\n    return x + y\n\nprint(add_pair(4, 6))  # 10</code></pre>",
+      "task": "<p>Define a function named <code><strong>sumFunct</strong></code> which will compute the sum of two values that are passed as arguments to the parameters <code><strong>x</strong></code> and <code><strong>y</strong></code> respectively.</p><p>Examples of program input output are as follows:</p><pre><code class=\"language-python\">sumFunct(x=\"haydermuhib.\", y=\"me\") # function call\n\nhaydermuhib.me #output</code></pre><pre><code class=\"language-python\">sumFunct(x=50, y=50) # function call\n\n100 # output</code></pre>",
+      "hints": [
+        "A possible solution to the above coding question is as follows: <pre><code class=\"language-python\">def sumFunct(x, y):\n   print(x + y)\n\nsumFunct(x=\"haydermuhib.\", y=\"me\")\nsumFunct(x=50, y=50)</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def sumFunct(x, y):\n    print(x + y)\n\nsumFunct(x=\"haydermuhib.\", y=\"me\")\nsumFunct(x=50, y=50)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "haydermuhib.me\n100",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"haydermuhib.me\""
+        }
+      ],
+      "questions": []
+    },
+    "function_exercise_1": {
+      "id": "function_exercise_1",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Integer-Only Sum Function",
+      "body": "<p><strong>Function Exercise</strong> combines defining <code>sumNum(num1, num2)</code> and conditional branching to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">def sumNum(data):\n    # Process input and return the expected result\n    return data\n\nprint(sumNum(\"example\"))</code></pre>",
+      "task": "<p>Define a function named <code><strong>sumNum</strong></code> which will compute and <code><strong>print</strong></code> the sum of two numbers passed to the parameters <code><strong>num1</strong></code> and <code><strong>num2</strong></code>, respectively.</p><p>This function must not sum values that are not of integer data type. If either argument is not an integer, the function should print <code><strong>Only integers can be added!</strong></code> instead.</p><p>Call your function with the two examples below, in this order.</p><p>Examples of program input and output are as follows:</p><hr><pre><code class=\"language-python\">sumNum(num1=\"haydermuhib.\", num2=\"me\") # function call\n\n# output\nOnly integers can be added!</code></pre><pre><code class=\"language-python\">sumNum(num1=50, num2=50) # function call\n\n# output\n100</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">def sumNum(num1, num2):\n    if isinstance(num1, int) and isinstance(num2, int):\n        print(num1 + num2)\n    else:\n        print(\"Only integers can be added!\")\n\nsumNum(num1=\"haydermuhib.\", num2=\"me\")\nsumNum(num1=50, num2=50)</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def sumNum(num1, num2):\n    if isinstance(num1, int) and isinstance(num2, int):\n        print(num1 + num2)\n    else:\n        print(\"Only integers can be added!\")\n\nsumNum(num1=\"haydermuhib.\", num2=\"me\")\nsumNum(num1=50, num2=50)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Only integers can be added!\n100",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"Only integers can be added!\""
+        }
+      ],
+      "questions": []
+    },
+    "recursion_function_exercise": {
+      "id": "recursion_function_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Recursion Function Exercise",
+      "body": "<p><strong>Recursion Function Exercise</strong> combines defining <code>calcFactorial(x)</code> and conditional branching to solve a focused Python task.</p><p>Keep <code>calcFactorial(x)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def calcFactorial(data):\n    # Process input and return the expected result\n    return data\n\nprint(calcFactorial(\"example\"))</code></pre>",
+      "task": "<p>Create a Python recursion function named <code><strong>calcFactorial</strong></code> that will be able to compute the factorial of a given number <code><strong>x</strong></code>, that is taken as user input, which is propagated to the parameter <code><strong>x</strong></code>. If <code><strong>x</strong></code> has a value of <code><strong>0</strong></code> (zero) or <code><strong>1</strong></code> (one) the function should return a <code><strong>1</strong></code> (one) to the main program. Otherwise, the function should return the factorial of <code><strong>x</strong></code>.</p><p>Examples of program input and output are as follows:</p><hr><pre><code class=\"language-python\">Calculate Factorial Of: 3 # input\n\n6 # output</code></pre><pre><code class=\"language-python\">Calculate Factorial Of: 10 # input\n\n3628800 # output</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">def calcFactorial(x):\n   if ((x == 0) or (x == 1)):\n       return 1\n   \n   return x * calcFactorial(x - 1)\n\nx = int(input(\"Calculate Factorial Of: \"))\n\nprint(calcFactorial(x))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def calcFactorial(x):\n   if ((x == 0) or (x == 1)):\n       return 1\n   \n   return x * calcFactorial(x - 1)\n\nx = int(input(\"Calculate Factorial Of: \"))\n\nprint(calcFactorial(x))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Calculate Factorial Of: 6",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "3\n",
+            "constraints": {
+              "requireRecursion": true
+            }
+          },
+          "description": "Computes factorial of 3 as 6."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Calculate Factorial Of: 3628800",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "10\n",
+            "constraints": {
+              "requireRecursion": true
+            }
+          },
+          "description": "Computes factorial of 10 as 3628800."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Calculate Factorial Of: 1",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "0\n",
+            "constraints": {
+              "requireRecursion": true
+            }
+          },
+          "description": "Handles base case 0! = 1."
+        }
+      ],
+      "questions": []
+    },
+    "list_comprehension_exercise": {
+      "id": "list_comprehension_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "List Comprehension Exercise",
+      "body": "<p><strong>List Comprehension Exercise</strong> combines comprehensions and methods such as <code>.join()</code>, <code>.split()</code> to solve a focused Python task.</p><p>Read input values in the exact order specified, convert numeric strings before arithmetic, and print the formatted result.</p><pre><code class=\"language-python\">nums = [1, 2, 3, 4]\nevens = [n for n in nums if n % 2 == 0]\nprint(evens)  # [2, 4]</code></pre>",
+      "task": "<p>Create a program in which a list comprehension is used to find the square of each odd number in a list of values. The list is given as input by the user, in the form of CSVs (Comma-Separated Values). Convert the output of values into a single sequence (string) and print that sequence to the screen as output.</p><p>Examples of program input and output are as follows:</p><hr><pre><code class=\"language-python\">Please Enter CSV Values: 1, 2, 3, 4, 5, 5, 4, 3, 2, 1 # input\n\n1,9,25,25,9,1 # output</code></pre><pre><code class=\"language-python\">Please Enter CSV Values: 900, 901, 902, 903, 904, 905, 906, 907, 908, 909, 910 # input\n\n811801,815409,819025,822649,826281 # output</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question is as follows: <pre><code class=\"language-python\">csv_seq = input(\"Please Enter CSV Values: \")\n\nodd_squares = [str(int(x)**2) for x in csv_seq.split(\",\") if (int(x)%2!=0)]\n\nprint(\",\".join(odd_squares))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "csv_seq = input(\"Please Enter CSV Values: \")\n\nodd_squares = [str(int(x)**2) for x in csv_seq.split(\",\") if (int(x)%2!=0)]\n\nprint(\",\".join(odd_squares))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter CSV Values: 1,9,25,25,9,1",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1,2,3,4,5,5,4,3,2,1\n"
+          },
+          "description": "Squares odd numbers from symmetric 1..5 CSV input."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter CSV Values: 811801,815409,819025,822649,826281",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "901,902,903,904,905,906,907,908,909\n"
+          },
+          "description": "Squares odd numbers from 901..909."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter CSV Values: 49,81",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "6,7,8,9,10\n"
+          },
+          "description": "Squares odd numbers 7 and 9 from 6..10."
+        }
+      ],
+      "questions": []
+    },
+    "while_loop_exercise": {
+      "id": "while_loop_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "While Loop Exercise",
+      "body": "<p><strong>While Loop Exercise</strong> combines the <code>random</code> module, <code>while</code> loops and methods such as <code>.randint()</code> to solve a focused Python task.</p><p>Read input values in the exact order specified, convert numeric strings before arithmetic, and print the formatted result.</p><pre><code class=\"language-python\">for i in range(1, 4):\n    print(i)</code></pre>",
+      "task": "<p>Using the <code><strong>random</strong></code> module, develop a Python program that simulates two dice being rolled by a player. The program should be constructed using a <code><strong>while</strong></code> loop that will keep asking the user if they would like to roll the dice again. If an input of <code><strong>\"yes\"</strong></code> or <code><strong>\"y\"</strong></code> is entered, then the program should simulate another dice roll.</p><p>Examples of program input and output are as follows:</p><hr><p><strong><u>Run 1:</u></strong></p><pre><code class=\"language-python\">The Dice Is Being Rolled......\nThe Dice Landed On......\n4\n5\nWould You Like To Roll The Dice Again? ['yes' / 'y']:</code></pre><p><strong><u>Run 2:</u></strong></p><pre><code class=\"language-python\">Would You Like To Roll The Dice Again? ['yes' / 'y']: y\nThe Dice Is Being Rolled......\nThe Dice Landed On......\n1\n3\n\nWould You Like To Roll The Dice Again? ['yes' / 'y']:</code></pre>",
+      "hints": [
+        "A potential solution for the above coding question is as follows: <pre><code class=\"language-python\">import random\n\nmin_ = 1\nmax_ = 6\nroll_again = \"yes\"\n\nwhile ((roll_again == \"yes\") or (roll_again == \"y\")):\n   print(\"The Dice Is Being Rolled......\")\n   print(\"The Dice Landed On......\")\n   print(random.randint(min_, max_))\n   print(random.randint(min_, max_))\n   \n   roll_again = input(\"Would You Like To Roll The Dice Again? ['yes' / 'y']: \")</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "import random\n\nmin_ = 1\nmax_ = 6\nroll_again = \"yes\"\n\nwhile ((roll_again == \"yes\") or (roll_again == \"y\")):\n   print(\"The Dice Is Being Rolled......\")\n   print(\"The Dice Landed On......\")\n   print(random.randint(min_, max_))\n   print(random.randint(min_, max_))\n   \n   roll_again = input(\"Would You Like To Roll The Dice Again? ['yes' / 'y']: \")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "The Dice Is Being Rolled......\nThe Dice Landed On......",
+            "inverse": false
+          },
+          "properties": {
+            "setupCode": "import random; random.seed(42)",
+            "stdin": "no\n",
+            "matchMode": "contains",
+            "constraints": {
+              "requireAst": [
+                "While"
+              ]
+            }
+          },
+          "description": "Rolls the dice once and exits when the user enters 'no'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "The Dice Is Being Rolled......\nThe Dice Landed On......",
+            "inverse": false
+          },
+          "properties": {
+            "setupCode": "import random; random.seed(7)",
+            "stdin": "yes\nno\n",
+            "matchMode": "contains",
+            "constraints": {
+              "requireAst": [
+                "While"
+              ]
+            }
+          },
+          "description": "Rolls again on 'yes' and exits cleanly on 'no'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "The Dice Is Being Rolled......\nThe Dice Landed On......",
+            "inverse": false
+          },
+          "properties": {
+            "setupCode": "import random; random.seed(99)",
+            "stdin": "y\ny\nno\n",
+            "matchMode": "contains",
+            "constraints": {
+              "requireAst": [
+                "While"
+              ]
+            }
+          },
+          "description": "Supports short 'y' confirmation across multiple rolls before exiting."
+        }
+      ],
+      "questions": []
+    },
+    "dictionaryfunction_exercise": {
+      "id": "dictionaryfunction_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Dictionary/Function Exercise",
+      "body": "<p><strong>Dictionary/Function Exercise</strong> combines defining <code>squareDictFunct()</code>, <code>for</code> iteration and methods such as <code>.items()</code> to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">def squareDictFunct(data):\n    # Process input and return the expected result\n    return data\n\nprint(squareDictFunct(\"example\"))</code></pre>",
+      "task": "<p>Define a function named <code><strong>squareDictFunct</strong></code> that can generate a dictionary in which the keys of the dictionary are the numbers between <code><strong>1</strong></code> and <code><strong>20</strong></code> (both included), and the values are the squares (<code><strong>**</strong></code>) of the keys. The function should print the values only to the screen.</p><p>An example of program input and output would be as follows:</p><hr><p><strong><u>Run 1:</u></strong></p><pre><code class=\"language-python\"># output\n1\n4\n9\n16\n25\n36\n49\n64\n81\n100\n121\n144\n169\n196\n225\n256\n289\n324\n361\n400</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question would be as follows: <pre><code class=\"language-python\">def squareDictFunct():\n\n   dictionary = dict()\n\n   for i in range(1, 21):\n       dictionary[i] = i ** 2\n\n   for (key, value) in dictionary.items():\n       print(value)\n\nsquareDictFunct() # function call</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def squareDictFunct():\n\n   dictionary = dict()\n\n   for i in range(1, 21):\n       dictionary[i] = i ** 2\n\n   for (key, value) in dictionary.items():\n       print(value)\n\nsquareDictFunct() # function call"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "1\n4\n9\n16\n25\n36\n49\n64\n81\n100\n121\n144\n169\n196\n225\n256\n289\n324\n361\n400",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"1\""
+        }
+      ],
+      "questions": []
+    },
+    "class_exercise": {
+      "id": "class_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "StringOperation Class",
+      "body": "<p><strong>Class Exercise</strong> combines class design (<code>StringOperation</code>), defining <code>getString()</code> and methods such as <code>.getString()</code>, <code>.printUpper()</code>, <code>.upper()</code> to solve a focused Python task.</p><p>Read input values in the exact order specified, convert numeric strings before arithmetic, and print the formatted result.</p><pre><code class=\"language-python\">class StringOperation:\n    def __init__(self, value):\n        self.value = value\n\n    def getString(self):\n        return self.value\n\nobj = StringOperation(\"sample\")</code></pre>",
+      "task": "<p>Define a Python class named <code><strong>StringOperation</strong></code> in which there are three methods.</p><p>1. A constructor method <code><strong>__init__</strong></code> that will create a default string object (variable) named <code><strong>strObject</strong></code> and will assign it to an empty string <code><strong>\"\"</strong></code>.</p><p>2. A <code><strong>getString</strong></code> method that will get a string as input from the user, and assign it to the <code><strong>strObject</strong></code> variable.</p><p>3. A <code><strong>printUpper</strong></code> method that will print the input string into uppercase form.</p><p>Examples of program output are as follows:</p><hr><p><strong><u>Run 1:</u></strong></p><pre><code class=\"language-python\"># calling all methods\nstrObject1 = StringOperation() # creating a stringOperation object\nstrObject1.getString() # calling the getString() method to set the string\nstrObject1.printUpper() # printing the uppercase form of the string\n\n# program input/output\nPlease Enter A String: Coding Is Fun With haydermuhib.me!\nCODING IS FUN WITH HAYDERMUHIB.ME!</code></pre><p><strong><u>Run 2:</u></strong></p><pre><code class=\"language-python\"># calling all methods\nstrObject1 = StringOperation() # creating a stringOperation object\nstrObject1.getString() # calling the getString() method to set the string\nstrObject1.printUpper() # printing the uppercase form of the string\n\n# program input/output\nPlease Enter A String: The learnnishkaam Team Believe That The Only Way To Make It Big One Day, Is Through Hard Work. Keep Doing What You Are Doing, And One Day, It Will Pay Off- More Than You Know.\nTHE LEARNNISHKAAM TEAM BELIEVE THAT THE ONLY WAY TO MAKE IT BIG ONE DAY, IS THROUGH HARD WORK. KEEP DOING WHAT YOU ARE DOING, AND ONE DAY, IT WILL PAY OFF- MORE THAN YOU KNOW.</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question is as follows: <pre><code class=\"language-python\">class StringOperation(object):\n   \n   def __init__(self):\n       self.strObject = \"\"\n   \n   def getString(self):\n       self.strObject = input(\"Please Enter A String: \")\n   \n   def printUpper(self):\n       strUpper = self.strObject.upper()\n       print(strUpper)\n\nstrObject1 = StringOperation() \t# creating a stringOperation object\nstrObject1.getString() \t\t\t# calling the getString() method to set the string\nstrObject1.printUpper() \t\t# printing the uppercase form of the string</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class StringOperation(object):\n   \n   def __init__(self):\n       self.strObject = \"\"\n   \n   def getString(self):\n       self.strObject = input(\"Please Enter A String: \")\n   \n   def printUpper(self):\n       strUpper = self.strObject.upper()\n       print(strUpper)\n\nstrObject1 = StringOperation() \t# creating a stringOperation object\nstrObject1.getString() \t\t\t# calling the getString() method to set the string\nstrObject1.printUpper() \t\t# printing the uppercase form of the string"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A String: CODING IS FUN WITH HAYDERMUHIB.ME!",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Coding is fun with haydermuhib.me!\n"
+          },
+          "description": "Reads string via getString() and prints uppercase version."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A String: HELLO WORLD",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Hello World\n"
+          },
+          "description": "Converts 'Hello World' to 'HELLO WORLD'."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A String: PYTHON 3.11 ROCKS",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Python 3.11 rocks\n"
+          },
+          "description": "Converts 'Python 3.11 rocks' to uppercase while keeping digits."
+        }
+      ],
+      "questions": []
+    },
+    "class_exercise_1": {
+      "id": "class_exercise_1",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Person Class and Instance Attributes",
+      "body": "<p><strong>Class Exercise</strong> combines class design (<code>Person</code>) to solve a focused Python task.</p><p>Initialize instance state inside <code>__init__</code> on <code>Person</code> and keep each method responsible for one clear behavior.</p><pre><code class=\"language-python\">class Person:\n    def __init__(self, value):\n        self.value = value\n\n    def describe(self):\n        return f\"{self.__class__.__name__}()\"\n\nobj = Person(\"sample\")</code></pre>",
+      "task": "<p>Define a class <code><strong>Person</strong></code>, in which there is a class variable and an instance variable with the same name, <code><strong>name</strong></code>. The default value for the <code><strong>name</strong></code> variable in the constructor function (the instance variable) should be set to <code><strong>None</strong></code>. Thereafter, after creating <code><strong>Person</strong></code> object and making use of string placeholders, <code><strong>print</strong></code> a formatted statement <code><strong>\"%s name is %s\"</strong></code> to the screen, while passing in the values <code><strong>Person.name</strong></code> and <code><strong>object.name</strong></code> for the respective placeholders.</p><p>Examples of program input and output are as follows:</p><hr><p><strong><u>Run 1:</u></strong></p><pre><code class=\"language-python\">shivek = Person(\"Shivek\") # creating a Person object and setting the name\nprint(\"%s name is %s\"%(Person.name, shivek.name)) # printing the formatted string\n\n# output\nPerson name is Shivek</code></pre><p><strong><u>Run 2:</u></strong></p><pre><code class=\"language-python\">sarah = Person() # creating a Person object\nsarah.name = \"Sarah\" # setting the name of the sarah object\nprint(\"%s name is %s\"%(Person.name, sarah.name)) # printing the formatted string\n\n# output\nPerson name is Sarah</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">class Person:\n   name = \"Person\"\n   \n   def __init__(self, name=None):\n       self.name = name\n\nshivek = Person(\"Shivek\") # creating a Person object and settin the name\nprint(\"%s name is %s\"%(Person.name, shivek.name)) # printing the formatted string\n\nsarah = Person() # creating a Person object\nsarah.name = \"Sarah\" # setting the name of the sarah object\nprint(\"%s name is %s\"%(Person.name, sarah.name)) # printing the formatted string</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Person:\n   name = \"Person\"\n   \n   def __init__(self, name=None):\n       self.name = name\n\nshivek = Person(\"Shivek\") # creating a Person object and settin the name\nprint(\"%s name is %s\"%(Person.name, shivek.name)) # printing the formatted string\n\nsarah = Person() # creating a Person object\nsarah.name = \"Sarah\" # setting the name of the sarah object\nprint(\"%s name is %s\"%(Person.name, sarah.name)) # printing the formatted string"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Person name is Shivek\nPerson name is Sarah",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"Person name is Shivek\""
+        }
+      ],
+      "questions": []
+    },
+    "for_loop_string_exercise": {
+      "id": "for_loop_string_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "For Loop String Exercise",
+      "body": "<p><strong>For Loop String Exercise</strong> combines <code>for</code> iteration, conditional branching and methods such as <code>.isupper()</code>, <code>.islower()</code> to solve a focused Python task.</p><p>Read input values in the exact order specified, convert numeric strings before arithmetic, and print the formatted result.</p><pre><code class=\"language-python\">for i in range(1, 4):\n    print(i)</code></pre>",
+      "task": "<p>Write a Python program that reads a sentence using <code>input(\"Please Enter A Sentence: \")</code>.</p><p>Use a <code>for</code> loop to count uppercase letters (<code>isupper()</code>) and lowercase letters (<code>islower()</code>), then print both counts.</p><hr><p><strong>Example:</strong></p><pre><code class=\"language-python\"># Input: HeLlO, ThEre!\n# Output:\nUpper Case Letters:  5\nLower Case Letters:  5</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question is as follows: <pre><code class=\"language-python\">seq = input(\"Please Enter A Sentence: \")\n\nupper_lower_count = {\"UPPER CASE LETTERS\":0,\n                    \"lower case letters\":0}\n\nfor character in seq:\n   \n   if character.isupper():\n       upper_lower_count[\"UPPER CASE LETTERS\"] += 1\n   \n   elif character.islower():\n       upper_lower_count[\"lower case letters\"] += 1\n   \n   else:\n       pass\n\nprint(\"Upper Case Letters: \", upper_lower_count[\"UPPER CASE LETTERS\"])\nprint(\"Lower Case Letters: \", upper_lower_count[\"lower case letters\"])</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "seq = input(\"Please Enter A Sentence: \")\n\nupper_lower_count = {\"UPPER CASE LETTERS\":0,\n                    \"lower case letters\":0}\n\nfor character in seq:\n   \n   if character.isupper():\n       upper_lower_count[\"UPPER CASE LETTERS\"] += 1\n   \n   elif character.islower():\n       upper_lower_count[\"lower case letters\"] += 1\n   \n   else:\n       pass\n\nprint(\"Upper Case Letters: \", upper_lower_count[\"UPPER CASE LETTERS\"])\nprint(\"Lower Case Letters: \", upper_lower_count[\"lower case letters\"])        "
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A Sentence: Upper Case Letters:  5\nLower Case Letters:  5",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "PyLoVeCoDe\n",
+            "constraints": {
+              "requireAst": [
+                "For"
+              ]
+            }
+          },
+          "description": "Counts 5 uppercase and 5 lowercase letters."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A Sentence: Upper Case Letters:  12\nLower Case Letters:  12",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "ABCDEFGHIJKLabcdefghijkl\n",
+            "constraints": {
+              "requireAst": [
+                "For"
+              ]
+            }
+          },
+          "description": "Counts 12 uppercase and 12 lowercase letters."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A Sentence: Upper Case Letters:  3\nLower Case Letters:  3",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "PyLoVe\n",
+            "constraints": {
+              "requireAst": [
+                "For"
+              ]
+            }
+          },
+          "description": "Counts 3 uppercase and 3 lowercase letters."
+        }
+      ],
+      "questions": []
+    },
+    "while_loop_fibonacci_sequence": {
+      "id": "while_loop_fibonacci_sequence",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "While Loop Fibonacci Sequence",
+      "body": "<p><strong>While Loop Fibonacci Sequence</strong> combines <code>while</code> loops and conditional branching to solve a focused Python task.</p><p>Read input values in the exact order specified, convert numeric strings before arithmetic, and print the formatted result.</p><pre><code class=\"language-python\">for i in range(1, 4):\n    print(i)</code></pre>",
+      "task": "<p>Develop a Python program that will display the Fibonacci series up to the n<sup>th</sup> term where n is an integer value that is given as input by the user of the program.</p><p>Examples of program input and output are as follows:</p><hr><p><strong><u>Run 1:</u></strong></p><pre><code class=\"language-python\"># input\nPlease Enter A Value For n: 10\n\n# output\nFibonacci Sequence Up To 10 :\n0 , 1 , 1 , 2 , 3 , 5 , 8 , 13 , 21 , 34 ,</code></pre><p><strong><u>Run 2:</u></strong></p><pre><code class=\"language-python\"># input\nPlease Enter A Value For n: 25Please Enter A Value For n: 25\n\n# output:\n0 , 1 , 1 , 2 , 3 , 5 , 8 , 13 , 21 , 34 , 55 , 89 , 144 , 233 , 377 , 610 , 987 , 1597 , 2584 , 4181 , 6765 , 10946 , 17711 , 28657 , 46368 ,</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">numberTerms = int(input(\"Please Enter A Value For n: \"))\n\nn1 = 0\nn2 = 1\ncount = 0\n\nif (numberTerms &lt;= 0):\n   print(\"Please Enter A Postive Integer!\")\n\nelif (numberTerms == 1):\n   print(\"Fibonacci Sequence Up To\", numberTerms, \":\")\n   print(n1)\n\nelse:\n   print(\"Fibonacci Sequence Up To\", numberTerms, \":\")\n   \n   while (count &lt; numberTerms):\n\n       print(n1, end=\" , \")\n\n       nth = n1 + n2\n       n1 = n2\n       n2 = nth\n       count+=1</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "numberTerms = int(input(\"Please Enter A Value For n: \"))\n\nn1 = 0\nn2 = 1\n\ncount = 0\n\nif (numberTerms <= 0):\n    print(\"Please Enter A Postive Integer!\")\nelif (numberTerms == 1):\n    print(\"Fibonacci Sequence Up To\", numberTerms, \":\")\n    print(n1)\nelse:\n    print(\"Fibonacci Sequence Up To\", numberTerms, \":\")\n    \n    while (count < numberTerms):\n        print(n1, end=\" , \")\n        nth = n1 + n2\n        \n        n1 = n2\n        n2 = nth\n        count+=1"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A Value For n: Fibonacci Sequence Up To 10 :\n0 , 1 , 1 , 2 , 3 , 5 , 8 , 13 , 21 , 34 ,",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "10\n",
+            "constraints": {
+              "requireAst": [
+                "While"
+              ]
+            }
+          },
+          "description": "Prints the first 10 Fibonacci terms."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A Value For n: Fibonacci Sequence Up To 25 :\n0 , 1 , 1 , 2 , 3 , 5 , 8 , 13 , 21 , 34 , 55 , 89 , 144 , 233 , 377 , 610 , 987 , 1597 , 2584 , 4181 , 6765 , 10946 , 17711 , 28657 , 46368 ,",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "25\n",
+            "constraints": {
+              "requireAst": [
+                "While"
+              ]
+            }
+          },
+          "description": "Prints the first 25 Fibonacci terms."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A Value For n: Fibonacci Sequence Up To 1 :\n0",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1\n",
+            "constraints": {
+              "requireAst": [
+                "While"
+              ]
+            }
+          },
+          "description": "Prints the single-term Fibonacci sequence for n=1."
+        }
+      ],
+      "questions": []
+    },
+    "inheritance_exercise": {
+      "id": "inheritance_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Inheritance Exercise",
+      "body": "<p><strong>Inheritance Exercise</strong> combines class design (<code>American</code>) to solve a focused Python task.</p><p>Initialize instance state inside <code>__init__</code> on <code>American</code> and keep each method responsible for one clear behavior.</p><pre><code class=\"language-python\">class American:\n    def __init__(self, value):\n        self.value = value\n\n    def describe(self):\n        return f\"{self.__class__.__name__}()\"\n\nobj = American(\"sample\")</code></pre>",
+      "task": "<p>Define a class named <code><strong>American</strong></code> and its subclass <code><strong>NewYorker</strong></code>. Both classes must not contain any code except for a <code><strong>pass</strong></code> statement.</p><p>To check your classes, finish your program by printing the result of <code><strong>issubclass(NewYorker, American)</strong></code>.</p><p>An example of program output is as follows:</p><hr><pre><code class=\"language-python\"># output\nTrue</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">class American:\n    pass\n\nclass NewYorker(American):\n    pass\n\nprint(issubclass(NewYorker, American))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class American:\n    pass\n\nclass NewYorker(American):\n    pass\n\nprint(issubclass(NewYorker, American))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "True",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"True\""
+        }
+      ],
+      "questions": []
+    },
+    "class_exercise_2": {
+      "id": "class_exercise_2",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Circle Area Class",
+      "body": "<p><strong>Class Exercise</strong> combines class design (<code>Circle</code>), defining <code>area()</code> and methods such as <code>.area()</code> to solve a focused Python task.</p><p>Keep <code>area()</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">class Circle:\n    def __init__(self, value):\n        self.value = value\n\n    def area(self):\n        return self.value\n\nobj = Circle(\"sample\")</code></pre>",
+      "task": "<p>Define a class <code><strong>Circle</strong></code> in which an object (a circle) may be constructed from the <code><strong>radius</strong></code>, which is passed as an argument to the constructor function. The <code><strong>Circle</strong></code> class should have an <code><strong>area</strong></code> method that will compute the area of the circle and <code><strong>return</strong></code> the value to the main program. The formula for the area of a circle is <code><strong>πr<sup>2</sup></strong></code>. The value of <strong>π</strong> is <code><strong>3.14</strong></code>.</p><p>Examples of program input and output are as follows:</p><hr><p><strong><u>Run 1:</u></strong></p><pre><code class=\"language-python\"># input\ncircle1 = Circle(4) # creating a Circle object\nprint(circle1.area()) # obtaining the area of the circle\n\n# output\n50.24</code></pre><p><strong><u>Run 2:</u></strong></p><pre><code class=\"language-python\"># input\ncircle2 = Circle(10) # creating a Circle object\nprint(circle2.area()) # obtaining the area of the circle\n\n# output\n314.0</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">class Circle:\n   \n   def __init__(self, radius):\n       self.radius = radius\n   \n   def area(self):\n       return (self.radius ** 2) * 3.14\n\ncircle1 = Circle(4) # creating a Circle object\nprint(circle1.area()) # obtaining the area of the circle\n\ncircle2 = Circle(10) # creating a Circle object\nprint(circle2.area()) # obtaining the area of the circle</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "class Circle:\n   \n   def __init__(self, radius):\n       self.radius = radius\n   \n   def area(self):\n       return (self.radius ** 2) * 3.14\n\ncircle1 = Circle(4) # creating a Circle object\nprint(circle1.area()) # obtaining the area of the circle\n\ncircle2 = Circle(10) # creating a Circle object\nprint(circle2.area()) # obtaining the area of the circle"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "50.24\n314.0",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"50.24\""
+        }
+      ],
+      "questions": []
+    },
+    "even_number_generation": {
+      "id": "even_number_generation",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Even Number Generation",
+      "body": "<p><strong>Even Number Generation</strong> combines defining <code>even_number_generator(n)</code> and <code>while</code> loops to solve a focused Python task.</p><p>Keep <code>even_number_generator(n)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def even_number_generator(data):\n    # Process input and return the expected result\n    return data\n\nprint(even_number_generator(\"example\"))</code></pre>",
+      "task": "<p>Create a function <code><strong>even_number_generator</strong></code> that receives an integer (call it <code><strong>n</strong></code>). The function will return a list of all the even numbers between <code><strong>0</strong></code> and <code><strong>n</strong></code> (both included), in increasing order.</p><p>Inside the function, use a generator (a function that uses <code><strong>yield</strong></code>) to produce the even numbers, and turn what it yields into the list you return. Do not read input or print anything: the function is called directly with different values of <code><strong>n</strong></code>.</p><p>Examples of function calls and return values are as follows:</p><hr><p><strong><u>Run 1:</u></strong></p><pre><code class=\"language-python\"># input\neven_number_generator(10)\n\n# output\n[0, 2, 4, 6, 8, 10]</code></pre><p><strong><u>Run 2:</u></strong></p><pre><code class=\"language-python\"># input\neven_number_generator(1)\n\n# output\n[0]</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question is as follows: <pre><code class=\"language-python\">def even_number_generator(n):\n    def evens(limit):\n        i = 0\n        while i &lt;= limit:\n            yield i\n            i += 2\n\n    return list(evens(n))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def even_number_generator(n):\n    def evens(limit):\n        i = 0\n        while i <= limit:\n            yield i\n            i += 2\n\n    return list(evens(n))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": "[0, 2, 4, 6, 8, 10]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(even_number_generator(10))",
+            "constraints": {
+              "requireAnyAst": [
+                "Yield",
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Generates all even numbers from 0 through 10 inclusive."
+        },
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": "[0, 2, 4, 6]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(even_number_generator(7))",
+            "constraints": {
+              "requireAnyAst": [
+                "Yield",
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Stops at 6 when n=7 is odd."
+        },
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": "[0]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(even_number_generator(0))",
+            "constraints": {
+              "requireAnyAst": [
+                "Yield",
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Returns [0] when n=0."
+        },
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": "[0]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(even_number_generator(1))",
+            "constraints": {
+              "requireAnyAst": [
+                "Yield",
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Returns [0] when n=1."
+        },
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": "[]",
+            "inverse": false
+          },
+          "properties": {
+            "callCode": "print(even_number_generator(-1))",
+            "constraints": {
+              "requireAnyAst": [
+                "Yield",
+                "GeneratorExp"
+              ]
+            }
+          },
+          "description": "Returns empty list when n is negative."
+        }
+      ],
+      "questions": []
+    },
+    "for_loop_assertion_exercise": {
+      "id": "for_loop_assertion_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "For Loop Assertion Exercise",
+      "body": "<p>The <code>assert</code> statement checks that a condition is true at runtime. If the condition is false, Python raises an <code>AssertionError</code>.</p><p>Combine a <code>for</code> loop with <code>assert</code> to verify every item in a list matches a rule:</p><pre><code class=\"language-python\">numbers = [2, 4, 6]\nfor n in numbers:\n    assert n % 2 == 0, f\"{n} is not even\"\nprint(\"All even!\")</code></pre>",
+      "task": "<p>Using a <code><strong>for</strong></code> loop and an <code><strong>assert</strong></code> expression, develop a simple Python program that is able to verify that every number in the list <code><strong>[490, 492, 494, 496, 498, 500]</strong></code> is an even number. The message of the <code><strong>assert</strong></code> statement should read <code><strong>\"Not An Even Number!\"</strong></code>. After the loop, print <code><strong>All Numbers Are Even!</strong></code> to show that every check passed.</p><p>An example of program input and output is as follows:</p><hr><pre><code class=\"language-python\"># input would be running your script.\n\n# output\nAll Numbers Are Even!</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">numList = [490, 492, 494, 496, 498, 500]\n\nfor num in numList:\n    assert (num % 2 == 0), \"Not An Even Number!\"\n\nprint(\"All Numbers Are Even!\")</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "numList = [490, 492, 494, 496, 498, 500]\n\nfor num in numList:\n    assert (num % 2 == 0), \"Not An Even Number!\"\n\nprint(\"All Numbers Are Even!\")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "All Numbers Are Even!",
+            "inverse": false
+          },
+          "properties": {
+            "constraints": {
+              "requireAst": [
+                "For"
+              ]
+            }
+          },
+          "description": "Test case #1: matches \"All Numbers Are Even!\""
+        }
+      ],
+      "questions": []
+    },
+    "compressdecompress_strings": {
+      "id": "compressdecompress_strings",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Compress/Decompress Strings",
+      "body": "<p><strong>Compress/Decompress Strings</strong> combines the <code>zlib</code> module and methods such as <code>.compress()</code>, <code>.encode()</code>, <code>.decompress()</code> to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">result = \"Python\"\nprint(result)</code></pre>",
+      "task": "<p>Using the <code>zlib</code> library in Python, create a program that compresses and decompresses the string <code><strong>\"Hello World! Coding Is Fun With haydermuhib.me!\"</strong></code>. Print the compressed and decompressed bytes to the screen.</p><p>Example output:</p><hr><pre><code class=\"language-python\"># input\nprint(strComp)\nprint(zlib.decompress(strComp))\n\n# output\nb'x\\x9c\\xf3H\\xcd\\xc9\\xc9W\\x08\\xcf/\\xcaIQTp\\xceO\\xc9\\xccKW\\xf0,Vp+\\xcdS\\x08\\xcf,\\xc9P\\xc8H\\xacLI-\\xca-\\xcd\\xc8L\\xd2\\xcbMU\\x04\\x00\\x85\\xa1\\x10f'\nb'Hello World! Coding Is Fun With haydermuhib.me!'</code></pre>",
+      "hints": [
+        "Example solution: <pre><code class=\"language-python\">import zlib\n\nstring = \"Hello World! Coding Is Fun With haydermuhib.me!\"\n\nstrComp = zlib.compress(string.encode(\"utf-8\"))\n\nprint(strComp)\n\nprint(zlib.decompress(strComp))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "import zlib\n\nstring = \"Hello World! Coding Is Fun With haydermuhib.me!\"\n\nstrComp = zlib.compress(string.encode(\"utf-8\"))\n\nprint(strComp)\n\nprint(zlib.decompress(strComp))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "b'x\\x9c\\xf3H\\xcd\\xc9\\xc9W\\x08\\xcf/\\xcaIQTp\\xceO\\xc9\\xccKW\\xf0,Vp+\\xcdS\\x08\\xcf,\\xc9P\\xc8H\\xacLI-\\xca-\\xcd\\xc8L\\xd2\\xcbMU\\x04\\x00\\x85\\xa1\\x10f'\nb'Hello World! Coding Is Fun With haydermuhib.me!'",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"b'x\\x9c\\xf3H\\xcd\\xc9\\xc9W\\x08\\xcf/\\xcaIQTp\\xceO\\xc9\\...\""
+        }
+      ],
+      "questions": []
+    },
+    "filter_function_exercise": {
+      "id": "filter_function_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Filter Function Exercise",
+      "body": "<p><strong>Filter Function Exercise</strong> combines defining <code>fFunc(x)</code> to solve a focused Python task.</p><p>Keep <code>fFunc(x)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def fFunc(data):\n    # Process input and return the expected result\n    return data\n\nprint(fFunc(\"example\"))</code></pre>",
+      "task": "<p>Define a function <code>fFunc(x)</code> that returns <code>True</code> when <code>x</code> is divisible by neither <code>2</code> nor <code>3</code>.</p><p>Pass <code>fFunc</code> and <code>range(2, 25)</code> to <code>filter()</code> and print the resulting list.</p><hr><p><strong>Example:</strong></p><pre><code class=\"language-python\">print(list(filter(fFunc, range(2, 25))))\n# Output: [5, 7, 11, 13, 17, 19, 23]</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">import functools\n\ndef fFunc(x):\n   return ((x % 2 != 0) and (x % 3 != 0))\n\nprint(list(filter(fFunc, range(2, 25))))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def fFunc(x):\n    return ((x % 2 != 0) and (x % 3 != 0))\n\nprint(list(filter(fFunc, range(2, 25))))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[5, 7, 11, 13, 17, 19, 23]",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"[5, 7, 11, 13, 17, 19, 23]\""
+        }
+      ],
+      "questions": []
+    },
+    "map_function_exercise": {
+      "id": "map_function_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Map Function Exercise",
+      "body": "<p><strong>Map Function Exercise</strong> combines defining <code>cubeFunc(x)</code> to solve a focused Python task.</p><p>Keep <code>cubeFunc(x)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def cubeFunc(data):\n    # Process input and return the expected result\n    return data\n\nprint(cubeFunc(\"example\"))</code></pre>",
+      "task": "<p>Using the Python programming language, define a function to show the <code><strong>map</strong></code> function in action.</p><p>To show the <code><strong>map</strong></code> function, you may define a <code><strong>cubeFunc</strong></code> which will have a parameter <code><strong>x</strong></code> to accept an argument of values. The <code><strong>cubeFunc</strong></code> should return the cube of all input values passed to the parameter. You may thereafter <code><strong>map</strong></code> the values passed to <code><strong>cubeFunc</strong></code> according to the <code><strong>range(1, 11)</strong></code> for unit testing purposes.</p><p>An example of program input and output is as follows:</p><hr><pre><code class=\"language-python\"># input\nprint(list(map(cubeFunc, range(1, 11))))\n\n# output\n[1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">def cubeFunc(x):\n   return (x * x * x)\n\nprint(list(map(cubeFunc, range(1, 11))))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def cubeFunc(x):\n   return (x * x * x)\n\nprint(list(map(cubeFunc, range(1, 11))))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"[1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]\""
+        }
+      ],
+      "questions": []
+    },
+    "reduce_function_exercise": {
+      "id": "reduce_function_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Reduce Function Exercise",
+      "body": "<p><strong>Reduce Function Exercise</strong> combines the <code>functools</code> module, defining <code>addFunc(x, y)</code> and methods such as <code>.reduce()</code> to solve a focused Python task.</p><p>Keep <code>addFunc(x, y)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">import functools\n\ndef addFunc(data):\n    # Process input and return the expected result\n    return data\n\nprint(addFunc(\"example\"))</code></pre>",
+      "task": "<p>Using the Python programming language, define a function to show the <code><strong>reduce</strong></code> function in action.</p><p>To show the <code><strong>reduce</strong></code> function in action, you may define an <code><strong>addFunc</strong></code> which will have parameters <code><strong>x</strong></code> and <code><strong>y</strong></code> to accept a <code><strong>range</strong></code> of values. The <code><strong>addFunc</strong></code> should return the sum of all values. This may be achieved using the <code><strong>reduce</strong></code> function available from the <code><strong>functools</strong></code> module. You may use <code><strong>range(1, 11)</strong></code> as input to test the <code><strong>addFunc</strong></code> function.</p><p>An example of program input and output is as follows:</p><pre><code class=\"language-python\"># input\nprint(functools.reduce(addFunc, range(1, 11)))\n\n# output\n55</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">import functools\n\ndef addFunc(x, y):\n    return (x + y)\n\nprint(functools.reduce(addFunc, range(1, 11)))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "import functools\n\ndef addFunc(x, y):\n    return (x + y)\n\nprint(functools.reduce(addFunc, range(1, 11)))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "55",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"55\""
+        }
+      ],
+      "questions": []
+    },
+    "filter_and_lambda_exercise": {
+      "id": "filter_and_lambda_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Filter And Lambda Exercise",
+      "body": "<p><strong>Filter And Lambda Exercise</strong> combines the <code>functools</code> module, lambda expressions and methods such as <code>.reduce()</code> to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">result = \"Python\"\nprint(result)</code></pre>",
+      "task": "<p>For this Python coding question, you are first required to create a <code><strong>list</strong></code> of integers. Thereafter, using <code><strong>filter</strong></code> and <code><strong>lambda</strong></code> functions, find all integers that are multiples of <code><strong>3</strong></code>. Using <code><strong>map</strong></code> and <code><strong>lambda</strong></code> functions, multiple all integers that are inside the list by <code><strong>2</strong></code> and also add <code><strong>15</strong></code> to them. Finally, using a <code><strong>lambda</strong></code> function and the <code><strong>reduce</strong></code> function available to us from the <code><strong>functools</strong></code> module, add all integers in the list and obtain the sum.</p><p>Examples of program input and output are as follows:</p><hr><pre><code class=\"language-python\"># input\nprint(list(filter(lambda x: (x % 3 == 0), l)))\nprint(list(map(lambda x: (x * 2 + 15), l)))\nprint(functools.reduce(lambda x, y: (x + y), l))\n\n# output\n[18, 9, 24, 12, 27]\n[19, 53, 51, 33, 59, 49, 63, 31, 39, 69]\n158</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">import functools\n\nl = [2, 19, 18, 9, 22, 17, 24, 8, 12, 27]\n\nprint(list(filter(lambda x: (x % 3 == 0), l)))\n\nprint(list(map(lambda x: (x * 2 + 15), l)))\n\nprint(functools.reduce(lambda x, y: (x + y), l))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "import functools\n\nl = [2, 19, 18, 9, 22, 17, 24, 8, 12, 27]\n\nprint(list(filter(lambda x: (x % 3 == 0), l)))\n\nprint(list(map(lambda x: (x * 2 + 15), l)))\n\nprint(functools.reduce(lambda x, y: (x + y), l))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[18, 9, 24, 12, 27]\n[19, 53, 51, 33, 59, 49, 63, 31, 39, 69]\n158",
+            "inverse": false
+          },
+          "properties": {
+            "constraints": {
+              "requireAst": [
+                "Lambda"
+              ],
+              "requireCalls": [
+                "filter",
+                "map"
+              ]
+            }
+          },
+          "description": "Test case #1: matches \"[18, 9, 24, 12, 27]\""
+        }
+      ],
+      "questions": []
+    },
+    "nth_sum_function_exercise": {
+      "id": "nth_sum_function_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "n-th Sum Function Exercise",
+      "body": "<p><strong>n-th Sum Function Exercise</strong> combines <code>for</code> iteration to solve a focused Python task.</p><p>Read input values in the exact order specified, convert numeric strings before arithmetic, and print the formatted result.</p><pre><code class=\"language-python\">for i in range(1, 4):\n    print(i)</code></pre>",
+      "task": "<p>Using the Python programming language, develop a program that is able to compute the sum of <code><strong>1/2 + 2/3 + 3/4 + 4/5 + ... + n/(n+1)</strong></code>, where <code><strong>n</strong></code> is a positive integer (<code><strong>&gt;0</strong></code>) and is given as input by the user of the program.</p><p>Examples of program input and output are as follows:</p><hr><pre><code class=\"language-python\"># input\nPlease Enter A Number: 4\n\n# output\n2.716666666666667</code></pre><pre><code class=\"language-python\"># input\nPlease Enter A Number: 1000\n\n# output\n993.5135301384514</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">n = int(input(\"Please Enter A Number: \"))\n\nsum_ = 0.0\n\nfor i in range(1, n+1):\n    sum_ += float(i) / (i + 1)\n\nprint(sum_)</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "n = int(input(\"Please Enter A Number: \"))\n\nsum_ = 0.0\n\nfor i in range(1, n+1):\n    sum_ += float(i) / (i + 1)\n\nprint(sum_)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A Number: 2.716666666666667",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "4\n"
+          },
+          "description": "Computes sum of i/(i+1) for n=4."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A Number: 993.5135301384514",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1000\n"
+          },
+          "description": "Computes sum of i/(i+1) for n=1000."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter A Number: 0.5",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1\n"
+          },
+          "description": "Computes base case 1/2 = 0.5 for n=1."
+        }
+      ],
+      "questions": []
+    },
+    "duplicate_removal_exercise": {
+      "id": "duplicate_removal_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Duplicate Removal Exercise",
+      "body": "<p><strong>Duplicate Removal Exercise</strong> combines defining <code>removeDuplicates(list_)</code>, <code>for</code> iteration and conditional branching to solve a focused Python task.</p><p>Keep <code>removeDuplicates(list_)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def removeDuplicates(data):\n    # Process input and return the expected result\n    return data\n\nprint(removeDuplicates(\"example\"))</code></pre>",
+      "task": "<p>Start with <code>numList = [12, 24, 35, 24, 88, 120, 155, 88, 120, 155]</code>.</p><p>Write a function <code>removeDuplicates(list_)</code> that removes duplicate numbers while keeping the original order. Print the returned list.</p><hr><p><strong>Example:</strong></p><pre><code class=\"language-python\">print(removeDuplicates(list_=numList))\n# Output: [12, 24, 35, 88, 120, 155]</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">def removeDuplicates(list_):\n\n   newList = []\n   seenItems = set()\n\n   for item in list_:\n       if (item not in seenItems):\n           seenItems.add(item)\n           newList.append(item)\n\n   return newList\n\nlist_ = [12,24,35,24,88,120,155,88,120,155]\n\nprint(removeDuplicates(list_ = list_))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def removeDuplicates(list_):\n\n    newList = []\n\n    seenItems = set()\n\n    for item in list_:\n\n        if (item not in seenItems):\n            seenItems.add(item)\n            newList.append(item)\n\n    return newList\n\nlist_ = [12,24,35,24,88,120,155,88,120,155]\n\nprint(removeDuplicates(list_ = list_))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[12, 24, 35, 88, 120, 155]",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"[12, 24, 35, 88, 120, 155]\""
+        }
+      ],
+      "questions": []
+    },
+    "string_adverb_removal_exercise": {
+      "id": "string_adverb_removal_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "String Adverb Removal Exercise",
+      "body": "<p><strong>String Adverb Removal Exercise</strong> combines the <code>re</code> module, <code>for</code> iteration and methods such as <code>.finditer()</code>, <code>.start()</code>, <code>.end()</code> to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">import re\n\nmatches = re.findall(r\"\\d+\", \"Order 42 has 3 items\")\nprint(matches)  # ['42', '3']</code></pre>",
+      "task": "<p>Develop a Python program that finds all adverbs and their positions in a sentence. You are required to use the <code><strong>finditer</strong></code> method available via the <code><strong>re</strong></code> module to perform your string formatting and aid you in this coding exercise. The sentence in which you should identify and locate the positions of the adverbs is: <code><strong>\"Cleary, he felt she was inexcusably wrong when she said that she swims slowly.\"</strong></code></p><p>An example of program input and output is as follows:</p><hr><pre><code class=\"language-python\"># input would be running the script\n\n# output\n24-35: inexcusably\n71-77: slowly</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">import re\n\nsentence = \"Cleary, he felt she was inexcusably wrong when she said that she swims slowly.\"\n\nfor m in re.finditer(r\"\\w+ly\", sentence):\n   print('%d-%d: %s' % (m.start(), m.end(), m.group(0)))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "import re\n\nsentence = \"Cleary, he felt she was inexcusably wrong when she said that she swims slowly.\"\n\nfor m in re.finditer(r\"\\w+ly\", sentence):\n    print('%d-%d: %s' % (m.start(), m.end(), m.group(0)))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "24-35: inexcusably\n71-77: slowly",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"24-35: inexcusably\""
+        }
+      ],
+      "questions": []
+    },
+    "regular_expression_exercise": {
+      "id": "regular_expression_exercise",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Regular Expression Exercise",
+      "body": "<p><strong>Regular Expression Exercise</strong> combines the <code>re</code> module, <code>for</code> iteration and methods such as <code>.sub()</code> to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">import re\n\nmatches = re.findall(r\"\\d+\", \"Order 42 has 3 items\")\nprint(matches)  # ['42', '3']</code></pre>",
+      "task": "<p>Use the <code>re</code> module to remove text inside parentheses from each string in <code>strItems = [\"haydermuhib(.me)\", \"docs(.org)\", \"learn(.net)\", \"code(.io)\", \"guide(.dev)\"]</code>.</p><p>Print each cleaned name on its own line.</p><hr><pre><code class=\"language-python\"># Output:\nhaydermuhib\ndocs\nlearn\ncode\nguide</code></pre>",
+      "hints": [
+        "Use <code>re.sub(r\" ?\\([^)]+\\)\", \"\", item)</code> in a loop over <code>strItems</code>."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "import re\n\nstrItems = [\"haydermuhib(.me)\", \"docs(.org)\", \"learn(.net)\", \"code(.io)\", \"guide(.dev)\"]\n\nfor item in strItems:\n    print(re.sub(r\" ?\\([^)]+\\)\", \"\", item))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "haydermuhib\ndocs\nlearn\ncode\nguide",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Removes parenthesized domain suffixes from all five items."
+        }
+      ],
+      "questions": []
+    },
+    "longest_word_in_a_text_file": {
+      "id": "longest_word_in_a_text_file",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Longest Word In A Text File",
+      "body": "<p><strong>Longest Word In A Text File</strong> combines defining <code>longest_word(filename)</code>, comprehensions and methods such as <code>.write()</code>, <code>.split()</code>, <code>.read()</code> to solve a focused Python task.</p><p>Keep <code>longest_word(filename)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def longest_word(data):\n    # Process input and return the expected result\n    return data\n\nprint(longest_word(\"example\"))</code></pre>",
+      "task": "<p>Your program runs in a fresh folder, so create the file first. Write the text below to <code>lorem ipsum.txt</code>:</p><pre><code class=\"language-python\">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</code></pre><p>Write a function <code>longest_word(filename)</code> that reads the file and returns a list of the longest words. Print <code>longest_word(\"lorem ipsum.txt\")</code>.</p><hr><pre><code class=\"language-python\">print(longest_word(\"lorem ipsum.txt\"))\n# Output: ['reprehenderit']</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">text = \"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\"\n\nwith open(\"lorem ipsum.txt\", \"w\") as file:\n    file.write(text)\n\ndef longest_word(filename):\n    with open(filename, \"r\") as file:\n        words = file.read().split()\n\n    max_length = len(max(words, key=len))\n\n    return [word for word in words if (len(word) == max_length)]\n\nprint(longest_word(\"lorem ipsum.txt\"))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "text = \"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\"\n\nwith open(\"lorem ipsum.txt\", \"w\") as file:\n    file.write(text)\n\ndef longest_word(filename):\n    with open(filename, \"r\") as file:\n        words = file.read().split()\n\n    max_length = len(max(words, key=len))\n\n    return [word for word in words if (len(word) == max_length)]\n\nprint(longest_word(\"lorem ipsum.txt\"))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "['reprehenderit']",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "lorem ipsum.txt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+            }
+          },
+          "description": "Finds the longest word ['reprehenderit'] in 'lorem ipsum.txt'."
+        }
+      ],
+      "questions": []
+    },
+    "number_of_lines_in_a_text_file": {
+      "id": "number_of_lines_in_a_text_file",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Number Of Lines In A Text File",
+      "body": "<p><strong>Number Of Lines In A Text File</strong> combines defining <code>file_length(filename)</code>, <code>for</code> iteration and methods such as <code>.write()</code> to solve a focused Python task.</p><p>Keep <code>file_length(filename)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def file_length(data):\n    # Process input and return the expected result\n    return data\n\nprint(file_length(\"example\"))</code></pre>",
+      "task": "<p>Your program runs in a fresh folder, so create the file first. Write letters <code>a</code> through <code>z</code> (one per line) to <code>text lines.txt</code>.</p><p>Write a function <code>file_length(fname)</code> that counts and returns the number of lines in the file. Print <code>\"Number Of Lines In The File:\", file_length(\"text lines.txt\")</code>.</p><hr><pre><code class=\"language-python\">print(\"Number Of Lines In The File:\", file_length(\"text lines.txt\"))\n# Output: Number Of Lines In The File: 26</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">letters = \"abcdefghijklmnopqrstuvwxyz\"\n\nwith open(\"text lines.txt\", \"w\") as file:\n    for letter in letters:\n        file.write(letter + \"\\n\")\n\ndef file_length(filename):\n    count = 0\n    with open(filename, \"r\") as file:\n        for line in file:\n            count += 1\n    return count\n\nprint(\"Number Of Lines In The File:\", file_length(\"text lines.txt\"))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "letters = \"abcdefghijklmnopqrstuvwxyz\"\n\nwith open(\"text lines.txt\", \"w\") as file:\n    for letter in letters:\n        file.write(letter + \"\\n\")\n\ndef file_length(filename):\n    count = 0\n    with open(filename, \"r\") as file:\n        for line in file:\n            count += 1\n    return count\n\nprint(\"Number Of Lines In The File:\", file_length(\"text lines.txt\"))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Number Of Lines In The File: 26",
+            "inverse": false
+          },
+          "properties": {
+            "files": {
+              "text lines.txt": "a\nb\nc\nd\ne\nf\ng\nh\ni\nj\nk\nl\nm\nn\no\np\nq\nr\ns\nt\nu\nv\nw\nx\ny\nz\n"
+            }
+          },
+          "description": "Counts all 26 lines in 'text lines.txt'."
+        }
+      ],
+      "questions": []
+    },
+    "matrix_multiplication": {
+      "id": "matrix_multiplication",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Matrix Multiplication",
+      "body": "<p><strong>Matrix Multiplication</strong> combines <code>for</code> iteration to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">for i in range(1, 4):\n    print(i)</code></pre>",
+      "task": "<p>Multiply two matrices in Python and print each row of the resulting 3x4 matrix.</p><p>Use these input matrices:</p><pre><code class=\"language-python\">X = [[12, 7, 3],\n     [4, 5, 6],\n     [7, 8, 9]]\n\nY = [[5, 1, 8, 2],\n     [6, 7, 3, 0],\n     [4, 5, 9, 1]]\n\nRESULT = [[0, 0, 0, 0],\n          [0, 0, 0, 0],\n          [0, 0, 0, 0]]</code></pre><p>Compute the matrix product into <code>RESULT</code> and print each row.</p><hr><pre><code class=\"language-python\"># Output:\n[114, 76, 144, 27]\n[74, 69, 101, 14]\n[119, 108, 161, 23]</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">X = [[12, 7, 3],\n    [4, 5, 6],\n    [7, 8, 9]]\n    \nY = [[5, 1, 8, 2],\n    [6, 7, 3, 0],\n    [4, 5, 9, 1]]\n\nRESULT = [[0, 0, 0, 0],\n         [0, 0, 0, 0],\n         [0, 0, 0, 0]]\n\nfor i in range(len(X)):\n   \n   for j in range(len(Y[0])):\n       \n       for k in range(len(Y)):\n           \n           RESULT[i][j] += X[i][k] * Y[k][j]\n\nfor r in RESULT:\n   print(r)</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "X = [[12, 7, 3],\n     [4, 5, 6],\n     [7, 8, 9]]\n\nY = [[5, 1, 8, 2],\n     [6, 7, 3, 0],\n     [4, 5, 9, 1]]\n\nRESULT = [[0, 0, 0, 0],\n          [0, 0, 0, 0],\n          [0, 0, 0, 0]]\n\nfor i in range(len(X)):\n    \n    for j in range(len(Y[0])):\n        \n        for k in range(len(Y)):\n            \n            RESULT[i][j] += X[i][k] * Y[k][j]\n\nfor r in RESULT:\n    print(r)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[114, 76, 144, 27]\n[74, 69, 101, 14]\n[119, 108, 161, 23]",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"[114, 76, 144, 27]\""
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Matrix Multiplication"
+    },
+    "ascii_shape_printing": {
+      "id": "ascii_shape_printing",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "ASCII Shape Printing",
+      "body": "<p><strong>ASCII Shape Printing</strong> combines <code>for</code> iteration and methods such as <code>.format()</code> to solve a focused Python task.</p><p>Read input values in the exact order specified, convert numeric strings before arithmetic, and print the formatted result.</p><pre><code class=\"language-python\">for i in range(1, 4):\n    print(i)</code></pre>",
+      "task": "<p>Design a simple Python program that will print a diamond pattern to the screen using the asterisk ASCII symbol. The length of the diamond should be taken as input from the user of the program.</p><p>An example of program input and output is as follows:</p><hr><pre><code class=\"language-python\"># input\nPlease Enter The Length Of The Diamond: 10\n\n# output\n         *\n        ***\n       *****\n      *******\n     *********\n    ***********\n   *************\n  ***************\n *****************\n*******************\n *****************\n  ***************\n   *************\n    ***********\n     *********\n      *******\n       *****\n        ***\n         *</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">length = int(input(\"Please Enter The Length Of The Diamond: \"))\n\nfor x in list(range(length)) + list(reversed(range(length-1))):\n   print('{: &lt;{w1}}{:*&lt;{w2}}'.format('', '', w1=length-x-1, w2=x*2+1))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "length = int(input(\"Please Enter The Length Of The Diamond: \"))\n\nfor x in list(range(length)) + list(reversed(range(length-1))):\n    print('{: <{w1}}{:*<{w2}}'.format('', '', w1=length-x-1, w2=x*2+1))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter The Length Of The Diamond:          *\n        ***\n       *****\n      *******\n     *********\n    ***********\n   *************\n  ***************\n *****************\n*******************\n *****************\n  ***************\n   *************\n    ***********\n     *********\n      *******\n       *****\n        ***\n         *",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "10\n"
+          },
+          "description": "Prints a diamond of length 10."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter The Length Of The Diamond:   *\n ***\n*****\n ***\n  *",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "3\n"
+          },
+          "description": "Prints a diamond of length 3."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Please Enter The Length Of The Diamond:     *\n   ***\n  *****\n *******\n*********\n *******\n  *****\n   ***\n    *",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "5\n"
+          },
+          "description": "Prints a diamond of length 5."
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "ASCII Shape Printing"
+    },
+    "simple_number_guessing_game": {
+      "id": "simple_number_guessing_game",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Simple Number Guessing Game",
+      "body": "<p><strong>Simple Number Guessing Game</strong> combines the <code>random</code> module, <code>while</code> loops and conditional branching to solve a focused Python task.</p><p>Read input values in the exact order specified, convert numeric strings before arithmetic, and print the formatted result.</p><pre><code class=\"language-python\">for i in range(1, 4):\n    print(i)</code></pre>",
+      "task": "<p>Using your Python skills, create a simple number guessing game:</p><ol><li>Ask for the lower bound with the prompt <code><strong>Enter Lower bound:- </strong></code> and the upper bound with the prompt <code><strong>Enter Upper bound:- </strong></code>.</li><li>Pick a random integer between the two bounds (both included) with <code><strong>random.randint</strong></code>.</li><li>The player gets <code><strong>round(math.log(upper - lower + 1, 2))</strong></code> chances. Print <code><strong>You've only N chances to guess the integer!</strong></code>, where N is the number of chances.</li><li>For each chance, read a guess with the prompt <code><strong>Guess a number:- </strong></code>. If it is correct, print <code><strong>Congratulations you did it in N try</strong></code> (N is the number of guesses used) and stop. Otherwise print <code><strong>You guessed too small!</strong></code> or <code><strong>You guessed too high!</strong></code>.</li><li>If the player runs out of chances, print <code><strong>The number is X</strong></code> (X is the secret number) and then <code><strong>Better Luck Next time!</strong></code>.</li></ol><p>An example of program input and output is as follows:</p><hr><pre><code class=\"language-python\">Enter Lower bound:- 1\nEnter Upper bound:- 10\nYou've only 3 chances to guess the integer!\nGuess a number:- 5\nYou guessed too small!\nGuess a number:- 8\nYou guessed too high!\nGuess a number:- 6\nCongratulations you did it in 3 try</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">import random\nimport math\n\nlower = int(input(\"Enter Lower bound:- \"))\nupper = int(input(\"Enter Upper bound:- \"))\n\nx = random.randint(lower, upper)\nchances = round(math.log(upper - lower + 1, 2))\nprint(\"You've only\", chances, \"chances to guess the integer!\")\n\ncount = 0\nwhile count &lt; chances:\n    count += 1\n    guess = int(input(\"Guess a number:- \"))\n\n    if x == guess:\n        print(\"Congratulations you did it in\", count, \"try\")\n        break\n    elif x &gt; guess:\n        print(\"You guessed too small!\")\n    else:\n        print(\"You guessed too high!\")\nelse:\n    print(\"The number is\", x)\n    print(\"Better Luck Next time!\")</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "import random\nimport math\n\nlower = int(input(\"Enter Lower bound:- \"))\nupper = int(input(\"Enter Upper bound:- \"))\n\nx = random.randint(lower, upper)\nchances = round(math.log(upper - lower + 1, 2))\nprint(\"You've only\", chances, \"chances to guess the integer!\")\n\ncount = 0\nwhile count < chances:\n    count += 1\n    guess = int(input(\"Guess a number:- \"))\n\n    if x == guess:\n        print(\"Congratulations you did it in\", count, \"try\")\n        break\n    elif x > guess:\n        print(\"You guessed too small!\")\n    else:\n        print(\"You guessed too high!\")\nelse:\n    print(\"The number is\", x)\n    print(\"Better Luck Next time!\")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "You've only 7 chances to guess the integer!",
+            "inverse": false
+          },
+          "properties": {
+            "setupCode": "import random; random.seed(42)",
+            "stdin": "1\n100\n50\n75\n85\n80\n82\n82\n82\n",
+            "matchMode": "contains"
+          },
+          "description": "Computes 7 chances for range 1..100 and runs the guessing loop."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "You've only 3 chances to guess the integer!",
+            "inverse": false
+          },
+          "properties": {
+            "setupCode": "import random; random.seed(42)",
+            "stdin": "1\n10\n5\n2\n3\n",
+            "matchMode": "contains"
+          },
+          "description": "Computes 3 chances for range 1..10 and runs the guessing loop."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Enter Lower bound:- Enter Upper bound:- You've only 0 chances to guess the integer!\nThe number is 7\nBetter Luck Next time!",
+            "inverse": false
+          },
+          "properties": {
+            "setupCode": "import random; random.seed(42)",
+            "stdin": "7\n7\n"
+          },
+          "description": "Handles 0 chances when lower and upper bounds are both 7."
+        }
+      ],
+      "questions": [],
+      "projectType": "single",
+      "projectTitle": "Simple Number Guessing Game"
+    },
+    "linearsequential_search": {
+      "id": "linearsequential_search",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Linear/Sequential Search",
+      "body": "<p><strong>Linear/Sequential Search</strong> combines defining <code>Sequential_Search_Algorithm(dlist, item)</code>, <code>while</code> loops and conditional branching to solve a focused Python task.</p><p>Keep <code>Sequential_Search_Algorithm(dlist, item)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def Sequential_Search_Algorithm(data):\n    # Process input and return the expected result\n    return data\n\nprint(Sequential_Search_Algorithm(\"example\"))</code></pre>",
+      "task": "<p>Create a Python function that will be used to apply a Linear (Sequential) Search Algorithm on a list object. The function should take the list and the item to look for, and return a tuple: whether the item was found, and the position where the search stopped.</p><p>Use the following list object:</p><p><code><strong>array = [11, 23, 58, 31, 56, 77, 43, 12, 65, 19]</strong></code></p><p>An example of program input and output is as follows:</p><hr><pre><code class=\"language-python\"># input\nprint(Sequential_Search_Algorithm(array, 31))\n\n# output\n(True, 3)</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">def Sequential_Search_Algorithm(dlist, item):\n\n   pos = 0\n   found = False\n   \n   while ((pos &lt; len(dlist)) and (not found)):\n       \n       if ((dlist[pos]) == item):\n           found = True\n       \n       else:\n           pos = pos + 1\n           \n   return found, pos\n\narray = [11, 23, 58, 31, 56, 77, 43, 12, 65, 19]\n\nprint(Sequential_Search_Algorithm(array, 31))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def Sequential_Search_Algorithm(dlist, item):\n    pos = 0\n    found = False\n    \n    while ((pos < len(dlist)) and (not found)):\n        \n        if ((dlist[pos]) == item):\n            found = True\n        \n        else:\n            pos = pos + 1\n            \n    return found, pos\n\narray = [11, 23, 58, 31, 56, 77, 43, 12, 65, 19]\n\nprint(Sequential_Search_Algorithm(array, 31))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "(True, 3)",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"(True, 3)\""
+        }
+      ],
+      "questions": []
+    },
+    "bubble_sort": {
+      "id": "bubble_sort",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Bubble Sort",
+      "body": "<p><strong>Bubble Sort</strong> combines defining <code>bubbleSort(nlist)</code>, <code>for</code> iteration and conditional branching to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">def bubbleSort(data):\n    # Process input and return the expected result\n    return data\n\nprint(bubbleSort(\"example\"))</code></pre>",
+      "task": "<p>Define a Python function that will apply a Bubble Sort Algorithm to the following list object: <code><strong>nlist = [14, 46, 43, 27, 57, 41, 45, 21, 70]</strong></code></p><p>An example of program input and output is as follows:</p><hr><pre><code class=\"language-python\"># input\nbubbleSort(nlist)\nprint(nlist)\n\n# output\n[14, 21, 27, 41, 43, 45, 46, 57, 70]</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question is as follows: <pre><code class=\"language-python\">def bubbleSort(nlist):\n   for passnum in range(len(nlist) - 1, 0, -1):\n       for i in range(passnum):\n           if nlist[i] &gt; nlist[i+1]:\n               temp = nlist[i]\n               nlist[i] = nlist[i+1]\n               nlist[i+1] = temp\n\nnlist = [14, 46, 43, 27, 57, 41, 45, 21, 70]\n\nbubbleSort(nlist)\nprint(nlist)</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def bubbleSort(nlist):\n    for passnum in range(len(nlist) - 1, 0, -1):\n        for i in range(passnum):\n            if nlist[i] > nlist[i+1]:\n                temp = nlist[i]\n                nlist[i] = nlist[i+1]\n                nlist[i+1] = temp\n\nnlist = [14, 46, 43, 27, 57, 41, 45, 21, 70]\n\nbubbleSort(nlist)\n\nprint(nlist)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[14, 21, 27, 41, 43, 45, 46, 57, 70]",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"[14, 21, 27, 41, 43, 45, 46, 57, 70]\""
+        }
+      ],
+      "questions": []
+    },
+    "selection_sort": {
+      "id": "selection_sort",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Selection Sort",
+      "body": "<p><strong>Selection Sort</strong> combines defining <code>SelectionSortAlgorithm(nlist)</code>, <code>for</code> iteration and conditional branching to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">def SelectionSortAlgorithm(data):\n    # Process input and return the expected result\n    return data\n\nprint(SelectionSortAlgorithm(\"example\"))</code></pre>",
+      "task": "<p>Define a Python function that will apply a Selection Sort Algorithm to the following list object:</p><p><code><strong>nlist = [14, 46, 43, 27, 57, 41, 45, 21, 70]</strong></code></p><p>An example of program input and output is as follows:</p><hr><pre><code class=\"language-python\"># input\nSelectionSortAlgorithm(nlist)\nprint(nlist)\n\n# output\n[14, 21, 27, 41, 43, 45, 46, 57, 70]</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question is as follows: <pre><code class=\"language-python\">def SelectionSortAlgorithm(nlist):\n   \n   for fillslot in range(len(nlist)-1, 0, -1):\n       maxpos = 0\n       \n       for location in range(1, fillslot+1):\n           if nlist[location] &gt; nlist[maxpos]:\n               maxpos = location\n           \n       temp = nlist[fillslot]\n       nlist[fillslot] = nlist[maxpos]\n       nlist[maxpos] = temp\n\nnlist = [14, 46, 43, 27, 57, 41, 45, 21, 70]\n\nSelectionSortAlgorithm(nlist)\nprint(nlist)</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def SelectionSortAlgorithm(nlist):\n    \n    for fillslot in range(len(nlist)-1, 0, -1):\n        maxpos = 0\n        \n        for location in range(1, fillslot+1):\n            if nlist[location] > nlist[maxpos]:\n                maxpos = location\n            \n        temp = nlist[fillslot]\n        nlist[fillslot] = nlist[maxpos]\n        nlist[maxpos] = temp\n\nnlist = [14, 46, 43, 27, 57, 41, 45, 21, 70]\n\nSelectionSortAlgorithm(nlist)\n\nprint(nlist)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[14, 21, 27, 41, 43, 45, 46, 57, 70]",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"[14, 21, 27, 41, 43, 45, 46, 57, 70]\""
+        }
+      ],
+      "questions": []
+    },
+    "insertion_sort": {
+      "id": "insertion_sort",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Insertion Sort",
+      "body": "<p><strong>Insertion Sort</strong> combines defining <code>InsertionSortAlgorithm(nlist)</code> and <code>for</code> iteration to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">def InsertionSortAlgorithm(data):\n    # Process input and return the expected result\n    return data\n\nprint(InsertionSortAlgorithm(\"example\"))</code></pre>",
+      "task": "<p>Define a Python function that may be used to apply an Insertion Sort Algorithm to the following list object:</p><p><code><strong>nlist = [14, 46, 43, 27, 57, 41, 45, 21, 70]</strong></code><br>An example of program input and output is as follows:</p><hr><pre><code class=\"language-python\"># input\nInsertionSortAlgorithm(nlist)\nprint(nlist)\n\n# output\n[14, 21, 27, 41, 43, 45, 46, 57, 70]</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">def InsertionSortAlgorithm(nlist):\n   \n   for index in range(1, len(nlist)):\n       \n       currentValue = nlist[index]\n       position = index\n       \n       while ((position &gt; 0) and (nlist[position-1] &gt; currentValue)):\n           nlist[position] = nlist[position-1]\n           position = position - 1\n       nlist[position] = currentValue\n       \nnlist = [14, 46, 43, 27, 57, 41, 45, 21, 70]\n\nInsertionSortAlgorithm(nlist)\n\nprint(nlist)</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def InsertionSortAlgorithm(nlist):\n    \n    for index in range(1, len(nlist)):\n        \n        currentValue = nlist[index]\n        position = index\n        \n        while ((position > 0) and (nlist[position-1] > currentValue)):\n            nlist[position] = nlist[position-1]\n            position = position - 1\n\n        nlist[position] = currentValue\n\nnlist = [14, 46, 43, 27, 57, 41, 45, 21, 70]\n\nInsertionSortAlgorithm(nlist)\n\nprint(nlist)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[14, 21, 27, 41, 43, 45, 46, 57, 70]",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"[14, 21, 27, 41, 43, 45, 46, 57, 70]\""
+        }
+      ],
+      "questions": []
+    },
+    "merge_sort": {
+      "id": "merge_sort",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Merge Sort",
+      "body": "<p><strong>Merge Sort</strong> combines defining <code>MergeSortAlgorithm(nlist)</code>, <code>while</code> loops and conditional branching to solve a focused Python task.</p><p>Review the reference pattern below before implementing the task requirements.</p><pre><code class=\"language-python\">def MergeSortAlgorithm(data):\n    # Process input and return the expected result\n    return data\n\nprint(MergeSortAlgorithm(\"example\"))</code></pre>",
+      "task": "<p>Create a Python function that will apply a Merge Sort Algorithm to the following list object:</p><p><code><strong>nlist = [14, 46, 43, 27, 57, 41, 45, 21, 70]</strong></code></p><p>An example of program input and output is as follows:</p><hr><pre><code class=\"language-python\"># input\nMergeSortAlgorithm(nlist)\nprint(nlist)\n\n# output\nSplitting... [14, 46, 43, 27, 57, 41, 45, 21, 70]\nSplitting... [14, 46, 43, 27]\nSplitting... [14, 46]\nSplitting... [14]\nMerging Lists... [14]\nSplitting... [46]\nMerging Lists... [46]\nMerging Lists... [14, 46]\nSplitting... [43, 27]\nSplitting... [43]\nMerging Lists... [43]\nSplitting... [27]\nMerging Lists... [27]\nMerging Lists... [27, 43]\nMerging Lists... [14, 27, 43, 46]\nSplitting... [57, 41, 45, 21, 70]\nSplitting... [57, 41]\nSplitting... [57]\nMerging Lists... [57]\nSplitting... [41]\nMerging Lists... [41]\nMerging Lists... [41, 57]\nSplitting... [45, 21, 70]\nSplitting... [45]\nMerging Lists... [45]\nSplitting... [21, 70]\nSplitting... [21]\nMerging Lists... [21]\nSplitting... [70]\nMerging Lists... [70]\nMerging Lists... [21, 70]\nMerging Lists... [21, 45, 70]\nMerging Lists... [21, 41, 45, 57, 70]\nMerging Lists... [14, 21, 27, 41, 43, 45, 46, 57, 70]\n[14, 21, 27, 41, 43, 45, 46, 57, 70]</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">def MergeSortAlgorithm(nlist):\n    print(\"Splitting...\", nlist)\n    \n    if (len(nlist) &gt; 1):\n        mid = len(nlist) // 2\n        lefthalf = nlist[:mid]\n        righthalf = nlist[mid:]\n        \n        MergeSortAlgorithm(lefthalf)\n        MergeSortAlgorithm(righthalf)\n        i = j = k = 0\n        \n        while ((i &lt; len(lefthalf)) and (j &lt; len(righthalf))):\n            if (lefthalf[i] &lt; righthalf[j]):\n                nlist[k] = lefthalf[i]\n                i = i + 1\n            else:\n                nlist[k] = righthalf[j]\n                j = j + 1\n            k = k + 1\n        \n        while (i &lt; len(lefthalf)):\n            nlist[k] = lefthalf[i]\n            i = i + 1\n            k = k + 1\n        \n        while (j &lt; len(righthalf)):\n            nlist[k] = righthalf[j]\n            j = j + 1\n            k = k + 1\n    \n    print(\"Merging Lists...\", nlist)\n\nnlist = [14, 46, 43, 27, 57, 41, 45, 21, 70]\n\nMergeSortAlgorithm(nlist)\n\nprint(nlist)</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def MergeSortAlgorithm(nlist):\n    print(\"Splitting...\", nlist)\n    \n    if (len(nlist) > 1):\n        mid = len(nlist) // 2\n        lefthalf = nlist[:mid]\n        righthalf = nlist[mid:]\n        \n        MergeSortAlgorithm(lefthalf)\n        MergeSortAlgorithm(righthalf)\n        i = j = k = 0\n        \n        while ((i < len(lefthalf)) and (j < len(righthalf))):\n            if (lefthalf[i] < righthalf[j]):\n                nlist[k] = lefthalf[i]\n                i = i + 1\n            else:\n                nlist[k] = righthalf[j]\n                j = j + 1\n            k = k + 1\n        \n        while (i < len(lefthalf)):\n            nlist[k] = lefthalf[i]\n            i = i + 1\n            k = k + 1\n        \n        while (j < len(righthalf)):\n            nlist[k] = righthalf[j]\n            j = j + 1\n            k = k + 1\n    \n    print(\"Merging Lists...\", nlist)\n\nnlist = [14, 46, 43, 27, 57, 41, 45, 21, 70]\n\nMergeSortAlgorithm(nlist)\n\nprint(nlist)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Splitting... [14, 46, 43, 27, 57, 41, 45, 21, 70]\nSplitting... [14, 46, 43, 27]\nSplitting... [14, 46]\nSplitting... [14]\nMerging Lists... [14]\nSplitting... [46]\nMerging Lists... [46]\nMerging Lists... [14, 46]\nSplitting... [43, 27]\nSplitting... [43]\nMerging Lists... [43]\nSplitting... [27]\nMerging Lists... [27]\nMerging Lists... [27, 43]\nMerging Lists... [14, 27, 43, 46]\nSplitting... [57, 41, 45, 21, 70]\nSplitting... [57, 41]\nSplitting... [57]\nMerging Lists... [57]\nSplitting... [41]\nMerging Lists... [41]\nMerging Lists... [41, 57]\nSplitting... [45, 21, 70]\nSplitting... [45]\nMerging Lists... [45]\nSplitting... [21, 70]\nSplitting... [21]\nMerging Lists... [21]\nSplitting... [70]\nMerging Lists... [70]\nMerging Lists... [21, 70]\nMerging Lists... [21, 45, 70]\nMerging Lists... [21, 41, 45, 57, 70]\nMerging Lists... [14, 21, 27, 41, 43, 45, 46, 57, 70]\n[14, 21, 27, 41, 43, 45, 46, 57, 70]",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"Splitting... [14, 46, 43, 27, 57, 41, 45, 21, 70]\""
+        }
+      ],
+      "questions": []
+    },
+    "counting_sort": {
+      "id": "counting_sort",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Counting Sort",
+      "body": "<p><strong>Counting Sort</strong> combines defining <code>CountingSortAlgorithm(array1, max_val)</code> and <code>for</code> iteration to solve a focused Python task.</p><p>Keep <code>CountingSortAlgorithm(array1, max_val)</code> pure and return the computed value directly so every test case can verify it.</p><pre><code class=\"language-python\">def CountingSortAlgorithm(data):\n    # Process input and return the expected result\n    return data\n\nprint(CountingSortAlgorithm(\"example\"))</code></pre>",
+      "task": "<p>Define a Python function that will apply a Counting Sort Algorithm to the following list object:</p><p><code><strong>array1 = [1, 2, 7, 3, 2, 1, 4, 2, 3, 2, 1]</strong></code></p><p>An example of program input and output is as follows:</p><hr><pre><code class=\"language-python\"># input\narray1 = [1, 2, 7, 3, 2, 1, 4, 2, 3, 2, 1]\nprint(CountingSortAlgorithm(array1, 7))\n\n# output\n[1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 7]</code></pre>",
+      "hints": [
+        "A potential solution to the above coding question may be as follows: <pre><code class=\"language-python\">def CountingSortAlgorithm(array1, max_val):\n   m = max_val + 1\n   count = [0] * m\n   \n   for a in array1:\n       count[a] += 1\n   \n   i = 0\n   \n   for a in range(m):\n       for c in range(count[a]):\n           array1[i] = a\n           i += 1\n   \n   return array1\n\narray1 = [1, 2, 7, 3, 2, 1, 4, 2, 3, 2, 1]\n\nprint(CountingSortAlgorithm(array1, 7))</code></pre>"
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": "def CountingSortAlgorithm(array1, max_val):\n    m = max_val + 1\n    count = [0] * m\n    \n    for a in array1:\n        count[a] += 1\n    \n    i = 0\n    \n    for a in range(m):\n        for c in range(count[a]):\n            array1[i] = a\n            i += 1\n    \n    return array1\n\narray1 = [1, 2, 7, 3, 2, 1, 4, 2, 3, 2, 1]\n\nprint(CountingSortAlgorithm(array1, 7))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 7]",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Test case #1: matches \"[1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 7]\""
+        }
+      ],
+      "questions": []
+    },
+    "capstone_lru_cache": {
+      "id": "capstone_lru_cache",
+      "sectionId": "py_interview_drills",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5: Capstone Project",
+      "title": "LRU Cache Implementation",
+      "body": "<p>An LRU (Least Recently Used) cache evicts the oldest unused key when capacity is exceeded. Use <code>collections.OrderedDict</code> with <code>move_to_end()</code> and <code>popitem(last=False)</code> to keep both <code>get()</code> and <code>put()</code> in O(1) time.</p><pre><code class=\"language-python\">from collections import OrderedDict\n\ncache = OrderedDict()\ncache[\"a\"] = 1\ncache.move_to_end(\"a\")\noldest_key, oldest_val = cache.popitem(last=False)</code></pre>",
+      "task": "<p>Implement <code>LRUCache(capacity)</code>:</p><ol><li><code>get(key)</code> returns <code>-1</code> when missing; otherwise marks <code>key</code> as most recently used and returns its value.</li><li><code>put(key, value)</code> inserts or updates <code>key</code>, marks it most recently used, and evicts the least recently used entry when size exceeds <code>capacity</code>.</li><li>Create <code>LRUCache(2)</code>, put <code>(\"a\", 1)</code> and <code>(\"b\", 2)</code>, print <code>get(\"a\")</code>, put <code>(\"c\", 3)</code>, then print <code>get(\"b\")</code> and <code>get(\"c\")</code>.</li></ol>",
+      "hints": [
+        "Call <code>self._cache.move_to_end(key)</code> inside both <code>get()</code> and <code>put()</code> when the key already exists.",
+        "Call <code>self._cache.popitem(last=False)</code> when <code>len(self._cache) &gt; self.capacity</code>."
+      ],
+      "starterCodes": {
+        "python": "from collections import OrderedDict\n\n# Implement LRUCache(capacity) with O(1) get(key) and put(key, value).\n"
+      },
+      "solutionCodes": {
+        "python": "from collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int) -> None:\n        self.capacity = capacity\n        self._cache: OrderedDict[str, int] = OrderedDict()\n\n    def get(self, key: str) -> int:\n        if key not in self._cache:\n            return -1\n        self._cache.move_to_end(key)\n        return self._cache[key]\n\n    def put(self, key: str, value: int) -> None:\n        if key in self._cache:\n            self._cache.move_to_end(key)\n        self._cache[key] = value\n        if len(self._cache) > self.capacity:\n            self._cache.popitem(last=False)\n\n\ncache = LRUCache(2)\ncache.put(\"a\", 1)\ncache.put(\"b\", 2)\nprint(cache.get(\"a\"))\ncache.put(\"c\", 3)\nprint(cache.get(\"b\"))\nprint(cache.get(\"c\"))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "MQotMQozCg==",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Returns cached values, refreshes recency on get(), and evicts the least recently used key at capacity."
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "LRU Cache Implementation"
+    }
+  }
+}

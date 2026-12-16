@@ -1,0 +1,1048 @@
+{
+  "id": "py_json",
+  "title": "Working with JSON",
+  "description": "Learn how to parse, serialize, and customize JSON data with Python's json module.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 3,
+      "lessonIds": [
+        "intro_to_json",
+        "json_vs_python_data_types",
+        "the_json_module"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 3,
+      "lessonIds": [
+        "jsondumps",
+        "formatting_json_output",
+        "custom_json_encoding"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 3,
+      "lessonIds": [
+        "jsonloads",
+        "handling_json_data_types",
+        "custom_json_decoding"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4: Capstone Project",
+      "lessonCount": 1,
+      "lessonIds": [
+        "capstone_course_catalog_json"
+      ],
+      "chapterKind": "capstone"
+    }
+  ],
+  "lessons": {
+    "intro_to_json": {
+      "id": "intro_to_json",
+      "sectionId": "py_json",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Intro to JSON",
+      "body": "<p><strong>JSON</strong> (JavaScript Object Notation) is a lightweight, text-based data format. Humans can read it easily, and programs can parse it quickly.</p><h3>Structure of JSON.</h3><p>JSON uses two core structures:</p><ol><li>Objects: key-value pairs wrapped in curly braces <code>{}</code>, similar to Python dicts.</li><li>Arrays: ordered lists of values wrapped in square brackets <code>[]</code>, similar to Python lists.</li></ol><pre><code class=\"language-json\">{\n  \"name\": \"John Doe\",\n  \"age\": 30,\n  \"city\": \"New York\",\n  \"hobbies\": [\"reading\", \"swimming\", \"coding\"]\n}</code></pre><h3>JSON Data Types.</h3><p>JSON supports six value types:</p><ul><li>String: <code>\"Hello, World!\"</code>.</li><li>Number: <code>42</code> or <code>3.14</code>.</li><li>Boolean: <code>true</code> or <code>false</code>.</li><li>Null: <code>null</code>.</li><li>Object: <code>{\"key\": \"value\"}</code>.</li><li>Array: <code>[1, 2, 3]</code>.</li></ul><h3>Common Use Cases.</h3><p>Developers use JSON for API responses, config files, structured storage, and data exchange between languages.</p>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the Intro to JSON task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": [
+        {
+          "prompt": "Which function parses a JSON string into a Python dictionary or list?",
+          "options": [
+            "json.dumps()",
+            "json.loads()",
+            "json.dump()",
+            "json.encode()"
+          ],
+          "correctIndex": 1,
+          "explanation": "json.loads() deserializes a JSON string into native Python objects, while json.dumps() serializes Python objects to a JSON string."
+        }
+      ]
+    },
+    "json_vs_python_data_types": {
+      "id": "json_vs_python_data_types",
+      "sectionId": "py_json",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "JSON vs Python Data Types",
+      "body": "<p>JSON and Python share similar data types, with a few naming differences.</p><ul><li>JSON <strong>Object</strong> maps to Python <code>dict</code>: <code>{\"name\": \"John\", \"age\": 30}</code>.</li><li>JSON <strong>Array</strong> maps to Python <code>list</code>: <code>[1, 2, 3, 4]</code>.</li><li>JSON <strong>String</strong> maps to Python <code>str</code>: <code>\"Hello, World!\"</code>.</li><li>JSON <strong>Number</strong> maps to Python <code>int</code> or <code>float</code>: <code>42</code>, <code>3.14</code>.</li><li>JSON <strong>Boolean</strong> (<code>true</code>, <code>false</code>) maps to Python <code>True</code> and <code>False</code>.</li><li>JSON <strong>Null</strong> (<code>null</code>) maps to Python <code>None</code>.</li></ul><pre><code class=\"language-python\"># JSON text:\n# {\"active\": true, \"score\": null, \"tags\": [\"a\", \"b\"]}\n\n# Python dict:\nrecord = {\"active\": True, \"score\": None, \"tags\": [\"a\", \"b\"]}</code></pre><p>Key differences to remember:</p><ul><li>JSON writes lowercase <code>true</code>, <code>false</code>, and <code>null</code>, while Python capitalizes <code>True</code>, <code>False</code>, and <code>None</code>.</li><li>JSON strings always require double quotes <code>\"...\"</code>.</li><li>Python types like tuples and sets have no direct JSON equivalent.</li></ul>",
+      "task": "",
+      "hints": [
+        "Write clean Python statements matching every requirement in the JSON vs Python Data Types task.",
+        "Run the example in the editor and experiment by modifying inputs to see how Python behaves."
+      ],
+      "starterCodes": {
+        "python": ""
+      },
+      "solutionCodes": {
+        "python": ""
+      },
+      "tests": [],
+      "questions": []
+    },
+    "the_json_module": {
+      "id": "the_json_module",
+      "sectionId": "py_json",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "The json Module",
+      "body": "<p>Python's built-in <code>json</code> module converts between Python objects and JSON text.</p><h3>Importing json.</h3><p>Import the module at the top of your file:</p><pre><code class=\"language-python\">import json</code></pre><h3>Four Core Functions.</h3><ol><li><code>json.dumps(obj)</code> converts a Python object into a JSON string.</li><li><code>json.loads(text)</code> parses a JSON string into a Python object.</li><li><code>json.dump(obj, file)</code> writes a Python object directly to a JSON file.</li><li><code>json.load(file)</code> reads a JSON file into a Python object.</li></ol><h3>Example.</h3><pre><code class=\"language-python\">import json\n\ndata = {\"name\": \"John\", \"age\": 30}\njson_text = json.dumps(data)\nparsed = json.loads(json_text)\nprint(json_text)\nprint(type(parsed))  # &lt;class 'dict'&gt;\n\nwith open(\"data.json\", \"w\") as f:\n    json.dump(data, f)\nwith open(\"data.json\", \"r\") as f:\n    loaded = json.load(f)</code></pre>",
+      "task": "<p>Create a program that demonstrates the use of all four main functions of the <code>json</code> module: <code>dumps()</code>, <code>loads()</code>, <code>dump()</code>, and <code>load()</code>.</p>\n\n<ol>\n <li>Create a Python dictionary with the following key-value pairs:\n <ul>\n <li>\"name\": \"Python\"</li>\n <li>\"year\": 1991</li>\n <li>\"creator\": \"Guido van Rossum\"</li>\n <li>\"is_oop\": true</li>\n <li>\"versions\": [\"2.7\", \"3.6\", \"3.7\", \"3.8\", \"3.9\"]</li>\n </ul></li>\n <li>Use <code>json.dumps()</code> to convert this dictionary to a JSON string. Print the result.</li>\n <li>Use <code>json.loads()</code> to parse the JSON string back into a Python object. Print the type of the object.</li>\n <li>Use <code>json.dump()</code> to write the dictionary to a file named \"python_info.json\".</li>\n <li>Use <code>json.load()</code> to read the contents of \"python_info.json\" into a new Python object.</li>\n <li>Print the value associated with the \"creator\" key from this new object.</li>\n</ol>\n\n<p>The following input will be provided:</p>\n\n<pre><code class=\"language-python\">\nPython\n1991\nGuido van Rossum\ntrue\n2.7,3.6,3.7,3.8,3.9\n</code></pre>\n\n<p>Note: The versions input is a comma-separated string that should be converted to a list in the Python dictionary.</p>",
+      "hints": [
+        "Read the required input values with <code>input()</code> and convert numeric values with <code>int()</code> or <code>float()</code>.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import json\n\n# Read input\nname = input()\nyear = int(input())\ncreator = input()\nis_oop = input().lower() == 'true'\nversions = input().split(',')\n\n# Create the dictionary\npython_info = {\n    \"name\": name,\n    \"year\": year,\n    \"creator\": creator,\n    \"is_oop\": is_oop,\n    \"versions\": versions\n}\n\n# TODO: Write your code below to complete the challenge\n# 1. Use json.dumps() to convert the dictionary to a JSON string\n# 2. Use json.loads() to parse the JSON string back into a Python object\n# 3. Use json.dump() to write the dictionary to a file named \"python_info.json\"\n# 4. Use json.load() to read the contents of \"python_info.json\"\n# 5. Print the value associated with the \"creator\" key from the loaded object\n\n# Print your results here\nprint()  # TODO: Replace this with your output"
+      },
+      "solutionCodes": {
+        "python": "import json\n\n# Read input\nname = input()\nyear = int(input())\ncreator = input()\nis_oop = input().lower() == 'true'\nversions = input().split(',')\n\n# Create the dictionary\npython_info = {\n    \"name\": name,\n    \"year\": year,\n    \"creator\": creator,\n    \"is_oop\": is_oop,\n    \"versions\": versions\n}\n\n# 1. Use json.dumps() to convert the dictionary to a JSON string\njson_string = json.dumps(python_info)\nprint(json_string)\n\n# 2. Use json.loads() to parse the JSON string back into a Python object\nparsed_object = json.loads(json_string)\nprint(type(parsed_object))\n\n# 3. Use json.dump() to write the dictionary to a file named \"python_info.json\"\nwith open(\"python_info.json\", \"w\") as file:\n    json.dump(python_info, file)\n\n# 4. Use json.load() to read the contents of \"python_info.json\"\nwith open(\"python_info.json\", \"r\") as file:\n    loaded_object = json.load(file)\n\n# 5. Print the value associated with the \"creator\" key from the loaded object\nprint(loaded_object[\"creator\"])"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"name\": \"Python\", \"year\": 1991, \"creator\": \"Guido van Rossum\", \"is_oop\": true, \"versions\": [\"2.7\", \"3.6\", \"3.7\", \"3.8\", \"3.9\"]}\n<class 'dict'>\nGuido van Rossum\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Python\n1991\nGuido van Rossum\ntrue\n2.7,3.6,3.7,3.8,3.9\n"
+          },
+          "description": "Serializes, parses, writes, and reloads JSON for Python"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"name\": \"JavaScript\", \"year\": 1995, \"creator\": \"Brendan Eich\", \"is_oop\": false, \"versions\": [\"ES5\", \"ES6\", \"ES7\", \"ES8\", \"ES9\"]}\n<class 'dict'>\nBrendan Eich\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "JavaScript\n1995\nBrendan Eich\nfalse\nES5,ES6,ES7,ES8,ES9\n"
+          },
+          "description": "Serializes, parses, writes, and reloads JSON for JavaScript"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"name\": \"Ruby\", \"year\": 1995, \"creator\": \"Yukihiro Matsumoto\", \"is_oop\": true, \"versions\": [\"1.8\", \"1.9\", \"2.0\", \"2.5\", \"3.0\"]}\n<class 'dict'>\nYukihiro Matsumoto\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Ruby\n1995\nYukihiro Matsumoto\ntrue\n1.8,1.9,2.0,2.5,3.0\n"
+          },
+          "description": "Serializes, parses, writes, and reloads JSON for Ruby"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"name\": \"Go\", \"year\": 2009, \"creator\": \"Robert Griesemer\", \"is_oop\": true, \"versions\": [\"1.0\", \"1.5\", \"1.10\", \"1.15\", \"1.16\"]}\n<class 'dict'>\nRobert Griesemer\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Go\n2009\nRobert Griesemer\ntrue\n1.0,1.5,1.10,1.15,1.16\n"
+          },
+          "description": "Serializes, parses, writes, and reloads JSON for Go"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"name\": \"Rust\", \"year\": 2010, \"creator\": \"Graydon Hoare\", \"is_oop\": false, \"versions\": [\"0.1\", \"1.0\", \"1.5\", \"1.50\", \"1.55\"]}\n<class 'dict'>\nGraydon Hoare\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Rust\n2010\nGraydon Hoare\nfalse\n0.1,1.0,1.5,1.50,1.55\n"
+          },
+          "description": "Serializes, parses, writes, and reloads JSON for Rust"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"name\": \"Swift\", \"year\": 2014, \"creator\": \"Chris Lattner\", \"is_oop\": true, \"versions\": [\"1.0\", \"2.0\", \"3.0\", \"4.0\", \"5.0\"]}\n<class 'dict'>\nChris Lattner\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Swift\n2014\nChris Lattner\ntrue\n1.0,2.0,3.0,4.0,5.0\n"
+          },
+          "description": "Serializes, parses, writes, and reloads JSON for Swift"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"name\": \"Kotlin\", \"year\": 2011, \"creator\": \"Northwind Labs\", \"is_oop\": true, \"versions\": [\"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\"]}\n<class 'dict'>\nNorthwind Labs\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Kotlin\n2011\nNorthwind Labs\ntrue\n1.0,1.1,1.2,1.3,1.4\n"
+          },
+          "description": "Serializes, parses, writes, and reloads JSON for Kotlin"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"name\": \"TypeScript\", \"year\": 2012, \"creator\": \"Acme Corp\", \"is_oop\": true, \"versions\": [\"0.8\", \"1.0\", \"2.0\", \"3.0\", \"4.0\"]}\n<class 'dict'>\nAcme Corp\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "TypeScript\n2012\nAcme Corp\ntrue\n0.8,1.0,2.0,3.0,4.0\n"
+          },
+          "description": "Serializes, parses, writes, and reloads JSON for TypeScript"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"name\": \"Dart\", \"year\": 2011, \"creator\": \"Lars Bak\", \"is_oop\": true, \"versions\": [\"1.0\", \"1.24\", \"2.0\", \"2.10\", \"2.12\"]}\n<class 'dict'>\nLars Bak\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "Dart\n2011\nLars Bak\ntrue\n1.0,1.24,2.0,2.10,2.12\n"
+          },
+          "description": "Serializes, parses, writes, and reloads JSON for Dart"
+        }
+      ],
+      "questions": []
+    },
+    "jsondumps": {
+      "id": "jsondumps",
+      "sectionId": "py_json",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "json.dumps()",
+      "body": "<p><code>json.dumps()</code> serializes a Python object into a JSON-formatted string.</p><pre><code class=\"language-python\">import json\n\npython_dict = {\"name\": \"John\", \"age\": 30, \"city\": \"New York\"}\njson_string = json.dumps(python_dict)\nprint(json_string)</code></pre><h3>Formatting Options.</h3><p>Pass optional keyword arguments to control the output format:</p><ul><li><code>indent=4</code> adds line breaks and 4-space indentation.</li><li><code>separators=(', ', ': ')</code> sets the item and key-value separators.</li><li><code>sort_keys=True</code> sorts dictionary keys alphabetically.</li></ul><pre><code class=\"language-python\">formatted = json.dumps(python_dict, indent=4, separators=(\", \", \": \"), sort_keys=True)\nprint(formatted)</code></pre><h3>Automatic Type Conversion.</h3><p><code>json.dumps()</code> converts dicts to objects, lists to arrays, strings to strings, numbers to numbers, booleans to <code>true</code>/<code>false</code>, and <code>None</code> to <code>null</code>.</p>",
+      "task": "<p>Create a function that takes a Python object as input and returns a formatted JSON string with specific indentation and separators. The function should:</p>\n\n<ol>\n <li>Use <code>json.dumps()</code> to convert the input object to a JSON string.</li>\n <li>Set the indentation to 4 spaces.</li>\n <li>Use a comma and a space (\", \") as the item separator and a colon and a space (\": \") as the key separator.</li>\n <li>Ensure that all keys in the resulting JSON string are sorted alphabetically.</li>\n</ol>\n\n<p>The following input will be provided:</p>\n\n<pre><code class=\"language-python\">\n{\"name\": \"Alice\", \"age\": 30, \"city\": \"New York\", \"hobbies\": [\"reading\", \"painting\"], \"is_student\": false}\n</code></pre>\n\n<p>Print the resulting formatted JSON string.</p>",
+      "hints": [
+        "Implement <code>format_json()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import json\n\n# Read input\ninput_str = input()\ninput_obj = json.loads(input_str)\n\n# TODO: Write your code here\n# Create a function that formats the input_obj as a JSON string\n# with the specified requirements\n\n# Print the result\nprint(result)"
+      },
+      "solutionCodes": {
+        "python": "import json\n\n# Read input\ninput_str = input()\ninput_obj = json.loads(input_str)\n\ndef format_json(obj):\n    return json.dumps(obj, indent=4, separators=(', ', ': '), sort_keys=True)\n\nresult = format_json(input_obj)\n\n# Print the result\nprint(result)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\n    \"age\": 30, \n    \"city\": \"New York\", \n    \"hobbies\": [\n        \"reading\", \n        \"painting\"\n    ], \n    \"is_student\": false, \n    \"name\": \"Alice\"\n}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"name\": \"Alice\", \"age\": 30, \"city\": \"New York\", \"hobbies\": [\"reading\", \"painting\"], \"is_student\": false}\n"
+          },
+          "description": "Formats nested profile object with 4-space indent and sorted keys"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\n    \"a\": 1, \n    \"b\": 2, \n    \"c\": 3\n}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"c\": 3, \"a\": 1, \"b\": 2}\n"
+          },
+          "description": "Sorts keys and formats simple flat object"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\n    \"list\": [\n        1, \n        2, \n        3\n    ], \n    \"nested\": {\n        \"x\": 1, \n        \"y\": 2\n    }\n}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"nested\": {\"y\": 2, \"x\": 1}, \"list\": [1, 2, 3]}\n"
+          },
+          "description": "Formats nested dict and list with sorted keys"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\n    \"empty_list\": [], \n    \"empty_object\": {}\n}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"empty_object\": {}, \"empty_list\": []}\n"
+          },
+          "description": "Formats empty list and empty object"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\n    \"quotes\": \"He said, \\\"Hello\\\"\", \n    \"special_chars\": \"!@#$%^&*()\"\n}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"special_chars\": \"!@#$%^&*()\", \"quotes\": \"He said, \\\"Hello\\\"\"}\n"
+          },
+          "description": "Escapes quotes and special characters"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\n    \"boolean\": true, \n    \"null\": null, \n    \"numbers\": [\n        1, \n        2.5, \n        -3.14, \n        1000000.0\n    ]\n}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"numbers\": [1, 2.5, -3.14, 1000000.0], \"null\": null, \"boolean\": true}\n"
+          },
+          "description": "Formats booleans, null, and numeric list"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\n    \"long_string\": \"This is a very long string that should be formatted properly in the JSON output\"\n}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"long_string\": \"This is a very long string that should be formatted properly in the JSON output\"}\n"
+          },
+          "description": "Formats long string value"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\n    \"emoji\": \"\\ud83d\\ude00\", \n    \"unicode\": \"\\u00a9 2023 Example\"\n}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"unicode\": \"\\u00a9 2023 Example\", \"emoji\": \"\\ud83d\\ude00\"}\n"
+          },
+          "description": "Escapes unicode and emoji sequences"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\n    \"array_of_objects\": [\n        {\n            \"id\": 1, \n            \"name\": \"Item 1\"\n        }, \n        {\n            \"id\": 2, \n            \"name\": \"Item 2\"\n        }\n    ]\n}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"array_of_objects\": [{\"name\": \"Item 1\", \"id\": 1}, {\"name\": \"Item 2\", \"id\": 2}]}\n"
+          },
+          "description": "Formats array of objects with sorted keys"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\n    \"deeply_nested\": {\n        \"level1\": {\n            \"level2\": {\n                \"level3\": {\n                    \"value\": 42\n                }\n            }\n        }\n    }\n}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"deeply_nested\": {\"level1\": {\"level2\": {\"level3\": {\"value\": 42}}}}}\n"
+          },
+          "description": "Formats deeply nested objects"
+        }
+      ],
+      "questions": []
+    },
+    "formatting_json_output": {
+      "id": "formatting_json_output",
+      "sectionId": "py_json",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Formatting JSON Output",
+      "body": "<p>Use <code>indent</code> and <code>separators</code> in <code>json.dumps()</code> to produce either human-readable or compact JSON.</p><h3>The indent Parameter.</h3><p>Pass an integer to <code>indent</code> to pretty-print nested JSON with that many spaces per level:</p><pre><code class=\"language-python\">import json\n\ndata = {\"name\": \"John\", \"age\": 30}\nprint(json.dumps(data, indent=2))</code></pre><h3>The separators Parameter.</h3><p><code>separators</code> takes a 2-tuple <code>(item_separator, key_separator)</code>.</p><p>Use <code>(',', ':')</code> with no indentation for compact JSON, or <code>(', ', ': ')</code> with <code>indent</code> for readable output:</p><pre><code class=\"language-python\">compact = json.dumps(data, separators=(\",\", \":\"))\npretty = json.dumps(data, indent=4, separators=(\", \", \": \"))</code></pre>",
+      "task": "<p>Create a function that formats a nested JSON structure with custom indentation and separators. The function should:</p>\n\n<ol>\n <li>Accept three parameters: a Python dictionary or list, an indentation level, and a boolean flag for compact output.</li>\n <li>Use <code>json.dumps()</code> to convert the input to a JSON string.</li>\n <li>Set the indentation to the specified level if the compact flag is False, otherwise use no indentation.</li>\n <li>Use a comma followed by a space (\", \") as the item separator and a colon followed by a space (\": \") as the key separator when the compact flag is False. Use a comma (\",\") and a colon (\":\") without spaces when the compact flag is True.</li>\n <li>Return the formatted JSON string.</li>\n</ol>\n\n<p>The following input will be provided:</p>\n\n<pre><code class=\"language-python\">\n{\"menu\": {\"id\": \"file\", \"value\": \"File\", \"popup\": {\"menuitem\": [{\"value\": \"New\", \"onclick\": \"CreateNewDoc()\"}, {\"value\": \"Open\", \"onclick\": \"OpenDoc()\"}, {\"value\": \"Close\", \"onclick\": \"CloseDoc()\"}]}}}\n4\nfalse\n</code></pre>\n\n<p>Print the resulting formatted JSON string.</p>",
+      "hints": [
+        "Implement <code>format_json()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import json\n\n# Read input\njson_input = input()\nindent_level = int(input())\ncompact = input().lower() == 'true'\n\n# Parse the JSON input\ndata = json.loads(json_input)\n\ndef format_json(data, indent, compact):\n    # TODO: Write your code here\n    # Implement the custom JSON formatting function\n    pass\n\n# Format the JSON and print the result\nformatted_json = format_json(data, indent_level, compact)\nprint(formatted_json)"
+      },
+      "solutionCodes": {
+        "python": "import json\n\n# Read input\njson_input = input()\nindent_level = int(input())\ncompact = input().lower() == 'true'\n\n# Parse the JSON input\ndata = json.loads(json_input)\n\ndef format_json(data, indent, compact):\n    if compact:\n        return json.dumps(data, separators=(',', ':'))\n    else:\n        return json.dumps(data, indent=indent, separators=(', ', ': '))\n\n# Format the JSON and print the result\nformatted_json = format_json(data, indent_level, compact)\nprint(formatted_json)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\n    \"menu\": {\n        \"id\": \"file\", \n        \"value\": \"File\", \n        \"popup\": {\n            \"menuitem\": [\n                {\n                    \"value\": \"New\", \n                    \"onclick\": \"CreateNewDoc()\"\n                }, \n                {\n                    \"value\": \"Open\", \n                    \"onclick\": \"OpenDoc()\"\n                }, \n                {\n                    \"value\": \"Close\", \n                    \"onclick\": \"CloseDoc()\"\n                }\n            ]\n        }\n    }\n}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"menu\": {\"id\": \"file\", \"value\": \"File\", \"popup\": {\"menuitem\": [{\"value\": \"New\", \"onclick\": \"CreateNewDoc()\"}, {\"value\": \"Open\", \"onclick\": \"OpenDoc()\"}, {\"value\": \"Close\", \"onclick\": \"CloseDoc()\"}]}}}\n4\nfalse\n"
+          },
+          "description": "Pretty-prints nested menu object with 4-space indent"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"user\":{\"name\":\"John Doe\",\"age\":30,\"address\":{\"street\":\"123 Main St\",\"city\":\"Anytown\",\"country\":\"USA\"}}}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"user\": {\"name\": \"John Doe\", \"age\": 30, \"address\": {\"street\": \"123 Main St\", \"city\": \"Anytown\", \"country\": \"USA\"}}}\n2\ntrue\n"
+          },
+          "description": "Formats nested user object in compact mode"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\n   \"colors\": [\n      \"red\", \n      \"green\", \n      \"blue\"\n   ], \n   \"numbers\": [\n      1, \n      2, \n      3\n   ]\n}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"colors\": [\"red\", \"green\", \"blue\"], \"numbers\": [1, 2, 3]}\n3\nfalse\n"
+          },
+          "description": "Pretty-prints lists with 3-space indent"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{}\n2\nfalse\n"
+          },
+          "description": "Formats empty object with indent"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[]\n4\ntrue\n"
+          },
+          "description": "Formats empty list in compact mode"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\n  \"nested\": {\n    \"level1\": {\n      \"level2\": {\n        \"level3\": \"deep\"\n      }\n    }\n  }\n}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"nested\": {\"level1\": {\"level2\": {\"level3\": \"deep\"}}}}\n2\nfalse\n"
+          },
+          "description": "Pretty-prints deeply nested object with 2-space indent"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"array\":[1,2,3,{\"nested\":\"object\"}]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"array\": [1, 2, 3, {\"nested\": \"object\"}]}\n4\ntrue\n"
+          },
+          "description": "Formats mixed array in compact mode"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\n  \"special_chars\": \"\\\"quotes\\\" and \\\\backslashes\\\\\"\n}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"special_chars\": \"\\\"quotes\\\" and \\\\backslashes\\\\\"}\n2\nfalse\n"
+          },
+          "description": "Pretty-prints escaped quotes and backslashes with 2-space indent"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"unicode\":\"\\u00a9 2023\"}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"unicode\": \"\\u00a9 2023\"}\n4\ntrue\n"
+          },
+          "description": "Formats unicode string in compact mode"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\n   \"long_text\": \"This is a very long string that spans multiple lines and contains various characters: !@#$%^&*()_+-={}[]|\\\\:;'<>,.?/\"\n}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"long_text\": \"This is a very long string that spans multiple lines and contains various characters: !@#$%^&*()_+-={}[]|\\\\:;'<>,.?/\"}\n3\nfalse\n"
+          },
+          "description": "Pretty-prints long string with special characters using 3-space indent"
+        }
+      ],
+      "questions": []
+    },
+    "custom_json_encoding": {
+      "id": "custom_json_encoding",
+      "sectionId": "py_json",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Custom JSON Encoding",
+      "body": "<p>Python's <code>json</code> module only serializes built-in JSON types by default. Subclass <code>json.JSONEncoder</code> to serialize custom classes.</p><h3>Subclassing JSONEncoder.</h3><p>Override the <code>default(self, obj)</code> method to convert your custom object into a JSON-compatible dictionary or value.</p><p>Always call <code>json.JSONEncoder.default(self, obj)</code> as a fallback for unrecognized types:</p><pre><code class=\"language-python\">import json\nfrom datetime import datetime\n\nclass Person:\n    def __init__(self, name, birthdate):\n        self.name = name\n        self.birthdate = birthdate\n\nclass CustomEncoder(json.JSONEncoder):\n    def default(self, obj):\n        if isinstance(obj, Person):\n            return {\"name\": obj.name, \"birthdate\": obj.birthdate.isoformat()}\n        return json.JSONEncoder.default(self, obj)\n\nperson = Person(\"Alice\", datetime(1990, 5, 15))\nprint(json.dumps(person, cls=CustomEncoder, indent=2))</code></pre><p>Pass your encoder subclass with <code>cls=CustomEncoder</code> in <code>json.dumps()</code> or <code>json.dump()</code>.</p>",
+      "task": "<p>Create a custom JSON encoder for a <code>ComplexNumber</code> class. The encoder should convert complex numbers to a JSON object with 'real' and 'imag' keys for the real and imaginary parts, respectively.</p>\n\n<ol>\n <li>Define a <code>ComplexNumber</code> class with <code>real</code> and <code>imag</code> attributes.</li>\n <li>Create a custom <code>JSONEncoder</code> subclass that handles <code>ComplexNumber</code> objects.</li>\n <li>Implement a function that takes a list of <code>ComplexNumber</code> objects and returns a JSON string representation using the custom encoder.</li>\n</ol>\n\n<p>The following input will be provided:</p>\n\n<pre><code class=\"language-python\">\n3.14,2.71\n1.41,-1.73\n2.0,0\n0,-1\n</code></pre>\n\n<p>Each line represents a complex number with real and imaginary parts separated by a comma.</p>\n\n<p>Print the resulting JSON string. Ensure that the JSON is formatted with an indent of 2 spaces.</p>",
+      "hints": [
+        "Define <code>class ComplexNumber</code> with the required attributes and methods from the task.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import json\n\n# Read input\ncomplex_numbers = []\nwhile True:\n    try:\n        line = input().strip()\n        if line:\n            real, imag = map(float, line.split(','))\n            complex_numbers.append((real, imag))\n    except EOFError:\n        break\n\nclass ComplexNumber:\n    def __init__(self, real, imag):\n        self.real = real\n        self.imag = imag\n\n# TODO: Create a custom JSONEncoder subclass that handles ComplexNumber objects\n\n# TODO: Implement a function that takes a list of ComplexNumber objects and returns a JSON string\n\n# TODO: Convert the input data to ComplexNumber objects and use your function to create the JSON string\n\n# Print the resulting JSON string\nprint(json_string)"
+      },
+      "solutionCodes": {
+        "python": "import json\n\n# Read input\ncomplex_numbers = []\nwhile True:\n    try:\n        line = input().strip()\n        if line:\n            real, imag = map(float, line.split(','))\n            complex_numbers.append((real, imag))\n    except EOFError:\n        break\n\nclass ComplexNumber:\n    def __init__(self, real, imag):\n        self.real = real\n        self.imag = imag\n\nclass ComplexEncoder(json.JSONEncoder):\n    def default(self, obj):\n        if isinstance(obj, ComplexNumber):\n            return {\"real\": obj.real, \"imag\": obj.imag}\n        return json.JSONEncoder.default(self, obj)\n\ndef complex_to_json(complex_list):\n    return json.dumps(complex_list, cls=ComplexEncoder, indent=2)\n\ncomplex_objects = [ComplexNumber(real, imag) for real, imag in complex_numbers]\njson_string = complex_to_json(complex_objects)\n\n# Print the resulting JSON string\nprint(json_string)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\n  {\n    \"real\": 3.14,\n    \"imag\": 2.71\n  },\n  {\n    \"real\": 1.41,\n    \"imag\": -1.73\n  },\n  {\n    \"real\": 2.0,\n    \"imag\": 0.0\n  },\n  {\n    \"real\": 0.0,\n    \"imag\": -1.0\n  }\n]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "3.14,2.71\n1.41,-1.73\n2.0,0.0\n0.0,-1.0\n"
+          },
+          "description": "Encodes four sample complex numbers"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\n  {\n    \"real\": 1.0,\n    \"imag\": 1.0\n  },\n  {\n    \"real\": -1.0,\n    \"imag\": -1.0\n  },\n  {\n    \"real\": 0.0,\n    \"imag\": 0.0\n  }\n]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1.0,1.0\n-1.0,-1.0\n0.0,0.0\n"
+          },
+          "description": "Encodes unit and zero complex numbers"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\n  {\n    \"real\": 2.5,\n    \"imag\": 3.7\n  },\n  {\n    \"real\": -4.2,\n    \"imag\": 1.8\n  },\n  {\n    \"real\": 0.0,\n    \"imag\": -5.5\n  },\n  {\n    \"real\": 6.1,\n    \"imag\": 0.0\n  }\n]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "2.5,3.7\n-4.2,1.8\n0.0,-5.5\n6.1,0.0\n"
+          },
+          "description": "Encodes positive, negative, and pure imaginary values"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\n  {\n    \"real\": 10.5,\n    \"imag\": -7.8\n  },\n  {\n    \"real\": -3.14,\n    \"imag\": 2.718\n  },\n  {\n    \"real\": 0.0,\n    \"imag\": -9.9\n  },\n  {\n    \"real\": 8.6,\n    \"imag\": 0.0\n  }\n]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "10.5,-7.8\n-3.14,2.718\n0.0,-9.9\n8.6,0.0\n"
+          },
+          "description": "Encodes mixed decimal complex numbers"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\n  {\n    \"real\": 1.23e-05,\n    \"imag\": 45600000.0\n  },\n  {\n    \"real\": -789.0,\n    \"imag\": 0.00101\n  },\n  {\n    \"real\": 0.0,\n    \"imag\": 10000000000.0\n  },\n  {\n    \"real\": -1e-10,\n    \"imag\": 0.0\n  }\n]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1.23e-05,45600000.0\n-789.0,0.00101\n0.0,10000000000.0\n-1e-10,0.0\n"
+          },
+          "description": "Encodes scientific notation values"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\n  {\n    \"real\": 0.1,\n    \"imag\": 0.2\n  },\n  {\n    \"real\": 0.3,\n    \"imag\": 0.4\n  },\n  {\n    \"real\": 0.5,\n    \"imag\": 0.6\n  }\n]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "0.1,0.2\n0.3,0.4\n0.5,0.6\n"
+          },
+          "description": "Encodes small fractional complex numbers"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\n  {\n    \"real\": 100.0,\n    \"imag\": 200.0\n  },\n  {\n    \"real\": 300.0,\n    \"imag\": 400.0\n  },\n  {\n    \"real\": 500.0,\n    \"imag\": 600.0\n  },\n  {\n    \"real\": 700.0,\n    \"imag\": 800.0\n  },\n  {\n    \"real\": 900.0,\n    \"imag\": 1000.0\n  }\n]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "100.0,200.0\n300.0,400.0\n500.0,600.0\n700.0,800.0\n900.0,1000.0\n"
+          },
+          "description": "Encodes five large complex numbers"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\n  {\n    \"real\": 3.14159265359,\n    \"imag\": 2.71828182846\n  },\n  {\n    \"real\": 1.41421356237,\n    \"imag\": -1.73205080757\n  }\n]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "3.14159265359,2.71828182846\n1.41421356237,-1.73205080757\n"
+          },
+          "description": "Encodes high-precision constants"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\n  {\n    \"real\": 1.0,\n    \"imag\": 1.0\n  },\n  {\n    \"real\": 2.0,\n    \"imag\": 2.0\n  },\n  {\n    \"real\": 3.0,\n    \"imag\": 3.0\n  },\n  {\n    \"real\": 4.0,\n    \"imag\": 4.0\n  },\n  {\n    \"real\": 5.0,\n    \"imag\": 5.0\n  },\n  {\n    \"real\": 6.0,\n    \"imag\": 6.0\n  },\n  {\n    \"real\": 7.0,\n    \"imag\": 7.0\n  },\n  {\n    \"real\": 8.0,\n    \"imag\": 8.0\n  },\n  {\n    \"real\": 9.0,\n    \"imag\": 9.0\n  },\n  {\n    \"real\": 10.0,\n    \"imag\": 10.0\n  }\n]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "1.0,1.0\n2.0,2.0\n3.0,3.0\n4.0,4.0\n5.0,5.0\n6.0,6.0\n7.0,7.0\n8.0,8.0\n9.0,9.0\n10.0,10.0\n"
+          },
+          "description": "Encodes ten sequential complex numbers"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\n  {\n    \"real\": -1.5,\n    \"imag\": 2.7\n  },\n  {\n    \"real\": 3.8,\n    \"imag\": -4.2\n  },\n  {\n    \"real\": 0.0,\n    \"imag\": 0.0\n  },\n  {\n    \"real\": 5.6,\n    \"imag\": -7.1\n  },\n  {\n    \"real\": -8.9,\n    \"imag\": 10.3\n  }\n]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "-1.5,2.7\n3.8,-4.2\n0.0,0.0\n5.6,-7.1\n-8.9,10.3\n"
+          },
+          "description": "Encodes alternating signed complex numbers"
+        }
+      ],
+      "questions": []
+    },
+    "jsonloads": {
+      "id": "jsonloads",
+      "sectionId": "py_json",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "json.loads()",
+      "body": "<p><code>json.loads()</code> parses (deserializes) a JSON-formatted string into native Python objects.</p><pre><code class=\"language-python\">import json\n\njson_string = '{\"name\": \"John\", \"age\": 30, \"city\": \"New York\"}'\nparsed_data = json.loads(json_string)\nprint(type(parsed_data))  # &lt;class 'dict'&gt;\nprint(parsed_data[\"name\"])  # John</code></pre><h3>Automatic Type Conversion.</h3><p><code>json.loads()</code> converts JSON types directly into Python equivalents:</p><ul><li>JSON objects become <code>dict</code>.</li><li>JSON arrays become <code>list</code>.</li><li>JSON strings become <code>str</code>.</li><li>JSON numbers become <code>int</code> or <code>float</code>.</li><li>JSON <code>true</code> and <code>false</code> become <code>True</code> and <code>False</code>.</li><li>JSON <code>null</code> becomes <code>None</code>.</li></ul>",
+      "task": "<p>Complete <code>parse_and_modify_book_data(json_string)</code> to parse a book JSON string and format a summary.</p><ol><li>Parse <code>json_string</code> with <code>json.loads()</code>.</li><li>Read <code>title</code>, <code>pages</code>, and <code>authors</code> from the dictionary.</li><li>Convert <code>title</code> to uppercase, add <code>10</code> to <code>pages</code>, and sort <code>authors</code> alphabetically.</li><li>Return the string <code>\"TITLE | Pages: X | Authors: A, B, C\"</code>.</li></ol><p>Example input:</p><pre><code class=\"language-json\">{\"title\": \"Python Programming\", \"pages\": 300, \"authors\": [\"John Smith\", \"Alice Johnson\", \"Bob Wilson\"]}</code></pre>",
+      "hints": [
+        "Implement <code>parse_and_modify_book_data()</code> with the exact parameter names and return type requested.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import json\n\n# Read input\njson_string = input()\n\n# TODO: Write your code below\ndef parse_and_modify_book_data(json_string):\n    # Parse the JSON string\n    \n    # Extract required information\n    \n    # Modify the data\n    \n    # Create a new dictionary with modified data\n    \n    # Format the result string\n    \n    return result_string\n\n# Call the function and print the result\nprint(parse_and_modify_book_data(json_string))"
+      },
+      "solutionCodes": {
+        "python": "import json\n\n# Read input\njson_string = input()\n\n# TODO: Write your code below\ndef parse_and_modify_book_data(json_string):\n    # Parse the JSON string\n    book_data = json.loads(json_string)\n    \n    # Extract required information\n    title = book_data['title']\n    pages = book_data['pages']\n    authors = book_data['authors']\n    \n    # Modify the data\n    title = title.upper()\n    pages += 10\n    authors.sort()\n    \n    # Create a new dictionary with modified data\n    modified_data = {\n        'title': title,\n        'pages': pages,\n        'authors': authors\n    }\n    \n    # Format the result string\n    result_string = f\"{modified_data['title']} | Pages: {modified_data['pages']} | Authors: {', '.join(modified_data['authors'])}\"\n    \n    return result_string\n\n# Call the function and print the result\nprint(parse_and_modify_book_data(json_string))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "PYTHON PROGRAMMING | Pages: 310 | Authors: Alice Johnson, Bob Wilson, John Smith\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"title\": \"Python Programming\", \"pages\": 300, \"authors\": [\"John Smith\", \"Alice Johnson\", \"Bob Wilson\"]}\n"
+          },
+          "description": "Parses and formats book 'Python Programming'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "DATA SCIENCE BASICS | Pages: 260 | Authors: David Lee, Emma Brown\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"title\": \"Data Science Basics\", \"pages\": 250, \"authors\": [\"Emma Brown\", \"David Lee\"]}\n"
+          },
+          "description": "Parses and formats book 'Data Science Basics'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "WEB DEVELOPMENT WITH DJANGO | Pages: 410 | Authors: Michael Scott, Pam Beesly, Sarah Connor\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"title\": \"Web Development with Django\", \"pages\": 400, \"authors\": [\"Sarah Connor\", \"Michael Scott\", \"Pam Beesly\"]}\n"
+          },
+          "description": "Parses and formats book 'Web Development with Django'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "MACHINE LEARNING FUNDAMENTALS | Pages: 360 | Authors: Ada Lovelace, Alan Turing\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"title\": \"Machine Learning Fundamentals\", \"pages\": 350, \"authors\": [\"Alan Turing\", \"Ada Lovelace\"]}\n"
+          },
+          "description": "Parses and formats book 'Machine Learning Fundamentals'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "JAVASCRIPT FOR BEGINNERS | Pages: 210 | Authors: Brendan Eich, Douglas Crockford, Ryan Dahl\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"title\": \"JavaScript for Beginners\", \"pages\": 200, \"authors\": [\"Ryan Dahl\", \"Brendan Eich\", \"Douglas Crockford\"]}\n"
+          },
+          "description": "Parses and formats book 'JavaScript for Beginners'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "ALGORITHMS AND DATA STRUCTURES | Pages: 510 | Authors: Donald Knuth, Robert Sedgewick\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"title\": \"Algorithms and Data Structures\", \"pages\": 500, \"authors\": [\"Robert Sedgewick\", \"Donald Knuth\"]}\n"
+          },
+          "description": "Parses and formats book 'Algorithms and Data Structures'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "CLOUD COMPUTING ESSENTIALS | Pages: 290 | Authors: Andy Jassy, Werner Vogels\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"title\": \"Cloud Computing Essentials\", \"pages\": 280, \"authors\": [\"Werner Vogels\", \"Andy Jassy\"]}\n"
+          },
+          "description": "Parses and formats book 'Cloud Computing Essentials'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "ARTIFICIAL INTELLIGENCE: A MODERN APPROACH | Pages: 1010 | Authors: Peter Norvig, Stuart Russell\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"title\": \"Artificial Intelligence: A Modern Approach\", \"pages\": 1000, \"authors\": [\"Stuart Russell\", \"Peter Norvig\"]}\n"
+          },
+          "description": "Parses and formats book 'Artificial Intelligence: A Modern Approach'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "THE ART OF COMPUTER PROGRAMMING | Pages: 3178 | Authors: Donald Knuth\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"title\": \"The Art of Computer Programming\", \"pages\": 3168, \"authors\": [\"Donald Knuth\"]}\n"
+          },
+          "description": "Parses and formats book 'The Art of Computer Programming'"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "CLEAN CODE | Pages: 474 | Authors: Robert C. Martin\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"title\": \"Clean Code\", \"pages\": 464, \"authors\": [\"Robert C. Martin\"]}\n"
+          },
+          "description": "Parses and formats book 'Clean Code'"
+        }
+      ],
+      "questions": []
+    },
+    "handling_json_data_types": {
+      "id": "handling_json_data_types",
+      "sectionId": "py_json",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Handling JSON Data Types",
+      "body": "<p>After calling <code>json.loads()</code>, inspect parsed values with <code>isinstance()</code> to handle mixed JSON data types safely.</p><blockquote><p>Check <code>isinstance(x, bool)</code> before <code>isinstance(x, (int, float))</code> because <code>bool</code> is a subclass of <code>int</code> in Python.</p></blockquote><pre><code class=\"language-python\">import json\n\nitems = json.loads('[\"hi\", 42, true, null, [1, 2], {\"a\": 1}]')\nfor item in items:\n    print(type(item).__name__, item)</code></pre><p>Each JSON value maps cleanly to a Python type:</p><ul><li>Objects become <code>dict</code>, and arrays become <code>list</code>.</li><li>Strings become <code>str</code>, and numbers become <code>int</code> or <code>float</code>.</li><li><code>true</code>/<code>false</code> become <code>bool</code>, and <code>null</code> becomes <code>None</code>.</li></ul>",
+      "task": "<p>Complete <code>process_json_array(arr)</code> to transform each element of a parsed JSON array and return a new list:</p><ul><li>Strings: convert to uppercase.</li><li>Booleans: invert with <code>not</code> (check <code>bool</code> before <code>int</code>).</li><li>Numbers (<code>int</code> or <code>float</code>): multiply by <code>2</code>.</li><li><code>None</code> (JSON <code>null</code>): replace with <code>\"null_value\"</code>.</li><li>Nested lists: sum all numeric items (ignore strings and booleans).</li><li>Nested dicts: return the count of top-level keys.</li></ul>",
+      "hints": [
+        "Check <code>isinstance(item, bool)</code> before <code>isinstance(item, (int, float))</code> so booleans are inverted instead of multiplied.",
+        "Verify your output format matches the expected output (for example: <code>HELLO,84,False,null_value,4,2</code>)."
+      ],
+      "starterCodes": {
+        "python": "import json\n\n# Read input\njson_string = input()\n\n# Parse JSON string\ndata = json.loads(json_string)\n\ndef process_json_array(arr):\n    # TODO: Write your code here\n    # Process the array according to the given rules\n    # Return the processed list\n    pass\n\n# Process the data\nresult = process_json_array(data)\n\n# Output the result\nprint(','.join(map(str, result)))"
+      },
+      "solutionCodes": {
+        "python": "import json\n\n# Read input\njson_string = input()\n\n# Parse JSON string\ndata = json.loads(json_string)\n\ndef process_json_array(arr):\n    result = []\n    for item in arr:\n        if isinstance(item, str):\n            result.append(item.upper())\n        elif isinstance(item, bool):\n            result.append(not item)\n        elif isinstance(item, (int, float)):\n            result.append(item * 2)\n        elif item is None:\n            result.append(\"null_value\")\n        elif isinstance(item, list):\n            result.append(sum(x for x in item if isinstance(x, (int, float)) and not isinstance(x, bool)))\n        elif isinstance(item, dict):\n            result.append(len(item))\n    return result\n\n# Process the data\nresult = process_json_array(data)\n\n# Output the result\nprint(','.join(map(str, result)))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "HELLO,84,False,null_value,4,2\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[\"hello\", 42, true, null, [1, \"two\", 3], {\"a\": 1, \"b\": 2}]\n"
+          },
+          "description": "Processes mixed array with all six JSON data types"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2,5.0,True,null_value,0,0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[1, 2.5, false, null, [], {}]\n"
+          },
+          "description": "Handles floats, false boolean, empty list and empty object"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "PYTHON,200,False,null_value,60,3\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[\"python\", 100, true, null, [10, 20, 30], {\"a\": 1, \"b\": 2, \"c\": 3}]\n"
+          },
+          "description": "Processes string, integer, boolean, null, numeric list, and 3-key object"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "null_value,False,True,6.28,3,1\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[null, true, false, 3.14, [1, 2, \"three\"], {\"x\": 1}]\n"
+          },
+          "description": "Handles leading null and both boolean values"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "JSON,-20,True,null_value,20,2\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[\"json\", -10, false, null, [5, 15, \"x\"], {\"a\": 1, \"b\": 2}]\n"
+          },
+          "description": "Handles negative numbers and ignores strings inside nested list"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "MIXED,0,False,null_value,0,1\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[\"mixed\", 0, true, null, [\"a\", \"b\"], {\"k\": \"v\"}]\n"
+          },
+          "description": "Handles zero and nested list with only non-numeric values"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "TEST,199.8,True,null_value,5,4\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[\"test\", 99.9, false, null, [2, 3], {\"a\": 1, \"b\": 2, \"c\": 3, \"d\": 4}]\n"
+          },
+          "description": "Handles float multiplication and 4-key object"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "null_value,null_value,null_value,1,1\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[null, null, null, [1, \"a\"], {\"only\": 1}]\n"
+          },
+          "description": "Handles multiple null values in sequence"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "UPPERCASE,-2,False,null_value,4.5,2\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[\"uppercase\", -1, true, null, [1.5, 3.0], {\"a\": 1, \"b\": 2}]\n"
+          },
+          "description": "Handles negative integer and nested float list"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "COMPLEX,2000,True,null_value,6,1\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[\"complex\", 1000, false, null, [1, 2, 3], {\"nested\": {\"a\": 1}}]\n"
+          },
+          "description": "Counts only top-level keys in nested object"
+        }
+      ],
+      "questions": []
+    },
+    "custom_json_decoding": {
+      "id": "custom_json_decoding",
+      "sectionId": "py_json",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Custom JSON Decoding",
+      "body": "<p>Subclass <code>json.JSONDecoder</code> to turn decoded JSON dictionaries directly into custom Python objects.</p><h3>Subclassing JSONDecoder.</h3><p>Pass <code>object_hook=self.object_hook</code> to <code>super().__init__()</code> and implement <code>object_hook(self, dct)</code>:</p><pre><code class=\"language-python\">import json\nfrom datetime import datetime\n\nclass Person:\n    def __init__(self, name, birthdate):\n        self.name = name\n        self.birthdate = birthdate\n\nclass CustomDecoder(json.JSONDecoder):\n    def __init__(self, *args, **kwargs):\n        super().__init__(object_hook=self.object_hook, *args, **kwargs)\n\n    def object_hook(self, dct):\n        if \"name\" in dct and \"birthdate\" in dct:\n            return Person(dct[\"name\"], datetime.fromisoformat(dct[\"birthdate\"]))\n        return dct\n\nraw = '{\"name\": \"Alice\", \"birthdate\": \"1990-05-15\"}'\nperson = json.loads(raw, cls=CustomDecoder)\nprint(person.name)  # Alice</code></pre><p>Pass <code>cls=CustomDecoder</code> to <code>json.loads()</code>. Always return <code>dct</code> unchanged when keys do not match your target object.</p>",
+      "task": "<p>Create a custom JSON decoder for a weather data system. The decoder should convert JSON strings into <code>WeatherData</code> objects with specific attributes and conversions. Implement the following:</p>\n\n<ol>\n <li>Define a <code>WeatherData</code> class with attributes: <code>location</code>, <code>temperature</code>, <code>humidity</code>, and <code>conditions</code>.</li>\n <li>Create a custom <code>JSONDecoder</code> subclass that:\n <ul>\n <li>Converts temperature from Fahrenheit to Celsius, rounded to one decimal place.</li>\n <li>Ensures humidity is represented as a percentage (e.g., 0.65 becomes 65%).</li>\n <li>Capitalizes each word in the conditions string.</li>\n </ul></li>\n <li>Implement a function that takes a JSON string, uses the custom decoder to parse it, and returns a formatted string with the weather data.</li>\n</ol>\n\n<p>The following input will be provided:</p>\n\n<pre><code class=\"language-python\">\n{\"location\": \"new york\", \"temperature\": 72, \"humidity\": 0.65, \"conditions\": \"partly cloudy\"}\n</code></pre>\n\n<p>Print the resulting formatted string in the following format:</p>\n\n<p>\"Location: [location], Temperature: [temp]°C, Humidity: [humidity], Conditions: [conditions]\"</p>",
+      "hints": [
+        "Define <code>class WeatherData</code> with the required attributes and methods from the task.",
+        "Test your code against edge cases (empty inputs, boundary values, and formatting) before submitting."
+      ],
+      "starterCodes": {
+        "python": "import json\n\n# Read input\njson_string = input()\n\nclass WeatherData:\n    def __init__(self, location, temperature, humidity, conditions):\n        self.location = location\n        self.temperature = temperature\n        self.humidity = humidity\n        self.conditions = conditions\n\nclass CustomJSONDecoder(json.JSONDecoder):\n    def __init__(self, *args, **kwargs):\n        json.JSONDecoder.__init__(self, object_hook=self.object_hook, *args, **kwargs)\n\n    def object_hook(self, dct):\n        # Implement the custom decoding logic here\n        return dct\n\ndef parse_weather_data(json_string):\n    # Implement the parsing function here\n    pass\n\nresult = \"Location: [location], Temperature: [temp]°C, Humidity: [humidity], Conditions: [conditions]\"\nprint(result)\n"
+      },
+      "solutionCodes": {
+        "python": "import json\n\n# Read input\njson_string = input()\n\nclass WeatherData:\n    def __init__(self, location, temperature, humidity, conditions):\n        self.location = location\n        self.temperature = temperature\n        self.humidity = humidity\n        self.conditions = conditions\n\nclass CustomJSONDecoder(json.JSONDecoder):\n    def __init__(self, *args, **kwargs):\n        json.JSONDecoder.__init__(self, object_hook=self.object_hook, *args, **kwargs)\n\n    def object_hook(self, dct):\n        if all(key in dct for key in ['location', 'temperature', 'humidity', 'conditions']):\n            location = dct['location'].title()\n            temperature = round((dct['temperature'] - 32) * 5/9, 1)\n            humidity = int(dct['humidity'] * 100)\n            conditions = ' '.join(word.capitalize() for word in dct['conditions'].split())\n            return WeatherData(location, temperature, humidity, conditions)\n        return dct\n\ndef parse_weather_data(json_string):\n    weather = json.loads(json_string, cls=CustomJSONDecoder)\n    return f\"Location: {weather.location}, Temperature: {weather.temperature}°C, Humidity: {weather.humidity}%, Conditions: {weather.conditions}\"\n\nresult = parse_weather_data(json_string)\n\n# Output the result\nprint(result)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Location: New York, Temperature: 22.2°C, Humidity: 65%, Conditions: Partly Cloudy\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"location\": \"new york\", \"temperature\": 72, \"humidity\": 0.65, \"conditions\": \"partly cloudy\"}\n"
+          },
+          "description": "Decodes weather JSON for New York"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Location: Los Angeles, Temperature: 29.4°C, Humidity: 45%, Conditions: Sunny And Warm\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"location\": \"los angeles\", \"temperature\": 85, \"humidity\": 0.45, \"conditions\": \"sunny and warm\"}\n"
+          },
+          "description": "Decodes weather JSON for Los Angeles"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Location: Chicago, Temperature: 7.2°C, Humidity: 78%, Conditions: Windy And Cold\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"location\": \"chicago\", \"temperature\": 45, \"humidity\": 0.78, \"conditions\": \"windy and cold\"}\n"
+          },
+          "description": "Decodes weather JSON for Chicago"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Location: Miami, Temperature: 32.2°C, Humidity: 82%, Conditions: Hot And Humid\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"location\": \"miami\", \"temperature\": 90, \"humidity\": 0.82, \"conditions\": \"hot and humid\"}\n"
+          },
+          "description": "Decodes weather JSON for Miami"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Location: Seattle, Temperature: 12.8°C, Humidity: 92%, Conditions: Rainy And Cool\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"location\": \"seattle\", \"temperature\": 55, \"humidity\": 0.92, \"conditions\": \"rainy and cool\"}\n"
+          },
+          "description": "Decodes weather JSON for Seattle"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Location: Denver, Temperature: 20.0°C, Humidity: 30%, Conditions: Clear Skies\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"location\": \"denver\", \"temperature\": 68, \"humidity\": 0.3, \"conditions\": \"clear skies\"}\n"
+          },
+          "description": "Decodes weather JSON for Denver"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Location: Honolulu, Temperature: 27.8°C, Humidity: 70%, Conditions: Tropical Breeze\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"location\": \"honolulu\", \"temperature\": 82, \"humidity\": 0.7, \"conditions\": \"tropical breeze\"}\n"
+          },
+          "description": "Decodes weather JSON for Honolulu"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Location: Anchorage, Temperature: 0.0°C, Humidity: 85%, Conditions: Snow Flurries\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"location\": \"anchorage\", \"temperature\": 32, \"humidity\": 0.85, \"conditions\": \"snow flurries\"}\n"
+          },
+          "description": "Decodes weather JSON for Anchorage"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Location: Phoenix, Temperature: 40.6°C, Humidity: 15%, Conditions: Extremely Hot\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"location\": \"phoenix\", \"temperature\": 105, \"humidity\": 0.15, \"conditions\": \"extremely hot\"}\n"
+          },
+          "description": "Decodes weather JSON for Phoenix"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Location: Boston, Temperature: 15.6°C, Humidity: 55%, Conditions: Mild And Breezy\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"location\": \"boston\", \"temperature\": 60, \"humidity\": 0.55, \"conditions\": \"mild and breezy\"}\n"
+          },
+          "description": "Decodes weather JSON for Boston"
+        }
+      ],
+      "questions": []
+    },
+    "capstone_course_catalog_json": {
+      "id": "capstone_course_catalog_json",
+      "sectionId": "py_json",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4: Capstone Project",
+      "title": "Course Catalog JSON Pipeline",
+      "body": "<p>Real Python services decode incoming JSON payloads with <code>json.loads()</code>, filter and aggregate records, and emit deterministic output with <code>json.dumps(..., indent=2, sort_keys=True)</code>.</p><pre><code class=\"language-python\">import json\n\ndata = json.loads('[{\"name\": \"Loops\", \"hours\": 2}]')\nprint(json.dumps({\"count\": len(data)}, indent=2, sort_keys=True))</code></pre>",
+      "task": "<p>Build a JSON catalog summary pipeline:</p><ol><li>Parse <code>raw_json</code> with <code>json.loads()</code>.</li><li>Keep only courses where <code>published</code> is <code>True</code>.</li><li>Build a dictionary <code>summary</code> with keys <code>\"count\"</code>, <code>\"titles\"</code> (sorted alphabetically), and <code>\"total_hours\"</code>.</li><li>Print <code>json.dumps(summary, indent=2, sort_keys=True)</code>.</li></ol>",
+      "hints": [
+        "Filter with <code>[c for c in courses if c[\"published\"]]</code>.",
+        "Pass both <code>indent=2</code> and <code>sort_keys=True</code> to <code>json.dumps()</code>."
+      ],
+      "starterCodes": {
+        "python": "import json\n\nraw_json = '''[\n  {\"title\": \"Functions\", \"hours\": 4, \"published\": true},\n  {\"title\": \"Draft Lab\", \"hours\": 2, \"published\": false},\n  {\"title\": \"Classes\", \"hours\": 5, \"published\": true}\n]'''\n\n# Parse raw_json, build summary for published courses, and print formatted JSON.\n"
+      },
+      "solutionCodes": {
+        "python": "import json\n\nraw_json = '''[\n  {\"title\": \"Functions\", \"hours\": 4, \"published\": true},\n  {\"title\": \"Draft Lab\", \"hours\": 2, \"published\": false},\n  {\"title\": \"Classes\", \"hours\": 5, \"published\": true}\n]'''\n\ncourses = json.loads(raw_json)\npublished = [c for c in courses if c[\"published\"]]\nsummary = {\n    \"count\": len(published),\n    \"titles\": sorted(c[\"title\"] for c in published),\n    \"total_hours\": sum(c[\"hours\"] for c in published),\n}\nprint(json.dumps(summary, indent=2, sort_keys=True))\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "ewogICJjb3VudCI6IDIsCiAgInRpdGxlcyI6IFsKICAgICJDbGFzc2VzIiwKICAgICJGdW5jdGlvbnMiCiAgXSwKICAidG90YWxfaG91cnMiOiA5Cn0K",
+            "inverse": false
+          },
+          "properties": {},
+          "description": "Decodes JSON courses, filters published entries, and prints the sorted, indented JSON summary."
+        }
+      ],
+      "questions": [],
+      "projectType": "capstone",
+      "projectTitle": "Course Catalog JSON Pipeline"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=PyLove
+Comment=Offline-first interactive Python learning studio
+Exec=pylove
+Icon=io.github.learnnishkaam.PyLove
+Terminal=false
+Type=Application
+Categories=Development;Education;IDE;
+StartupWMClass=PyLove
